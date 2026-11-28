@@ -189,3 +189,7 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
     2026-11-26, mirror as of that day, while adding the base64 upload transport, which does not touch the cards):
     the roundup's links include a dailymail.com article address where the check expects only site pages. It also
     prints "no such column: satellite". Everything else passes. Needs `-d extension=gd -d memory_limit=2G` here.
+14. **test-about-rewrites: "and the quotes as they were"** (found 2026-11-28, mirror of 2026-11-27, failing on unchanged
+    main at 7b1849e9 too): after `kop_ar_undo()` on the Eagle record, the quotes on the page differ from the ones
+    before the rewrite. Every other check passes, including the new quote-date checks. Run with
+    `-d extension=pdo_sqlite -d extension=mbstring -d memory_limit=3G`.
