@@ -234,6 +234,31 @@ function kop_apply_lawsuit_updates() {
         }
     }
 
+    if (kop_apply_lawsuit_spec($pdo, $spec, $done) === false) {
+        return null;
+    }
+    // Corrected cases: facility links and coverage follow the new values.
+    $resync = array_values(array_unique(array_merge($done['updated'], $done['unpublished'] ?? array())));
+    if ($resync) {
+        require_once get_stylesheet_directory() . '/api/lib-record-resync.php';
+        kop_resync_lawsuit($pdo, $resync, 'seed');
+    }
+    return $done;
+}
+
+/**
+ * The corrections in $spec, on $pdo: unpublish_duplicates first (they match the rows' names
+ * before any update renames them), then updates, then merge_duplicates. False when a query
+ * failed (the run is tried again on a later request). Facility and news links are resynced by
+ * the caller (kop_apply_lawsuit_updates()), from $done['updated'] and $done['unpublished'].
+ */
+function kop_apply_lawsuit_spec(PDO $pdo, array $spec, array &$done) {
+    $done += array('updated' => array(), 'skipped' => array());
+    kop_apply_lawsuit_unpublish_dupes($pdo, $spec, $done);
+    if (empty($spec['updates']) || !is_array($spec['updates'])) {
+        kop_apply_lawsuit_merges($pdo, $spec, $done);
+        return $done;
+    }
     $columns = array(
         'case_name', 'case_number', 'court', 'jurisdiction', 'filing_date', 'status', 'plaintiffs', 'defendants',
         'facilities_mentioned', 'staff_mentioned', 'organizations_mentioned', 'claims', 'outcome', 'settlement_amount',
@@ -362,14 +387,198 @@ function kop_apply_lawsuit_updates() {
         kop_apply_lawsuit_merges($pdo, $spec, $done);
     } catch (Throwable $e) {
         error_log('kop_apply_lawsuit_updates: ' . $e->getMessage());
-        return null;
-    }
-    // Corrected cases: facility links and coverage follow the new values.
-    if (!empty($done['updated'])) {
-        require_once get_stylesheet_directory() . '/api/lib-record-resync.php';
-        kop_resync_lawsuit($pdo, $done['updated'], 'seed');
+        return false;
     }
     return $done;
+}
+
+/**
+ * Second copies of one case taken off the site without deleting them
+ * ('unpublish_duplicates' in seeds/lawsuit-updates.json). Each entry names the row to keep
+ * and the rows to drop, each by id AND its current case_name, and nothing is done unless
+ * every one of them is found. The kept row gets the dropped rows' source, document, tag and
+ * claim links, the facility mentions it lacks (compared by name), any list or field it has
+ * empty ('None recorded' counts as empty) and their defendant types; their facility and news
+ * link rows move to it (a link it already has stays on the dropped row). Each dropped row is
+ * set to 'rejected' with a note naming the kept row, and saved whole in the option
+ * kop_lawsuit_dupes_log first, so it can be put back by hand. 'set' on the entry sets fields
+ * of the kept row after the merge (a status the copies disagreed on). A dropped row already
+ * rejected with this note is skipped, so the entry can run again under a later version.
+ */
+function kop_apply_lawsuit_unpublish_dupes(PDO $pdo, array $spec, array &$done) {
+    $entries = (array) ($spec['unpublish_duplicates'] ?? array());
+    if (!$entries) return;
+    $lists = array('source_urls', 'document_urls');
+    // Tags and claims are worded differently on each import ("Negligence", "negligence"), so they only fill an empty list.
+    $fill_lists = array('plaintiffs', 'defendants', 'staff_mentioned', 'organizations_mentioned', 'tags', 'claims');
+    $scalars = array('case_number', 'court', 'jurisdiction', 'filing_date', 'outcome', 'settlement_amount', 'summary');
+    $settable = array('case_name', 'case_number', 'court', 'jurisdiction', 'filing_date', 'status', 'outcome', 'summary', 'publication_status');
+    $has_dtypes = kop_lawsuits_defendant_types_ready($pdo);
+    $version = (string) ($spec['version'] ?? '');
+    $log = function_exists('get_option') ? (array) get_option('kop_lawsuit_dupes_log', array()) : array();
+    $enc = static function ($v) {
+        return json_encode(array_values($v), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    };
+    $dec = static function ($v) {
+        $d = json_decode((string) $v, true);
+        return is_array($d) ? $d : array();
+    };
+    $blank = static function ($v) {
+        $v = trim((string) $v);
+        return $v === '' || strcasecmp($v, 'None recorded') === 0;
+    };
+    $mention_key = static function ($m) {
+        $name = is_array($m) ? (string) ($m['name'] ?? '') : (string) $m;
+        return strtolower(trim(preg_replace('/\s+/', ' ', $name)));
+    };
+    $read = $pdo->prepare('SELECT * FROM lawsuits WHERE id = ? AND case_name = ?');
+    $find = static function ($ref) use ($read) {
+        $read->execute(array((int) ($ref['id'] ?? 0), (string) ($ref['case_name'] ?? '')));
+        $row = $read->fetch(PDO::FETCH_ASSOC);
+        $read->closeCursor();
+        return $row ?: null;
+    };
+    foreach ($entries as $e) {
+        $keep = $find((array) ($e['keep'] ?? array()));
+        $label = '#' . (int) ($e['keep']['id'] ?? 0);
+        if (!$keep) {
+            $done['dupes_skipped'][] = $label . ': kept row not found by id and name';
+            continue;
+        }
+        $keep_id = (int) $keep['id'];
+        $tag = 'Duplicate of #' . $keep_id . ' (same case)';
+        $rows = array();
+        $missing = false;
+        foreach ((array) ($e['drop'] ?? array()) as $ref) {
+            $row = $find((array) $ref);
+            if (!$row || (int) $row['id'] === $keep_id) {
+                $missing = true;
+                break;
+            }
+            if ($row['publication_status'] === 'rejected' && strpos((string) $row['reviewer_notes'], $tag) !== false) {
+                continue;   // done on an earlier run
+            }
+            $rows[] = $row;
+        }
+        if ($missing) {
+            $done['dupes_skipped'][] = $label . ': a dropped row was not found by id and name';
+            continue;
+        }
+        if (!$rows) continue;
+
+        $set = array();
+        $args = array();
+        foreach ($lists as $col) {
+            $have = array_map('strval', $dec($keep[$col]));
+            $all = $have;
+            foreach ($rows as $r) $all = array_merge($all, array_map('strval', $dec($r[$col])));
+            $all = array_values(array_unique($all));
+            if ($all !== $have) {
+                $set[] = "`{$col}` = ?";
+                $args[] = $enc($all);
+            }
+        }
+        $mentions = $dec($keep['facilities_mentioned']);
+        $seen = array();
+        $seen_ids = array();
+        foreach ($mentions as $m) {
+            $seen[$mention_key($m)] = true;
+            if (is_array($m) && !empty($m['facility_id'])) $seen_ids[(int) $m['facility_id']] = true;
+        }
+        $added = false;
+        foreach ($rows as $r) {
+            foreach ($dec($r['facilities_mentioned']) as $m) {
+                $k = $mention_key($m);
+                $fid = is_array($m) ? (int) ($m['facility_id'] ?? 0) : 0;
+                if ($k === '' || isset($seen[$k]) || ($fid && isset($seen_ids[$fid]))) continue;
+                $seen[$k] = true;
+                if ($fid) $seen_ids[$fid] = true;
+                $mentions[] = $m;
+                $added = true;
+            }
+        }
+        if ($added) {
+            $set[] = '`facilities_mentioned` = ?';
+            $args[] = $enc($mentions);
+        }
+        foreach ($fill_lists as $col) {
+            if ($dec($keep[$col])) continue;
+            foreach ($rows as $r) {
+                if ($dec($r[$col])) {
+                    $set[] = "`{$col}` = ?";
+                    $args[] = (string) $r[$col];
+                    break;
+                }
+            }
+        }
+        $explicit = (array) ($e['set'] ?? array());
+        foreach ($scalars as $col) {
+            if (!array_key_exists($col, $keep) || array_key_exists($col, $explicit) || !$blank($keep[$col])) continue;
+            foreach ($rows as $r) {
+                if (!$blank($r[$col] ?? '')) {
+                    $set[] = "`{$col}` = ?";
+                    $args[] = $r[$col];
+                    break;
+                }
+            }
+        }
+        if ($has_dtypes) {
+            $types = kop_lawsuit_defendant_types_clean((string) ($keep['defendant_types'] ?? ''));
+            $before = $types;
+            foreach ($rows as $r) $types = array_merge($types, kop_lawsuit_defendant_types_clean((string) ($r['defendant_types'] ?? '')));
+            $types = kop_lawsuit_defendant_types_clean($types);
+            if ($types !== $before) {
+                $set[] = '`defendant_types` = ?';
+                $args[] = json_encode($types);
+            }
+        }
+        foreach ($explicit as $col => $val) {
+            if (!in_array($col, $settable, true)) continue;
+            if ($col === 'status' && !in_array($val, kop_lawsuit_status_values('all'), true)) continue;
+            if ($col === 'publication_status' && !in_array($val, array('draft', 'pending', 'approved', 'published', 'rejected'), true)) continue;
+            $set[] = "`{$col}` = ?";
+            $args[] = ($val === '' && $col === 'filing_date') ? null : $val;
+        }
+        $names = array();
+        foreach ($rows as $r) {
+            $names[] = '#' . (int) $r['id'] . ' "' . $r['case_name'] . '" (' . $r['case_number'] . ', ' . $r['publication_status'] . ')';
+        }
+        $set[] = "reviewer_notes = CONCAT(COALESCE(reviewer_notes, ''), ?)";
+        $args[] = "\n[claude {$version}] Unpublished duplicate " . implode('; ', $names)
+            . ' of this case (set to rejected, not deleted); its sources, documents, facility mentions and links were added here. '
+            . (string) ($e['note'] ?? '');
+        $args[] = $keep_id;
+        $pdo->beginTransaction();
+        try {
+            $pdo->prepare('UPDATE lawsuits SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($args);
+            foreach ($rows as $r) {
+                $drop = (int) $r['id'];
+                foreach (array('lawsuit_facility_links', 'lawsuit_news_links') as $t) {
+                    try {
+                        $pdo->prepare("UPDATE IGNORE {$t} SET lawsuit_id = ? WHERE lawsuit_id = ?")->execute(array($keep_id, $drop));
+                    } catch (Throwable $ex) {
+                        // table not on this database
+                    }
+                }
+                $pdo->prepare("UPDATE lawsuits SET publication_status = 'rejected',
+                    reviewer_notes = CONCAT(COALESCE(reviewer_notes, ''), ?) WHERE id = ?")->execute(array(
+                    "\n[claude {$version}] {$tag}: #{$keep_id} \"" . $keep['case_name'] . '". Unpublished (was ' . $r['publication_status']
+                        . '), not deleted; its sources, documents and links were moved there. ' . (string) ($e['note'] ?? ''),
+                    $drop,
+                ));
+                $log[] = array('at' => gmdate('c'), 'kept' => $keep_id, 'row' => $r);
+                $done['unpublished'][] = $drop;
+            }
+            $pdo->commit();
+        } catch (Throwable $ex) {
+            $pdo->rollBack();
+            error_log('kop_apply_lawsuit_unpublish_dupes ' . $label . ': ' . $ex->getMessage());
+            $done['dupes_skipped'][] = $label . ': ' . $ex->getMessage();
+            continue;
+        }
+        $done['updated'][] = $keep_id;
+    }
+    if (function_exists('update_option')) update_option('kop_lawsuit_dupes_log', $log, false);
 }
 
 /**
