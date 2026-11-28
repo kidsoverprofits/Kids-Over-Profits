@@ -13492,5 +13492,1689 @@
       }
     },
     "note": "Owner 2026-11-27: the boys' Three Springs New Direction (1007 Douglas Road, Huntsville; 1999 campus listing) was a different site and is record 9641, New Directions Home for Boys. The name on this campus was the girls' \"Three Springs New Directions\" (Sequel TSI page, archived 2011-03-24, 318 Hamer Rd), so the past name gains its s. The 2026-10-13 merge of the empty record 13709 is left in the log: its Undo would put this record's document back to that day. Version 2 (owner 2026-11-27): the type and ages on file were Turning Point's (Transitional Living Program, girls 14-18), carried in by the 2026-10-13 merge. Pathway is a residential treatment center for teenage girls in foster care (256 Today, 2026-10-14; WAFF, 2026-10-11: \"a residential treatment and foster care center for troubled teen girls\"); no source gives its age range, so that is cleared."
+  },
+  {
+    "id": 10425,
+    "unique_name": "Diamond Ranch Academy",
+    "version": 3,
+    "note": "Owner 2026-11-28: Diamond Ranch Academy is its own record again. The 2026-10-13 rename merges (log 20261013182752-10496-10425, 20261013182807-10545-10496) were undone: Diamond Ranch ran from 1999 until Utah closed it in 2023, at 433 S Diamond Ranch Pkwy from October 2012 (St. George News 2012-11-28; its own site, archived 2016-04-27), while Olympus Academy (NPI 1255751558, 2014) and then Three Points Center (NPI 1215344429, moved 2018) used its old campus at 1500 E 2700 S. Its facts, staff, incidents, testimony and links added to 10545 after the merge come back here.",
+    "facility": {
+      "identification": {
+        "name": "Diamond Ranch Academy",
+        "currentName": "",
+        "otherNames": [
+          "Diamond Ranch Academy, Inc."
+        ],
+        "pastNames": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "knownReferrers": []
+      },
+      "address": "433 S Diamond Ranch Parkway, Hurricane, UT 84737",
+      "locationDetails": {
+        "city": "Hurricane",
+        "state": "UT",
+        "country": "United States",
+        "zip": "84737",
+        "additionalLocations": [],
+        "formerLocations": [
+          {
+            "raw": "1500 E 2700 S, Hurricane, UT 84737",
+            "fromYear": 2000,
+            "toYear": 2012
+          },
+          {
+            "raw": "Boise, ID",
+            "city": "Boise",
+            "state": "ID",
+            "fromYear": null,
+            "toYear": 2001
+          }
+        ]
+      },
+      "operatingPeriod": {
+        "startYear": 1999,
+        "endYear": 2023,
+        "status": "Closed",
+        "yearsOfOperation": "1999-2023",
+        "notes": [
+          "Ages 12-17 (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20): https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html)",
+          "Serves: Co-ed (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18): https://www.reddit.com/r/troubledteens/wiki/index/diamondranch)",
+          "migration: unparsed capacity: around 74 residents"
+        ]
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "Co-ed",
+        "ageRange": {
+          "max": 17,
+          "min": 12
+        },
+        "capacity": 74,
+        "currentCensus": null,
+        "isPrivatelyOwned": null
+      },
+      "notes": [
+        "Cost: $7,400-$12,900 per month (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+        "Length of stay: about 12 months, extendable (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+        "Membership: WWASP affiliate (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+        "Acquired: campus sold from one LLC to another for $10 (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+        "Former location: Boise, ID (moved 2001) (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18): https://www.reddit.com/r/troubledteens/wiki/index/diamondranch)",
+        "Move: moved to 433 Diamond Ranch Pkwy, Hurricane, UT (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+        "Address: 433 South Diamond Ranch Parkway, Hurricane, UT (former address 1500 E 2700 S) (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Cost: $6,000-$12,000 per month tuition (as cited by plaintiffs' attorney) (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Described as: Uses Positive Control Systems methods, also used by Eagle Ranch Academy and WWASPS (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Membership: Claims accreditation or membership from NATSAP and the IECA (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Note: Olympus Academy currently operates at the former Diamond Ranch Academy location, 1500 E 2700 S, Hurricane, UT (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Note: Property reported for sale at an asking price of $5 million; HEAL said the program may be closing (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+        "Owner: Rob Dias, founder/owner (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))"
+      ],
+      "staff": {
+        "administrator": [
+          {
+            "name": "Ashli Brown",
+            "role": "Former Program Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5739,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Brigham Mclaws",
+            "role": "Former Campus Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5740,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Bryce Zundel",
+            "role": "Former President/CFO",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5741,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Cody Wardle",
+            "role": "Former Coach, Executive Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5742,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Fotuopala'au Soliai",
+            "role": "Former Executive Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 573,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Melanie Fox",
+            "role": "Former Campus Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5744,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Reeve Knighton",
+            "role": "Former Administrator",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5745,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Ricky Dias",
+            "role": "Former Program Director, Executive Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5746,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Sheri Dias",
+            "role": "Former Executive Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 3438,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Tayleigh Hann",
+            "role": "Former Campus Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5748,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Travis Bentley",
+            "role": "Former Campus Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5749,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Trevor Thompson",
+            "role": "Former Program Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5750,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Tyler Wright",
+            "role": "Former Program Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5751,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Kole Staheli",
+            "role": "Former Executive Director",
+            "source": "HEAL, staff list for Cedar Breaks Academy (archived 2025-07-13)",
+            "pastJobs": "Co-Exec Dir. - Cedar Breaks Academy (2019)",
+            "personId": 5269,
+            "sourceUrl": "https://web.archive.org/web/20250713181006/https://heal-online.org/cedarbreaks.html"
+          }
+        ],
+        "notableStaff": [
+          {
+            "name": "Rob Dias",
+            "role": "",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "",
+            "personId": 2238,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Sherri Dias",
+            "role": "",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "",
+            "personId": 3438,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Fotu Soliai",
+            "role": "Former Therapist",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "a Therapist at [RedCliff Ascent](https://www; a staff at the reportedly abusive [Lava Heights Academy](https://www; a therapist at the** confirmedly abusive** [Elevations RTC](https://www; a Staff at the reportedly abusive [Abundant Life Academy](https://www; a Residential Staff at an unnamed Treatment Center in Syracuse; Executive Director - Three Points Center, LLC (2025); Asst. Ex. Dir/Clinical Director, Executive Director - Lake House Academy (2021-2025); Executive Director - Ashcreek Ranch Academy (before 2025); Therapist - Eagle Ranch Academy (2025); Executive Director - Sedona Sky Academy (before 2025); Therapist - RedCliff Ascent Wilderness Program (2025)",
+            "personId": 573,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Addy Dias",
+            "role": "Former Admissions",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5752,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Andrew Durrant",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5753,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Andrew Vance",
+            "role": "Former PR/Marketing",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5754,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Anne Schwab",
+            "role": "Former Therapist",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "Therapist - Red Rock Canyon School (before 2025); Staff - Abundant Life Academy (before 2025)",
+            "personId": 547,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Anthony Vanorden",
+            "role": "Former Asst. Weekend Dir.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5755,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Ashley Riddle",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5756,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Betsy Kimber",
+            "role": "Former Asst. Athletic Dir.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5757,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Bo Iverson",
+            "role": "Former Academic Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5758,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Braden Bangerter",
+            "role": "Former Med. Tech.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5759,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Brent Holm",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5760,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Brianna Roselles",
+            "role": "Former Therapist",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "Therapist - Elevations RTC (before 2025)",
+            "personId": 1890,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Brittany Wright",
+            "role": "Former Admin. Med. Asst.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5761,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Brooks Wiley",
+            "role": "Former Admin. Med. Dir.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5762,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Cassie Robinson",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Director - Horizon Academy (2010); Staff - Cross Creek Manor (2018); Director - Second Chances (2020); later Staff - Cross Creek Programs (2025)",
+            "personId": 5192,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Chad Graff",
+            "role": "Former Therapist (2019, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "Program Director, Director of Clinical Services and Program Director - Red Rock Canyon School (before 2019)",
+            "personId": 4849,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Chad Holland",
+            "role": "Former Kitchen Staff",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5763,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Chad Huntsman",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5764,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Chad Ryan Hunstman",
+            "role": "Former Teacher (2015, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "",
+            "personId": 5764,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Cheryl Sanger",
+            "role": "Former Accountant",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5766,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Christopher Rodeback",
+            "role": "Former Med. Tech",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5767,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Cody Fonnesbeck",
+            "role": "Former Case Manager",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5768,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Cory Fonnesbeck",
+            "role": "Former Special Ed.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5768,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Danny Borchardt",
+            "role": "Former Admissions",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5770,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Danny Garcia",
+            "role": "Former Admin. Asst.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5771,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Danny K. Worwood",
+            "role": "Former Med. Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5772,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Dennis Mitchell",
+            "role": "Former Medical Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Medical Asst. - Eagle Ranch Academy (2018)",
+            "personId": 5383,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Doug Heideman",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5773,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Elizabeth Smart",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5774,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Ephraim Hanks",
+            "role": "Former Clinical Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5775,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Gary Dean",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Teacher - Falcon Ridge Ranch (2019)",
+            "personId": 4243,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Gary Ferguson",
+            "role": "Former Teacher/",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5776,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Geoff Myers",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5777,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Ian Abbott",
+            "role": "Former Admissions Counselor",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5778,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jace Jones",
+            "role": "Former Asst. Evening Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5779,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jamie Harline",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5780,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jan AuBuchon",
+            "role": "Former Instructor",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5781,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jan Bills",
+            "role": "Former Nurse",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5782,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jared Jensen",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Therapist - Evoke Entrada (2012) [joined 2012]",
+            "personId": 722,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jasson Hansen",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5783,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jayson Johns",
+            "role": "Former Athletic Coach",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5784,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jerome Eason",
+            "role": "Former Substance Abuse",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5785,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jessica Clark",
+            "role": "Former Admin. Asst.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5786,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jessica Huntsman",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5787,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jodie Franden",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5788,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "John D. Fullwood",
+            "role": "Former Medical Manager",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5789,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jonathon Parker",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5790,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jordan Williams",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5791,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Joseph L. Keate",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5792,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Josh Vidal",
+            "role": "Former Kitchen Staff",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5793,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Justine Peterson",
+            "role": "Former Art Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Registrar - SunHawk Academy (2021)",
+            "personId": 5708,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Kade Mathews",
+            "role": "Former Therapist, Clinical Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Therapist - Family Support and Treatment Center (before 2025); Intensive Support Unit Staff - Heritage Schools, Inc. (before 2025); Therapist - Wasatch Mental Health (before 2025)",
+            "personId": 2089,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Karma Lund",
+            "role": "Former Nurse",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5794,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Katie Soli",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Clinical Director - Three Points Center, LLC (2025)",
+            "personId": 2096,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Kayla Abbott",
+            "role": "Former Med. Tech.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5795,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Lauren R. Paige",
+            "role": "Former Med. Tech.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5796,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Lisette Caballero",
+            "role": "Former Admin. Asst.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5797,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Lorneta H. Ferguson",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Therapist - Falcon Ridge Ranch (2019)",
+            "personId": 4248,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "M. Caleb Steele",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5798,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Malynda Scott",
+            "role": "Former Therapist",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "Residential Staff - Unnamed Treatment Center, Syracuse, UT (before 2025); Substance Abuse Counsellor - Unnamed program, Layton, UT (before 2025)",
+            "personId": 1866,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Maurie Simons",
+            "role": "Former Admissions",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5799,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Mckel Abbot",
+            "role": "Former Coach",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5800,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Melissa Harrison",
+            "role": "Former Medical Technician",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5801,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Michael Michaud",
+            "role": "Former Character Coach",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5802,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Mindy Rawlins",
+            "role": "Former Registration",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5803,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Nanette Jenson",
+            "role": "Former Esthetician",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5804,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Nathan Meng",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5805,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Nick Stucki",
+            "role": "Former Nurse",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5806,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Paul Lauritzen",
+            "role": "Former Parent Coordinator",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5807,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Paul Taylor",
+            "role": "Former Asst. Campus Dir.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Executive Director - Copper Canyon Academy (2008) [promoted 2008-03-01]; Executive Director - Oakley School (2013) [promoted 2013]; Executive Director - Sedona Sky Academy (2014)",
+            "personId": 420,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Rebecca Phillips",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5808,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Riley Dias",
+            "role": "Former Weekend Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 2754,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Rob Love",
+            "role": "Former Staff",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "",
+            "personId": 5809,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Robbie Dias",
+            "role": "Former Athletic Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5810,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Rod Peterson",
+            "role": "Former Art Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5811,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Sean Elsmore",
+            "role": "Former Academic Para Pro",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5812,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Shane Johnson",
+            "role": "Former Supervisor (Isolation)",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5813,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Shawn Gierman",
+            "role": "Former Admin Asst.",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5814,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Staci Sandvik",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5815,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Stephen Beck",
+            "role": "Former Therapist",
+            "source": "r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18)",
+            "pastJobs": "Staff - Lava Heights Academy (before 2025)",
+            "personId": 4263,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/diamondranch"
+          },
+          {
+            "name": "Stephen Howard",
+            "role": "Former Parent Coordinator",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5816,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Stephen Michaud",
+            "role": "Former Vocal Coach",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5817,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Steve Feltner",
+            "role": "Former Transition Coordinator",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5818,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Steve Force",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Teacher - Falcon Ridge Ranch (2019)",
+            "personId": 4257,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Steven DeMille",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Therapist - Falcon Ridge Ranch (2011); Executive Director, Asst. Med. Coord. - RedCliff Ascent Wilderness Program (2012-2018)",
+            "personId": 3234,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Stuart Squires",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "Staff - Diamond Ranch (2012)",
+            "personId": 5819,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Tim Gardner",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5820,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Trevor Jenson",
+            "role": "Former Evening Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5821,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Troy Ammon Carter",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5822,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Troy Spray",
+            "role": "Former Parent Communication Director",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5823,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Wife of Chad Huntsman",
+            "role": "Former Staff",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5824,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Zach Smith",
+            "role": "Former Kitchen Staff",
+            "source": "HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20)",
+            "pastJobs": "",
+            "personId": 5825,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/dra.html"
+          },
+          {
+            "name": "Jordan Buckley",
+            "role": "Former Staff",
+            "source": "HEAL, staff list for Alpine Academy aka Utah Youth Village (archived 2025-07-16)",
+            "pastJobs": "Family Teacher - Alpine Academy (2022); Staff - Logan River Academy (before 2022)",
+            "personId": 2321,
+            "sourceUrl": "https://web.archive.org/web/20250716134731/https://heal-online.org/alpine.html"
+          },
+          {
+            "name": "Pou Fakahua",
+            "role": "Former Staff",
+            "source": "HEAL, staff list for Cinnamon Hills Youth Crisis Center in St. George, UT (archived 2025-07-20)",
+            "pastJobs": "Staff - Cinnamon Hills Youth Crisis Center (1997-2009) [joined 2009]; Staff - Red Rock Canyon School (2001)",
+            "personId": 4854,
+            "sourceUrl": "https://web.archive.org/web/20250720221322/https://heal-online.org/cinnhills.html"
+          }
+        ],
+        "pastTTIJobs": []
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2007: Abuse: A survivor statement dated 2009 alleged a girl was held down and her blood drawn against her will after she refused, following a strip search on arrival in 2007. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "Reported 2025-12: Abuse: Many claims of physical, emotional, sexual and mental abuse, including reports of staff beating students and dragging them out of buildings. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2015: Arrest: In 2015 a DRA teacher was arrested for possessing hundreds of child pornography images on a personal phone and a computer at the school; he and his wife were fired and he was sentenced in February 2017 to 22.5 years in federal prison. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2023-07-14: Closure order: On July 14, 2023 Utah DHHS refused to renew the license and ordered all children discharged and the program shut down by August 14, 2023. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2015-10: Criminal charge: In October 2015 a DRA teacher was arrested on sexual exploitation of a minor counts after several hundred child pornography pictures were found on his iPhone; he was sentenced to 22 years in 2017. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2009-01: Death: A youth died at Diamond Ranch Academy in January 2009, according to HEAL. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2013: Death: In 2013 a boy at the facility died by suicide by hanging with a belt apparently provided by the program. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2022-12-20: Death: On December 20, 2022 a 17-year-old resident collapsed and died after staff reportedly ignored her requests for medical attention; the Utah Medical Examiner confirmed in April 2023 she died of sepsis from untreated peritonitis. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2009-01-10: Death: On January 10, 2009 a 15-year-old resident fell ill and died after counselors reportedly delayed seeking medical attention; the death was reported as due to Congenital Adrenal Hyperplasia. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2013: Incident: In 2013 Paris Jackson was placed at the school after a suicide attempt and has since said she suffered PTSD symptoms after attending. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2023-07-13: Investigation: A Utah Department of Commerce review panel found DRA breached the standard of care several times before the 2022 death. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2017: Investigation: Hurricane Police investigated the therapist allegations; the Washington County Attorney declined to file charges for lack of sufficient evidence. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2016: Lawsuit: A suit filed in 2016 concerns the suicide death of a youth in the program's care. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2014-12: Lawsuit: Four former students sued Diamond Ranch Academy in federal court on Dec. 3, 2014, alleging forced labor in extreme weather, deprivation of shoes and clothing, restraint and verbal abuse; they sought punitive damages for fraud, false imprisonment and child abuse. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2017: Lawsuit: In 2017 a former resident and her parents sued, alleging she was sexually abused by therapist Troy Ammon Carter; two more former residents later alleged abuse by him. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2022-12-30: Lawsuit: On December 30, 2022 a resident's father sued claiming negligence, reckless indifference, breach of fiduciary duty and premises liability; the suit is described as ongoing. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2017-07: Lawsuit: On July 25, 2017 a former student and her parents sued the academy and a therapist, alleging the therapist sexually groomed and assaulted her in April-May 2016 and that the academy ignored prior warning signs. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2022-12: License action: After the December 2022 death, the Utah Department of Health and Human Services placed the license on probationary status pending investigation. (r/troubledteens wiki, page \"Diamond Ranch Academy\" (as of 2025-12-18))",
+          "2003/2006: License action: EPA cited the academy's public drinking water system under the Safe Drinking Water Act for failing to monitor chlorine, nitrate, lead/copper and coliform, failing to give public notice and failing to report violations to the state (2003-2006). (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2009: Restraint: A 2009 survivor statement alleged a staff member named Cody grabbed a girl's wrists and shoved her into the cart used at the \"homeless\" level. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2008: Restraint: A survivor statement (2007-2008 stay) described bent-wrist restraint holds and takedowns used on students, including a 13-year-old with a disability. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2007: Restraint: A survivor statement alleged four staff restrained a 15-year-old, one per limb, with knees on his neck. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2016-05: Sexual abuse: A DRA therapist was alleged in a lawsuit to have sexually assaulted a teenage girl in his office in April-May 2016; he was fired in May 2016 for inappropriate contact with another girl. (HEAL, staff list for Diamond Ranch Academy (archived 2025-07-20))",
+          "2015-06: Lawsuit: Diamond Ranch Academy sued a former student critic for defamation over drasurvivors.com; federal judge applied California anti-SLAPP law in June 2015. (HEAL, HEAL TEEN LIBERTY NEWS (archived 2025-07-09))"
+        ]
+      },
+      "survivorTestimony": [
+        {
+          "id": "about:facility/three-points-center-llc-ut:1",
+          "url": "https://web.archive.org/web/20121204162801/https://www.drasurvivors.com/",
+          "date": "2012",
+          "note": "",
+          "text": "This site is created by Survivors of Diamond Ranch Academy, a \"therapeutic\" treatment program in Hurricane, Utah. Our stories are dedicated to the parents of children that are either currently being held in DRA or are considering placement for their child. Our message is clear; Diamond Ranch Academy is NOT a legitimate treatment facility and their methods are unethical, illegal and abusive. Please, DO NOT send your child to Diamond Ranch Academy.",
+          "source": "Survivors of Diamond Ranch Academy, drasurvivors.com, 2012",
+          "publish": true,
+          "movedFrom": ""
+        },
+        {
+          "id": "about:facility/three-points-center-llc-ut:2",
+          "url": "https://www.reddit.com/r/troubledteens/comments/n5rlrw/diamond_ranch/",
+          "date": "2021-05",
+          "note": "",
+          "text": "We had a punishment called RFI. Part of RFI that left a lasting impact on me was that you weren't allowed to talk to anyone even staff. I spend 2 and a half months straight in RFI. … they called in male staff to physically move me and put my in the chair and I was so stubborn I tried to leave so they held me down for about an hour which seemed like hours while I eventually cried and finally gave up.",
+          "source": "Former student, Diamond Ranch Academy, Reddit, r/troubledteens, May 2021",
+          "publish": true,
+          "movedFrom": ""
+        }
+      ],
+      "resourceLinks": [
+        {
+          "url": "http://www.facebook.com/groups/314152158598304",
+          "kind": "social",
+          "label": "Diamond Ranch Academy",
+          "source": "Google Doc: Troubled Teen Industry Program Analysis - 2014"
+        },
+        {
+          "url": "https://opencorporates.com/companies/us_ut/1472571-0142",
+          "kind": "people",
+          "label": "Diamond Ranch",
+          "source": "Google Doc: TTI Database - Master (Chelsea Maldonado)"
+        },
+        {
+          "url": "https://www.facebook.com/groups/170173266329851/",
+          "kind": "social",
+          "label": "Diamond Ranch Academy",
+          "source": "Google Doc: Troubled Teen Industry Program Analysis - 2014"
+        },
+        {
+          "url": "https://www.facebook.com/groups/130338970387251",
+          "kind": "social",
+          "label": "Diamond Ranch Academy",
+          "source": "Google Doc: Troubled Teen Industry Program Analysis - 2014"
+        },
+        {
+          "url": "http://america.aljazeera.com/articles/2015/4/21/abuse-utah-residential-youth-treatment-facilities.html",
+          "kind": "other",
+          "label": "Abuse allegations continue at Utah residential youth treatment facilities",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://imgur.com/a/et7unt0",
+          "kind": "other",
+          "label": "redirect",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://lawandcrime.com/lawsuit/therapeutic-boarding-school-in-utah-told-vomiting-teen-to-suck-it-up-before-treatable-infection-led-to-deadly-sepsis-lawsuit/",
+          "kind": "other",
+          "label": "‘Therapeutic boarding school’ in Utah told vomiting teen to ‘suck it up’ before treatable infection led to deadly sepsis: Lawsuit",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://minorsshouldbesafe.weebly.com/blog/new-lawsuit-against-diamond-ranch-academy",
+          "kind": "other",
+          "label": "New Lawsuit Filed against Diamond Ranch Academy",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://news.sky.com/story/diamond-ranch-academy-school-for-troubled-teens-ordered-to-shut-down-after-deaths-of-students-12921250",
+          "kind": "other",
+          "label": "Diamond Ranch Academy: School for 'troubled teens' ordered to shut down after deaths of students",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20121204162801/https://www.drasurvivors.com/",
+          "kind": "other",
+          "label": "drasurvivors.com",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20240214051518/https://rafaacademy.org/",
+          "kind": "other",
+          "label": "website",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.crimeonline.com/2023/04/24/lawsuit-17-year-old-girl-dies-from-sepsis-after-facility-for-troubled-teens-allegedly-ignores-symptoms/",
+          "kind": "other",
+          "label": "Lawsuit: 17-Year-Old Girl Dies From Sepsis After Facility for Troubled Teens Allegedly Ignores Symptoms",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.drasurvivors.com/",
+          "kind": "other",
+          "label": "website's domain",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.thespectrum.com/story/news/local/cedar-city/2017/02/07/former-teacher-sentenced-22-years-federal-child-porn-charge/97593230/",
+          "kind": "other",
+          "label": "Former teacher sentenced to 22 years for federal child porn charge",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.thespectrum.com/story/news/local/cedar-city/2017/07/28/sexual-assault-lawsuit-filed-against-diamond-ranch-academy/521752001/",
+          "kind": "other",
+          "label": "Girl, 16, files sexual assault lawsuit against Diamond Ranch",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Diamond_Ranch_Academy",
+          "kind": "reference",
+          "label": "Diamond Ranch Academy's Wikipedia Page",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.documentcloud.org/documents/23876048-goodridge-pre-litigation-filing",
+          "kind": "reference",
+          "label": "determined",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.yelp.com/biz/diamond-ranch-academy-hurricane-2",
+          "kind": "reference",
+          "label": "Will V. (YELP)",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.yelp.com/biz/diamond-ranch-academy-hurricane-2?start=20",
+          "kind": "reference",
+          "label": "Cassandra W. (YELP)",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://martyg.substack.com/p/meet-the-new-diamond-ranch-academy",
+          "kind": "social",
+          "label": "article",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://martyg.substack.com/p/rafa-academy-was-there-now-its-not",
+          "kind": "social",
+          "label": "RAFA Academy Was There, Now It's Not?",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://medium.com/@sneii748/the-troubled-teen-industry-the-politics-of-abuse-within-therapeutic-boarding-schools-d343435e5d36",
+          "kind": "social",
+          "label": "The Troubled Teen Industry: The Politics of Abuse within Therapeutic Boarding Schools",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.reddit.com/r/troubledteens/comments/n5rlrw/diamond_ranch/?utm_source=amp&utm_medium=&utm_content=post_body",
+          "kind": "social",
+          "label": "u/hotbitchxxxx (Reddit)",
+          "source": "r/troubledteens wiki: page \"Diamond Ranch Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.breakingcodesilence.org/?p=9723",
+          "kind": "reference",
+          "label": "Diamond Ranch Academy - Breaking Code Silence",
+          "source": "KOP data audit"
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=2658.0",
+          "kind": "social",
+          "label": "Fornits: Posters discuss Diamond Ranch Academy methods, deaths, and celebrity endorsements (2003-2015) (2003-2015, 22 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=28492.0",
+          "kind": "social",
+          "label": "Fornits: Diamond Ranch Academy Situation... (2009, 1 post)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=28762.0",
+          "kind": "social",
+          "label": "Fornits: DRA detainee has a support group (2009, 35 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=39370.0",
+          "kind": "social",
+          "label": "Fornits: Poster discusses campaign to save student from Diamond Ranch Academy in 2012 (2012, 5 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=39578.0",
+          "kind": "social",
+          "label": "Fornits: News report lies about Diamond Ranch Academy football season (2012, 1 post)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44073.0",
+          "kind": "social",
+          "label": "Fornits: Forum posters discuss child death and closure of Diamond Ranch Academy (2013-2023) (2013-2023, 8 posts)",
+          "source": "Fornits forum, board \"News Items\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44101.0",
+          "kind": "social",
+          "label": "Fornits: Posters and advocates discuss Diamond Ranch Academy responding to abuse complaints from 2014 to 2017 (2014-2017, 7 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44166.0",
+          "kind": "social",
+          "label": "Fornits: Forum discusses Diamond Ranch Academy legal efforts to silence critics in 2014 (2014, 20 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44224.0",
+          "kind": "social",
+          "label": "Fornits: Lawsuit against Diamond Ranch Academy alleges child abuse, fraud (2014, 1 post)",
+          "source": "Fornits forum, board \"News Items\""
+        },
+        {
+          "url": "https://www.legacy.com/us/obituaries/sandiegouniontribune/name/james-shirey-obituary?id=23140798",
+          "kind": "people",
+          "label": "Obituary",
+          "source": "Google Doc: Death List"
+        },
+        {
+          "url": "https://jamesshireyfoundation.org/about/",
+          "kind": "other",
+          "label": "About - James Shirey Foundation",
+          "source": "KOP data audit"
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=3082.0",
+          "kind": "social",
+          "label": "Fornits: Posters discuss Top Flight Academy and staff backgrounds from Summit Quest (2003-2007) (2003-2007, 20 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=5280.0",
+          "kind": "social",
+          "label": "Fornits: New List of Reportedly Abusive Programs In Utah (2004-2010, 44 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=11914.0",
+          "kind": "social",
+          "label": "Fornits: Interesting Reading (2005, 2 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=14556.0",
+          "kind": "social",
+          "label": "Fornits: Four schools (2006, 2 posts)",
+          "source": "Fornits forum, board \"New Info\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=21720.0",
+          "kind": "social",
+          "label": "Fornits: Gayle Palmer DeGraff (2007, 25 posts)",
+          "source": "Fornits forum, board \"PURE Bullshit and CAICA\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=23455.0",
+          "kind": "social",
+          "label": "Fornits: Sky View Academy CLOSURE PENDING AN INVESTIGATION OF ABUSE (2007, 2 posts)",
+          "source": "Fornits forum, board \"New Info\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=24723.0",
+          "kind": "social",
+          "label": "Fornits: Anything to add (2008-2012, 45 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=27445.0",
+          "kind": "social",
+          "label": "Fornits: Who are Lawrence and Jeanne Fortney? (2009, 1 post)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=27761.0",
+          "kind": "social",
+          "label": "Fornits: Programs, inluding CALO, that use Positive Control Systems. (2009, 7 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=28785.0",
+          "kind": "social",
+          "label": "Fornits: Send Postcards to Brendan (2009, 136 posts)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=37164.0",
+          "kind": "social",
+          "label": "Fornits: WWASP 2011 Mystery (Horizon moved to ???) (2011, 5 posts)",
+          "source": "Fornits forum, board \"World Wide Association of Specialty Programs and Schools (WWASPS)\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44204.0",
+          "kind": "social",
+          "label": "Fornits: New article exposes TTI in Florida & nationally (2014, 1 post)",
+          "source": "Fornits forum, board \"News Items\""
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44843.0",
+          "kind": "social",
+          "label": "Fornits: New name - ready for 3 new deaths under the name of RAFA Academy? (2024, 1 post)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        }
+      ],
+      "profileLinks": [
+        "http://www.diamondranchacademy.com/",
+        "http://www.heal-online.org/draadmit.pdf"
+      ]
+    }
+  },
+  {
+    "id": 10496,
+    "unique_name": "Olympus Academy",
+    "version": 2,
+    "note": "Owner 2026-11-28: Olympus Academy is its own record again and no longer lists Diamond Ranch Academy as a past name. Olympus was a separate program (Olympus Academy LLC, Utah licence 6600, NPI 1255751558 enumerated 2014-04-24, Joseph Ahquin Sr., Executive Director, 1500 E 2700 S) that used Diamond Ranch's former campus while Diamond Ranch ran on at its new campus until 2023. Closed 2017 (r/troubledteens wiki).",
+    "facility": {
+      "identification": {
+        "name": "Olympus Academy",
+        "currentName": "",
+        "otherNames": [
+          "Olympus Academy, LLC"
+        ],
+        "pastNames": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "knownReferrers": []
+      },
+      "address": "1500 E 2700 S, Hurricane, UT 84737",
+      "locationDetails": {
+        "city": "Hurricane",
+        "state": "UT",
+        "country": "United States",
+        "zip": "84737",
+        "additionalLocations": [],
+        "formerLocations": []
+      },
+      "operatingPeriod": {
+        "startYear": 2013,
+        "endYear": 2017,
+        "status": "Closed",
+        "yearsOfOperation": "2013-2017",
+        "notes": [
+          "Licensed as Olympus Academy LLC at 2994 S Gould Wash, Hurricane (Utah license #6600); placed on conditional status April 21, 2015.",
+          "Start year: 2013 (r/troubledteens wiki, page \"Olympus Academy\" (as of 2025-12-18): https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy)",
+          "Closed in 2017 (sets status Closed, end year 2017) (r/troubledteens wiki, page \"Olympus Academy\" (as of 2025-12-18): https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy)"
+        ]
+      },
+      "notes": [
+        "Operator: WWASP-affiliated (r/troubledteens wiki, page \"Olympus Academy\" (as of 2025-12-18))",
+        "Founded by: Joe AhQuin (r/troubledteens wiki, page \"Liahona Academy\" (as of 2025-12-18))",
+        "NPI 1255751558, OLYMPUS ACADEMY, 1500 E 2700 S, Hurricane, UT, enumerated 2014-04-24; authorized official Joseph Ahquin Sr., Executive Director; Utah licence 6600 (NPPES: https://npiregistry.cms.hhs.gov/provider-view/1255751558)."
+      ],
+      "staff": {
+        "administrator": [],
+        "notableStaff": [
+          {
+            "name": "Joe Ahquin",
+            "role": "Former Member",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "Creator - Liahona Academy for Youth – Liahona Treatment Center (2001) [founded 2001]; Staff - Liahona Academy (2001) [founded 2001]; Staff - Key Point Academy (2006) [founded 2006]",
+            "personId": 738,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy"
+          },
+          {
+            "name": "Max Ahquin",
+            "role": "",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "",
+            "personId": 3262,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy"
+          },
+          {
+            "name": "Nicole Hancock",
+            "role": "Former Executive Director",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "",
+            "personId": 3263,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy"
+          },
+          {
+            "name": "Matt Eschler",
+            "role": "Former Clinical Director",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "Clinical Director - Crossroads Academy RTC (2006); Parenting Workshops / Aftercare - Aspiro Group Inc. (2007)",
+            "personId": 680,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/olympusacademy"
+          },
+          {
+            "name": "Adam Ahquin",
+            "role": "Former Staff",
+            "source": "r/troubledteens wiki, page \"Liahona Academy\" (as of 2025-12-18)",
+            "pastJobs": "Admissions Director - Second Chances (2020); Founder and Owner, Owner - Second Chances in Southern Utah (before 2025) [founded 2025; owns 2025]; Staff - Horizon Academy (before 2025); Staff - Maximum Life Skills Academy (2025) [founded 2025]",
+            "personId": 1832,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/liahona"
+          }
+        ],
+        "pastTTIJobs": []
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2015-12-08: License action: On December 8, 2015 Utah DHS placed Olympus Academy's licenses on conditional status because a staff member denied background clearance had direct access to minors during a November 2015 Parent/Student Seminar. (r/troubledteens wiki, page \"Olympus Academy\" (as of 2025-12-18))",
+          "2015: Runaway: In 2015 two 15-year-old girls escaped through a window and were found the next evening in Hurricane, UT. (r/troubledteens wiki, page \"Olympus Academy\" (as of 2025-12-18))"
+        ]
+      },
+      "survivorTestimony": [
+        {
+          "id": "about:facility/three-points-center-llc-ut:3",
+          "url": "https://www.yelp.com/biz/olympus-academy-hurricane",
+          "date": "2016-03",
+          "note": "",
+          "text": "i was a resident there and they couldn't help me and kept all my moms money, no refund. be smart. My mom got me real help after being lied to about just about everything, they are about money! we had on jail scrubs and sometimes slept on the floor, when they can't control us they put zip ties on us until we chill out.",
+          "source": "Former resident, Olympus Academy, Yelp, March 2016",
+          "publish": true,
+          "movedFrom": ""
+        }
+      ],
+      "resourceLinks": [
+        {
+          "url": "http://secretprisonsforteens.dk/wiki/index.php?title=Olympus_Academy",
+          "kind": "other",
+          "label": "Secret Prisons for Teens - Olympus Academy",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20140625034842/http://olympusacademyforyouth.com/",
+          "kind": "other",
+          "label": "Olympus Academy Website Homepage",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20150819094651/http://olympusacademyforyouth.com/programs-for-troubled-teens/",
+          "kind": "other",
+          "label": "website",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20150829074828/http://olympusacademyforyouth.com/programs-for-teens/",
+          "kind": "other",
+          "label": "website",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20150829075111/http://olympusacademyforyouth.com/troubled-teen-programs/",
+          "kind": "other",
+          "label": "website",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://web.archive.org/web/20150901181129/http://olympusacademyforyouth.com/at-risk-youth-programs",
+          "kind": "other",
+          "label": "website",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.yelp.com/biz/olympus-academy-hurricane",
+          "kind": "reference",
+          "label": "Don (Yelp)",
+          "source": "r/troubledteens wiki: page \"Olympus Academy\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44286.0",
+          "kind": "social",
+          "label": "Fornits: Man with Bettie Academy / Liahona Academy background starts Olympus Academy (2015, 1 post)",
+          "source": "Fornits forum, board \"The Troubled Teen Industry\""
+        }
+      ]
+    }
+  },
+  {
+    "id": 10545,
+    "unique_name": "Three Points Center, LLC",
+    "version": 4,
+    "note": "Owner 2026-11-28: Three Points Center was a new program (Woodbury Reports ad, 2014-09-11: Three Points Center, LLC, Glenn Thibault President and CEO, a new RTC for adopted adolescents in southern Utah; NPI 1215344429 enumerated 2014-07-20, Norman Thibault Founder and CEO), at 150 N State St, La Verkin from 2014 and at 1500 E 2700 S, Hurricane from 2018 (NPI 1699252635 enumerated 2018-07-23 there). It was never Diamond Ranch Academy or Olympus Academy, which ran at the same time (Diamond Ranch at 433 S Diamond Ranch Pkwy to 2023, Olympus at 1500 E 2700 S 2014-2017). Their past names, notes, staff and links go back to their own records (10425, 10496). Closed February 14, 2025 (KUTV).",
+    "facility": {
+      "identification": {
+        "name": "Three Points Center, LLC",
+        "currentName": "",
+        "otherNames": [
+          "Three Points Center"
+        ],
+        "pastNames": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "knownReferrers": []
+      },
+      "address": "1500 E 2700 S, Hurricane, UT 84737",
+      "locationDetails": {
+        "city": "Hurricane",
+        "state": "UT",
+        "country": "United States",
+        "zip": "84737",
+        "additionalLocations": [],
+        "formerLocations": [
+          {
+            "raw": "150 N State St, La Verkin, UT 84745",
+            "fromYear": 2014,
+            "toYear": 2018
+          }
+        ]
+      },
+      "operatingPeriod": {
+        "startYear": 2014,
+        "endYear": 2025,
+        "status": "Closed",
+        "yearsOfOperation": "2014-2025",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "Co-ed",
+        "ageRange": {
+          "min": null,
+          "max": null
+        },
+        "capacity": null,
+        "currentCensus": null
+      },
+      "notes": [
+        "Announced September 11, 2014 as a new residential treatment center for adopted adolescents in southern Utah, run by Three Points Center, LLC with Glenn Thibault as President and CEO (Woodbury Reports advertisement: https://strugglingteens.com/artman/publish/ThreePointsCenterBN_140911.shtml).",
+        "NPI 1215344429, THREE POINTS CENTER, LLC, enumerated 2014-07-20 (record updated 2018-07-23 to 1500 E 2700 S, Hurricane); authorized official Norman Thibault, Founder and CEO (NPPES: https://npiregistry.cms.hhs.gov/provider-view/1215344429)."
+      ],
+      "staff": {
+        "administrator": [],
+        "notableStaff": [
+          {
+            "name": "Dr. Norm Thibault",
+            "role": "Former Founder and owner",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "a Therapist at [Cross Creek Academy](https://www",
+            "personId": 709,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Thane Palmer",
+            "role": "Former Clinical Director",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "",
+            "personId": 3174,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Jennifer Fitkin",
+            "role": "Former Clinical Director",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "the Clinical Director of Three Points Center; a therapist at [Diamond Ranch Academy](https://www",
+            "personId": 3175,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Dr. Mayer Jeppson",
+            "role": "Former Psychological Assessment Specialist",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "a Therapist at [Second Nature Entrada](https://www",
+            "personId": 1868,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Jake Roberts",
+            "role": "Former Advanced Practice (Psychiatry) Registered Nurse",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "the Nurse at [Diamond Ranch Academy](https://www",
+            "personId": 2055,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Garth Lasater",
+            "role": "Former Assistant Program Director",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "a Therapist at [Cross Creek Programs](https://www",
+            "personId": 569,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Karen Sellars",
+            "role": "Former Therapist (2025)",
+            "source": "r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18)",
+            "pastJobs": "Educational Director - Second Chances in Southern Utah (1991); Staff - Brown Schools Inc. (1997)",
+            "personId": 9923,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          },
+          {
+            "name": "Tana Frey",
+            "role": "Former Therapist (2025)",
+            "source": "r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18)",
+            "pastJobs": "Human Resources - RedCliff Ascent Wilderness Program (2018); Staff - Star Guides Wilderness Therapy (before 2025)",
+            "personId": 5579,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints"
+          }
+        ],
+        "pastTTIJobs": []
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2020-03-11: Abuse: On March 11, 2020 a staff mentor reportedly slapped two residents across the face after a rock was thrown at him, and was subsequently fired. (r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18))",
+          "2022-07-27: License action: On July 27, 2022 the Utah DHS Office of Licensing placed Three Points Center on conditional status over 14 violations including unnecessary physical restraints, a thrown table, seclusion, and lack of supervision leading to sexual misconduct between residents. (r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18))",
+          "2022-08-20: Runaway: On August 20, 2022 a group of residents ran away; two, a 14-year-old girl and a 16-year-old boy, were missing for several days. (r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18))",
+          "2022-08-23: Runaway: On August 23, 2022 two teenage girls ran away and were found in Mesquite, NV on August 25. (r/troubledteens wiki, page \"Three Points Center\" (as of 2025-12-18))"
+        ]
+      },
+      "survivorTestimony": [
+        {
+          "id": "about:facility/three-points-center-llc-ut:4",
+          "url": "https://www.yelp.com/biz/three-points-center-hurricane",
+          "date": "2022-08",
+          "note": "",
+          "text": "Staff members restrain students for simple things such as talking back, or having a bad attitude. They put you in these awful, painful positions sometimes for hours. Many students end up with rug burns on their faces and their bodies from being restrained. … Most of us don't speak out about what happened here because no one ever believes us.",
+          "source": "Former student, Three Points Center, Yelp, August 2022",
+          "publish": true,
+          "movedFrom": ""
+        },
+        {
+          "id": "about:facility/three-points-center-llc-ut:5",
+          "url": "https://www.yelp.com/biz/three-points-center-hurricane",
+          "date": "2020-08",
+          "note": "",
+          "text": "Please do not send your kids here. They fire the staff that really cares for the children and leave the abusive incapable staff that get a kick out of abusing the children.",
+          "source": "Former student, Three Points Center, Yelp, August 2020",
+          "publish": true,
+          "movedFrom": ""
+        }
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://archive.ph/0wQ7j#selection-263.0-268.0",
+          "kind": "archive",
+          "label": "Hurricane youth center founder opens up about recent runaways and conditional licensing",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://archive.ph/IQ3aF#selection-261.0-266.0",
+          "kind": "archive",
+          "label": "Family asks for help finding teen runaway last seen heading toward Washington City",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://archive.ph/SA4ai#selection-393.0-393.93",
+          "kind": "archive",
+          "label": "Grand Opening of the First Ever Residential Treatment Center Tailored for Adopted Adolescents",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://archive.ph/aZZQX#selection-261.0-266.0",
+          "kind": "archive",
+          "label": "Authorities find teens who ran away from Hurricane treatment facility; all ‘alive and well’",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://archive.ph/glMH3#selection-261.0-261.92",
+          "kind": "archive",
+          "label": "MISSING: Authorities, family ask for help to find 2 runaway teens possibly seen in Hurricane",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.threepointscenter.com/",
+          "kind": "other",
+          "label": "Three Points Center Website Homepage",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.yelp.com/biz/three-points-center-hurricane",
+          "kind": "reference",
+          "label": "Amanda (Yelp)",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.fornits.com/phpbb/index.php?topic=44205.0",
+          "kind": "social",
+          "label": "Fornits Thread about Three Points/Cross Creek",
+          "source": "r/troubledteens wiki: page \"Three Points Center\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.reddit.com/r/troubledteens/wiki/index/threepoints",
+          "kind": "reference",
+          "label": "Three Points Center (2014-present) La Verkin/Hurricane, UT",
+          "source": "SCIAD NET"
+        }
+      ],
+      "profileLinks": [
+        "https://www.threepointscenter.com/"
+      ]
+    }
   }
 ]
