@@ -95,7 +95,10 @@ function kop_about_rewrite_testimony_entry(array $t, $key) {
     $credit = implode(', ', array_filter(array(trim((string) ($t['who'] ?? '')), trim((string) ($t['where'] ?? ''))), 'strlen'));
     $date = trim((string) ($t['date'] ?? ''));
     if (preg_match('/^(undated|unknown|n\.?d\.?)$/i', $date)) $date = '';
-    $when = strtotime('1 ' . $date) ?: (preg_match('/^\d{4}$/', $date) ? strtotime($date . '-01-01') : false);
+    /* "June 2024" needs a day put in front to parse; a full date ("August 31, 2010") must not get one, or
+     * strtotime reads "1 August 31" and takes the day as the year (2031-08). */
+    $has_day = preg_match('/\b\d{1,2},?\s+\d{4}\b|^\d{4}-\d{2}-\d{2}/', $date);
+    $when = preg_match('/^\d{4}$/', $date) ? strtotime($date . '-01-01') : strtotime(($has_day ? '' : '1 ') . $date);
     return array(
         'id'        => $key,
         'text'      => trim((string) $t['text']),

@@ -212,5 +212,11 @@ if ($a['kind'] === 'facility') {
 kop_ar_unflag($b['key']);
 $check('Unflag takes it off', !array_filter(kop_ar_next(), function ($f) use ($b) { return (int) $f['key'] === (int) $b['key']; }));
 
+foreach (array('August 31, 2010' => '2010-08', 'February 29, 2008' => '2008-02', 'June 2024' => '2024-06',
+        '2003' => '2003', '2011-05-30' => '2011-05', 'undated' => '') as $in => $want) {
+    $got = kop_about_rewrite_testimony_entry(array('text' => 'x', 'date' => $in), 'k')['date'];
+    $check('a quote dated "' . $in . '" is stored as "' . $want . '"', $got === $want, $got);
+}
+
 echo $failures ? "\n$failures FAILED\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);
