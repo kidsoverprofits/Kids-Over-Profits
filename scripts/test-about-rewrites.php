@@ -52,6 +52,12 @@ require_once dirname(__DIR__) . '/inc/operator-pages.php';
 require_once dirname(__DIR__) . '/inc/about-rewrites.php';
 require_once dirname(__DIR__) . '/inc/admin-kit.php';
 require_once dirname(__DIR__) . '/inc/about-rewrites-screen.php';
+/* The harness's get_option reads only kop_test_options, so the rewrites' own options come from the copied
+ * wpdl_options as production has them. Without kop_about_rewrites_testimony, Publish cannot find the quotes an
+ * earlier rewrite put on the page, and Undo over a published rewrite takes them off instead of putting them back. */
+foreach ($pdo->query("SELECT option_name, option_value FROM wpdl_options WHERE option_name LIKE 'kop\\_about\\_rewrites\\_%' ESCAPE '\\'") as $o) {
+    $GLOBALS['kop_test_options'][$o['option_name']] = unserialize($o['option_value'], array('allowed_classes' => false));
+}
 $GLOBALS['kop_test_options']['kop_woodbury_facts_db'] = KOP_WOODBURY_FACTS_DB_VERSION;
 $GLOBALS['kop_test_options']['kop_closure_reports_db'] = KOP_CLOSURE_REPORTS_DB_VERSION;
 $GLOBALS['kop_test_options']['kop_record_writeups_db'] = KOP_RECORD_WRITEUPS_DB_VERSION;
@@ -146,6 +152,8 @@ $check('a new rewrite takes it off the list and back to review', isset($lists['r
 echo "-- A company: Teen Challenge --\n";
 $tc = kop_about_rewrite_resolve('operator/teen-challenge')[1];
 $tkey = kop_ar_key('operator', $tc);
+$tc_quotes_before = $quotes_on(100753, 'operator/teen-challenge');
+$tc_published_before = kop_wu_get($tkey)['published'];
 $rw = $pilot('rec17');
 foreach ($rw['testimony'] as &$t) $t['facility_id'] = 100753;
 unset($t);
@@ -154,7 +162,9 @@ kop_ar_publish($tkey, 'test');
 $check('the company page About is the rewrite', !empty(kop_operator_page_data($tc)['about']['writeup']));
 $check('its quote goes on the program it names (Prayer Mountain Academy)', count($quotes_on(100753, 'operator/teen-challenge')) === 1);
 kop_ar_undo($tkey, 'test');
-$check('Undo takes the quote off again', !$quotes_on(100753, 'operator/teen-challenge') && empty(kop_wu_get($tkey)['published']['rewrite']));
+// Production may already carry a published rewrite here: Undo puts back that one and its quotes.
+$check('Undo puts the quote and the About back as they were', $quotes_on(100753, 'operator/teen-challenge') == $tc_quotes_before
+    && kop_wu_get($tkey)['published'] == $tc_published_before);
 
 echo "-- Claude writes every About --\n";
 $t0 = microtime(true);

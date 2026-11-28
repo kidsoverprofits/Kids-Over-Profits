@@ -4009,3 +4009,14 @@ Outcomes, 2026-11-19: NH The Ridge RTC and WY Meadowlark were already released i
     `0d0a60dad913cd7d` and the opened file matched the upload byte for byte, notes included. The Anonymous Docs
     screen itself was not looked at. Same test confirmed the fix in
     [c51da776](https://github.com/kidsoverprofits/Kids-Over-Profits/commit/c51da776569b4401ec6956e419f2b956bed5cf05).
+
+## 5. Tests failing on main (done 2026-11-28)
+
+14. **test-about-rewrites: "and the quotes as they were"** (found 2026-11-28, mirror of 2026-11-27, failing on unchanged
+    main at 7b1849e9 too): after `kop_ar_undo()` on the Eagle record, the quotes on the page differ from the ones
+    before the rewrite. Every other check passes, including the new quote-date checks. Run with
+    `-d extension=pdo_sqlite -d extension=mbstring -d memory_limit=3G`.
+    Fixed 2026-11-28: the test now loads the `kop_about_rewrites_*` options from its copy of `wpdl_options`. The harness's
+    `get_option` read none of them, so Publish could not see the quotes the live rewrite had already put on Eagle Ranch
+    and Undo took them off. Undo on the site was fine (production has the option). The Teen Challenge check now
+    compares with the state before, since that company has a live rewrite too.
