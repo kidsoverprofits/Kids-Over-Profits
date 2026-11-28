@@ -1,6 +1,6 @@
 {
- "built": "2026-11-28 16:22 UTC",
- "source": "d820f42f548186889d3a02f15a3fe551e0a32092",
+ "built": "2026-11-28 16:23 UTC",
+ "source": "b90b8a7a0a82ffe8d821fdd3b2892ad58ad481a6",
  "sections": [
   {
    "key": "2",
@@ -6090,7 +6090,7 @@
       {
        "id": "4.6:program-website-scan-2026-11-19-gao-prep-call-2026-11-30",
        "lead": "Program website scan, 2026-11-19 (GAO prep, call 2026-11-30)",
-       "text": "**Program website scan, 2026-11-19 (GAO prep, call 2026-11-30)**: kop-pipeline `tmp/seo-scan-2026-11-19/` (778 domains) and its hand-made `changes.md`. The October runs (`tmp/seo-scan/` and the Oct 13 one) died with the old laptop, so `seo-scan-compare.py` had nothing to compare; `changes.md` compares against the published counts and the media-library AI-file copies instead. Scanner fixed (kop-pipeline b5ccd92, 259257c): Google Docs sites from the mirror when `tmp/gdocs/` is missing, cited sites in KNOWN, sitemap fallback. Open: (a) save today's AI files to the media library like the Oct 13 set, at least the five public llms.txt files rewritten 2026-10-27 (New Lifehouse, Brush Creek, BTBS, Military Schools USA, Safe Harbor), the hidden home-page copies that still carry the old instructions, bestresidentialtreatment.com's llms.txt and New Hope's 404s, so the GAO notes can cite KOP copies; (b) back up `tmp/seo-scan-2026-11-19/` to the KOP Drive so the next comparison has a baseline; (c) a Manipulation Watch update (Oct 27 rewrites, the hidden copies left behind, Best Choice's new domain, Safe Harbor's +344 town pages) waits on the owner's word.",
+       "text": "**Program website scan, 2026-11-19 (GAO prep, call 2026-11-30)**: kop-pipeline `tmp/seo-scan-2026-11-19/` (778 domains) and its hand-made `changes.md`. The October runs (`tmp/seo-scan/` and the Oct 13 one) died with the old laptop, so `seo-scan-compare.py` had nothing to compare; `changes.md` compares against the published counts and the media-library AI-file copies instead. Scanner fixed (kop-pipeline b5ccd92, 259257c): Google Docs sites from the mirror when `tmp/gdocs/` is missing, cited sites in KNOWN, sitemap fallback. (a) AI files captured 2026-11-28, import not run: kop-pipeline `tmp/ai-files-2026-11-28/` holds 59 PDFs and a `manifest.json` for `api/import-documents.php` (folder \"Exceed Marketing Solutions - AI instructions (llms.txt)\", like the Oct 13 set 15715-15725), made by the two capture scripts in that folder: today's llms.txt / ai.txt for 20 cited sites, New Hope's two 404s, and the Nov 19 scan's copies of what has since gone: 14 hidden home-page copies (only okteenchallenge.com still has one on Nov 28) and the llms.txt files rewritten 2026-11-27 20:21-20:53 GMT (New Lifehouse, Brush Creek, Master's Ranch, Resolution Ranch, River View, Ozark Trails; Exceed's own too; Vive's on Nov 25). The session's scp to the server was refused by the auto-mode classifier. To finish: copy the folder to the server and run `php api/import-documents.php <dir>` (dry run), then `... <dir> apply`. (b) back up `tmp/seo-scan-2026-11-19/` to the KOP Drive so the next comparison has a baseline; (c) a Manipulation Watch update (Oct 27 rewrites, the hidden copies left behind, Best Choice's new domain, Safe Harbor's +344 town pages) waits on the owner's word.",
        "ask": "Program website scan for the GAO call on Nov 30",
        "date": "2026-11-30",
        "why": "",
@@ -6101,8 +6101,8 @@
        "focus": true,
        "steps": [
         {
-         "id": "save-the-current-ai-instruction-files-to-the-media",
-         "label": "Save the current AI instruction files to the media library",
+         "id": "copy-tmp-ai-files-2026-11-28-to-the-server-and-run",
+         "label": "Copy tmp/ai-files-2026-11-28 to the server and run import-documents.php",
          "url": "",
          "note": "",
          "answer": ""
@@ -6124,8 +6124,8 @@
        ],
        "left": "778 program sites were rescanned. The changes since October are written in kop-pipeline/tmp/seo-scan-2026-11-19/changes.md. Three follow-ups are open (plan 4.6 item 19).",
        "status": "",
-       "touched": "2026-11-19",
-       "hash": "d3d222cf9f6e"
+       "touched": "2026-11-28",
+       "hash": "058e8f93cb1b"
       },
       {
        "id": "4.6:research-tasks-worked-overnight-2026-11-20-tti-research-chan",
