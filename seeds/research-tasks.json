@@ -4317,6 +4317,10 @@
     ],
     "by": "Claude session (tti-research, 2026-11-19)",
     "at": "2026-11-19"
+   },
+   "settled": {
+    "text": "NATSAP News 1Q06 p. 3 names NAPHS and the Miller bill. In Its Own Words already says this and cites that newsletter; nothing to change.",
+    "at": "2026-11-28"
    }
   },
   {
@@ -37576,7 +37580,33 @@
      "url": "https://web.archive.org/cdx/search/cdx?url=natsap.org&matchType=domain",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "",
+    "claims": [
+     {
+      "claim": "NATSAP's Public Relations Committee hired Matt Hagan, founder of Bulldog Public Relations, to run its Working with the Media workshop in 2006",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/NATSAP-4Q06-Newsletter.pdf",
+      "quote": "NATSAP News, 4th quarter 2006, p. 6: \"The Public Relations Committee has acquired the services of Media Specialist Matt Hagan, founder of Bulldog Public Relations to facilitate their Working with the Media workshop.\""
+     },
+     {
+      "claim": "NATSAP's 2006 public relations plan is set out in its president's newsletter column",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/1Q06News-Web-natsap.pdf",
+      "quote": "NATSAP News, 1st quarter 2006, p. 3: \"we are more powerful than we think, particularly if we enlist a broad grassroots effort from all members and as many of our satisfied parents and students as possible.\""
+     },
+     {
+      "claim": "NATSAP's 2018, 2019 and 2020 plans are its own strategic plans, in KOP's media library",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/natsap-strategic-plan-2018.pdf",
+      "quote": "2018 Strategic Plan: \"Threats: Legislation, HEAL online/Fornits, Google Reviews, Private investors changing our mission and programming\" (also https://kidsoverprofits.org/wp-content/uploads/2019NATSAPStratPlan.pdf and https://kidsoverprofits.org/wp-content/uploads/2024/12/2020NATSAPSTRATPLAN.pdf)"
+     }
+    ],
+    "by": "Claude session",
+    "at": "2026-11-28"
+   },
+   "settled": {
+    "text": "The NATSAP newsletters (1Q06 p. 3, 4Q06 p. 6) and the 2018-2020 strategic plans are the primary sources; the owner accepted the newsletter as the source for the Bulldog PR workshop (2026-11-28). In Its Own Words (seeds/reputation/natsap-reputation-plans.html) already cites them; nothing to change.",
+    "at": "2026-11-28"
+   }
   },
   {
    "key": "who-ran-these-programs-last:who-runs-2-boot-camp-and-teens-with-problems",
@@ -37635,5 +37665,5 @@
    ]
   }
  ],
- "built": "2026-11-28 15:40"
+ "built": "2026-11-28 16:22"
 }
