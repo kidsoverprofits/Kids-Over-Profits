@@ -37663,7 +37663,23 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "in-loving-memory:what-was-the-name-of-the-15-year-old-boy-who-die",
+   "section": "In Loving Memory",
+   "title": "What was the name of the 15-year-old boy who died at Crossroads Juvenile Center in Brooklyn on Nov. 28, 2026, and what did the medical examiner find?",
+   "text": "Added to the memorial as Unknown, 15, cause pending (seeds/memorial.json, 2026-11-28). The New York Daily News (Nov. 28, 2026) gives no name and says the city medical examiner will determine the cause; ACS says it is investigating with city and state authorities. When the name and cause are released, update the row on /in-loving-memory/ (name, cause_of_death, cause_category) with the source.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-28, Claude session, memorial entry",
+   "directions": [
+    {
+     "label": "New York Daily News via Yahoo",
+     "url": "https://www.yahoo.com/news/us/articles/15-old-boy-dies-custody-185600863.html",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-11-28 16:22"
+ "built": "2026-11-28 21:26"
 }
