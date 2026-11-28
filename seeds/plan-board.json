@@ -1,6 +1,6 @@
 {
- "built": "2026-11-28 16:23 UTC",
- "source": "b90b8a7a0a82ffe8d821fdd3b2892ad58ad481a6",
+ "built": "2026-11-28 16:35 UTC",
+ "source": "6e06bfbd7a1cdf1144107782e7c9cca032769943",
  "sections": [
   {
    "key": "2",
@@ -7172,24 +7172,6 @@
        "status": "",
        "touched": "",
        "hash": "9eb3fc6af5c1"
-      },
-      {
-       "id": "5:test-about-rewrites-and-the-quotes-as-they-were",
-       "lead": "test-about-rewrites: \"and the quotes as they were\"",
-       "text": "**test-about-rewrites: \"and the quotes as they were\"** (found 2026-11-28, mirror of 2026-11-27, failing on unchanged main at 7b1849e9 too): after `kop_ar_undo()` on the Eagle record, the quotes on the page differ from the ones before the rewrite. Every other check passes, including the new quote-date checks. Run with `-d extension=pdo_sqlite -d extension=mbstring -d memory_limit=3G`.",
-       "ask": "",
-       "date": "2026-11-28",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "0887d6d80f24"
       }
      ]
     }
