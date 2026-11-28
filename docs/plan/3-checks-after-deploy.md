@@ -286,3 +286,7 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
     Step: [Open About rewrites](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-about-rewrites&tab=histories): Company histories lists about 38 companies with their text and sources
     Step: Open Older AI drafts: about 455 records, newest first, each beside its About now
     Step: Open both tabs from the app's Admin tab: nothing runs off the side of the phone
+
+- **Lawsuit seed 2026-11-28** (after the owner's yes and the push): option `kop_lawsuit_updates_applied` reads 2026-11-28 and
+  `kop_lawsuit_updates_result` has no `skipped` or `dupes_skipped`; /lawsuits/ shows one card each for Bence, Markel v.
+  Clearview Horizon and DuPuis; the Teen Challenge page lists the nine cases moved onto it; Liparote shows in progress.

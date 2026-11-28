@@ -37513,7 +37513,24 @@
      "url": "https://web.archive.org/web/2*/https://www.reddit.com/r/troubledteens/wiki/index/discoveryranch",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "",
+    "claims": [
+     {
+      "claim": "The Aug 4, 2026 entry dismissed only Discovery Ranch for Boys, LLC, without prejudice",
+      "url": "https://www.courtlistener.com/docket/73406962/liparote-v-discovery-ranch-inc/",
+      "quote": "ECF 25: ORDER granting #22 Motion to Dismiss Party Discovery Ranch for Boys LLC from this action without prejudice"
+     },
+     {
+      "claim": "The case is open: a scheduling order followed on Sept 4, 2026; the other defendants' motion to dismiss the labor trafficking claims (ECF 23) was fully briefed Sept 8, 2026 and its ruling needs PACER",
+      "url": "https://www.courtlistener.com/docket/73406962/liparote-v-discovery-ranch-inc/",
+      "quote": "ECF 28, Sept 4, 2026: Scheduling Order"
+     }
+    ],
+    "by": "Claude session (GAO data check)",
+    "at": "2026-11-28"
+   }
   },
   {
    "key": "lawsuits-and-court-records:what-is-the-current-status-of-united-states-ex-r",
@@ -37618,5 +37635,5 @@
    ]
   }
  ],
- "built": "2026-11-28 15:20"
+ "built": "2026-11-28 15:40"
 }
