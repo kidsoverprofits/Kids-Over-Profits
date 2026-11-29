@@ -1,6 +1,6 @@
 {
- "built": "2026-11-28 16:37 UTC",
- "source": "b496279318d653e10896ac907c487c91c046aa52",
+ "built": "2026-11-29 04:59 UTC",
+ "source": "5d48c46084537cff2bed306bf24654d8ee3b10a0",
  "sections": [
   {
    "key": "2",
@@ -3507,6 +3507,39 @@
        "status": "",
        "touched": "",
        "hash": "744d0cdb1a77"
+      },
+      {
+       "id": "3:memorial-seed-191-never-reached-the-live-table",
+       "lead": "Memorial seed 191 never reached the live table",
+       "text": "**Memorial seed 191 never reached the live table** (2026-11-29). Commit 0860a15 (template version 191) added the unnamed 15-year-old at Crossroads Juvenile Center, Brooklyn (Nov 28 2026) to seeds/memorial.json; the deploy passed (run 46191573971) and the file shipped, but 7.5 hours later /in-loving-memory/?location=New+York&decade=2020 still showed only Romelo Cruze and the page count stayed 266. Version 190's facility seeds did apply (Olympus Academy is its own record again), so the run is stopping somewhere between those and kop_apply_memorial_seeds() (lawsuit or legislation seeds, or the PHP time limit on the whole run), or the version option is stuck.",
+       "ask": "Run the Claude Code handoff from the 2026-11-29 memorial thread (reads the option, the lock and the error log)",
+       "date": "2026-11-29",
+       "why": "Every seed after the failing step waits too, not only this one.",
+       "go": [],
+       "choices": [],
+       "time": "10 min",
+       "kind": "check",
+       "focus": false,
+       "steps": [
+        {
+         "id": "over-ssh-option-kop-template-assignments-applied-e",
+         "label": "Over SSH: option `kop_template_assignments_applied` (expect 191), option `kop_template_assignments_lock` (expect none), the error log lines naming kop_ or \"Maximum execution time\"",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "select-id-from-memorial-victims-where-program-like",
+         "label": "`SELECT id FROM memorial_victims WHERE program LIKE 'Crossroads Juvenile%'` returns one row",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
+       "left": "",
+       "status": "",
+       "touched": "2026-11-29",
+       "hash": "67b27921a97c"
       }
      ]
     }
