@@ -290,3 +290,16 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
 - **Lawsuit seed 2026-11-28** (after the owner's yes and the push): option `kop_lawsuit_updates_applied` reads 2026-11-28 and
   `kop_lawsuit_updates_result` has no `skipped` or `dupes_skipped`; /lawsuits/ shows one card each for Bence, Markel v.
   Clearview Horizon and DuPuis; the Teen Challenge page lists the nine cases moved onto it; Liparote shows in progress.
+
+51. **Memorial seed 191 never reached the live table** (2026-11-29). Commit 0860a15 (template version 191) added the
+    unnamed 15-year-old at Crossroads Juvenile Center, Brooklyn (Nov 28 2026) to seeds/memorial.json; the deploy
+    passed (run 46191573971) and the file shipped, but 7.5 hours later /in-loving-memory/?location=New+York&decade=2020
+    still showed only Romelo Cruze and the page count stayed 266. Version 190's facility seeds did apply (Olympus
+    Academy is its own record again), so the run is stopping somewhere between those and kop_apply_memorial_seeds()
+    (lawsuit or legislation seeds, or the PHP time limit on the whole run), or the version option is stuck.
+    Ask: Run the Claude Code handoff from the 2026-11-29 memorial thread (reads the option, the lock and the error log)
+    Why: Every seed after the failing step waits too, not only this one.
+    Time: 10 min
+    Touched: 2026-11-29
+    Step: Over SSH: option `kop_template_assignments_applied` (expect 191), option `kop_template_assignments_lock` (expect none), the error log lines naming kop_ or "Maximum execution time"
+    Step: `SELECT id FROM memorial_victims WHERE program LIKE 'Crossroads Juvenile%'` returns one row
