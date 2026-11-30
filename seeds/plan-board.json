@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 22:09 UTC",
- "source": "eff340334f72e27da1b3bbc5d1924655317b2d3e",
+ "built": "2026-11-30 22:12 UTC",
+ "source": "d24fcc2768e84bbf9a1a80f315cc53f5c9ae5f7f",
  "sections": [
   {
    "key": "2",
@@ -3575,6 +3575,24 @@
        "status": "",
        "touched": "",
        "hash": "e22996e6c90d"
+      },
+      {
+       "id": "3:news-facts-take-the-local-ai-s-answer",
+       "lead": "News facts take the local AI's answer",
+       "text": "**News facts take the local AI's answer** (cb7d883f, 2026-11-30): the 22:10 UTC run logged `\"held\":1` and saved one job for article 11750 (Brooklyn juvenile detention) under its own key. Once the local AI has answered it, the next run's `kop news facts:` line in public_html/error_log shows `found` or `none` 1, and news_fact_scans has a row for news_id 11750. If the same article is held hour after hour while the worker is on, look again.",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "05a33c128641"
       }
      ]
     }
