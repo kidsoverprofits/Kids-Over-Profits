@@ -15793,5 +15793,55 @@
         }
       ]
     }
+  },
+  {
+    "id": 12458,
+    "unique_name": "Nevada PRTF Services for Children – Oasis",
+    "version": 3,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): zip 89416 -> 89146 (Nevada DCFS PRTF brochure: PRTF Oasis, 6171 West Charleston Blvd, Building 14, Las Vegas, NV 89146) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+    "facility": {
+      "address": "6171 W Charleston Blvd, Bldg 14 Las Vegas NV 89146",
+      "addressParts": {
+        "street": "6171 W Charleston Blvd Bldg 14",
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89146"
+      },
+      "locationDetails": {
+        "city": "Las Vegas",
+        "state": "NV",
+        "country": "United States",
+        "zip": "89146",
+        "additionalLocations": [],
+        "formerLocations": []
+      }
+    }
+  },
+  {
+    "id": 13825,
+    "unique_name": "Burlington Campus",
+    "version": 3,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): zip 41011 -> 41005 (KY OIG directory and DBHDID PRTF list: 4836 Idlewild Road, Burlington, KY 41005) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+    "facility": {
+      "address": "4836 Idlewild Road Burlington KY 41005",
+      "addressParts": {
+        "street": "4836 Idlewild Road",
+        "city": "Burlington",
+        "state": "KY",
+        "zip": "41005"
+      },
+      "locationDetails": {
+        "city": "Burlington",
+        "state": "KY",
+        "country": "United States",
+        "zip": "41005",
+        "additionalLocations": [],
+        "formerLocations": []
+      }
+    }
   }
 ]
