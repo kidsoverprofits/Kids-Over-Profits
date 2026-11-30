@@ -37840,7 +37840,55 @@
    "records": [],
    "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
    "directions": []
+  },
+  {
+   "key": "trade-organizations-and-marketer:how-much-did-natsap-pay-singer-communications-an",
+   "section": "Trade organizations and marketers",
+   "title": "How much did NATSAP pay Singer Communications and its lobbyists, by year?",
+   "text": "NATSAP's 990s (EIN 77-0511753, 2004-2024 on ProPublica Nonprofit Explorer) may list Singer Communications (PR consultant from about 2013, per a 2019 webinar page), Doyne Strategies, Bulldog Public Relations, DCBA Law and Ball Janik among contractors or in lobbying and advertising lines. ProPublica serves the returns only to a real browser; open them in Chrome. Settles whether the 'outside public relations consultant' the 2018-2020 plans mention was paid, and how much.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, NATSAP PR research, 2026-11-30",
+   "directions": [
+    {
+     "label": "ProPublica: NATSAP filings",
+     "url": "https://projects.propublica.org/nonprofits/organizations/770511753",
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "key": "trade-organizations-and-marketer:which-lobbying-firms-did-natsap-hire-when-and-on",
+   "section": "Trade organizations and marketers",
+   "title": "Which lobbying firms did NATSAP hire, when, and on which bills?",
+   "text": "NATSAP News names DCBA Law (2006-2007) and Ball Janik (2008, lobbyist Erica Rhoad). The Senate lobbying disclosure database (lda.senate.gov) was down for maintenance on 2026-11-30. Search client 'National Association of Therapeutic Schools and Programs' for registrants, years, amounts and bills (H.R. 1738, H.R. 5876, H.R. 6358, SICAA).",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, NATSAP PR research, 2026-11-30",
+   "directions": [
+    {
+     "label": "NATSAP News, 1st quarter 2008 (our copy)",
+     "url": "https://kidsoverprofits.org/wp-content/uploads/1Q08-NATSAP-News-Website.pdf",
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "key": "trade-organizations-and-marketer:what-did-natsap-s-members-only-crisis-communicat",
+   "section": "Trade organizations and marketers",
+   "title": "What did NATSAP's members-only Crisis Communications Toolkit and 'myths and facts' Q&A say?",
+   "text": "NATSAPPress September 2021 lists a members-only Public Relations Toolkit (KOP holds the 2014 one) and a Crisis Communications Toolkit; NATSAPPress spring 2017 lists 'Identifying NATSAP myths and facts' and a crisis communication plan outline. Neither is in the Wayback Machine (behind the member login). Also list members.natsap.org (the 2024 NATSAP Policy Digest) in the Wayback CDX, which was rate-limited on 2026-11-30. Ask former members or check the Drive for copies.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, NATSAP PR research, 2026-11-30",
+   "directions": [
+    {
+     "label": "PR Resources, NATSAPPress Sept 2021 (our copy)",
+     "url": "https://kidsoverprofits.org/wp-content/uploads/natsappress-2021-09-pr-resources-wayback.pdf",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-11-30 17:14"
+ "built": "2026-11-30 21:19"
 }
