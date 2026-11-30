@@ -976,6 +976,16 @@ if (function_exists('add_action')) {
                 }
             }),
         ));
+        // Take one published rewrite quote off a facility: {"facility_id": 123, "id": "about:facility/<slug>:<n>"}.
+        register_rest_route('kop/v1', '/writeups/quote-remove', array('methods' => 'POST', 'permission_callback' => $is_claude, 'callback' => function (WP_REST_Request $r) {
+            $p = (array) $r->get_json_params();
+            try {
+                $text = kop_ar_remove_quote((int) ($p['facility_id'] ?? 0), (string) ($p['id'] ?? ''));
+                return array('ok' => true, 'removed' => mb_substr($text, 0, 120));
+            } catch (Throwable $e) {
+                return new WP_Error('kop_writeups', $e->getMessage(), array('status' => 400));
+            }
+        }));
         if (!function_exists('kop_ar_search')) return;
         // The Pick next tab from a session (/about-rewrites, kop-pipeline scripts/about-rewrite/pick.py): search the
         // records, and flag, unflag or move one when the owner asks for it in chat.

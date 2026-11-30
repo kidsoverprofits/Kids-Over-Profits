@@ -314,6 +314,34 @@ function kop_ar_restore_quotes($page, array $by_fid) {
 }
 
 /**
+ * Take one rewrite quote off a facility by its id ("about:<page>:<n>"), from a session (Claude note #39: a quote that
+ * praises or defends a program never stays on the site, BRIEF rule 29a). Only rewrite quotes; returns its text.
+ */
+function kop_ar_remove_quote($fid, $qid) {
+    $fid = (int) $fid;
+    $qid = (string) $qid;
+    if ($fid <= 0 || strpos($qid, 'about:') !== 0) throw new RuntimeException('Name a facility_id and a rewrite quote id (about:...).');
+    $opts = kop_wbf_opts();
+    $gone = null;
+    kop_v2_with_write_lock($opts['pdo'], function () use ($fid, $qid, $opts, &$gone) {
+        $s = kop_facility_load($fid, $opts);
+        if (!$s) throw new RuntimeException("Facility #{$fid} does not exist.");
+        $doc = $s['doc'];
+        $keep = array();
+        foreach ((array) ($doc['survivorTestimony'] ?? array()) as $e) {
+            if (is_array($e) && (string) ($e['id'] ?? '') === $qid) { $gone = $e; continue; }
+            $keep[] = $e;
+        }
+        if ($gone === null) return;
+        $doc['survivorTestimony'] = $keep;
+        kop_wbf_save($doc, $opts);
+    });
+    if ($gone === null) throw new RuntimeException("Facility #{$fid} has no quote {$qid}.");
+    if (function_exists('kop_record_changed')) kop_record_changed('facility', array($fid), array('source' => 'about-rewrite'));
+    return (string) ($gone['text'] ?? '');
+}
+
+/**
  * Publish the record's rewrite: the About goes live with its sentences as written, its quotes go on the facility
  * (published), and on a facility every approved fact held for it goes onto the record (kop_wu_publish()). The
  * quotes the page had before are kept in the log, so Undo puts them back. Returns a message.
