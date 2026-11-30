@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 22:28 UTC",
- "source": "550a2ebad0ca6b5e2983164cb829cad9adb3df77",
+ "built": "2026-11-30 22:34 UTC",
+ "source": "01b61e395b5d34b7107fbdb72d0866e334b7f30a",
  "sections": [
   {
    "key": "2",
@@ -3593,6 +3593,24 @@
        "status": "",
        "touched": "",
        "hash": "05a33c128641"
+      },
+      {
+       "id": "3:local-ai-jobs-dropped-once-the-cloud-answers",
+       "lead": "Local AI jobs dropped once the cloud answers",
+       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, list uploads/kop-local-ai/jobs by job and status over SSH. Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "313dfa2d35bb"
       }
      ]
     }
@@ -6309,24 +6327,6 @@
        "status": "",
        "touched": "",
        "hash": "4e439be28faa"
-      },
-      {
-       "id": "4.6:local-ai-answers-that-no-job-picks-up",
-       "lead": "Local AI answers that no job picks up",
-       "text": "**Local AI answers that no job picks up** (found 2026-11-30 while fixing the news facts reader). The job store (uploads/kop-local-ai/jobs, 283 of its 300 places taken) held answered jobs that nothing had taken: Closure scan 59, Hourly enrich 59, News facts 92, Fact fold 18, Document types 6. News facts keyed its job by the prompt, which holds the page fetched that hour, so a changing sidebar gave every hour a new job; fixed by naming the job by the article (kop_nf_local_key(), opts localKey in kop_ai_generate_alternating()). Check whether the closure scan, the fact fold and document types fetch pages into their prompts the same way and give them a localKey too, and why the hourly enrich (already keyed by the link in api/process-news-ai.php) leaves its answers: most likely the row is not read again before the job is pruned after 7 days. The 108 news facts jobs keyed the old way (93 answered, 15 waiting) were deleted 2026-11-30 at the owner's word; the store holds 175 jobs now.",
-       "ask": "",
-       "date": "2026-11-30",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "a89fef79418d"
       }
      ]
     },
@@ -7301,6 +7301,24 @@
        "status": "",
        "touched": "",
        "hash": "9eb3fc6af5c1"
+      },
+      {
+       "id": "5:test-closure-reports-okaloosa-youth-development-center-is-no",
+       "lead": "test-closure-reports: \"Okaloosa Youth Development Center\" is not matched to #11120 (pending #11120), and \"the queue shrank\" (72 left of 72)",
+       "text": "**test-closure-reports: \"Okaloosa Youth Development Center\" is not matched to #11120 (pending #11120), and \"the queue shrank\" (72 left of 72)** (found 2026-11-30, mirror as of that day, failing on a clean worktree of main at 52630ad3 too, so not from the local AI key change made then). Everything else in it passes.",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "1829e7679f8a"
       }
      ]
     }
