@@ -40,4 +40,8 @@ php -d extension=mbstring scripts/test-local-ai.php           # KOP_LAI_LIVE=htt
 # Models (owner 2026-11-24): the login task runs --model qwen3.5:4b --job-model "News facts=qwen3.5:9b": the 4b (18-22 tokens/s
 # written) answers live inside the 75 s wait; News facts (long answers, the 9b writes ~8/s) is refused live and answered from the queue.
 # Live requests carry 'job' (kop_ai_usage_job()) so the worker can tell.
+# Ollama's auto-update (2026-11-27) failed because the worker restarted its Ollama mid-install and held ollama.exe; the
+# rollback left no lib\ollama\llama-server.exe, so every answer failed "llama-server binary not found" for 3 days while
+# the site still saw the worker as live. The worker now waits while OllamaSetup runs and sends the site a stop while
+# llama-server is missing ("Ollama unusable" in its log). Fix by hand: stop the task, run %LOCALAPPDATA%\Ollama\OllamaSetup.exe.
 ```
