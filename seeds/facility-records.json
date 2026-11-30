@@ -15176,5 +15176,57 @@
         "https://www.threepointscenter.com/"
       ]
     }
+  },
+  {
+    "id": 14008,
+    "unique_name": "Wake Up Call for Teens",
+    "version": 1,
+    "facility": {
+      "identification": {
+        "name": "Wake Up Call for Teens",
+        "currentName": "",
+        "otherNames": [
+          "Southern Oaks Therapeutic Boarding School"
+        ],
+        "pastNames": [
+          "Palmetto Boarding School"
+        ],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      }
+    }
+  },
+  {
+    "id": 13983,
+    "unique_name": "Carolina Springs Academy",
+    "version": 2,
+    "facility": {
+      "identification": {
+        "name": "Carolina Springs Academy",
+        "currentName": "",
+        "otherNames": [
+          "Magnolia Hills Christian Academy"
+        ],
+        "pastNames": [
+          "Magnolia Hills Christian Academy around 2011",
+          "Seneca Ranch about 2011 to 2016",
+          "Second Chance Ranch"
+        ],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "World Wide Association of Specialty Programs and Schools (WWASPS)",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      }
+    }
   }
 ]
