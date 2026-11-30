@@ -15228,5 +15228,463 @@
         "knownReferrers": []
       }
     }
+  },
+  {
+    "id": 11122,
+    "unique_name": "SandyPines RTC",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from its CMS record (PRTF taxonomy, Florida licence 4462) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://npiregistry.cms.hhs.gov/provider-view/1083651061",
+    "facility": {
+      "identification": {
+        "name": "SandyPines RTC",
+        "currentName": "",
+        "otherNames": [
+          "Sandy Pines"
+        ],
+        "pastNames": [],
+        "legalName": "SP Behavioral, LLC",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "Universal Health Services (UHS)",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [
+        "Florida licence 4462 (on CMS record 1083651061)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1083651061",
+          "label": "SP Behavioral, LLC, other name Sandy Pines, 11301 SE Tequesta Ter, Tequesta FL 33469, PRTF taxonomy, FL licence 4462",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12400,
+    "unique_name": "Parry Center for Children",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from its CMS record; licensee from the Oregon DHS report (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://npiregistry.cms.hhs.gov/provider-view/1093873382",
+    "facility": {
+      "identification": {
+        "name": "Parry Center for Children",
+        "currentName": "",
+        "otherNames": [
+          "TFS Portland Campus"
+        ],
+        "pastNames": [],
+        "legalName": "Trillium Family Services, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1093873382",
+          "label": "Trillium Family Services, Inc., other name TFS Portland Campus, 3415 SE Powell Blvd, Portland OR 97202, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://www.oregon.gov/odhs/licensing/childrens-care-agencies/reports/tfs-rc-lr-2021-08-24.pdf",
+          "label": "Oregon DHS licensing site visit report (Aug 2021): licensee Trillium Family Services, residential program at Parry Cente",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12342,
+    "unique_name": "Children’s Farm Home",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF (was Residential Treatment Center) from its CMS record; licensee from the Oregon DHS report (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://npiregistry.cms.hhs.gov/provider-view/1316123326",
+    "facility": {
+      "identification": {
+        "name": "Children’s Farm Home",
+        "currentName": "",
+        "otherNames": [],
+        "pastNames": [],
+        "legalName": "Trillium Family Services, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": 85,
+        "currentCensus": null,
+        "ageRange": {
+          "max": 17,
+          "min": 5
+        },
+        "gender": "Co-ed"
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.oregon.gov/dhs/PROVIDERS-PARTNERS/LICENSING/CCLU/Licensing%20Reports/TFS%20Residential%2008-24-2021.pdf",
+          "kind": "government",
+          "label": "Licensed Child Caring Agency Site Visit Report",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.corvallisadvocate.com/2016/corvallis-childrens-farm-home-post-suicide/",
+          "kind": "other",
+          "label": "Corvalis Advocate",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.mentalhealthportland.org/girl%E2%80%99s-death-at-trilliums-corvallis-farm-home-ruled-a-suicide/",
+          "kind": "other",
+          "label": "Girl’s death at Trillium’s Corvallis Farm Home ruled a suicide",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.trilliumfamily.org/",
+          "kind": "other",
+          "label": "Trillium Family Services Website Homepage",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Children%27s_Farm_Home_School",
+          "kind": "reference",
+          "label": "Children's Farm Home -Wikipedia",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.yelp.com/biz/childrens-farm-home-albany-2",
+          "kind": "reference",
+          "label": "Michael (Yelp)",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://www.reddit.com/r/troubledteens/comments/7mvnjt/youth_behavioral_and_rehabilitation_center/",
+          "kind": "social",
+          "label": "u/hestia1020 (Reddit)",
+          "source": "r/troubledteens wiki: page \"Children's Farm Home\" (as of 2025-12-18)"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1316123326",
+          "label": "TRILLIUM, 4455 NE Highway 20, Corvallis OR 97330, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://www.oregon.gov/odhs/licensing/childrens-care-agencies/reports/tfs-rc-lr-2021-08-24.pdf",
+          "label": "Oregon DHS licensing site visit report (Aug 2021): licensee Trillium Family Services, residential program at Children's ",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13875,
+    "unique_name": "Spectrum Care Academy",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from the Kentucky OIG licence directory (licence 18L019) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+    "facility": {
+      "identification": {
+        "name": "Spectrum Care Academy",
+        "currentName": "",
+        "otherNames": [
+          "Skopos Care",
+          "Spectrum Care Academy of Elizabethtown II",
+          "Spectrum Care Academy of E-Town"
+        ],
+        "pastNames": [],
+        "legalName": "Spectrum Care Academy, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG licence 18L019 (Spectrum Care Academy of Elizabethtown II, 461 Fowler Lane), facility type Psychiatric Residential Treatment Facility"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://archive.md/KaSgr",
+          "kind": "reference",
+          "label": "174. Spectrum Care Academy, Inc.",
+          "source": "SCIAD NET"
+        },
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky OIG Miscellaneous Directory (Nov 2026), PRTFs: Spectrum Care Academy of Elizabethtown II, 461 Fowler Lane, lice",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf1.pdf",
+          "label": "Kentucky DBHDID Level 1 PRTF contact list (rev. 9-8-25): Skopos Care, 461 Fowler Lane, Elizabethtown, boys 10-15, 9 beds",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1720298342",
+          "label": "Spectrum Care Academy of E-Town, other name SKOPOS CARE, 461 Fowler Lane, Elizabethtown KY 42701, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13829,
+    "unique_name": "Children’s Home of Northern Kentucky",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from the Kentucky OIG licence directory (licences 18L033, 18L034) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+    "facility": {
+      "identification": {
+        "name": "Children’s Home of Northern Kentucky",
+        "currentName": "",
+        "otherNames": [
+          "OneQuest Health Residential"
+        ],
+        "pastNames": [],
+        "legalName": "Children's Home of Northern Kentucky, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG licences 18L033 (Cottage A) and 18L034 (Cottage B), facility type Psychiatric Residential Treatment Facility"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky OIG Miscellaneous Directory (Nov 2026), PRTFs: Children's Home of Northern Kentucky, 200 Home Road, licences 18",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf1.pdf",
+          "label": "Kentucky DBHDID Level 1 PRTF contact list (rev. 9-8-25): Children's Home of Northern KY, 200 Home Road, Covington, boys ",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1790633329",
+          "label": "Children's Home of Northern Kentucky, other name ONEQUEST HEALTH RESIDENTIAL, 200 Home Rd, Covington 41011, PRTF taxonom",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 11822,
+    "unique_name": "Loretta’s Place",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from the NC DHSR licence list (MHL-084-085) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://info.ncdhhs.gov/dhsr/data/Mhlist.pdf",
+    "facility": {
+      "identification": {
+        "name": "Loretta’s Place",
+        "currentName": "",
+        "otherNames": [],
+        "pastNames": [],
+        "legalName": "Premier Service of Carolina, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [
+        "North Carolina DHSR licence MHL-084-085, 27G.1900, 12 beds, PRTF for children and adolescents (list as of 05/2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://info.ncdhhs.gov/dhsr/data/Mhlist.pdf",
+          "label": "NC DHSR licensed mental health facilities (05/2026): Loretta's Place, Premier Service of Carolina, Inc., 109 Penny Stree",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1053637710",
+          "label": "Premier Service of Carolina, Inc, 109 Penny St, Albemarle NC, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12458,
+    "unique_name": "Nevada PRTF Services for Children – Oasis",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF and operator from the Nevada DCFS PRTF brochure (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+    "facility": {
+      "identification": {
+        "name": "Nevada PRTF Services for Children – Oasis",
+        "currentName": "",
+        "otherNames": [
+          "PRTF Oasis"
+        ],
+        "pastNames": [
+          "Southern Nevada Child and Adolescent Oasis On Campus Treatment Homes"
+        ],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "Nevada Division of Child and Family Services",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+          "label": "Nevada DCFS brochure 'DCFS Psychiatric Residential Treatment Facilities': PRTF Oasis, 6171 W Charleston Blvd Bldg 14, La",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12462,
+    "unique_name": "Northern Nevada PRTF Services for Children – Enterprise",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF and operator from the Nevada DCFS PRTF brochure (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+    "facility": {
+      "identification": {
+        "name": "Northern Nevada PRTF Services for Children – Enterprise",
+        "currentName": "",
+        "otherNames": [
+          "PRTF Enterprise"
+        ],
+        "pastNames": [],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "Nevada Division of Child and Family Services",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+          "label": "Nevada DCFS brochure 'DCFS Psychiatric Residential Treatment Facilities': PRTF Enterprise, 2655 Enterprise Rd, Reno, age",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
   }
 ]
