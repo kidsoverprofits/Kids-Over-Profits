@@ -173,6 +173,11 @@ function kop_nf_news_hash(array $news) {
     )));
 }
 
+/** The local AI's job for this article: the same every hour while the article's own fields (and the reader) stay the same. */
+function kop_nf_local_key(array $news) {
+    return 'news-facts:' . (int) ($news['id'] ?? 0) . ':' . ($news['hash'] ?? kop_nf_news_hash($news));
+}
+
 /**
  * Approved articles not read in their current form, newest first (owner,
  * 2026-10-28). An article whose read failed is tried again, three times.
@@ -334,11 +339,16 @@ function kop_nf_build_prompt(array $news, array $linked, $text) {
     return $p;
 }
 
-function kop_nf_ai($prompt) {
+/**
+ * $local_key names the local AI's saved job by the article (kop_nf_local_key()), not by the prompt: the prompt holds
+ * the page fetched this hour, and a news site's sidebar ("Editors' picks") changes every hour, so before 2026-11-30
+ * each hour saved a new job for the same article and none of the local AI's answers was ever picked up.
+ */
+function kop_nf_ai($prompt, $local_key = null) {
     require_once get_stylesheet_directory() . '/api/ai-providers.php';
     $GLOBALS['kop_ai_job'] = 'News facts';
     try {
-        return kop_ai_generate_alternating($prompt, array('maxTokens' => 6000, 'temperature' => 0.1));
+        return kop_ai_generate_alternating($prompt, array('maxTokens' => 6000, 'temperature' => 0.1, 'localKey' => (string) $local_key));
     } finally {
         unset($GLOBALS['kop_ai_job']);
     }
@@ -627,7 +637,7 @@ function kop_nf_read_article(PDO $pdo, array $news, $write, $ai = null) {
     }
     $linked = kop_nf_linked($pdo, $news['id']);
     try {
-        $raw = $ai ? $ai(kop_nf_build_prompt($news, $linked, $text)) : kop_nf_ai(kop_nf_build_prompt($news, $linked, $text));
+        $raw = $ai ? $ai(kop_nf_build_prompt($news, $linked, $text)) : kop_nf_ai(kop_nf_build_prompt($news, $linked, $text), kop_nf_local_key($news));
     } catch (Throwable $e) {
         // A rate limit says nothing about the article: it is read again on a later run without spending a try.
         if ($write && stripos($e->getMessage(), 'rate limit') === false) {
@@ -682,11 +692,12 @@ function kop_nf_read_batch(PDO $pdo, $limit, $seconds, $write = true, array $onl
         kop_nf_ensure_tables($pdo);
     }
     $started = time();
-    $counts = array('read' => 0, 'none' => 0, 'found' => 0, 'error' => 0, 'facts' => 0, 'to_records' => 0);
+    // held: the AI budget or a rate limit stopped the read (the article waits for the next run or the local AI; no try spent).
+    $counts = array('read' => 0, 'none' => 0, 'found' => 0, 'error' => 0, 'held' => 0, 'facts' => 0, 'to_records' => 0);
     foreach (kop_nf_articles_to_read($pdo, $limit, $only_ids) as $news) {
         list($outcome, $facts, $detail) = kop_nf_read_article($pdo, $news, $write);
         $counts['read']++;
-        $counts[$outcome]++;
+        $counts[$outcome === 'error' && stripos($detail, 'rate limit') !== false ? 'held' : $outcome]++;
         $counts['facts'] += count($facts);
         foreach ($facts as $f) {
             $counts['to_records'] += $f['route'] === 'facility' ? 1 : 0;

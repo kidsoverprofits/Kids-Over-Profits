@@ -57,6 +57,17 @@ $check('status: off, 0 waiting, 1 answered', !$st['live'] && $st['waiting'] === 
 $check('the next fallback hands out the saved answer', kop_lai_fallback('{"q":1}', array(), array('x')) === '{"a":1}');
 $check('...and only once', kop_lai_take_answer($key) === null);
 
+// A caller's own key (opts localKey): the job saved an hour ago is answered even though this hour's prompt holds a
+// page fetched again, whose sidebar changed (the news facts reader, 2026-11-30).
+require_once __DIR__ . '/../api/ai-providers.php';
+try { kop_lai_fallback("article text\nEditors' picks: A", array(), array('Groq rate limit (AI budget)'), 'news-facts:7:abc'); } catch (Exception $e) { $caught = $e->getMessage(); }
+$own = kop_lai_key('', 'news-facts:7:abc');
+$check('saved under the own key', strpos($caught, 'saved for the local AI') !== false && is_file(kop_lai_job_path($own)));
+kop_lai_answer($own, '{"facts":[]}');
+$check('the next hour, with other sidebar text, takes the answer by the own key',
+    kop_ai_generate_alternating("article text\nEditors' picks: B", array('localKey' => 'news-facts:7:abc')) === '{"facts":[]}');
+$check('...and only once', kop_lai_take_answer($own) === null);
+
 // The heartbeat
 $threw = false;
 try { kop_lai_set_endpoint('http://evil.example', str_repeat('a', 32), 'm'); } catch (InvalidArgumentException $e) { $threw = true; }

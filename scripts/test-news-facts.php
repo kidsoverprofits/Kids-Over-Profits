@@ -39,6 +39,10 @@ rsort($sorted);
 $check('newest first', $dates === $sorted, ($dates[0] ?? '') . ' .. ' . (end($dates) ?: ''));
 $check('only approved or published articles', !array_filter($list, function ($n) { return !in_array($n['status'], array('approved', 'published'), true); }));
 $check('the hash moves with the reader version', kop_nf_news_hash(array('article_title' => 'a')) === md5(implode("\x1f", array('a', '', '', KOP_NEWS_FACTS_READER))));
+// The local AI's job is named by the article, so the page fetched again an hour later still finds its answer (2026-11-30).
+$nk = array('id' => 12, 'article_title' => 'a', 'article_url' => 'https://x.test/a');
+$check('the local AI key names the article and its fields', kop_nf_local_key($nk) === 'news-facts:12:' . kop_nf_news_hash($nk)
+    && kop_nf_local_key($nk) !== kop_nf_local_key(array('id' => 13) + $nk) && kop_nf_local_key($nk) !== kop_nf_local_key(array('article_title' => 'b') + $nk));
 
 // ---------------------------------------------------------------------------
 echo "-- The prompt --\n";

@@ -182,13 +182,17 @@ if (!function_exists('kop_ai_api_keys')) {
      * turn it is fails, the other gets the same prompt. Throws the errors of
      * every provider tried, joined, so a message still says "rate limit"
      * when one of them was out of calls. $opts as kop_ai_generate, plus
-     * 'providers' to narrow the pair. The provider that answered is left in
-     * $GLOBALS['kop_ai_last_provider'].
+     * 'providers' to narrow the pair and 'localKey' to name the local AI's
+     * saved job by the item (an article's id) instead of the prompt's text:
+     * a prompt holding a page fetched again an hour later rarely matches,
+     * so its answer was never picked up. The provider that answered is left
+     * in $GLOBALS['kop_ai_last_provider'].
      */
     function kop_ai_generate_alternating(string $prompt, array $opts = []): string {
+        $localKey = isset($opts['localKey']) && $opts['localKey'] !== '' ? (string) $opts['localKey'] : null;
         // Groq and Gemini both failed on this prompt before and the owner's
         // local Qwen has answered it since (api/local-ai.php).
-        if (empty($opts['noLocal']) && ($saved = kop_lai_take_answer(kop_lai_key($prompt))) !== null) {
+        if (empty($opts['noLocal']) && ($saved = kop_lai_take_answer(kop_lai_key($prompt, $localKey))) !== null) {
             $GLOBALS['kop_ai_last_provider'] = 'local';
             return $saved;
         }
@@ -206,7 +210,7 @@ if (!function_exists('kop_ai_api_keys')) {
                 $errors[] = $e->getMessage();
             }
         }
-        return kop_lai_fallback($prompt, $opts, $errors); // the owner's local Qwen, or a saved job; throws
+        return kop_lai_fallback($prompt, $opts, $errors, $localKey); // the owner's local Qwen, or a saved job; throws
     }
 
     function kop_ai_curl(string $url, array $payload, array $headers, int $timeout = 90): array {
