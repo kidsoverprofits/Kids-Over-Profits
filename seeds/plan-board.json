@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 16:21 UTC",
- "source": "4ee78d2865f5a0fb3f990873f9a6467556808a3d",
+ "built": "2026-11-30 16:49 UTC",
+ "source": "6c4ad1e7de1d0e4ca7446f4effa621fd41b875b8",
  "sections": [
   {
    "key": "2",
@@ -4993,6 +4993,24 @@
        "status": "",
        "touched": "",
        "hash": "86d29e70374a"
+      },
+      {
+       "id": "4.3:a-person-s-elsewhere-in-the-industry-lists-the-page-s-own-pr",
+       "lead": "A person's \"Elsewhere in the industry\" lists the page's own program under another name (2026-11-30)",
+       "text": "**A person's \"Elsewhere in the industry\" lists the page's own program under another name (2026-11-30)**. On Wake Up Call for Teens (#14008), Narvin Lichfield's career lists \"Southern Oaks Therapeutic Boarding School, Operator, 2018\", which is #14008's own other name (theme a929a8f). `kop_facility_pages_person_career()` should leave out a job whose place resolves to the page's own record (check how it already treats the record's own name).",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "e04ac57a1697"
       }
      ]
     },
