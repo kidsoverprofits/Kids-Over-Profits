@@ -189,8 +189,3 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
     2026-11-26, mirror as of that day, while adding the base64 upload transport, which does not touch the cards):
     the roundup's links include a dailymail.com article address where the check expects only site pages. It also
     prints "no such column: satellite". Everything else passes. Needs `-d extension=gd -d memory_limit=2G` here.
-14. **test-memorial-sheet: "and fires the memorial change event" and "a second run leaves a later edit alone" for
-    correction 270** (found 2026-11-30 while fixing plan 3 #51; the code under test was not changed). The Dakota
-    Underwood correction in seeds/memorial.json (added at template version 177) expects only name and program and
-    sets only `notes`, so it matches on every run: every template pass writes its notes again over any later edit.
-    Fix: drop it (it applied on the live site long ago) or add the old notes to `expect`.

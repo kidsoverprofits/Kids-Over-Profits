@@ -249,6 +249,17 @@ $check('a second run marks nothing new', kop_ms_mark_sheet_rows($mem) === 0);
 
 echo "-- Seed corrections (seeds/memorial.json 'corrections') --\n";
 $corr = json_decode(file_get_contents(dirname(__DIR__) . '/seeds/memorial.json'), true)['corrections'] ?? array();
+// A correction runs once only if its `set` changes a column it `expect`s; otherwise it matches on every template pass
+// and writes over later edits (the Dakota Underwood notes correction, id 270, did until 2026-11-30).
+$every_run = array();
+foreach ($corr as $c) {
+    $changes_expected = false;
+    foreach ((array) ($c['set'] ?? array()) as $col => $val) {
+        if (array_key_exists($col, (array) ($c['expect'] ?? array())) && (string) $c['expect'][$col] !== (string) $val) $changes_expected = true;
+    }
+    if (!$changes_expected) $every_run[] = $c['id'] ?? '?';
+}
+$check('every correction changes a column it expects, so it runs once', !$every_run, $every_run ? 'runs every time: ' . implode(', ', $every_run) : '');
 foreach ($corr as $c) {
     $before = $get($c['id']);
     if (!$before) { $check('correction ' . $c['id'] . ': the row is in the mirror', false); continue; }

@@ -4,6 +4,19 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-11-30 (plan 5 #14 finished)
+
+### 5. Tests failing on main
+
+14. **test-memorial-sheet: "and fires the memorial change event" and "a second run leaves a later edit alone" for
+    correction 270** (found 2026-11-30 while fixing plan 3 #51; the code under test was not changed). The Dakota
+    Underwood correction in seeds/memorial.json (added at template version 177) expects only name and program and
+    sets only `notes`, so it matches on every run: every template pass writes its notes again over any later edit.
+    Fix: drop it (it applied on the live site long ago) or add the old notes to `expect`.
+    Done 2026-11-30: correction 270 dropped from seeds/memorial.json (the live row 270 already held its notes,
+    checked over SSH, so nothing on the site changes); test-memorial-sheet now fails any correction whose `set`
+    changes no column it `expect`s. All checks pass.
+
 ## Moved 2026-11-30 (plan 3 #51 finished)
 
 ### 3. Checks after deploy
