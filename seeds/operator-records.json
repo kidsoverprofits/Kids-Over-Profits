@@ -1201,5 +1201,17 @@
         "update": true
       }
     ]
+  },
+  {
+    "name": "Universal Health Services (UHS)",
+    "note": "GAO PRTF cross-check, 2026-11-30: Foundations Behavioral Health - Empowerment (Chalfont, PA) is licensed to UHS of Doylestown LLC, doing business as Foundations Behavioral Health (CMS NPI 1871868877: https://npiregistry.cms.hhs.gov/provider-view/1871868877; PA Department of Health PRTF layer, Dec 2025, state ID 11710601).",
+    "operator": {},
+    "facilities": [
+      {
+        "id": 100952,
+        "unique_name": "Foundations Behavioral Health - Empowerment",
+        "relationship": "current"
+      }
+    ]
   }
 ]
