@@ -309,3 +309,8 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   one job for article 11750 (Brooklyn juvenile detention) under its own key. Once the local AI has answered it, the
   next run's `kop news facts:` line in public_html/error_log shows `found` or `none` 1, and news_fact_scans has a row
   for news_id 11750. If the same article is held hour after hour while the worker is on, look again.
+
+- **Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, list uploads/kop-local-ai/jobs by
+  job and status over SSH. Answered jobs should be few and recent: an answer more than a day old that nothing has
+  taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few
+  this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.

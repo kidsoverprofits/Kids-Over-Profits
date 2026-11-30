@@ -205,6 +205,8 @@ if (!function_exists('kop_ai_api_keys')) {
             try {
                 $text = $p === 'gemini' ? kop_ai_gemini($prompt, $opts) : kop_ai_groq($prompt, $opts);
                 $GLOBALS['kop_ai_last_provider'] = $p;
+                // A job saved for the local AI on an earlier run is not needed now (api/local-ai.php).
+                if (empty($opts['noLocal']) && function_exists('kop_lai_forget')) kop_lai_forget(kop_lai_key($prompt, $localKey));
                 return $text;
             } catch (Throwable $e) {
                 $errors[] = $e->getMessage();

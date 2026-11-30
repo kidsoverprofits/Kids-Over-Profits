@@ -68,6 +68,16 @@ $check('the next hour, with other sidebar text, takes the answer by the own key'
     kop_ai_generate_alternating("article text\nEditors' picks: B", array('localKey' => 'news-facts:7:abc')) === '{"facts":[]}');
 $check('...and only once', kop_lai_take_answer($own) === null);
 
+// Groq or Gemini answered the same question since: the saved job, waiting or answered, is dropped (kop_lai_forget()).
+try { kop_lai_fallback('{"q":9}', array(), array('Gemini rate limit (AI budget)'), 'closure:9:h'); } catch (Exception $e) { }
+$k9 = kop_lai_key('', 'closure:9:h');
+$check('a waiting job is dropped once the cloud has answered', is_file(kop_lai_job_path($k9)) && kop_lai_forget($k9) && !is_file(kop_lai_job_path($k9)));
+try { kop_lai_fallback('{"q":10}', array(), array('x')); } catch (Exception $e) { }
+$k10 = kop_lai_key('{"q":10}');
+kop_lai_answer($k10, '{"a":10}');
+$check('an answered one too', kop_lai_forget($k10) && kop_lai_take_answer($k10) === null);
+$check('forgetting a job that is not there says so', !kop_lai_forget($k10));
+
 // The heartbeat
 $threw = false;
 try { kop_lai_set_endpoint('http://evil.example', str_repeat('a', 32), 'm'); } catch (InvalidArgumentException $e) { $threw = true; }

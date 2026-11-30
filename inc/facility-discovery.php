@@ -893,7 +893,9 @@ function kop_facdisc_scan_article(PDO $pdo, array $news, $write) {
         $lookalikes[$name] = kop_facdisc_lookalikes($pdo, $name, $index);
     }
     try {
-        $raw = kop_closure_ai(kop_facdisc_build_prompt($news, $names, $lookalikes, $text), 3000);
+        // The local AI's job is named by the article and the names asked, not the fetched page (kop_closure_ai()).
+        $raw = kop_closure_ai(kop_facdisc_build_prompt($news, $names, $lookalikes, $text), 3000,
+            'facdisc:' . (int) $news['id'] . ':' . $news['hash'] . ':' . md5(implode("\x1f", $names)));
     } catch (Throwable $e) {
         if ($write && stripos($e->getMessage(), 'rate limit') === false) {
             kop_facdisc_record_scan($pdo, $news['id'], $news['hash'], 'error', $e->getMessage());

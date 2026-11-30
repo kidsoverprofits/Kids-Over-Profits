@@ -149,6 +149,16 @@ if (!function_exists('kop_lai_dir')) {
         return (string) $job['result'];
     }
 
+    /**
+     * Drop the job for this key, waiting or answered: Groq or Gemini has answered the same question since, so the
+     * worker need not read it and its answer would never be taken. Most saved answers were left this way (2026-11-30:
+     * 148 of 160 came after the AI budget had reset, when the cloud had already read the item). True when a job was there.
+     */
+    function kop_lai_forget(string $key): bool {
+        $path = kop_lai_job_path($key);
+        return is_file($path) && @unlink($path);
+    }
+
     /** Save a prompt for the worker. False when it is already waiting, too big, or the queue is full. */
     function kop_lai_enqueue(string $key, string $prompt, array $opts = [], string $job = ''): bool {
         if (strlen($prompt) > KOP_LAI_MAX_PROMPT) return false;

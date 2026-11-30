@@ -172,6 +172,8 @@ try {
         try {
             $result = processNewsWith($p, $apiKeys, $content, $url, $customInstructions);
             $provider = $p;
+            // A job saved for the local AI on an earlier run is not needed now (api/local-ai.php).
+            if ($useLocal && function_exists('kop_lai_forget')) kop_lai_forget(kop_lai_key(buildPrompt($content, $url, $customInstructions), $localKey));
             break;
         } catch (Exception $e) {
             error_log("AI processing error [$p]: " . $e->getMessage());

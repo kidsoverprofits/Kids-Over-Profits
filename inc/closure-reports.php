@@ -833,10 +833,12 @@ function kop_closure_article_text($url, $max = 9000) {
  * Ask the AI: Groq and Gemini take turns (api/ai-providers.php), each with
  * its own fallbacks, and the other answers when one fails. Throws the joined
  * errors, whose message says "rate limit" when a provider was out of calls.
+ * $local_key names the local AI's saved job by the article, not by the prompt: the prompt holds the page fetched
+ * this hour, whose sidebar changes, so before 2026-11-30 the next run never found the answer to the last one's job.
  */
-function kop_closure_ai($prompt, $max_tokens = 2048) {
+function kop_closure_ai($prompt, $max_tokens = 2048, $local_key = null) {
     require_once get_stylesheet_directory() . '/api/ai-providers.php';
-    return kop_ai_generate_alternating($prompt, array('maxTokens' => $max_tokens));
+    return kop_ai_generate_alternating($prompt, array('maxTokens' => $max_tokens, 'localKey' => (string) $local_key));
 }
 
 /**
@@ -856,7 +858,7 @@ function kop_closure_scan_article(PDO $pdo, array $news, $write, &$alias_index) 
 
     require_once get_stylesheet_directory() . '/api/ai-providers.php';
     try {
-        $raw = kop_closure_ai(kop_closure_build_prompt($news, $linked, $text));
+        $raw = kop_closure_ai(kop_closure_build_prompt($news, $linked, $text), 2048, 'closure:' . (int) $news['id'] . ':' . $news['hash']);
     } catch (Throwable $e) {
         // A rate limit says nothing about the article: leave it unscanned so
         // the next run tries again without spending one of its three tries.

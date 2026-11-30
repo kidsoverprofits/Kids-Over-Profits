@@ -15,6 +15,28 @@ under the heading they had there. Newest move first. Commit SHAs that name
     Done 2026-11-30: the career leaves out a job whose place links to the page's own record (any of its names);
     two checks in scripts/test-facility-pages.php (Palmetto Boarding School on 14008).
 
+## Moved 2026-11-30 (plan 4.6 #25 finished)
+
+### 4.6 Sources, imports and research reads
+
+25. **Local AI answers that no job picks up** (found 2026-11-30 while fixing the news facts reader). The job store
+    (uploads/kop-local-ai/jobs, 283 of its 300 places taken) held answered jobs that nothing had taken: Closure scan
+    59, Hourly enrich 59, News facts 92, Fact fold 18, Document types 6. News facts keyed its job by the prompt, which
+    holds the page fetched that hour, so a changing sidebar gave every hour a new job; fixed by naming the job by the
+    article (kop_nf_local_key(), opts localKey in kop_ai_generate_alternating()). Check whether the closure scan,
+    the fact fold and document types fetch pages into their prompts the same way and give them a localKey too, and
+    why the hourly enrich (already keyed by the link in api/process-news-ai.php) leaves its answers: most likely the
+    row is not read again before the job is pruned after 7 days. The 108 news facts jobs keyed the old way (93
+    answered, 15 waiting) were deleted 2026-11-30 at the owner's word; the store holds 175 jobs now.
+    Done 2026-11-30: of the answers left unused, 148 of 160 came after the AI budget had reset (most more than a day
+    late, while the PC was off), when Groq or Gemini had already answered the same question. kop_lai_forget()
+    (api/local-ai.php) now drops the saved job, waiting or answered, as soon as Groq or Gemini answers its key
+    (kop_ai_generate_alternating() and api/process-news-ai.php). The closure scan and the facility discovery also
+    fetched the page into the prompt: their jobs are named closure:<id>:<hash> and facdisc:<id>:<hash>:<names>.
+    Fact fold, document types and readers' answers build their prompts from stored text, so their keys were already
+    stable. Not explained: 12 answers given the same budget day and still not taken (enrich 7, fact fold 3, closure
+    2); see the check in plan 3.
+
 ## Moved 2026-11-30 (plan 4.6 #24 finished)
 
 ### 4.6 Sources, imports and research reads
