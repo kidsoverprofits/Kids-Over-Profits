@@ -37679,7 +37679,77 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "records-matched-to-the-wrong-pro:narvin-lichfield-s-staff-southern-oaks-center-jo",
+   "section": "Records matched to the wrong program",
+   "title": "Narvin Lichfield's 'Staff, Southern Oaks Center' job: Pelham, AL or the Donalds, SC school?",
+   "text": "Narvin Lichfield's person record (#1723, job row 3801) lists him as Staff at Southern Oaks Center, citing the r/troubledteens wiki gulfcoast page, so his job shows on Southern Oaks Center (13695, Pelham, AL) and on the Donalds, SC pages. babe (Jul 27 2018) places him at Southern Oaks Therapeutic Boarding School in Donalds, SC, now another name of Wake Up Call for Teens (14008). Read the wiki page and decide whether the job belongs on 14008 instead, or whether he really worked at the Alabama program.",
+   "context": "",
+   "records": [
+    13695,
+    14008,
+    13983
+   ],
+   "found": "found 2026-11-30, Claude (read-sent-to-claude, 2026-11-30)",
+   "directions": [
+    {
+     "label": "r/troubledteens wiki, gulfcoast",
+     "url": "https://www.reddit.com/r/troubledteens/wiki/index/gulfcoast",
+     "kind": "note"
+    },
+    {
+     "label": "babe, Jul 27 2018 (Wayback PDF)",
+     "url": "https://kidsoverprofits.org/wp-content/uploads/babe-thern-oaks-narvin-lichfield-wwasps-73748-wayback.pdf",
+     "kind": "note"
+    },
+    {
+     "label": "News: Inside the 'troubled teen' school so disturbing it still gives ex-students nightmares (babe, 2018-07-27)",
+     "url": "https://babe.net/2018/07/27/southern-oaks-narvin-lichfield-wwasps-73748",
+     "kind": "news"
+    },
+    {
+     "label": "News: Therapeutic Child Abuse and the Need for Change (US Represented, 2014-12-01)",
+     "url": "https://www.usrepresented.com/2014/12/01/therapeutic-child-abuse/",
+     "kind": "news"
+    },
+    {
+     "label": "News: School of Troubles: Another chance for abandoned boarding school (Independent Mail, 2010-12-10)",
+     "url": "https://archive.independentmail.com/news/local/school-of-troubles-another-chance-for-abandoned-boarding-school-ep-413703747-349493891.html/",
+     "kind": "news"
+    },
+    {
+     "label": "News: School of Troubles: Students, parents recall Carolina Springs Academy (Independent Mail, 2010-12-10)",
+     "url": "http://archive.independentmail.com/news/local/school-of-troubles-students-parents-recall-carolina-springs-academy-ep-413703712-349493821.html/",
+     "kind": "news"
+    },
+    {
+     "label": "News: Animal Bones, Carcasses Found At Closed School (WYFF News 4, 2010-09-10)",
+     "url": "https://www.wyff4.com/article/animal-bones-carcasses-found-at-closed-school/6994150",
+     "kind": "news"
+    },
+    {
+     "label": "Court case: Wood, et al. v. World Wide Association of Specialty Programs and Schools, Inc., et al. (Fifth Judicial District Court, Washington County, Utah)",
+     "url": "https://kidsoverprofits.org/wp-content/uploads/2025/09/StGeorgeUtah.pdf",
+     "kind": "court"
+    },
+    {
+     "label": "Linked from its record (archived adolescentservices.com)",
+     "url": "https://web.archive.org/web/20081226183134/http://www.adolescentservices.com:80/dir/Carolina+Springs+Academy",
+     "kind": "website"
+    },
+    {
+     "label": "Linked from its record (archived vpp.com)",
+     "url": "https://web.archive.org/web/20011201185916/http://www.vpp.com/teenhelp/csa.html",
+     "kind": "website"
+    },
+    {
+     "label": "Linked from its record (archived wwasp.com)",
+     "url": "https://web.archive.org/web/20010702093340/http://www.wwasp.com/csa05-23.htm",
+     "kind": "website"
+    }
+   ]
   }
  ],
- "built": "2026-11-28 21:26"
+ "built": "2026-11-30 16:25"
 }
