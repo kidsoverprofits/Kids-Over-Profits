@@ -4,6 +4,17 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-11-30 (plan 4.3 #34 finished)
+
+### 4.3 Records, names and data quality
+
+34. **A person's "Elsewhere in the industry" lists the page's own program under another name (2026-11-30)**. On Wake Up
+    Call for Teens (#14008), Narvin Lichfield's career lists "Southern Oaks Therapeutic Boarding School, Operator, 2018",
+    which is #14008's own other name (theme a929a8f). `kop_facility_pages_person_career()` should leave out a job whose
+    place resolves to the page's own record (check how it already treats the record's own name).
+    Done 2026-11-30: the career leaves out a job whose place links to the page's own record (any of its names);
+    two checks in scripts/test-facility-pages.php (Palmetto Boarding School on 14008).
+
 ## Moved 2026-11-30 (plan 5 #14 finished)
 
 ### 5. Tests failing on main

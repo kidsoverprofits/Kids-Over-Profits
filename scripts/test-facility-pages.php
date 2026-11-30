@@ -650,6 +650,12 @@ $check('past jobs split into place, role and years',
     && $career[1]['place'] === 'Cinnamon Hills Youth Crisis Center', wp_json_encode($career));
 $career = kop_facility_pages_person_career('Nobody Atall', 'Director of Admissions - Provo Canyon School (2008-2009) [joined 2008-07; joined 2008-10-13]', 0);
 $check('a note holding ";" does not split a past job', count($career) === 1 && $career[0]['place'] === 'Provo Canyon School' && $career[0]['url'] !== '', wp_json_encode($career));
+// A job at this program under another of its names is not "elsewhere" (plan 4.3 #34: Wake Up Call for Teens, 14008,
+// formerly Palmetto Boarding School).
+$career = kop_facility_pages_person_career('Nobody Atall', 'Admissions Director - Palmetto Boarding School (2016)', 0);
+$check('a job under a past name links that program', count($career) === 1 && $career[0]['url'] === kop_facility_page_url(14008), wp_json_encode($career));
+$career = kop_facility_pages_person_career('Nobody Atall', 'Admissions Director - Palmetto Boarding School (2016)', 14008);
+$check("a job at this program under its past name is left out of its own page's career", $career === array(), wp_json_encode($career));
 // A company's staff list (keyStaff) gives a career line linking the company page (Aspen Education Group, 2026-11-17).
 $career = kop_facility_pages_person_career('David Michel', '', 10371);
 $hit = array_values(array_filter($career, function ($j) { return $j['place'] === 'InnerChange'; }));

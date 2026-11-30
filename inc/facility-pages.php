@@ -2503,13 +2503,17 @@ if (!function_exists('kop_facility_pages_person_career')) {
         $index_ids = kop_facility_pages_index()['ids'] ?? array();
         $here_names = array();
         if ($here && isset($index_ids[$here])) $here_names[] = kop_facility_pages_name_key($index_ids[$here]['name']);
+        // A place that links to this program under another of its names ("Southern Oaks Therapeutic Boarding School"
+        // on Wake Up Call for Teens) is this program too.
+        $here_url = ($here && isset($index_ids[$here]) && function_exists('kop_facility_page_url')) ? (string) kop_facility_page_url($here) : '';
         $out = array();
         // $kind: 'industry' or 'other' as set on KOP Tools > People ($set), else kop_facility_pages_job_kind()'s guess.
-        $add = static function ($place, $role, $years, $url, $kind = '', $set = false) use (&$out, $here_names) {
+        $add = static function ($place, $role, $years, $url, $kind = '', $set = false) use (&$out, $here_names, $here_url) {
             $place = trim((string) $place);
             if ($place === '') return;
             $pk = kop_facility_pages_name_key($place);
             if ($pk === '' || in_array($pk, $here_names, true)) return;
+            if ($here_url !== '' && (string) $url === $here_url) return;
             if ($kind !== 'industry' && $kind !== 'other') {
                 $kind = $url !== '' ? 'industry' : kop_facility_pages_job_kind($place, (string) $role);
                 $set = false;
