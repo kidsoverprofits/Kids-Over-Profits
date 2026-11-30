@@ -15686,5 +15686,112 @@
         }
       ]
     }
+  },
+  {
+    "id": 12423,
+    "unique_name": "Adolescent Treatment Center",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF and operator from the Nevada DCFS PRTF brochure (PRTF North) (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+    "facility": {
+      "identification": {
+        "name": "Adolescent Treatment Center",
+        "currentName": "",
+        "otherNames": [
+          "PRTF North",
+          "Adoludit Treatment Center"
+        ],
+        "pastNames": [],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "Nevada Division of Child and Family Services",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "max": null,
+          "min": null
+        },
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf",
+          "label": "Nevada DCFS brochure 'DCFS Psychiatric Residential Treatment Facilities': PRTF North, 480 Galletti Way, Sparks NV 89431,",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1417582230",
+          "label": "STATE OF NEVADA - PRTF NORTH, 480 Galletti Way Unit 8A, Sparks NV 89431, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13825,
+    "unique_name": "Burlington Campus",
+    "version": 2,
+    "note": "GAO PRTF cross-check (owner 2026-11-30): type PRTF from the Kentucky OIG licence directory (licences 18L041, 18L042); 18 beds, boys 7-14 from the DBHDID PRTF list (accessed 2026-11-30)",
+    "source": "PRTF state and CMS records check, Nov 2026",
+    "source_url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+    "facility": {
+      "identification": {
+        "name": "Burlington Campus",
+        "currentName": "",
+        "otherNames": [
+          "OneQuest Health Residential",
+          "Children's Home of Northern Kentucky (PRTF B-1)",
+          "Children's Home of Northern Kentucky (PRTF B-2)"
+        ],
+        "pastNames": [],
+        "legalName": "Children's Home of Northern Kentucky, Inc.",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "capacity": 18,
+        "currentCensus": null,
+        "ageRange": {
+          "min": 7,
+          "max": 14
+        },
+        "gender": "Boys"
+      },
+      "licensing": [
+        "Kentucky OIG licences 18L041 (PRTF B-1) and 18L042 (PRTF B-2), Children's Home of Northern Kentucky dba OneQuest Health Residential, 4836 Idlewild Road, Burlington, facility type Psychiatric Residential Treatment Facility"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky OIG Miscellaneous Directory (Nov 2026), PRTFs: Children's Home of Northern Kentucky (PRTF B-1, B-2) dba OneQues",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf1.pdf",
+          "label": "Kentucky DBHDID Level 1 PRTF contact list (rev. 9-8-25): Children's Home of Northern Kentucky, 4836 Idlewild Road, Burli",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ]
+    }
   }
 ]
