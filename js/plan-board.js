@@ -335,6 +335,7 @@
         if (act === 'open-retire') { showForm(scope, 'retire'); return; }
         if (act === 'open-research') { showForm(scope, 'research'); return; }
         if (act === 'open-claude') { showForm(scope, 'claude'); return; }
+        if (act === 'open-split') { showForm(scope, 'split'); return; }
         if (act === 'cancel') { showForm(scope, ''); return; }
 
         var data = { act: act, item: id }, opts = { fromPick: fromPick };
@@ -363,11 +364,17 @@
         }
         if (act === 'stepadd') {
             var add = scope.querySelector('.kop-pb-add-text');
-            data.text = add ? add.value.trim() : '';
+            data.text = btn.dataset.paste || (add ? add.value.trim() : '');
+            delete btn.dataset.paste;
             if (!data.text) { if (add) add.focus(); return; }
             add.value = '';
             opts.fail = function () { add.value = data.text; };
             opts.then = function (fresh) { var again = fresh && fresh.querySelector('.kop-pb-add-text'); if (again) again.focus({ preventScroll: true }); };
+        }
+        if (act === 'stepsplit') {
+            var sp = scope.querySelector('.kop-pb-split-text');
+            data.text = sp ? sp.value.trim() : '';
+            if (!data.text) { say(scope, 'Paste the steps Claude gave you first.', true); if (sp) sp.focus(); return; }
         }
         if (act === 'step' && fromPick) {
             // The answer typed for the step goes with it: save the box first when it has not been saved yet.
@@ -375,7 +382,7 @@
             if (note && note.value.trim() !== (note.dataset.saved || '')) saveBox(note);
         }
         // Forms that were answered close with the redraw; nothing else typed in the card is touched.
-        if (['answer', 'retire', 'research', 'claude', 'edit'].indexOf(data.act) !== -1) {
+        if (['answer', 'retire', 'research', 'claude', 'edit', 'stepsplit'].indexOf(data.act) !== -1) {
             opts.then = function () { var c2 = cardOf(id); if (c2) c2.querySelectorAll('.kop-pb-form').forEach(function (x) { x.hidden = true; }); };
             scope.querySelectorAll('.kop-pb-form:not([hidden]) textarea, .kop-pb-form:not([hidden]) input').forEach(function (x) { x.defaultValue = x.value; });
         }
@@ -400,6 +407,20 @@
         if (el.dataset.step) data.step = el.dataset.step;
         send(data, scope, { quiet: true, fail: function () { var now = document.getElementById(el.id); if (now) now.dataset.saved = was; } });
     }
+
+    // A list pasted into the add-step box (steps from a Claude chat) is added as that many steps at once; a box of
+    // one line would run the lines together.
+    root.addEventListener('paste', function (e) {
+        var t = e.target;
+        if (!t.classList || !t.classList.contains('kop-pb-add-text') || !e.clipboardData) return;
+        var text = e.clipboardData.getData('text') || '';
+        if (text.trim().split(/\r?\n/).filter(function (l) { return l.trim(); }).length < 2) return;
+        e.preventDefault();
+        var scope = t.closest('.kop-pb-card'), b = t.parentNode.querySelector('[data-act="stepadd"]');
+        if (!scope || !b) return;
+        b.dataset.paste = text.trim();
+        b.click();
+    });
 
     root.addEventListener('focusout', function (e) {
         if (e.target.dataset && e.target.dataset.auto) saveBox(e.target);

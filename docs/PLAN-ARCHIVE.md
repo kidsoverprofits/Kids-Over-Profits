@@ -4057,3 +4057,31 @@ Outcomes, 2026-11-19: NH The Ridge RTC and WY Meadowlark were already released i
     `get_option` read none of them, so Publish could not see the quotes the live rewrite had already put on Eagle Ranch
     and Undo took them off. Undo on the site was fine (production has the option). The Teen Challenge check now
     compares with the state before, since that company has a live rewrite too.
+
+### 4.4 Review inbox and admin screens (done 2026-11-30)
+
+Owner 2026-11-30: Groq and Gemini are too often out of tokens, so both features open a claude.ai chat filled in
+with the item instead of calling an AI from the page (docs/PLAN.md, "Plan Board"). The October cloud-session part
+stays open in plan 4.4.
+
+- **Plan Board: break a step down, and talk about an item** (2026-11-27, owner; the two Loose Threads features that
+  call an AI from the page). The rest of the tracker is built (`inc/plan-board-threads.php`, docs/PLAN.md "Plan
+  Board"): Pick up here, the left-off note, a note per step, steps edited in place, the four statuses, Finished on its
+  own, Start an item. These two wait on which AI answers them. The site already has both ways in
+  `api/ai-providers.php`: Groq and Gemini through `kop_ai_generate_alternating()` (the standing rule for a new AI
+  call; free, under the daily budget in docs/claude/ai-usage.md) and a Claude call that needs `ANTHROPIC_API_KEY` on
+  the server and bills per use. Either way: a server-side call behind the admin check and the nonce, the key never in
+  the page; "Break it down" proposes 3 to 5 steps and replaces the step only on "Use these steps"
+  (`kop_pb_steps_change()` already has the `replace` change); the chat sends the name, the left-off note, the steps
+  with ids and the step notes, applies edit / add / remove / left changes at once and offers "Undo these changes".
+  The prompts are `suggest()` and `CHAT_RULES` in the handoff folder (Documents/kop-plan-board-handoff/loose-threads-page.html).
+  Until then both jobs go through Send to Claude on the card. Also from that handoff: 13 October cloud sessions were
+  asked for their open work and had not answered; each report the owner pastes is checked against the plan before
+  it is loaded (the first one, "Inspection trackers websites", is settled: the production mirror of 2026-11-27 shows
+  all five state report pages and the FAQ, Young Adult Programs and Indian Boarding Schools pages published).
+  Ask: Which AI should "Break it down" and "Talk about this item" on the Plan Board use?
+  Why: Each press calls an AI from the page. Groq and Gemini cost nothing extra; Claude bills per use.
+  Time: 1 min
+  Choices: The site's Groq and Gemini | Claude with an API key | Neither, keep Send to Claude
+  Touched: 2026-11-27
+  Focus: yes

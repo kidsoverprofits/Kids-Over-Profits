@@ -276,6 +276,8 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
     Step: Open a row, write "Where you left off", click away, reload: the note is kept
     Step: Tick the last open step of a small item: it moves to Finished and a line at the top says so
     Step: Open the Plan Board from the app's Admin tab: nothing runs off the side of the phone
+    Step: On a next step press "Too big? Break it down with Claude": a claude.ai chat opens with the step typed in; send it, copy the steps, "Paste the smaller steps", "Use these instead"
+    Step: Press "Talk to Claude about this" on a card: the chat opens with the item and its steps typed in
 50. **About rewrites: Company histories and Older AI drafts tabs, first use on the live site** (2026-11-27). Built and
     tested on a scratch database (scripts/test-about-rewrites-tabs.php); not yet opened on the live screen. Publish
     there changes the public page, so try Undo right after.

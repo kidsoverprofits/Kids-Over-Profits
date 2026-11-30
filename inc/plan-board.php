@@ -429,7 +429,14 @@ function kop_pb_card_html(array $it, array $open, array $folded, $check = null, 
             . ($next['note'] !== '' ? ' <span class="kop-pb-step-note">' . kop_pb_md($next['note']) . '</span>' : '') . '</p><div class="kop-pb-buttons">'
             . ($next['url'] !== '' ? kop_pb_link_button('Open', $next['url'], 'primary') : '')
             . kop_ak_button('Done, next', $next['url'] !== '' ? 'secondary' : 'primary', 'data-act="step" data-step="' . esc_attr($next['id']) . '"')
-            . kop_ak_button('Skip', 'quiet', 'data-act="skip" data-step="' . esc_attr($next['id']) . '"') . '</div></div>';
+            . kop_ak_button('Skip', 'quiet', 'data-act="skip" data-step="' . esc_attr($next['id']) . '"') . '</div>'
+            // Too big: a Claude chat breaks it down, and the smaller steps are pasted back in its place.
+            . '<div class="kop-pb-buttons kop-pb-split-bar">' . kop_pb_link_button('Too big? Break it down with Claude', kop_pb_claude_url(kop_pb_breakdown_prompt($it, $steps, $left, $next)), 'quiet')
+            . kop_ak_button('Paste the smaller steps', 'quiet', 'data-act="open-split"') . '</div>'
+            . '<div class="kop-pb-form" data-form="split" hidden><label for="' . esc_attr('pb-split-' . $key) . '">Paste the steps Claude gave you, one per line. They take the place of this step.</label>'
+            . '<textarea id="' . esc_attr('pb-split-' . $key) . '" class="kop-pb-split-text kop-pb-grow" rows="4" maxlength="4000" placeholder="- First small step&#10;- Second small step"></textarea>'
+            . '<div class="kop-pb-buttons">' . kop_ak_button('Use these instead', 'primary', 'data-act="stepsplit" data-step="' . esc_attr($next['id']) . '"')
+            . kop_ak_button('Cancel', 'quiet', 'data-act="cancel"') . '</div></div></div>';
     }
     $out .= kop_pb_steplist_html($it, $steps, $locked) . '</div>';
 
@@ -484,6 +491,8 @@ function kop_pb_card_html(array $it, array $open, array $folded, $check = null, 
         foreach ($statuses as $k => $label) $out .= '<option value="' . esc_attr($k) . '"' . ($k === $status ? ' selected' : '') . '>' . esc_html($label) . '</option>';
         $out .= '</select></span>';
         if ($status === 'active' && !$is_pick) $out .= kop_ak_button('Work on this next', 'secondary', 'data-act="next"');
+        // A claude.ai chat that starts with the item filled in; new steps from it go in the add-step box.
+        $out .= kop_pb_link_button('Talk to Claude about this', kop_pb_claude_url(kop_pb_chat_prompt($it, $steps, $left)), 'quiet');
     }
     $out .= '</div>';
     $out .= '<div class="kop-pb-form" data-form="edit" hidden>' . kop_pb_edit_form_html($it) . '</div>';
@@ -723,15 +732,20 @@ add_action('wp_ajax_kop_plan_board', function () {
         $fail(kop_pb_save_over($item . '#' . $step . '@note', 'note', mb_substr(sanitize_textarea_field($text), 0, 4000), $plan_note, $uid));
         $reply('Saved.', true);
     }
-    $ops = array('reword' => 'reword', 'stepup' => 'up', 'stepdel' => 'remove', 'stepadd' => 'add');
+    // stepsplit: the step is replaced by the smaller steps pasted in from a "Break it down" chat.
+    $ops = array('reword' => 'reword', 'stepup' => 'up', 'stepdel' => 'remove', 'stepadd' => 'add', 'stepsplit' => 'replace');
     if (isset($ops[$act])) {
-        $body = kop_pb_steps_change($it, $s['open'], $s['folded'], $ops[$act], $step, sanitize_text_field($text));
+        $given = in_array($act, array('stepadd', 'stepsplit'), true) ? kop_pb_pasted_steps(sanitize_textarea_field($text)) : sanitize_text_field($text);
+        if ($act === 'stepsplit' && !$given) wp_send_json_error(array('message' => 'Paste the steps Claude gave you first.'));
+        $body = kop_pb_steps_change($it, $s['open'], $s['folded'], $ops[$act], $step, $given);
         if (is_array($body)) wp_send_json_error(array('message' => $body['error']));
         if ($body === '') kop_pb_withdraw($item . '@steps');
         else $fail(kop_pb_save($item . '@steps', 'steps', $body, $uid));
         if ($act === 'stepadd') $notice = kop_pb_reopen($item, $uid);
         if ($act === 'stepdel') $notice = kop_pb_autofinish($item, $uid);
-        $msgs = array('reword' => 'Saved.', 'stepup' => 'Moved up.', 'stepdel' => 'Step removed.', 'stepadd' => 'Step added.');
+        $n = is_array($given) ? count($given) : 1;
+        $msgs = array('reword' => 'Saved.', 'stepup' => 'Moved up.', 'stepdel' => 'Step removed.',
+            'stepadd' => $n > 1 ? $n . ' steps added.' : 'Step added.', 'stepsplit' => 'The step is now ' . $n . ' smaller steps.');
         $reply($msgs[$act], $act === 'reword');
     }
     if ($act === 'status') {

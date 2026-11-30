@@ -330,5 +330,23 @@ $check('an item started on the board is a card, active, with no steps yet', isse
 $exp = kop_pb_open_export($sopen2, $items + $started);
 $check('export: a started item carries its name and is marked started', count($exp) === 1 && $exp[0]['kind'] === 'new' && $exp[0]['text'] === 'A new thing' && !empty($exp[0]['started']) && $exp[0]['onPlan'] === false, json_encode($exp));
 
+// Claude chat links: "Break it down" on the next step, "Talk to Claude" on the card, steps pasted back.
+$pasted = kop_pb_pasted_steps("Steps:\n- Open the report\n2. List the three names\n* [ ] Write to the editor\n\n");
+$check('a pasted list loses its heading, bullets, numbers and tick boxes', $pasted === array('Open the report', 'List the three names', 'Write to the editor'), json_encode($pasted));
+$c = kop_pb_card_html($st, array(), array());
+preg_match('#href="https://claude\.ai/new\?q=([^"]+)"#', $c, $m1);
+$check('the next step has a Break it down link to a claude.ai chat carrying the step', !empty($m1) && strpos(rawurldecode(html_entity_decode($m1[1])), 'Task to break down: ' . kop_pb_plain($s0['label'])) !== false
+    && strpos($c, 'data-act="open-split"') !== false && strpos($c, 'data-act="stepsplit" data-step="' . $s0['id'] . '"') !== false, $c);
+$check('the card has a Talk to Claude link with the item and its steps', strpos($c, 'Talk to Claude about this') !== false
+    && strpos(rawurldecode(html_entity_decode($c)), 'Start by asking what I want to talk about') !== false && strpos(rawurldecode(html_entity_decode($c)), '[next] ' . kop_pb_plain($s0['label'])) !== false);
+$c = kop_pb_card_html($first, $ropen, array());
+$check('a card with Claude has no chat links', strpos($c, 'claude.ai/new') === false);
+$body = kop_pb_steps_change($st, array(), array(), 'replace', $s0['id'], array('Small one', 'Small two'));
+$list = json_decode($body, true)['list'];
+$check('Break it down puts the pasted steps in the step\'s place', $list[0]['label'] === 'Small one' && $list[1]['label'] === 'Small two' && count($list) === count($st['steps']) + 1, $body);
+$body = kop_pb_steps_change($st, array(), array(), 'add', '', array('Paste one', 'Paste two'));
+$list = json_decode($body, true)['list'];
+$check('a pasted list is added as that many steps at the end', count($list) === count($st['steps']) + 2 && end($list)['label'] === 'Paste two', $body);
+
 echo $fails ? "\n$fails failed\n" : "\nall passed\n";
 exit($fails ? 1 : 0);

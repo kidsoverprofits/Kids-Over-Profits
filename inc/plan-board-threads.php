@@ -110,7 +110,7 @@ function kop_pb_steps_of(array $it, array $open) {
 }
 
 /**
- * One change to an item's step list. $op: reword (step, text), up (step), remove (step), add (text; $step = the id
+ * One change to an item's step list. $op: reword (step, text), up (step), remove (step), add (text or a list; $step = the id
  * to put it after, 'start', or '' for last), replace (step, $text = a list of labels: the step becomes those).
  * Returns the body to save for "<item>@steps" ('' when the list is the plan's again: withdraw only), or an error
  * array('error' => ...). Steps already done are left alone by reword and replace.
@@ -126,10 +126,12 @@ function kop_pb_steps_change(array $it, array $open, array $folded, $op, $step, 
     };
     $clean = function ($label) { return mb_substr(trim(preg_replace('/\s+/', ' ', (string) $label)), 0, 300); };
     if ($op === 'add') {
-        $label = $clean($text);
-        if ($label === '') return array('error' => 'Type the step first.');
+        // One label, or a list of them (a list pasted in from a Claude chat).
+        $new = array();
+        foreach ((array) $text as $label) if ($clean($label) !== '') $new[] = $fresh($clean($label));
+        if (!$new) return array('error' => 'Type the step first.');
         $pos = $step === 'start' ? 0 : ($at >= 0 ? $at + 1 : count($steps));
-        array_splice($steps, $pos, 0, array($fresh($label)));
+        array_splice($steps, $pos, 0, $new);
     } elseif ($at < 0) {
         return array('error' => 'That step is no longer on the plan. Reload the page.');
     } elseif ($op === 'reword') {
@@ -160,6 +162,74 @@ function kop_pb_steps_change(array $it, array $open, array $folded, $op, $step, 
     foreach ((array) $it['steps'] as $st) $plan[] = array('id' => $st['id'], 'label' => $st['label']);
     if ($list === $plan) return '';
     return wp_json_encode(array('list' => $list, 'removed' => array_values(array_unique($removed))));
+}
+
+/**
+ * Step labels from text pasted in from a Claude chat: one per line, bullets, numbers and tick boxes taken off, a
+ * heading line ("Steps:") and blank lines left out. At most 12.
+ */
+function kop_pb_pasted_steps($text) {
+    $out = array();
+    foreach (preg_split('/\R/u', (string) $text) as $line) {
+        $line = trim(preg_replace('/^\s*(?:[-*+\x{2022}]\s*)?(?:\[[ xX]?\]\s*)?(?:\d{1,2}[.)]\s*)?/u', '', $line));
+        $line = trim($line, " \t*_`");
+        if ($line === '' || preg_match('/^[^.!?]{0,40}:$/u', $line)) continue;
+        $out[] = $line;
+        if (count($out) >= 12) break;
+    }
+    return $out;
+}
+
+/**
+ * The item as Claude needs to see it in a chat: name, why, where it was left, every step in order (done, next),
+ * step notes, then the item's own text. $steps: kop_pb_step_states().
+ */
+function kop_pb_item_brief(array $it, array $steps, $left) {
+    $next_id = '';
+    foreach ($steps as $st) if ($st['state'] === '') { $next_id = $st['id']; break; }
+    $lines = array('Item: ' . mb_substr(kop_pb_plain((string) $it['ask'] !== '' ? $it['ask'] : $it['lead']), 0, 300));
+    if ((string) $it['why'] !== '') $lines[] = 'Why it matters: ' . mb_substr(kop_pb_plain($it['why']), 0, 400);
+    $lines[] = 'Where they left off: ' . ($left !== '' ? mb_substr($left, 0, 1500) : '(empty)');
+    if ($steps) {
+        $lines[] = 'Steps, in order:';
+        foreach (array_slice($steps, 0, 40) as $st) {
+            $mark = $st['state'] !== '' ? '[done] ' : ($st['id'] === $next_id ? '[next] ' : '');
+            $note = trim((string) $st['answer']) !== '' ? ' (their note: ' . mb_substr($st['answer'], 0, 300) . ')' : '';
+            $lines[] = '- ' . $mark . mb_substr(kop_pb_plain($st['label']), 0, 250) . $note;
+        }
+    } else {
+        $lines[] = 'Steps: none written yet.';
+    }
+    if ((string) $it['text'] !== '') $lines[] = "Background from the plan file:\n" . mb_substr(trim($it['text']), 0, 1800);
+    return implode("\n", $lines);
+}
+
+/** A claude.ai link that opens a new chat with $prompt already typed in. The owner presses send. */
+function kop_pb_claude_url($prompt) {
+    return 'https://claude.ai/new?q=' . rawurlencode(mb_substr($prompt, 0, 5000));
+}
+
+/** "Break it down": the prompt for one step that is too big. */
+function kop_pb_breakdown_prompt(array $it, array $steps, $left, array $step) {
+    return implode("\n\n", array(
+        'Break one task from my Kids Over Profits plan into smaller steps.',
+        kop_pb_item_brief($it, $steps, $left),
+        'Task to break down: ' . mb_substr(kop_pb_plain($step['label']), 0, 300),
+        'Write 3 to 5 steps. Each one is a single concrete action that takes under 20 minutes, starts with a verb, and is under 90 characters. Use only what is stated above; do not invent file names or facts. Do not repeat steps already listed.',
+        'Reply with only the steps, one per line, each starting with "- ", so I can paste them back into my plan.',
+    ));
+}
+
+/** "Talk to Claude": the opening message of a chat about one item. */
+function kop_pb_chat_prompt(array $it, array $steps, $left) {
+    return implode("\n\n", array(
+        'Help me with one item from the plan for Kids Over Profits, my site. I lose track of half-finished work, so each item has a short note about where I left off and a list of small steps.',
+        kop_pb_item_brief($it, $steps, $left),
+        'I will tell you when a step is unclear, wrong, too big or missing something. Talk it through with me and suggest changes to the steps when that helps. You only see what is above; if you need a fact to write a good step, ask one short question instead of guessing. Never invent file names, commands or facts.',
+        'Good steps: one concrete action, under 20 minutes, starts with a verb, under 90 characters, plain words.',
+        'Whenever you suggest new steps, put them at the end of your reply, one per line, each starting with "- ", so I can paste them into the plan. Say plainly which existing steps to remove or reword. If my left-off note should change, give the new text on a line starting "Left off:".',
+        'Start by asking what I want to talk about, unless the item makes it obvious.',
+    ));
 }
 
 /**
@@ -361,7 +431,7 @@ function kop_pb_steplist_html(array $it, array $steps, $locked = false) {
     if (!$locked) {
         $add = 'pb-add-' . $key;
         $out .= '<div class="kop-pb-addstep"><label class="screen-reader-text" for="' . $add . '">New step</label>'
-            . '<input type="text" id="' . $add . '" class="kop-pb-add-text" data-draft="1" maxlength="300" placeholder="Add a small step, something under 20 minutes">'
+            . '<input type="text" id="' . $add . '" class="kop-pb-add-text" data-draft="1" maxlength="300" placeholder="Add a small step, or paste a list from Claude">'
             . kop_ak_button('Add step', 'secondary', 'data-act="stepadd"') . '</div>';
     }
     return $out . '</div>';
