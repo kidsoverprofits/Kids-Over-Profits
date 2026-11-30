@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 21:35 UTC",
- "source": "8947fa6450d383abb837f925d1ebeda8d4c8bfc0",
+ "built": "2026-11-30 21:42 UTC",
+ "source": "e9c1b066163a8c11406403b3a39ca0ef133544d6",
  "sections": [
   {
    "key": "2",
@@ -3557,6 +3557,24 @@
        "status": "",
        "touched": "",
        "hash": "6c96495cb764"
+      },
+      {
+       "id": "3:news-ai-read-status-codes",
+       "lead": "News AI read status codes",
+       "text": "**News AI read status codes** (fc3f6431, 2026-11-30): over SSH, the `kids-over-profits-enrich/1.0` lines in ~/access-logs/kidsoverprofits.org after 15:22 CST Nov 30 show 429 (budget or rate limit) or 422 (unreadable article), not 500; a 500 there now means a real fault: read its line in wp-content/themes/child/api/error_log.",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "e22996e6c90d"
       }
      ]
     }
