@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 21:58 UTC",
- "source": "8b1bf98b53e63e9ce74120bb924393a0608bea3a",
+ "built": "2026-11-30 22:00 UTC",
+ "source": "157d59931609170a4f1db5672494590b10b1bb98",
  "sections": [
   {
    "key": "2",
@@ -6291,6 +6291,24 @@
        "status": "",
        "touched": "",
        "hash": "4e439be28faa"
+      },
+      {
+       "id": "4.6:local-ai-answers-that-no-job-picks-up",
+       "lead": "Local AI answers that no job picks up",
+       "text": "**Local AI answers that no job picks up** (found 2026-11-30 while fixing the news facts reader). The job store (uploads/kop-local-ai/jobs, 283 of its 300 places taken) held answered jobs that nothing had taken: Closure scan 59, Hourly enrich 59, News facts 92, Fact fold 18, Document types 6. News facts keyed its job by the prompt, which holds the page fetched that hour, so a changing sidebar gave every hour a new job; fixed by naming the job by the article (kop_nf_local_key(), opts localKey in kop_ai_generate_alternating()). Check whether the closure scan, the fact fold and document types fetch pages into their prompts the same way and give them a localKey too, and why the hourly enrich (already keyed by the link in api/process-news-ai.php) leaves its answers: most likely the row is not read again before the job is pruned after 7 days. The 92 + 16 news facts jobs keyed the old way can never be taken now; they go with the 7-day prune unless the owner asks for them to be deleted sooner.",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "538b7c158410"
       }
      ]
     },
