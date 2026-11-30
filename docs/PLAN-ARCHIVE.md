@@ -4,6 +4,30 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-11-30 (plan 3 #51 finished)
+
+### 3. Checks after deploy
+
+51. **Memorial seed 191 never reached the live table** (2026-11-29). Commit 0860a15 (template version 191) added the
+    unnamed 15-year-old at Crossroads Juvenile Center, Brooklyn (Nov 28 2026) to seeds/memorial.json; the deploy
+    passed (run 46191573971) and the file shipped, but 7.5 hours later /in-loving-memory/?location=New+York&decade=2020
+    still showed only Romelo Cruze and the page count stayed 266. Version 190's facility seeds did apply (Olympus
+    Academy is its own record again), so the run is stopping somewhere between those and kop_apply_memorial_seeds()
+    (lawsuit or legislation seeds, or the PHP time limit on the whole run), or the version option is stuck.
+    Ask: Run the Claude Code handoff from the 2026-11-29 memorial thread (reads the option, the lock and the error log)
+    Why: Every seed after the failing step waits too, not only this one.
+    Time: 10 min
+    Touched: 2026-11-29
+    Step: Over SSH: option `kop_template_assignments_applied` (expect 191), option `kop_template_assignments_lock` (expect none), the error log lines naming kop_ or "Maximum execution time"
+    Step: `SELECT id FROM memorial_victims WHERE program LIKE 'Crossroads Juvenile%'` returns one row
+    Done 2026-11-30 (e1ae856f, template version 192): no stop and no stuck lock; 191 was marked applied with the
+    PDO seeds skipped. The hourly enrich POST to api/process-news-ai.php (21:26 UTC Nov 28, the deploy's minute) took
+    the run; that endpoint sets SKIP_DB_CONNECTION and still loads WordPress, so kop_seed_pdo() was null and every
+    PDO seed returned without a log line. kop_maybe_apply_template_assignments() now waits for a request with the
+    records database. The first 192 request held the lock and died without a log line; the stale-lock retry at
+    15:50 UTC finished in 3 s and inserted row 271 (Unknown, 15, Crossroads Juvenile Center, 2026-11-28). The card
+    shows on /in-loving-memory/?location=New+York&decade=2020 beside Romelo Cruze.
+
 ## Moved 2026-11-23 (plan 2.1 #6 finished)
 
 ### 2.1 cPanel, server and accounts
