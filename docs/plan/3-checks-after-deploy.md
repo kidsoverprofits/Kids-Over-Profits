@@ -304,3 +304,8 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
 - **News AI read status codes** (fc3f6431, 2026-11-30): over SSH, the `kids-over-profits-enrich/1.0` lines in
   ~/access-logs/kidsoverprofits.org after 15:22 CST Nov 30 show 429 (budget or rate limit) or 422 (unreadable
   article), not 500; a 500 there now means a real fault: read its line in wp-content/themes/child/api/error_log.
+
+- **News facts take the local AI's answer** (cb7d883f, 2026-11-30): the 22:10 UTC run logged `"held":1` and saved
+  one job for article 11750 (Brooklyn juvenile detention) under its own key. Once the local AI has answered it, the
+  next run's `kop news facts:` line in public_html/error_log shows `found` or `none` 1, and news_fact_scans has a row
+  for news_id 11750. If the same article is held hour after hour while the worker is on, look again.
