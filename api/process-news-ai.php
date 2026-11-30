@@ -205,7 +205,8 @@ try {
 
 } catch (Exception $e) {
     error_log("AI processing error [$provider]: " . $e->getMessage());
-    http_response_code(500);
+    // 429 for a rate limit or the AI budget, 422 for an article that can't be read, 500 for the rest (api/lib-article-fetch.php).
+    http_response_code(kop_news_ai_error_status($e->getMessage()));
     echo json_encode([
         'success' => false,
         'error' => $e->getMessage()

@@ -80,6 +80,20 @@ $check('404 is dead', kopLooksDeadLink(str_repeat('words ', 900), 404), true);
 $check('522 is dead', kopLooksDeadLink('', 522), true);
 $check('a long article is not dead', kopLooksDeadLink(str_repeat('The program closed in 2019. ', 200), 200), false);
 
+// The status api/process-news-ai.php answers a failed read with (kop_news_ai_error_status()); the messages are the
+// ones the hourly enrich got on 2026-11-30, when every one of them was a 500.
+foreach (array(
+    array("Gemini rate limit (AI budget): background jobs have used 352 of today's 350; the rest is kept for the news discovery. Tried again after midnight Pacific. | Groq rate limit (AI budget): background jobs have used 282 of today's 280; the rest is kept for the news discovery. Tried again after midnight Pacific. | Local AI not reachable: Could not resolve host: x.trycloudflare.com | saved for the local AI", 429),
+    array('Groq rate limit exceeded. Please wait a moment and try again. | Gemini returned HTTP 503', 429),
+    array('Could not fetch article content from URL', 422),
+    array('The page at this URL has no article text (204 characters); paste the article text instead', 422),
+    array('The page at this URL is an error page ("Page Not Found"), with no article text; paste the article text instead', 422),
+    array('Groq returned invalid JSON | Gemini returned invalid JSON', 500),
+    array('No AI key configured. Add GROQ_API_KEY or GEMINI_API_KEY to your .env file.', 500),
+) as $case) {
+    $check('status for "' . substr($case[0], 0, 50) . '"', kop_news_ai_error_status($case[0]), $case[1]);
+}
+
 if ($fail) {
     fwrite(STDERR, "$fail failed\n");
     exit(1);

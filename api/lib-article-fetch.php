@@ -270,6 +270,21 @@ if (!function_exists('kop_news_error_page')) {
     }
 }
 
+/**
+ * The HTTP status for a failed news AI read (api/process-news-ai.php), from its message. 429: a provider's rate
+ * limit or the daily AI budget held the read back (every caller tries again later). 422: the article itself could
+ * not be read (no page, no article text, an error page). 500 only for anything else. Every caller reads the JSON
+ * body, not the code; before 2026-11-30 all three were 500, so the access log showed the hourly enrich failing.
+ */
+if (!function_exists('kop_news_ai_error_status')) {
+    function kop_news_ai_error_status($message) {
+        $m = (string) $message;
+        if (preg_match('/rate limit|429|too many requests/i', $m)) return 429;
+        if (preg_match('/could not fetch article content|has no article text|is an error page/i', $m)) return 422;
+        return 500;
+    }
+}
+
 if (!function_exists('fetchFromArchiveOrg')) {
     /**
      * Look up a URL in the archive.org Wayback Machine. Returns the snapshot's

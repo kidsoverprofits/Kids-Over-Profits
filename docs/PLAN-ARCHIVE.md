@@ -15,6 +15,22 @@ under the heading they had there. Newest move first. Commit SHAs that name
     Done 2026-11-30: the career leaves out a job whose place links to the page's own record (any of its names);
     two checks in scripts/test-facility-pages.php (Palmetto Boarding School on 14008).
 
+## Moved 2026-11-30 (plan 4.6 #24 finished)
+
+### 4.6 Sources, imports and research reads
+
+24. **The hourly enrich POSTs to api/process-news-ai.php all return HTTP 500** (found 2026-11-30 in the access log
+    while fixing plan 3 #51): every `kids-over-profits-enrich/1.0` call on Nov 28 (15:25, 15:26, 21:25, 21:26 CST)
+    answered 500 with 620 bytes, and the error log's hourly line reads `kop news facts: {"read":1,...,"error":1}`.
+    Find what the 500 body says and why the enrich read fails.
+    Done 2026-11-30: not a fault. api/error_log (the endpoint logs beside itself, not to public_html/error_log)
+    showed 102 of the Nov 28-30 failures were the background AI budget used up for both providers with the local
+    AI offline, 24 were articles that could not be read, 2 a passing Groq rate limit. The endpoint answered all of
+    them 500. kop_news_ai_error_status() (api/lib-article-fetch.php) now gives 429 for a rate limit or the budget,
+    422 for an unreadable article and 500 only for the rest; the app's route (inc/extension-news-processor.php) gives
+    429 for out of calls too. Every caller reads the JSON body, so nothing else changes; the enrich still calls when
+    the budget is spent, since the endpoint saves the article for the local AI.
+
 ## Moved 2026-11-30 (plan 5 #14 finished)
 
 ### 5. Tests failing on main

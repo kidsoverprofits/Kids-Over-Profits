@@ -135,10 +135,12 @@ function kop_ext_rest_news_process(WP_REST_Request $req) {
         $data = parseAIResponse($raw, 'auto');
     } catch (Throwable $e) {
         error_log('kop extension news AI failed: ' . $e->getMessage());
-        $msg = stripos($e->getMessage(), 'rate limit') !== false
+        $limited = stripos($e->getMessage(), 'rate limit') !== false;
+        $msg = $limited
             ? 'The AI services are out of calls for now. Try again in a few minutes, or fill the fields by hand.'
             : 'The AI could not read this article. Fill the fields by hand, or try again.';
-        return new WP_Error('kop_ai_failed', $msg, array('status' => 502));
+        // 429 like api/process-news-ai.php: out of calls is a wait, not a fault (the app shows this text on a 429).
+        return new WP_Error('kop_ai_failed', $msg, array('status' => $limited ? 429 : 502));
     }
     // An error page read as the article must not fill the form a publish goes out from (plan 4.6 #16).
     require_once $dir . 'lib-article-fetch.php';
