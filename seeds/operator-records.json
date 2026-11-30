@@ -1204,13 +1204,75 @@
   },
   {
     "name": "Universal Health Services (UHS)",
-    "note": "GAO PRTF cross-check, 2026-11-30: Foundations Behavioral Health - Empowerment (Chalfont, PA) is licensed to UHS of Doylestown LLC, doing business as Foundations Behavioral Health (CMS NPI 1871868877: https://npiregistry.cms.hhs.gov/provider-view/1871868877; PA Department of Health PRTF layer, Dec 2025, state ID 11710601).",
-    "operator": {},
+    "note": "GAO PRTF cross-check, 2026-11-30: three Pennsylvania and Mississippi PRTFs are run by UHS subsidiaries, per UHS's 2025 Form 10-K (filed 2026-02-25) subsidiary list (Exhibit 21) and facility table.",
+    "operator": {
+      "notes": [
+        "UHS's 2025 Form 10-K (filed 2026-02-25) lists these subsidiaries: UHS of Doylestown, L.L.C., business name Foundations Behavioral Health; Brentwood Acquisition, Inc., business name Brentwood Behavioral Healthcare (Flowood, Mississippi, 133 beds, owned); and Alliance Health Center, Inc. (Meridian, Mississippi, 214 beds, owned). Their PRTFs are Foundations Behavioral Health - Empowerment (Chalfont, PA), the Crossroads PRTF at Brentwood and The Crossings at Alliance Health Center. Sources: https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-ex21.htm ; https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm"
+      ]
+    },
     "facilities": [
       {
         "id": 100952,
         "unique_name": "Foundations Behavioral Health - Empowerment",
         "relationship": "current"
+      },
+      {
+        "id": 100919,
+        "unique_name": "Crossroads PRTF at Brentwood Behavioral Healthcare of Mississippi",
+        "relationship": "current"
+      },
+      {
+        "id": 100921,
+        "unique_name": "The Crossings - Alliance Health Center",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Acadia HealthCare",
+    "note": "GAO PRTF cross-check, 2026-11-30: Millcreek of Pontotoc (MS PRTF) is run by an Acadia subsidiary, per Acadia's 2025 Form 10-K subsidiary list.",
+    "operator": {
+      "notes": [
+        "Acadia Healthcare's 2025 Form 10-K (filed 2026-02-27) subsidiary list (Exhibit 21) names Rehabilitation Centers, LLC (Mississippi), doing business as Millcreek of Magee, Millcreek of Pontotoc and Millcreek of Mississippi. Rehabilitation Centers, LLC is the licensee of the Millcreek of Pontotoc PRTF. Source: https://www.sec.gov/Archives/edgar/data/1520697/000119312526078266/achc-ex21.htm"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100920,
+        "unique_name": "Millcreek of Pontotoc",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "GEO Group",
+    "note": "GAO PRTF cross-check, 2026-11-30: Southern Peaks Regional Treatment Center, Canon City, CO.",
+    "operator": {
+      "notes": [
+        "GEO's 2018 Form 10-K lists Southern Peaks Regional Treatment Center, Canon City, Colorado, as a GEO youth residential facility (136 beds, contract from June 2005, owned). GEO's 2025 Form 10-K (filed 2026-02-25) lists it as owned by GEO with a 'Third Party Tenant', the same entry it gives Abraxas Academy, Abraxas I and Abraxas Ohio. Sources: https://www.sec.gov/Archives/edgar/data/923796/000119312519050054/d663410d10k.htm ; https://www.sec.gov/Archives/edgar/data/923796/000119312526071747/geo-20251231.htm"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100941,
+        "unique_name": "Southern Peaks Regional Treatment Center",
+        "relationship": "past"
+      }
+    ]
+  },
+  {
+    "name": "Abraxas Youth & Family Services",
+    "note": "GAO PRTF cross-check, 2026-11-30: Southern Peaks Regional Treatment Center, Canon City, CO.",
+    "operator": {
+      "notes": [
+        "GEO's 2015 PREA audit report on Southern Peaks Regional Treatment Center (Canon City, Colorado) says the facility is 'operated by Abraxas, a GEO Group Company'. GEO's 2025 Form 10-K lists Southern Peaks as GEO property with a third-party tenant. Source: https://www.geogroup.com/Portals/0/PREA_Certifications/SPRTC_PREA_Auditors_FINAL_Report_2-6-16.pdf"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100941,
+        "unique_name": "Southern Peaks Regional Treatment Center",
+        "relationship": "past"
       }
     ]
   }
