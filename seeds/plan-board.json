@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 16:52 UTC",
- "source": "add53387fb6e8b8eafcf19a928425f2614b99000",
+ "built": "2026-11-30 17:15 UTC",
+ "source": "0f9d8f509297b58fd565f2eb91f9432cbe2670c8",
  "sections": [
   {
    "key": "2",
@@ -1707,10 +1707,51 @@
     {
      "key": "2.4",
      "title": "Decisions waiting",
-     "intro": [
-      "Nothing waiting (2026-11-19)."
-     ],
-     "items": []
+     "intro": [],
+     "items": [
+      {
+       "id": "2.4:pennsylvania-prtf-units-one-record-per-unit-or-per-site",
+       "lead": "Pennsylvania PRTF units: one record per unit or per site",
+       "text": "**Pennsylvania PRTF units: one record per unit or per site** (2026-11-30, GAO PRTF cross-check; plan 4.3 #35). Pennsylvania's lists name PRTF units separately: ABH Pennsylvania Children's Services (14 units on the Devereux and Genuardi Circle campus, West Chester), Harborcreek Youth Services (5 houses on the GAO list, 4 in the PA Department of Health layer, all at 5712 Iroquois Ave), Perseus House (5 units at 4 Erie County addresses) and KC 1, Inc. (2 sites in Butler: 317 W Jefferson St and 564 W New Castle St). None is in KOP yet. KOP keeps one record per campus for Hoffman Homes, KidsPeace and Beacon Light, and the Iowa cottages added on 2026-11-30 (Orchard Place, Tanager Place, Child Saving Institute) follow that. The units, addresses and PA state ids are listed in plan 4.3 #35; a session writes the records once you pick.",
+       "ask": "One KOP record per PRTF unit, or one per campus or site?",
+       "date": "2026-11-30",
+       "why": "The answer decides whether 26 Pennsylvania rows become 4-7 records or 26.",
+       "go": [],
+       "choices": [
+        "One per campus or site",
+        "One per unit"
+       ],
+       "time": "2 min",
+       "kind": "decide",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "4a2a96987d92"
+      },
+      {
+       "id": "2.4:state-run-prtfs-add-them-as-facility-records",
+       "lead": "State-run PRTFs: add them as facility records?",
+       "text": "**State-run PRTFs: add them as facility records?** (2026-11-30, GAO PRTF cross-check). Four state-run PRTFs on the GAO list are not in KOP: Albert J. Solnit Children's Center North (East Windsor) and South (Middletown), run by Connecticut DCF; Hawthorn Children's Psychiatric Hospital (St. Louis), a 24-bed PRTF run by Missouri DMH; LRC Whitehall PRTF (Lincoln), 24 beds, run by the Lincoln Regional Center. Nevada DCFS's PRTF North is already record 12423 (Adolescent Treatment Center, which lists \"PRTF North\" as another name); DCFS also runs PRTF Enterprise (Reno) and PRTF Oasis (Las Vegas). Each has a state or CMS source.",
+       "ask": "Add state-run PRTFs as facility records?",
+       "date": "2026-11-30",
+       "why": "KOP has some state facilities (juvenile justice) but no rule for state psychiatric programs.",
+       "go": [],
+       "choices": [
+        "Add them",
+        "Leave state-run programs out"
+       ],
+       "time": "2 min",
+       "kind": "decide",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "92ad0c07fe13"
+      }
+     ]
     },
     {
      "key": "2.5",
@@ -3464,14 +3505,14 @@
         },
         {
          "id": "on-a-next-step-press-too-big-break-it-down-with-cl",
-         "label": "On a next step press \"Too big? Break it down with Claude\": a claude.ai chat opens with the step typed in; send it, copy the steps, \"Paste the smaller steps\", \"Use these instead\"",
+         "label": "On a next step press \"Too big? Break it down with Claude\": a claude.ai chat opens and the card says \"Copied\"; press Ctrl+V there and send, copy Claude's steps back, \"Paste the smaller steps\", \"Use these instead\"",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "press-talk-to-claude-about-this-on-a-card-the-chat",
-         "label": "Press \"Talk to Claude about this\" on a card: the chat opens with the item and its steps typed in",
+         "id": "press-talk-to-claude-about-this-on-a-card-then-ctr",
+         "label": "Press \"Talk to Claude about this\" on a card, then Ctrl+V in the new chat: the item and its steps are pasted in",
          "url": "",
          "note": "",
          "answer": ""
@@ -5025,6 +5066,24 @@
        "status": "",
        "touched": "",
        "hash": "e04ac57a1697"
+      },
+      {
+       "id": "4.3:gao-prtf-cross-check-40-new-prtf-records-follow-ups",
+       "lead": "GAO PRTF cross-check: 40 new PRTF records, follow-ups",
+       "text": "**GAO PRTF cross-check: 40 new PRTF records, follow-ups** (2026-11-30). Of the 98 PRTFs on the GAO list that KOP's Nov 22 match did not find, 40 were added as new records (`seeds/new-facilities.json`, seed version 195), each checked against a state licensing or Medicaid list or a CMS provider record. Still open: - **Company links after deploy**: once 195 has run, read the new ids (re-sync the mirror) and add links in `seeds/operator-records.json` for Foundations Behavioral Health - Empowerment (Universal Health Services (UHS); licensee UHS of Doylestown LLC) and Southern Peaks Regional Treatment Center (Abraxas Youth & Family Services and GEO Group, per GEO's 2018 10-K and 2015 PREA audit; see the research task on who runs it now). The UHS / Acadia ties for Crossroads (Flowood), The Crossings (Meridian) and Millcreek of Pontotoc wait on the research task \"Which company owns Brentwood Behavioral Healthcare of Mississippi ...\". - **Records already in KOP under other names**: set type \"Psychiatric Residential Treatment Facility\" and add the other names on SandyPines RTC (11122), Parry Center for Children (12400, \"Trillium Family Services - Portland Campus\"), Children's Farm Home (12342, \"Trillium Family Services - Corvallis Campus\"), Spectrum Care Academy (13875, \"Skopos Care\", Elizabethtown), Children's Home of Northern Kentucky (13829, \"OneQuest Health Residential\") and Loretta's Place (11822, Premier Service of Carolina, Inc.) (`seeds/facility-records.json`). OneQuest also has a Burlington PRTF campus (KY OIG licences 18L041, 18L042), likely record 13825 \"Burlington Campus\". - **Archive copies read through the Wayback Machine**: the Louisiana LDH PRTF directory (category 302) and the two Mississippi Medicaid PRTF PDFs (2026 rates, 2019 provider list) were read through web.archive.org because the live sites refuse automated requests. The records cite the live URLs; save each as a PDF into the media library (`api/import-documents.php`) and add KOP's copy beside it. - **Pennsylvania units held** (owner decision 2.4 #1). PA Department of Health PRTF layer, Dec 2025 (https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10), state ids in brackets: ABH Pennsylvania Children's Services, West Chester: Villas Upper and Villas Lower, 113 Devereux Cir (12460601, 12500601); Brumer, 103 Devereux Cir (12430601); Daman, 116 Devereux Cir (12450601); Donovan Left and Right, 102 Genuardi Cir (12510601, 12530601); Glenloch Left and Right, 101 Genuardi Cir (12440601, 12470601); Goldsmith Left and Right, 100 Genuardi Cir (12520601, 12540601); Greenway Left and Right, 102 Devereux Cir (12480601, 12490601); Jackson A, 106 Devereux Cir (12550601); Jackson B, 105 Devereux Cir (12420601). Harborcreek Youth Services, 5712 Iroquois Ave, Harborcreek: Columbus (11830601), Hudson (12410601), St. Joseph's (11810601), Wagner (11820601); the GAO list's Iroquois House is not in the layer. Perseus House, Erie County: Andromeda House PRTF and Girls Enhanced RTF, 643 E 6th St, Erie (10280601, 12230601); Perseus House RTF, 516 W 7th St, Erie (10270601); Enhanced PRTF, 132 W 26th St, Erie (11030601); Brighter Horizons Girls RTF, 6101 West Road, McKean (10090601). KC 1, Inc., Butler: 317 W Jefferson St (11930601) and 564 W New Castle St (11920601). - **State-run PRTFs held** (owner decision 2.4 #2): Solnit North and South (CT DCF), Hawthorn Children's Psychiatric Hospital (MO DMH, 1901 Pennsylvania Ave, St. Louis), LRC Whitehall (5845 Huntington Ave, Lincoln). - **Not added, no primary source shows a PRTF**: Arkansas State Hospital (a psychiatric hospital, not a PRTF); Conway Behavioral Health, Riverview, Springwoods, The BridgeWay, Methodist Behavioral Hospital, Valley Behavioral Health (AR); Palm Point (FL); Seven Hills (NV); DuBois R Place (PA); Catholic Charities' Lansing PRTF (the GAO list's \"Cristo Rey\"); Adventist Behavioral Health Anne Arundel (MD, closed); Bethesda Family Services (OK; its Bixby treatment center closed in 2019). Research tasks filed under \"PRTF cross-check\".",
+       "ask": "",
+       "date": "2026-11-30",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "6ef320ab56c5"
       }
      ]
     },

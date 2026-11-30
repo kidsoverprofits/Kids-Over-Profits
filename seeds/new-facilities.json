@@ -9265,5 +9265,2626 @@
         "Listed as: Children's emergency shelter (shelter care for ages 0-17) within a family DV shelter. Added 2026-11-27 from The Teen Project's list of homes for commercially sexually exploited children (list no. 158), checked by KOP against public sources in November 2026."
       ]
     }
+  },
+  {
+    "location_id": 7,
+    "location_name": "FLORIDA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "BayCare Behavioral Health SIPP",
+        "currentName": "",
+        "currentOperator": "BayCare Health System",
+        "legalName": "BayCare Behavioral Health",
+        "currentOwners": [],
+        "otherNames": [
+          "BayCare SIPP",
+          "BayCare Statewide Inpatient Psychiatric Program"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "New Port Richey",
+        "state": "FL",
+        "zip": "34653",
+        "country": "United States"
+      },
+      "address": {
+        "street": "8132 King Helie Blvd",
+        "city": "New Port Richey",
+        "state": "FL",
+        "zip": "34653"
+      },
+      "location": "New Port Richey, FL",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1922382241",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/medical-and-behavioral-health-coverage-policy/behavioral-health-and-health-facilities/statewide-inpatient-psychiatric-program-services.html",
+          "label": "AHCA SIPP program page",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://www.myflfamilies.com/documents/2025%20Behavioral%20Health%20Gap%20Analysis.pdf",
+          "label": "DCF 2025 Behavioral Health Gap Analysis",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Florida's Medicaid name for a psychiatric residential treatment facility for youth under 21 is the Statewide Inpatient Psychiatric Program (SIPP). CMS's provider registry lists BayCare Behavioral Health, other name SIPP, at 8132 King Helie Blvd, New Port Richey, as a psychiatric residential treatment facility (NPI 1922382241). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 7,
+    "location_name": "FLORIDA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Citrus Health Network Center for Adolescent Treatment Services",
+        "currentName": "",
+        "currentOperator": "Citrus Health Network, Inc.",
+        "legalName": "Citrus Health Network, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Citrus Health Network-CATS",
+          "Citrus Health Network SIPP"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Pembroke Pines",
+        "state": "FL",
+        "zip": "33025",
+        "country": "United States"
+      },
+      "address": {
+        "street": "8400 S Palm Dr",
+        "city": "Pembroke Pines",
+        "state": "FL",
+        "zip": "33025"
+      },
+      "location": "Pembroke Pines, FL",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1235347956",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "CMS's provider registry lists Citrus Health Network-CATS at 8400 S Palm Dr, Pembroke Pines, as a psychiatric residential treatment facility (NPI 1235347956). No Florida state page naming the SIPP sites could be read. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 42,
+    "location_name": "LOUISIANA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Living Water Residential Services - Spurgeon",
+        "currentName": "",
+        "currentOperator": "Living Water Residential Services",
+        "legalName": "Living Water Residential Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Living Water Residential Services Spurgeon"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Monroe",
+        "state": "LA",
+        "zip": "71203",
+        "country": "United States"
+      },
+      "address": {
+        "street": "4201 Spurgeon Dr",
+        "city": "Monroe",
+        "state": "LA",
+        "zip": "71203"
+      },
+      "location": "Monroe, LA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Louisiana Department of Health: listed under Psychiatric Residential Treatment Facilities"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://ldh.la.gov/directory/category/302",
+          "label": "Louisiana Dept of Health directory, category 'HSS - Psychiatric Residential Treatment Facilities', read through a web.ar",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1699516534",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Louisiana Department of Health lists it among licensed psychiatric residential treatment facilities (LDH directory, category 302). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 45,
+    "location_name": "MISSISSIPPI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Canopy Children's Solutions - Jackson",
+        "currentName": "",
+        "currentOperator": "Canopy Children's Solutions",
+        "legalName": "CARES Center, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "CARES Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Jackson",
+        "state": "MS",
+        "zip": "39202",
+        "country": "United States"
+      },
+      "address": {
+        "street": "402 Wesley Ave",
+        "city": "Jackson",
+        "state": "MS",
+        "zip": "39202"
+      },
+      "location": "Jackson, MS",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Mississippi Division of Medicaid: PRTF provider (2019 provider list; 2026 PRTF rate calculations)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+          "label": "Mississippi Division of Medicaid 'Psychiatric Residential Treatment Facilities (PRTF) Rate Calculations', effective 01/0",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2018/08/MentalHealth_PRTFProviders.pdf",
+          "label": "Mississippi Medicaid 'Psychiatric Residential Treatment Facilities' provider list dated 02/22/19, with street addresses.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1639382690",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Paid a Mississippi Medicaid PRTF per-diem rate (2026 PRTF rate calculations)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "The Mississippi Division of Medicaid lists it as a psychiatric residential treatment facility on its 2019 PRTF provider list and its 2026 PRTF rate calculations; CMS's registry has CARES Center, Inc. at 402 Wesley Ave as a PRTF (NPI 1639382690). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 45,
+    "location_name": "MISSISSIPPI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Crossroads PRTF at Brentwood Behavioral Healthcare of Mississippi",
+        "currentName": "",
+        "currentOperator": "Brentwood Behavioral Healthcare of Mississippi",
+        "legalName": "Brentwood Acquisition, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Crossroads"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Flowood",
+        "state": "MS",
+        "zip": "39232",
+        "country": "United States"
+      },
+      "address": {
+        "street": "3531 Lakeland Dr",
+        "city": "Flowood",
+        "state": "MS",
+        "zip": "39232"
+      },
+      "location": "Flowood, MS",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Mississippi Division of Medicaid: PRTF provider (2019 provider list; 2026 PRTF rate calculations)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+          "label": "Mississippi Division of Medicaid 'Psychiatric Residential Treatment Facilities (PRTF) Rate Calculations', effective 01/0",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2018/08/MentalHealth_PRTFProviders.pdf",
+          "label": "Mississippi Medicaid 'Psychiatric Residential Treatment Facilities' provider list dated 02/22/19, with street addresses.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1487638441",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Paid a Mississippi Medicaid PRTF per-diem rate (2026 PRTF rate calculations)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "The Mississippi Division of Medicaid lists Crossroads at 3531 Lakeland Dr, Flowood (Brentwood Behavioral Healthcare's campus) as a psychiatric residential treatment facility. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 45,
+    "location_name": "MISSISSIPPI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Millcreek of Pontotoc",
+        "currentName": "",
+        "currentOperator": "Rehabilitation Centers, LLC",
+        "legalName": "Rehabilitation Centers, LLC",
+        "currentOwners": [],
+        "otherNames": [
+          "Millcreek of Pontotoc PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Pontotoc",
+        "state": "MS",
+        "zip": "38863",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1814 Hwy 15 North",
+        "city": "Pontotoc",
+        "state": "MS",
+        "zip": "38863"
+      },
+      "location": "Pontotoc, MS",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Mississippi license 911 (on CMS record 1255448775)",
+        "Mississippi Division of Medicaid: PRTF provider (2019 provider list; 2026 PRTF rate calculations)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+          "label": "Mississippi Division of Medicaid 'Psychiatric Residential Treatment Facilities (PRTF) Rate Calculations', effective 01/0",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2018/08/MentalHealth_PRTFProviders.pdf",
+          "label": "Mississippi Medicaid 'Psychiatric Residential Treatment Facilities' provider list dated 02/22/19, with street addresses.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1255448775",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1144421496",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Paid a Mississippi Medicaid PRTF per-diem rate (2026 PRTF rate calculations)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "The Mississippi Division of Medicaid lists it as a psychiatric residential treatment facility. CMS's registry has two PRTF records here, under Rehabilitation Centers, LLC and Millcreek Schools, LLC; the Millcreek Schools record's mailing address is 4020 Aspen Grove Dr, Franklin, Tennessee. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 45,
+    "location_name": "MISSISSIPPI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "The Crossings - Alliance Health Center",
+        "currentName": "",
+        "currentOperator": "Alliance Health Center, Inc.",
+        "legalName": "Alliance Health Center, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "The Crossings",
+          "Alliance Crossings"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Meridian",
+        "state": "MS",
+        "zip": "39301",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5000 Highway 39 North",
+        "city": "Meridian",
+        "state": "MS",
+        "zip": "39301"
+      },
+      "location": "Meridian, MS",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Mississippi license 977 (on CMS record 1932232931)",
+        "Mississippi Division of Medicaid: PRTF provider (2019 provider list; 2026 PRTF rate calculations)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+          "label": "Mississippi Division of Medicaid 'Psychiatric Residential Treatment Facilities (PRTF) Rate Calculations', effective 01/0",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://medicaid.ms.gov/wp-content/uploads/2018/08/MentalHealth_PRTFProviders.pdf",
+          "label": "Mississippi Medicaid 'Psychiatric Residential Treatment Facilities' provider list dated 02/22/19, with street addresses.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1932232931",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Paid a Mississippi Medicaid PRTF per-diem rate (2026 PRTF rate calculations)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://medicaid.ms.gov/wp-content/uploads/2025/12/2026-PRTF-Rates.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "The Mississippi Division of Medicaid lists The Crossings at Alliance Health Center, Meridian, as a psychiatric residential treatment facility. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 12,
+    "location_name": "NORTH CAROLINA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Oakwood Treatment Center",
+        "currentName": "",
+        "currentOperator": "NOVA, Inc.",
+        "legalName": "NOVA, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "NOVA PRTF",
+          "Oakwood Facility",
+          "Pinewood",
+          "Maplewood"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Kinston",
+        "state": "NC",
+        "zip": "28504",
+        "country": "United States"
+      },
+      "address": {
+        "street": "2002 Shackleford Road",
+        "city": "Kinston",
+        "state": "NC",
+        "zip": "28504"
+      },
+      "location": "Kinston, NC",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "North Carolina DHSR license MHL-054-126 (psychiatric residential treatment facility, 42 beds; list of 05/2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://info.ncdhhs.gov/dhsr/data/Mhlist.pdf",
+          "label": "NC Division of Health Service Regulation 'Mental Health Facilities (G.S. 122C) Licensed by the State of North Carolina',",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1124251517",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1407886229",
+          "label": "NPI record",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "North Carolina's Division of Health Service Regulation licenses it as a psychiatric residential treatment facility (license MHL-054-126, 42 beds), at 2002 A, B, D, E and G Shackleford Road. CMS's registry has separate records for its Oakwood, Pinewood and Maplewood houses. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 43,
+    "location_name": "KENTUCKY",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Skopos Care - Columbia",
+        "currentName": "",
+        "currentOperator": "Spectrum Care Academy, Inc.",
+        "legalName": "Spectrum Care Academy, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Spectrum Care Academy Bluegrass 1",
+          "Spectrum Care Academy Bluegrass II",
+          "Skopos Care"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Columbia",
+        "state": "KY",
+        "zip": "42728",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1175 Cane Valley Road",
+        "city": "Columbia",
+        "state": "KY",
+        "zip": "42728"
+      },
+      "location": "Columbia, KY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG PRTF licenses 18L045 (Bluegrass 1) and 18L040 (Bluegrass II), expiring 09/30/2027 (Miscellaneous Directory, Nov 2026)",
+        "Kentucky OIG PRTF license 18L003, Spectrum Care Academy of Columbia I, 4500 Campbellsville Road: renewal pending (Nov 2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky Cabinet for Health and Family Services, Office of Inspector General, Miscellaneous Directory (November 2026), f",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf1.pdf",
+          "label": "Level 1 PRTF contact list, revised 9-8-25",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1598234114",
+          "label": "NPI 1598234114 'Spectrum Care Academy Bluegrass II', other name 'SKOPOS CARE', 1175 Cane Valley Rd, Columbia KY 42728, t",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Kentucky's Office of Inspector General licenses Spectrum Care Academy Bluegrass 1 and Bluegrass II at 1175 Cane Valley Road as psychiatric residential treatment facilities. The state's Level 1 PRTF contact list (revised 9-8-25) names it Skopos Care: 9 beds, girls ages 10-15. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 43,
+    "location_name": "KENTUCKY",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Sunrise Children's Services - Woodlawn PRTF",
+        "currentName": "",
+        "currentOperator": "Sunrise Children's Services, Inc.",
+        "legalName": "Sunrise Children's Services, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Woodlawn PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Danville",
+        "state": "KY",
+        "zip": "40422",
+        "country": "United States"
+      },
+      "address": {
+        "street": "400 Cunningham Way",
+        "city": "Danville",
+        "state": "KY",
+        "zip": "40422"
+      },
+      "location": "Danville, KY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG PRTF licenses 18L016 (East), 18L017 (West), 18L031 (Lowe), 18L044 (Sanders) (Miscellaneous Directory, Nov 2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky Cabinet for Health and Family Services, Office of Inspector General, Miscellaneous Directory (November 2026), f",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf1.pdf",
+          "label": "Level 1 PRTF contact list rev. 9-8-25",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1245519271",
+          "label": "NPI 1245519271 'Sunrise Children's Services, Inc.', other name WOODLAWN PRTF - LOWE, 400 Cunningham Way, PRTF taxonomy.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Kentucky's Office of Inspector General licenses four PRTF units of Sunrise Children's Services in Danville (East, West, Lowe, Sanders). The state's Level 1 PRTF contact list (revised 9-8-25): 27 beds, boys 6-18. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 43,
+    "location_name": "KENTUCKY",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Purchase Youth Village",
+        "currentName": "",
+        "currentOperator": "SWIS Purchase, LLC",
+        "legalName": "SWIS Purchase, LLC",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Benton",
+        "state": "KY",
+        "zip": "42025",
+        "country": "United States"
+      },
+      "address": {
+        "street": "473 Old Symsonia Road",
+        "city": "Benton",
+        "state": "KY",
+        "zip": "42025"
+      },
+      "location": "Benton, KY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG PRTF license 18L039, expiring 05/31/2027 (Miscellaneous Directory, Nov 2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky Cabinet for Health and Family Services, Office of Inspector General, Miscellaneous Directory (November 2026), f",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf2.pdf",
+          "label": "Level 2 PRTF contact list reviewed 9-8-25",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1659810810",
+          "label": "NPI 1659810810 'SWIS Purchase, LLC', other name PURCHASE YOUTH VILLAGE, 473 Old Symsonia Rd Benton 42025, taxonomies Psy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Kentucky's Office of Inspector General licenses it as a psychiatric residential treatment facility (license 18L039); it is on the state's Level 2 PRTF contact list (reviewed 9-8-25). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 43,
+    "location_name": "KENTUCKY",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Heartland Youth Village",
+        "currentName": "",
+        "currentOperator": "SWIS Purchase, LLC",
+        "legalName": "SWIS Purchase, LLC",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Bardstown",
+        "state": "KY",
+        "zip": "40004",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1019 Granite Drive",
+        "city": "Bardstown",
+        "state": "KY",
+        "zip": "40004"
+      },
+      "location": "Bardstown, KY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Kentucky OIG PRTF license 18L043: pending renewal (Miscellaneous Directory, Nov 2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf",
+          "label": "Kentucky Cabinet for Health and Family Services, Office of Inspector General, Miscellaneous Directory (November 2026), f",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dbhdid.ky.gov/documents/kdbhdid/crisis/prtf2.pdf",
+          "label": "Level 2 PRTF contact list reviewed 9-8-25",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1023895075",
+          "label": "NPI 1023895075 'SWIS Purchase, LLC', other name PURCHASE YOUTH VILLAGE, 1019 Granite Drive, Bardstown 40004, PRTF taxono",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Kentucky's Office of Inspector General lists it as a psychiatric residential treatment facility (license 18L043, pending renewal in November 2026); the state's Level 2 PRTF contact list (reviewed 9-8-25) gives 24 beds. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 28,
+    "location_name": "VIRGINIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Three Rivers Treatment Center",
+        "currentName": "",
+        "currentOperator": "Three Rivers Treatment Center, LLC",
+        "legalName": "Three Rivers Treatment Center, LLC",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Kenbridge",
+        "state": "VA",
+        "zip": "23944",
+        "country": "United States"
+      },
+      "address": {
+        "street": "231 Hickory Road",
+        "city": "Kenbridge",
+        "state": "VA",
+        "zip": "23944"
+      },
+      "location": "Kenbridge, VA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.dmas.virginia.gov/media/lg1pvpfz/arts-prtf-rates-web-file-sfy26_20260706.pdf",
+          "label": "Virginia DMAS ARTS/PRTF per-diem rate sheet effective July 1, 2025 (web file 2026-07-06)",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1568827780",
+          "label": "NPI 1568827780 'Three Rivers Treatment Center LLC', 231 Hickory Rd, Kenbridge VA 23944 (mailing 269 Medical Park Blvd, P",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Paid a Virginia Medicaid (DMAS) PRTF per-diem rate (rate sheet effective July 1, 2025)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://www.dmas.virginia.gov/media/lg1pvpfz/arts-prtf-rates-web-file-sfy26_20260706.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "Virginia's Department of Medical Assistance Services lists Three Rivers Treatment Center on its psychiatric residential treatment facility rate sheet; CMS's registry has it at 231 Hickory Road, Kenbridge, as a PRTF (NPI 1568827780). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 35,
+    "location_name": "IOWA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Child Saving Institute - Council Bluffs PMIC",
+        "currentName": "",
+        "currentOperator": "Child Saving Institute, Inc.",
+        "legalName": "Child Saving Institute, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Child Saving Institute Cottage #1",
+          "Child Saving Institute Cottage #2",
+          "Child Saving Institute Cottage #3"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Council Bluffs",
+        "state": "IA",
+        "zip": "51503",
+        "country": "United States"
+      },
+      "address": {
+        "street": "619 Curtis Street",
+        "city": "Council Bluffs",
+        "state": "IA",
+        "zip": "51503"
+      },
+      "location": "Council Bluffs, IA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Iowa HHS: PMIC licenses for Cottages 1, 2 and 3, 14 beds each (licence list generated 2026-09-16)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://hhs.iowa.gov/media/9472/download",
+          "label": "Iowa HHS 'Iowa Licenses",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Iowa licenses three cottages here as a Psychiatric Medical Institution for Children (PMIC), Iowa's psychiatric residential treatment facility: Cottages 1, 2 and 3, 14 beds each. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 35,
+    "location_name": "IOWA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Orchard Place PMIC",
+        "currentName": "",
+        "currentOperator": "Orchard Place",
+        "legalName": "Orchard Place",
+        "currentOwners": [],
+        "otherNames": [
+          "Orchard Place - Aliber House",
+          "Orchard Place - Bright House",
+          "Orchard Place - Jacobson House",
+          "Orchard Place - Shiffler House"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Des Moines",
+        "state": "IA",
+        "zip": "50315",
+        "country": "United States"
+      },
+      "address": {
+        "street": "925 SW Porter Avenue",
+        "city": "Des Moines",
+        "state": "IA",
+        "zip": "50315"
+      },
+      "location": "Des Moines, IA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Iowa HHS: PMIC licenses for Aliber and Bright Houses (24 beds each) and Jacobson and Shiffler Houses (20 each), licensed 11/1/2025-11/1/2026, special provision 'Control Room'"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://hhs.iowa.gov/media/9472/download",
+          "label": "Iowa HHS 'Iowa Licenses",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://hhs.iowa.gov/media/4017/download",
+          "label": "Iowa HHS Employees' Manual Title 8 Chapter K 'Psychiatric Institutions' (rev. 10/8/2021)",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1245220938",
+          "label": "NPI 1245220938 'Orchard Place', 925 SW Porter Ave, Des Moines 50315, PRTF taxonomy, active.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Iowa licenses four houses here as a Psychiatric Medical Institution for Children (PMIC), Iowa's psychiatric residential treatment facility: Aliber and Bright (24 beds each), Jacobson and Shiffler (20 each). Each licence carries the special provision 'Control Room'. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 35,
+    "location_name": "IOWA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Rosecrance Jackson Centers Adolescent Center",
+        "currentName": "",
+        "currentOperator": "Rosecrance",
+        "legalName": "Jackson Recovery Centers, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Jackson Recovery Centers Adolescent Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Sioux City",
+        "state": "IA",
+        "zip": "51103",
+        "country": "United States"
+      },
+      "address": {
+        "street": "3500 West 4th Street",
+        "city": "Sioux City",
+        "state": "IA",
+        "zip": "51103"
+      },
+      "location": "Sioux City, IA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Iowa HHS: PMIC licence, 30 beds, 5/1/2026-2/1/2027"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://hhs.iowa.gov/media/9472/download",
+          "label": "Iowa HHS 'Iowa Licenses",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://hhs.iowa.gov/media/4017/download",
+          "label": "Iowa HHS Employees' Manual Title 8 Chapter K (rev. 10/8/2021)",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1811994973",
+          "label": "NPI 1811994973 'Jackson Recovery Centers, Inc.', other name ROSECRANCE JACKSON CENTERS, 800 5th St Suite 200, Sioux City",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Iowa licenses it as a Psychiatric Medical Institution for Children (PMIC), Iowa's psychiatric residential treatment facility: 30 beds. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 35,
+    "location_name": "IOWA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Tanager Place PMIC",
+        "currentName": "",
+        "currentOperator": "Tanager Place",
+        "legalName": "Tanager Place",
+        "currentOwners": [],
+        "otherNames": [
+          "Tanager Place - Cook Cottage",
+          "Tanager Place - Dutton Cottage",
+          "Tanager Place - Tomlinson Cottage",
+          "Tanager Place - Van Vechten Cottage"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Cedar Rapids",
+        "state": "IA",
+        "zip": "52404",
+        "country": "United States"
+      },
+      "address": {
+        "street": "2309 C Street SW",
+        "city": "Cedar Rapids",
+        "state": "IA",
+        "zip": "52404"
+      },
+      "location": "Cedar Rapids, IA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Iowa HHS: PMIC licenses for Cook, Dutton, Tomlinson and Van Vechten cottages, 12 beds each, 10/1/2025-10/1/2026"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://hhs.iowa.gov/media/9472/download",
+          "label": "Iowa HHS 'Iowa Licenses",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://hhs.iowa.gov/media/4017/download",
+          "label": "Iowa HHS Employees' Manual Title 8 Chapter K (rev. 10/8/2021)",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1114083474",
+          "label": "NPI 1114083474 'Tanager Place', other name TANAGER PLACE PMIC, 2309 C St SW, Cedar Rapids 52404, PRTF taxonomy, active.",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Iowa licenses four cottages here as a Psychiatric Medical Institution for Children (PMIC), Iowa's psychiatric residential treatment facility: Cook, Dutton, Tomlinson and Van Vechten, 12 beds each. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 48,
+    "location_name": "SOUTH DAKOTA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Avera Addiction Care Center Adolescent Unit",
+        "currentName": "",
+        "currentOperator": "Avera Health",
+        "legalName": "Avera McKennan",
+        "currentOwners": [],
+        "otherNames": [
+          "Avera Adolescent Addiction Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Sioux Falls",
+        "state": "SD",
+        "zip": "57108",
+        "country": "United States"
+      },
+      "address": {
+        "street": "4400 W 69th Street",
+        "city": "Sioux Falls",
+        "state": "SD",
+        "zip": "57108"
+      },
+      "location": "Sioux Falls, SD",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://dss.sd.gov/docs/medicaid/providers/feeschedules/Behavioral_Health/Residential_Treatment_Facility_Current.pdf",
+          "label": "SD DSS Medicaid Residential Treatment Facility fee schedule effective June 1, 2026",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1902559271",
+          "label": "NPI 1902559271 'Avera McKennan ...', location 4400 W 69th St, Sioux Falls SD 57108, doing business as AVERA ADOLESCENT A",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [
+        {
+          "stream": "medicaid",
+          "detail": "Listed with a South Dakota Medicaid substance use disorder PRTF rate (fee schedule effective June 1, 2026)",
+          "years": "2026",
+          "sources": [
+            {
+              "url": "https://dss.sd.gov/docs/medicaid/providers/feeschedules/Behavioral_Health/Residential_Treatment_Facility_Current.pdf",
+              "label": ""
+            }
+          ],
+          "source": "PRTF state records check, Nov 2026"
+        }
+      ],
+      "notes": [
+        "South Dakota's Medicaid fee schedule lists it as a substance use disorder psychiatric residential treatment facility (effective June 1, 2026; its rate row was last updated 06/01/2023). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 32,
+    "location_name": "MICHIGAN",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "The Treehouse (Hegira Health PRTF)",
+        "currentName": "",
+        "currentOperator": "Hegira Health, Inc.",
+        "legalName": "Hegira Health, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Hegira Health PRTF",
+          "Treehouse"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Canton",
+        "state": "MI",
+        "zip": "48188",
+        "country": "United States"
+      },
+      "location": "Canton, MI",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.michigan.gov/mdhhs/inside-mdhhs/newsroom/2026/03/10/hegira-dwihn",
+          "label": "MDHHS newsroom, March 10, 2026",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1902082605",
+          "label": "NPI 1902082605 'Hegira Health, Inc.', other names CHILDREN'S OUTPATIENT SERVICES and TREEHOUSE, 43825 Michigan Ave Ste 2",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Michigan Department of Health and Human Services named Hegira Health's The Treehouse as a psychiatric residential treatment facility that opened early in 2026 (MDHHS news release, March 10, 2026). The street address of the home itself is not on a primary source yet; CMS's record is at Hegira's office, 43825 Michigan Ave, Canton. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 32,
+    "location_name": "MICHIGAN",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Hope Network DART",
+        "currentName": "",
+        "currentOperator": "Hope Network",
+        "legalName": "Hope Network Behavioral Health Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Hope Network PRTF",
+          "Developmental Adolescent Residential Treatment"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Grand Rapids",
+        "state": "MI",
+        "zip": "",
+        "country": "United States"
+      },
+      "location": "Grand Rapids, MI",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.michigan.gov/mdhhs/inside-mdhhs/newsroom/2026/03/10/hegira-dwihn",
+          "label": "MDHHS newsroom, March 10, 2026",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1689442691",
+          "label": "NPI 1689442691 'Hope Network Behavioral Health Services', 3333 36th St SE, Grand Rapids 49512, PRTF taxonomy, active, up",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Michigan Department of Health and Human Services named Hope Network DART as a psychiatric residential treatment facility in Grand Rapids (MDHHS news release, March 10, 2026). CMS's PRTF record for Hope Network Behavioral Health Services is at 3333 36th St SE, Grand Rapids (NPI 1689442691); the program's site address is not confirmed by a primary source. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 32,
+    "location_name": "MICHIGAN",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Pine Rest PRTF",
+        "currentName": "",
+        "currentOperator": "Pine Rest Christian Mental Health Services",
+        "legalName": "Pine Rest Christian Mental Health Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Pine Rest Christian Mental Health Services PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Grand Rapids",
+        "state": "MI",
+        "zip": "49548",
+        "country": "United States"
+      },
+      "address": {
+        "street": "300 68th Street SE",
+        "city": "Grand Rapids",
+        "state": "MI",
+        "zip": "49548"
+      },
+      "location": "Grand Rapids, MI",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.michigan.gov/mdhhs/inside-mdhhs/newsroom/2026/03/10/hegira-dwihn",
+          "label": "MDHHS newsroom, March 10, 2026",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1982672762",
+          "label": "NPI 1982672762 'Pine Rest Christian Mental Health Services', 300 68th St SE, Grand Rapids 49548, taxonomies include Psyc",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Michigan Department of Health and Human Services named Pine Rest as operating a psychiatric residential treatment facility in Grand Rapids (MDHHS news release, March 10, 2026). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 9,
+    "location_name": "MISSOURI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Crittenton Children's Center",
+        "currentName": "",
+        "currentOperator": "Saint Luke's Health System",
+        "legalName": "Saint Luke's Hospital of Kansas City",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Kansas City",
+        "state": "MO",
+        "zip": "64134",
+        "country": "United States"
+      },
+      "address": {
+        "street": "10918 Elm Ave",
+        "city": "Kansas City",
+        "state": "MO",
+        "zip": "64134"
+      },
+      "location": "Kansas City, MO",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Missouri license 295-38 (on CMS record 1386121507)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2022/09/PA22-RD-04.pdf",
+          "label": "Missouri DSS Residential Program Unit practice alert listing Crittenton Children's Center as an approved PRTF (no addres",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1386121507",
+          "label": "Legal name ST LUKES HOSPITAL OF KANSAS CITY, other name CRITTENTON CHILDREN'S CENTER, 10918 Elm Ave, Kansas City MO 6413",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Missouri's Department of Social Services lists Crittenton Children's Center as an approved psychiatric residential treatment facility (Residential Program Unit practice alert PA22-RD-04, 2022). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 31,
+    "location_name": "NEBRASKA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Bryan Medical Center - Independence Center",
+        "currentName": "",
+        "currentOperator": "Bryan Health",
+        "legalName": "Bryan Medical Center",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68502",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1640 Lake Street",
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68502"
+      },
+      "location": "Lincoln, NE",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Nebraska DHHS: PRTF, 8 beds (PRTF roster, 7/15/2026)",
+        "Nebraska DHHS: substance use treatment center licence MHSU005, 29 beds"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://dhhs.ne.gov/licensure/Documents/PRTF%20Roster.pdf",
+          "label": "Nebraska PRTF roster, 7/15/2026",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dhhs.ne.gov/licensure/Documents/MHSU%20Roster.pdf",
+          "label": "Nebraska Mental Health & Substance Use roster",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1578852968",
+          "label": "Bryan LGH West Independence Center",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Nebraska's PRTF roster (7/15/2026) lists Bryan Medical Center - Independence Center with 8 psychiatric residential treatment facility beds. The state licenses the Independence Center as a 29-bed substance use treatment center (MHSU005). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 31,
+    "location_name": "NEBRASKA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "CHI Health Immanuel PRTF",
+        "currentName": "",
+        "currentOperator": "CHI Health",
+        "legalName": "Alegent Health Immanuel Medical Center",
+        "currentOwners": [],
+        "otherNames": [
+          "Alegent Health Immanuel Medical Center RTC"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68122",
+        "country": "United States"
+      },
+      "address": {
+        "street": "6845 N 68th Plaza",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68122"
+      },
+      "location": "Omaha, NE",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Nebraska DHHS: PRTF, 20 beds (PRTF roster, 7/15/2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://dhhs.ne.gov/licensure/Documents/PRTF%20Roster.pdf",
+          "label": "Nebraska PRTF roster 7/15/2026",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1992964100",
+          "label": "Alegent Health Immanuel Medical Center RTC, 6845 N 68th Plaza Omaha 68122, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Nebraska's PRTF roster (7/15/2026) lists CHI Health Immanuel PRTF at 6845 N 68th Plaza, Omaha, with 20 beds. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 31,
+    "location_name": "NEBRASKA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Nova Treatment Community",
+        "currentName": "",
+        "currentOperator": "Nova Treatment Community, Inc.",
+        "legalName": "Nova Treatment Community, Inc.",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68152",
+        "country": "United States"
+      },
+      "address": {
+        "street": "8502 Mormon Bridge Road",
+        "city": "Omaha",
+        "state": "NE",
+        "zip": "68152"
+      },
+      "location": "Omaha, NE",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Nebraska DHHS: PRTF, 30 beds (PRTF roster, 7/15/2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://dhhs.ne.gov/licensure/Documents/PRTF%20Roster.pdf",
+          "label": "Nebraska PRTF roster 7/15/2026",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1740402015",
+          "label": "Nova Treatment Community, Inc., 8502 Mormon Bridge Rd, Omaha 68152 (shows the organization and address only; no PRTF tax",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Nebraska's PRTF roster (7/15/2026) lists Nova Treatment Community at 8502 Mormon Bridge Road, Omaha, as a psychiatric residential treatment facility with 30 beds. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 33,
+    "location_name": "OHIO",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Cincinnati Children's Hospital Medical Center PRTF (College Hill Campus)",
+        "currentName": "",
+        "currentOperator": "Cincinnati Children's Hospital Medical Center",
+        "legalName": "Children's Hospital Medical Center",
+        "currentOwners": [],
+        "otherNames": [
+          "Cincinnati Children's College Hill PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Cincinnati",
+        "state": "OH",
+        "zip": "45224",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5642 Hamilton Avenue",
+        "city": "Cincinnati",
+        "state": "OH",
+        "zip": "45224"
+      },
+      "location": "Cincinnati, OH",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1710775549",
+          "label": "Children's Hospital Medical Center, other name Cincinnati Children's Hospital Medical Center, 5642 Hamilton Ave, Cincinn",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "CMS's provider registry lists Children's Hospital Medical Center at 5642 Hamilton Avenue, Cincinnati (the College Hill campus) as a psychiatric residential treatment facility (NPI 1710775549). No Ohio state list naming it could be read. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 23,
+    "location_name": "COLORADO",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Southern Peaks Regional Treatment Center",
+        "currentName": "",
+        "currentOperator": "Abraxas Youth & Family Services",
+        "legalName": "Cornell Corrections of California, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Southern Peaks Regional Center",
+          "SPRTC"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Canon City",
+        "state": "CO",
+        "zip": "81212",
+        "country": "United States"
+      },
+      "address": {
+        "street": "700 Four Mile Parkway",
+        "city": "Canon City",
+        "state": "CO",
+        "zip": "81212"
+      },
+      "location": "Canon City, CO",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Licensed by the Colorado Department of Human Services (2015 PREA audit report)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1396319141",
+          "label": "Cornell Corrections of California, Inc., other name Southern Peaks Regional Center, 700 Four Mile Pkwy, Canon City CO 81",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/923796/000119312519050054/d663410d10k.htm",
+          "label": "GEO Group FY2018 10-K facility table",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://www.geogroup.com/Portals/0/PREA_Certifications/SPRTC_PREA_Auditors_FINAL_Report_2-6-16.pdf",
+          "label": "2015 PREA audit report (GEO Group publication)",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The GEO Group's 2018 annual report (Form 10-K) lists Southern Peaks Regional Treatment Center, Canon City, as a GEO-owned youth residential facility with 136 beds. GEO's 2015 PREA audit report says it is 'operated by Abraxas, a GEO Group Company' and licensed by the Colorado Department of Human Services. CMS's registry lists it as a psychiatric residential treatment facility under Cornell Corrections of California, Inc. (NPI 1396319141). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 19,
+    "location_name": "NEVADA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Momentum Centers - Ann Road",
+        "currentName": "",
+        "currentOperator": "K & B Health LLC",
+        "legalName": "K & B Health LLC",
+        "currentOwners": [],
+        "otherNames": [
+          "Momentum Centers"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89149",
+        "country": "United States"
+      },
+      "address": {
+        "street": "10490 W Ann Rd",
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89149"
+      },
+      "location": "Las Vegas, NV",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1033961289",
+          "label": "K & B Health LLC, other name Momentum Centers, 10490 W Ann Rd, Las Vegas NV 89149, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "CMS's provider registry lists K & B Health LLC, other name Momentum Centers, at 10490 W Ann Rd, Las Vegas, as a psychiatric residential treatment facility (NPI 1033961289). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 19,
+    "location_name": "NEVADA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Momentum Centers - Darby",
+        "currentName": "",
+        "currentOperator": "K & B Health LLC",
+        "legalName": "K & B Health LLC",
+        "currentOwners": [],
+        "otherNames": [
+          "Momentum Centers Darby"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89117",
+        "country": "United States"
+      },
+      "address": {
+        "street": "7460 Darby Ave",
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89117"
+      },
+      "location": "Las Vegas, NV",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1033021183",
+          "label": "K & B Health LLC DBA Momentum Centers Darby, 7460 Darby Ave, Las Vegas NV 89117, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "CMS's provider registry lists K & B Health LLC doing business as Momentum Centers Darby, 7460 Darby Ave, Las Vegas, as a psychiatric residential treatment facility (NPI 1033021183). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 19,
+    "location_name": "NEVADA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "SunArch Academy",
+        "currentName": "",
+        "currentOperator": "SunArch LLC",
+        "legalName": "SunArch LLC",
+        "currentOwners": [],
+        "otherNames": [
+          "SunArch"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89103",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5900 W Rochelle Ave",
+        "city": "Las Vegas",
+        "state": "NV",
+        "zip": "89103"
+      },
+      "location": "Las Vegas, NV",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1811766736",
+          "label": "SunArch LLC, other name SunArch Academy, 5900 W Rochelle Ave, Las Vegas NV 89103, PRTF taxonomy",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1427465400",
+          "label": "SBH-Montevista, LLC at the same address (shows the shared campus)",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "CMS's provider registry lists SunArch LLC, other name SunArch Academy, at 5900 W Rochelle Ave, Las Vegas, as a psychiatric residential treatment facility (NPI 1811766736). Montevista Hospital is at the same address. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 24,
+    "location_name": "CONNECTICUT",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "The Children's Center of Hamden",
+        "currentName": "",
+        "currentOperator": "The Children's Center of Hamden, Inc.",
+        "legalName": "The Children's Center of Hamden, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Children's Center of Hamden PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Hamden",
+        "state": "CT",
+        "zip": "06517",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1400 Whitney Ave",
+        "city": "Hamden",
+        "state": "CT",
+        "zip": "06517"
+      },
+      "location": "Hamden, CT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://prdext2.cga.ct.gov/app/tfs/20230703_Transforming%20Children's%20Behavioral%20Health%20Policy%20and%20Planning/20260304/PRTF%20TCB%20Meeting%20Slides.pdf",
+          "label": "Lists the Children's Center of Hamden PRTF, licensed for 28 beds, boys and girls ages 7-16; presented by its chief medic",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1225042542",
+          "label": "THE CHILDREN'S CENTER OF HAMDEN, INC., 1400 Whitney Ave, Hamden CT 06517, taxonomy Psychiatric Residential Treatment Fac",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee lists the Children's Center of Hamden PRTF, licensed for 28 beds, boys and girls ages 7-16. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 24,
+    "location_name": "CONNECTICUT",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "The Village for Families & Children PRTF",
+        "currentName": "",
+        "currentOperator": "The Village for Families & Children, Inc.",
+        "legalName": "The Village for Families & Children, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "The Village PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Hartford",
+        "state": "CT",
+        "zip": "06105",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1680 Albany Ave",
+        "city": "Hartford",
+        "state": "CT",
+        "zip": "06105"
+      },
+      "location": "Hartford, CT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://prdext2.cga.ct.gov/app/tfs/20230703_Transforming%20Children's%20Behavioral%20Health%20Policy%20and%20Planning/20260304/PRTF%20TCB%20Meeting%20Slides.pdf",
+          "label": "The Village PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1245304096",
+          "label": "THE VILLAGE FOR FAMILIES & CHILDREN, INC., 1680 Albany Ave, Hartford CT 06105, taxonomies Residential Treatment Facility",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee lists The Village PRTF, ages 6-12. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 41,
+    "location_name": "MARYLAND",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Chesapeake Treatment Center - New Directions",
+        "currentName": "",
+        "currentOperator": "Chesapeake Treatment Centers",
+        "legalName": "",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Baltimore",
+        "state": "MD",
+        "zip": "21284",
+        "country": "United States"
+      },
+      "address": {
+        "street": "2400 Cub Hill Road",
+        "city": "Baltimore",
+        "state": "MD",
+        "zip": "21284"
+      },
+      "location": "Baltimore, MD",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Maryland OHCQ residential treatment center licence 03077, 29 beds (RTC list, 10-29-26)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://health.maryland.gov/ohcq/docs/Provider-Listings/Excel/Residential-Treatment-Centers-EXCEL.xlsx",
+          "label": "Baltimore",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1841237963",
+          "label": "CHESAPEAKE TREATMENT CENTERS, 9700 Old Harford Rd, Parkville MD 21234, taxonomy Psychiatric Residential Treatment Facili",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Maryland's Office of Health Care Quality licenses it as a residential treatment center, Maryland's psychiatric residential treatment facility (licence 03077, 29 beds). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 41,
+    "location_name": "MARYLAND",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Nexus Woodbourne Family Healing Center",
+        "currentName": "",
+        "currentOperator": "Nexus Family Healing",
+        "legalName": "Woodbourne Center, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Woodbourne Center",
+          "Woodbourne School"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Baltimore",
+        "state": "MD",
+        "zip": "21239",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1301 Woodbourne Avenue",
+        "city": "Baltimore",
+        "state": "MD",
+        "zip": "21239"
+      },
+      "location": "Baltimore, MD",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Maryland OHCQ residential treatment center licence 30073, 48 beds (RTC list, 10-29-26)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://health.maryland.gov/ohcq/docs/Provider-Listings/Excel/Residential-Treatment-Centers-EXCEL.xlsx",
+          "label": "Baltimore City",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1679923056",
+          "label": "WOODBOURNE SCHOOL, 1301 Woodbourne Ave, Baltimore MD 21239, taxonomy Psychiatric Residential Treatment Facility, active",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Maryland's Office of Health Care Quality licenses it as a residential treatment center, Maryland's psychiatric residential treatment facility (licence 30073, 48 beds). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 41,
+    "location_name": "MARYLAND",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Saint Vincent's Villa",
+        "currentName": "",
+        "currentOperator": "Catholic Charities of Baltimore",
+        "legalName": "Associated Catholic Charities, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Villa Maria RTC"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Timonium",
+        "state": "MD",
+        "zip": "21093",
+        "country": "United States"
+      },
+      "address": {
+        "street": "2600 Pot Spring Road",
+        "city": "Timonium",
+        "state": "MD",
+        "zip": "21093"
+      },
+      "location": "Timonium, MD",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Maryland OHCQ residential treatment center licence 03059, 95 beds (RTC list, 10-29-26)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://health.maryland.gov/ohcq/docs/Provider-Listings/Excel/Residential-Treatment-Centers-EXCEL.xlsx",
+          "label": "Baltimore",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1609998822",
+          "label": "ASSOCIATED CATHOLIC CHARITIES, INC., other name VILLA MARIA RTC, 2600 Pot Spring Rd, Timonium MD 21093, taxonomy Psychia",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Maryland's Office of Health Care Quality licenses it as a residential treatment center, Maryland's psychiatric residential treatment facility (licence 03059, 95 beds). CMS's registry lists the same address as Villa Maria RTC under Associated Catholic Charities, Inc. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 14,
+    "location_name": "NEW YORK",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "SCO Family of Services Ottilie RTF",
+        "currentName": "",
+        "currentOperator": "SCO Family of Services",
+        "legalName": "SCO Family of Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Ottilie Home for Children",
+          "Ottilie RTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Jamaica",
+        "state": "NY",
+        "zip": "",
+        "country": "United States"
+      },
+      "location": "Jamaica, NY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "New York OMH residential treatment facility, 40 licensed beds (RTF Admissions Advisory Board 2024 annual report)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://omh.ny.gov/omhweb/statistics/rtfannualreport2024.pdf",
+          "label": "NY OMH RTF Admissions Advisory Board 2024 Annual Report",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The New York State Office of Mental Health lists SCO's Ottilie RTF in Queens as a residential treatment facility (New York's psychiatric residential treatment facility) for ages 10-20, with 40 licensed beds (RTF Admissions Advisory Board 2024 annual report). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Bethesda Children's Home - Yeany PRTF",
+        "currentName": "",
+        "currentOperator": "Bethesda Children's Home",
+        "legalName": "Bethesda Children's Home",
+        "currentOwners": [],
+        "otherNames": [
+          "Yeany PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Meadville",
+        "state": "PA",
+        "zip": "16335",
+        "country": "United States"
+      },
+      "address": {
+        "street": "15487 State Highway 86",
+        "city": "Meadville",
+        "state": "PA",
+        "zip": "16335"
+      },
+      "location": "Meadville, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer, state ID 12380601 (December 2025)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512' (67 records on 2026-11-30). Reco",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1881214021",
+          "label": "BETHESDA CHILDRENS HOME/LSS, 15487 State Highway 86, Meadville PA 16335, taxonomy Psychiatric Residential Treatment Faci",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists it as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 12380601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Foundations Behavioral Health - Empowerment",
+        "currentName": "",
+        "currentOperator": "Universal Health Services (UHS)",
+        "legalName": "UHS of Doylestown LLC",
+        "currentOwners": [],
+        "otherNames": [
+          "Empowerment"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Chalfont",
+        "state": "PA",
+        "zip": "18914",
+        "country": "United States"
+      },
+      "address": {
+        "street": "27 North Main Street",
+        "city": "Chalfont",
+        "state": "PA",
+        "zip": "18914"
+      },
+      "location": "Chalfont, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer, state ID 11710601 (December 2025)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512' (67 records on 2026-11-30). Reco",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1871868877",
+          "label": "UHS OF DOYLESTOWN LLC (other name FOUNDATIONS BEHAVIORAL HEALTH), 27 N Main St, Chalfont PA 18914, taxonomy Psychiatric ",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists Foundations Behavioral Health's Empowerment unit at 27 North Main Street, Chalfont, as a psychiatric residential treatment facility (state ID 11710601). CMS's registry lists the site under UHS of Doylestown LLC, doing business as Foundations Behavioral Health (NPI 1871868877). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Gemma Services",
+        "currentName": "",
+        "currentOperator": "Gemma Services",
+        "legalName": "Gemma Services",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Plymouth Meeting",
+        "state": "PA",
+        "zip": "19462",
+        "country": "United States"
+      },
+      "address": {
+        "street": "512 West Township Line Road",
+        "city": "Plymouth Meeting",
+        "state": "PA",
+        "zip": "19462"
+      },
+      "location": "Plymouth Meeting, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer, state ID 10380601 (December 2025)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512' (67 records on 2026-11-30). Reco",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1144310830",
+          "label": "GEMMA SERVICES, 512 Township Line Rd, Plymouth Meeting PA 19462, multiple taxonomies including Psychiatric Residential T",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists it as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 10380601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Millcreek Community Hospital PRTF",
+        "currentName": "",
+        "currentOperator": "Millcreek Community Hospital",
+        "legalName": "Millcreek Community Hospital",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16509",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5515 Peach Street",
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16509"
+      },
+      "location": "Erie, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer, state ID 12390601 (December 2025)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512' (67 records on 2026-11-30). Reco",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1437737780",
+          "label": "MILLCREEK COMMUNITY HOSPITAL, 5515 Peach St, Erie PA 16509, other name PSYCHIATRIC RESIDENTIAL TREATMENT FACILITY, taxon",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists it as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 12390601). (accessed 2026-11-30)"
+      ]
+    }
   }
 ]

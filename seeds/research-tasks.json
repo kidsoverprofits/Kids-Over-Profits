@@ -37770,7 +37770,77 @@
     "text": "Job 3801 on Narvin Lichfield (person 1723) now reads Southern Oaks Therapeutic Boarding School, Operator, 2018 (babe; the wiki's Gulf Coast Academy page) and links to Wake Up Call for Teens (14008) through its other name: https://github.com/kidsoverprofits/Kids-Over-Profits/commit/a929a8fa83c47d936e5e9007ec3b2556c250bac5",
     "at": "2026-11-30"
    }
+  },
+  {
+   "key": "prtf-cross-check:who-runs-southern-peaks-regional-treatment-cente",
+   "section": "PRTF cross-check",
+   "title": "Who runs Southern Peaks Regional Treatment Center in Canon City now: Abraxas/GEO Group or another company?",
+   "text": "GEO's 2018 10-K lists it as GEO-owned (136 beds); GEO's 2015 PREA audit says Abraxas operates it; CMS's PRTF record is under Cornell Corrections of California, Inc.; a CBS Colorado story (Oct 2025) says staff told Disability Law Colorado the facility is not associated with GEO or Cornell and is leased. Check the Colorado DHS licence holder and GEO's latest 10-K.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:what-are-the-street-addresses-of-hegira-health-s",
+   "section": "PRTF cross-check",
+   "title": "What are the street addresses of Hegira Health's Treehouse PRTF and Hope Network's DART PRTF in Michigan?",
+   "text": "MDHHS's March 10, 2026 release names both as PRTFs. CMS's records give Hegira's office (43825 Michigan Ave, Canton) and Hope Network Behavioral Health Services at 3333 36th St SE; Hope Network's own site gives 3075 Orchard Vista Dr SE for DART. The new records carry the city only.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:where-is-catholic-charities-of-ingham-eaton-and",
+   "section": "PRTF cross-check",
+   "title": "Where is Catholic Charities of Ingham, Eaton and Clinton Counties' 36-bed PRTF in Lansing, and is it the Cristo Rey site?",
+   "text": "MDHHS says it opened (March 2026). The GAO list called it 'Cristo Rey (in development, May 2025)'. Only a job posting ties it to Cristo Rey. Not added: no primary source gives the address.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:are-valley-behavioral-health-barling-springwoods",
+   "section": "PRTF cross-check",
+   "title": "Are Valley Behavioral Health (Barling), Springwoods, Riverview, Conway Behavioral Health, The BridgeWay or Methodist Behavioral Hospital licensed as PRTFs in Arkansas?",
+   "text": "None is on the Arkansas Health Services Permit Agency list of licensed PRTFs as of July 1, 2026 (Bed Need Book p.70); each is a psychiatric hospital in CMS's registry, though two Valley records carry the PRTF type (one with licence AR4151). The GAO list named all six as PRTFs. Not added.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:do-seven-hills-hospital-henderson-nv-palm-point",
+   "section": "PRTF cross-check",
+   "title": "Do Seven Hills Hospital (Henderson, NV), Palm Point Behavioral Health (Titusville, FL) and DuBois Regional Medical Center's R Place (PA) run licensed PRTF units?",
+   "text": "Each is a psychiatric or general hospital whose CMS record carries the PRTF type; no state list names a PRTF unit (R Place is not on the PA Department of Health PRTF layer of Dec 2025). Not added until a state source shows the unit.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:which-company-owns-brentwood-behavioral-healthca",
+   "section": "PRTF cross-check",
+   "title": "Which company owns Brentwood Behavioral Healthcare of Mississippi (Crossroads PRTF, Flowood), The Crossings at Alliance Health Center (Meridian) and Millcreek of Pontotoc?",
+   "text": "The new records name the licensees only. CMS records point to Universal Health Services (Alliance: authorized official is UHS's CFO) and Acadia Healthcare (Millcreek: mailing address is Acadia's Franklin, TN headquarters); Brentwood's tie to UHS rests on a job board. Confirm from a filing (10-K subsidiary list) before linking the company records.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
+  },
+  {
+   "key": "prtf-cross-check:is-harborcreek-youth-services-running-four-prtf",
+   "section": "PRTF cross-check",
+   "title": "Is Harborcreek Youth Services running four PRTF houses or five?",
+   "text": "The GAO list names five (Columbus, Hudson, Iroquois, St Joseph's, Wagner); the PA Department of Health PRTF layer (Dec 2025) shows four, all at 5712 Iroquois Ave.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-11-30, GAO PRTF cross-check session, 2026-11-30",
+   "directions": []
   }
  ],
- "built": "2026-11-30 16:48"
+ "built": "2026-11-30 17:14"
 }
