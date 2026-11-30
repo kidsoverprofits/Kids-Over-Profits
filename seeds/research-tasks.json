@@ -37765,8 +37765,12 @@
     ],
     "by": "Claude session",
     "at": "2026-11-30"
+   },
+   "settled": {
+    "text": "Job 3801 on Narvin Lichfield (person 1723) now reads Southern Oaks Therapeutic Boarding School, Operator, 2018 (babe; the wiki's Gulf Coast Academy page) and links to Wake Up Call for Teens (14008) through its other name: https://github.com/kidsoverprofits/Kids-Over-Profits/commit/a929a8fa83c47d936e5e9007ec3b2556c250bac5",
+    "at": "2026-11-30"
    }
   }
  ],
- "built": "2026-11-30 16:47"
+ "built": "2026-11-30 16:48"
 }
