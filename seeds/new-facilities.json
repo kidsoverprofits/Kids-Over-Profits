@@ -11886,5 +11886,763 @@
         "The Pennsylvania Department of Health lists it as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 12390601). (accessed 2026-11-30)"
       ]
     }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "ABH Pennsylvania Children's Services",
+        "currentName": "",
+        "currentOperator": "ABH Pennsylvania Children's Services Inc",
+        "legalName": "ABH Pennsylvania Children's Services Inc",
+        "currentOwners": [],
+        "otherNames": [
+          "ABH Pennsylvania Children's Services - Villas Upper",
+          "ABH Pennsylvania Children's Services - Villas Lower",
+          "ABH Pennsylvania Children's Services - Brumer",
+          "ABH Pennsylvania Children's Services - Daman",
+          "ABH Pennsylvania Children's Services - Donovan Left",
+          "ABH Pennsylvania Children's Services - Donovan Right",
+          "ABH Pennsylvania Children's Services - Glenloch Left",
+          "ABH Pennsylvania Children's Services - Glenloch Right",
+          "ABH Pennsylvania Children's Services - Goldsmith Left",
+          "ABH Pennsylvania Children's Services - Goldsmith Right",
+          "ABH Pennsylvania Children's Services - Greenway Left",
+          "ABH Pennsylvania Children's Services - Greenway Right",
+          "ABH Pennsylvania Children's Services - Jackson A",
+          "ABH Pennsylvania Children's Services - Jackson B"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "West Chester",
+        "state": "PA",
+        "zip": "19380",
+        "country": "United States"
+      },
+      "address": {
+        "street": "Devereux Circle and Genuardi Circle",
+        "city": "West Chester",
+        "state": "PA",
+        "zip": "19380"
+      },
+      "location": "West Chester, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), 14 units, state IDs 12460601, 12500601, 12430601, 12450601, 12510601, 12530601, 12440601, 12470601, 12520601, 12540601, 12480601, 12490601, 12550601, 12420601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': 14 ABH Pennsylvania Children's ",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1366121436",
+          "label": "ABH PENNSYLVANIA CHILDRENS SERVICES INC, 106 Devereux Circle, West Chester PA 19380, taxonomy PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1578242640",
+          "label": "ABH PENNSYLVANIA CHILDRENS SERVICES INC, 100 Genuardi Circle, West Chester PA 19380, taxonomy PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists 14 psychiatric residential treatment facility units of ABH Pennsylvania Children's Services Inc on one campus in West Chester (DOH PRTF layer, December 2025): Villas Upper, 113 Devereux Circle (12460601); Villas Lower, 113 Devereux Circle (12500601); Brumer, 103 Devereux Circle (12430601); Daman, 116 Devereux Circle (12450601); Donovan Left, 102 Genuardi Circle (12510601); Donovan Right, 102 Genuardi Circle (12530601); Glenloch Left, 101 Genuardi Circle (12440601); Glenloch Right, 101 Genuardi Circle (12470601); Goldsmith Left, 100 Genuardi Circle (12520601); Goldsmith Right, 100 Genuardi Circle (12540601); Greenway Left, 102 Devereux Circle (12480601); Greenway Right, 102 Devereux Circle (12490601); Jackson A, 106 Devereux Circle (12550601); Jackson B, 105 Devereux Circle (12420601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Harborcreek Youth Services",
+        "currentName": "",
+        "currentOperator": "Harborcreek Youth Services",
+        "legalName": "Harborcreek Youth Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Harborcreek Youth Services - Columbus House",
+          "Harborcreek Youth Services - Hudson House",
+          "Harborcreek Youth Services - St. Joseph's House",
+          "Harborcreek Youth Services - Wagner House"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Harborcreek",
+        "state": "PA",
+        "zip": "16421",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5712 Iroquois Avenue",
+        "city": "Harborcreek",
+        "state": "PA",
+        "zip": "16421"
+      },
+      "location": "Harborcreek, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), 4 houses, state IDs 11830601, 12410601, 11810601, 11820601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': Harborcreek Youth Services Colu",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1942321146",
+          "label": "HARBORCREEK YOUTH SERVICES, 5712 Iroquois Ave, Harborcreek PA 16421, taxonomy PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists four psychiatric residential treatment facility houses of Harborcreek Youth Services at 5712 Iroquois Avenue, Harborcreek (DOH PRTF layer, December 2025): Columbus House (11830601); Hudson House (12410601); St. Joseph's House (11810601); Wagner House (11820601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Perseus House - Andromeda House",
+        "currentName": "",
+        "currentOperator": "Perseus House Inc.",
+        "legalName": "Perseus House Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Andromeda House PRTF",
+          "Perseus House - Girls Enhanced RTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16507",
+        "country": "United States"
+      },
+      "address": {
+        "street": "643 East 6th Street",
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16507"
+      },
+      "location": "Erie, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state IDs 10280601 (Andromeda House PRTF), 12230601 (Girls Enhanced RTF)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': Perseus House Inc. Andromeda Ho",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1942271440",
+          "label": "PERSEUS HOUSE INC, 643 E 6th St, Erie PA 16507, taxonomy PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists two psychiatric residential treatment facility units of Perseus House Inc. at 643 East 6th Street, Erie: Andromeda House PRTF (10280601) and Girls Enhanced RTF (12230601) (DOH PRTF layer, December 2025). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Perseus House RTF",
+        "currentName": "",
+        "currentOperator": "Perseus House Inc.",
+        "legalName": "Perseus House Inc.",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16507",
+        "country": "United States"
+      },
+      "address": {
+        "street": "516 West 7th Street",
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16507"
+      },
+      "location": "Erie, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state ID 10270601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': Perseus House Inc. - Perseus Ho",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists Perseus House RTF, run by Perseus House Inc. at 516 West 7th Street, Erie, as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 10270601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Perseus House - Enhanced PRTF",
+        "currentName": "",
+        "currentOperator": "Perseus House Inc.",
+        "legalName": "Perseus House Inc.",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16508",
+        "country": "United States"
+      },
+      "address": {
+        "street": "132 West 26th Street",
+        "city": "Erie",
+        "state": "PA",
+        "zip": "16508"
+      },
+      "location": "Erie, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state ID 11030601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': Perseus House Inc. - Enhanced P",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists Perseus House Inc.'s Enhanced PRTF at 132 West 26th Street, Erie, as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 11030601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Perseus House - Brighter Horizons",
+        "currentName": "",
+        "currentOperator": "Perseus House Inc.",
+        "legalName": "Perseus House Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Brighter Horizons Girls RTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "McKean",
+        "state": "PA",
+        "zip": "16426",
+        "country": "United States"
+      },
+      "address": {
+        "street": "6101 West Road",
+        "city": "McKean",
+        "state": "PA",
+        "zip": "16426"
+      },
+      "location": "McKean, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": "Girls"
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state ID 10090601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': Perseus House Inc. - Brighter H",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1073785697",
+          "label": "PERSEUS HOUSE INC, other name BRIGHTER HORIZONS, 6101 West Rd, McKean PA 16426, taxonomy PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists Perseus House Inc.'s Brighter Horizons Girls RTF at 6101 West Road, McKean, as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 10090601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "KC 1, Inc. - West Jefferson",
+        "currentName": "",
+        "currentOperator": "KC 1, Inc.",
+        "legalName": "KC 1, Inc.",
+        "currentOwners": [],
+        "otherNames": [
+          "Kids Count Inc"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Butler",
+        "state": "PA",
+        "zip": "16001",
+        "country": "United States"
+      },
+      "address": {
+        "street": "317 West Jefferson Street",
+        "city": "Butler",
+        "state": "PA",
+        "zip": "16001"
+      },
+      "location": "Butler, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state ID 11930601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': KC 1, Inc. - West Jefferson, 31",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1659429389",
+          "label": "KC1 (former name KIDS COUNT INC), 317 W Jefferson St, Butler PA 16001, community residential treatment facility",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists KC 1, Inc. - West Jefferson, 317 West Jefferson Street, Butler, as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 11930601). Its CMS record gives the former legal name Kids Count Inc. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 11,
+    "location_name": "PENNSYLVANIA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "KC 1, Inc. - West New Castle",
+        "currentName": "",
+        "currentOperator": "KC 1, Inc.",
+        "legalName": "KC 1, Inc.",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Butler",
+        "state": "PA",
+        "zip": "16001",
+        "country": "United States"
+      },
+      "address": {
+        "street": "564 West New Castle Street",
+        "city": "Butler",
+        "state": "PA",
+        "zip": "16001"
+      },
+      "location": "Butler, PA",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Pennsylvania Department of Health PRTF layer (December 2025), state ID 11920601"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10",
+          "label": "PA Department of Health layer 'DOH Psychiatric Residential Treatment Facilities 202512': KC 1, Inc. - West New Castle, 5",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "The Pennsylvania Department of Health lists KC 1, Inc. - West New Castle, 564 West New Castle Street, Butler, as a psychiatric residential treatment facility (DOH PRTF layer, December 2025, state ID 11920601). (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 24,
+    "location_name": "CONNECTICUT",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Albert J. Solnit Children's Center - North Campus",
+        "currentName": "",
+        "currentOperator": "Connecticut Department of Children and Families",
+        "legalName": "State of Connecticut",
+        "currentOwners": [],
+        "otherNames": [
+          "Solnit North",
+          "DCF Connecticut Children's Place"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "East Windsor",
+        "state": "CT",
+        "zip": "06088",
+        "country": "United States"
+      },
+      "address": {
+        "street": "36 Gardner Street",
+        "city": "East Windsor",
+        "state": "CT",
+        "zip": "06088"
+      },
+      "location": "East Windsor, CT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": "Boys"
+      },
+      "licensing": [
+        "Licensed by the Connecticut Department of Public Health; one PRTF on two campuses (CGA slides, 2026-03-04)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://prdext2.cga.ct.gov/app/tfs/20230703_Transforming%20Children's%20Behavioral%20Health%20Policy%20and%20Planning/20260304/PRTF%20TCB%20Meeting%20Slides.pdf",
+          "label": "CT General Assembly committee slides, PRTF Facilities Overview (2026-03-04): Albert J. Solnit Children's Center North & ",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1427488576",
+          "label": "DCF ALBERT J. SOLNIT CENTER - NORTH CAMPUS, other name DCF CONNECTICUT CHILDREN'S PLACE, 36 Gardner St, East Windsor, ta",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee says the Albert J. Solnit Children's Center is a State of Connecticut facility under the Department of Children and Families, licensed by the Department of Public Health and accredited as one PRTF on two campuses. Solnit North, in East Windsor, has 30 beds for boys ages 13-17 in three 10-bed cottages. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 24,
+    "location_name": "CONNECTICUT",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Albert J. Solnit Children's Center - South Campus",
+        "currentName": "",
+        "currentOperator": "Connecticut Department of Children and Families",
+        "legalName": "State of Connecticut",
+        "currentOwners": [],
+        "otherNames": [
+          "Solnit South"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Middletown",
+        "state": "CT",
+        "zip": "06457",
+        "country": "United States"
+      },
+      "address": {
+        "street": "915 River Road",
+        "city": "Middletown",
+        "state": "CT",
+        "zip": "06457"
+      },
+      "location": "Middletown, CT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": "Girls"
+      },
+      "licensing": [
+        "Licensed by the Connecticut Department of Public Health; one PRTF on two campuses (CGA slides, 2026-03-04)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://prdext2.cga.ct.gov/app/tfs/20230703_Transforming%20Children's%20Behavioral%20Health%20Policy%20and%20Planning/20260304/PRTF%20TCB%20Meeting%20Slides.pdf",
+          "label": "CT General Assembly committee slides, PRTF Facilities Overview (2026-03-04): Albert J. Solnit Children's Center North & ",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1750459855",
+          "label": "STATE OF CONNECTICUT, other name ALBERT J. SOLNIT CHILDREN'S CENTER-SOUTH CAMPUS, 915 River Road, Middletown, PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee says the Albert J. Solnit Children's Center is a State of Connecticut facility under the Department of Children and Families, licensed by the Department of Public Health and accredited as one PRTF on two campuses. Solnit South's PRTF, in Middletown, shares a campus with Solnit Hospital and has 21 beds for girls ages 13-17 in three 7-bed cottages. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 9,
+    "location_name": "MISSOURI",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "Hawthorn Children's Psychiatric Hospital",
+        "currentName": "",
+        "currentOperator": "Missouri Department of Mental Health",
+        "legalName": "State of Missouri",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "St. Louis",
+        "state": "MO",
+        "zip": "63133",
+        "country": "United States"
+      },
+      "address": {
+        "street": "1901 Pennsylvania Ave",
+        "city": "St. Louis",
+        "state": "MO",
+        "zip": "63133"
+      },
+      "location": "St. Louis, MO",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://dssmanuals.mo.gov/?p=28368",
+          "label": "Missouri DSS Child Welfare Manual: Hawthorn is a PRTF owned and operated by the Department of Mental Health",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://dmh.mo.gov/hawthorn-childrens-psychiatric-hospital/residental-treatment",
+          "label": "Missouri DMH: Hawthorn's Residential Program, a 24-bed therapeutic community, ages 13 to 17 years 9 months",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1487721379",
+          "label": "State of Missouri, other name Hawthorn Children's Psychiatric Hosptial, 1901 Pennsylvania Ave, St Louis 63133, PRTF",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Missouri's Children's Division manual says: 'Hawthorn Children's Psychiatric Hospital is a PRTF owned and operated by the Missouri Department of Mental Health (DMH).' The department describes its Residential Program as a 24-bed therapeutic community for ages 13 to 17 years 9 months. (accessed 2026-11-30)"
+      ]
+    }
+  },
+  {
+    "location_id": 31,
+    "location_name": "NEBRASKA",
+    "provenance_source": "GAO PRTF list cross-check, verified against state and CMS records by KOP, Nov 2026",
+    "facility": {
+      "identification": {
+        "name": "LRC Whitehall Psychiatric Residential Treatment Facility",
+        "currentName": "",
+        "currentOperator": "Lincoln Regional Center",
+        "legalName": "State of Nebraska",
+        "currentOwners": [],
+        "otherNames": [
+          "LRC Whitehall PRTF"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68507",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5845 Huntington Avenue",
+        "city": "Lincoln",
+        "state": "NE",
+        "zip": "68507"
+      },
+      "location": "Lincoln, NE",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Psychiatric Residential Treatment Facility",
+        "gender": ""
+      },
+      "licensing": [
+        "Nebraska DHHS: PRTF, 24 beds (PRTF roster, 7/15/2026)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://dhhs.ne.gov/licensure/Documents/PRTF%20Roster.pdf",
+          "label": "Nebraska PRTF roster 7/15/2026: LRC Whitehall PRTF, 5845 Huntington Avenue, Lincoln 68507, 24 beds",
+          "kind": "licensing",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        },
+        {
+          "url": "https://npiregistry.cms.hhs.gov/provider-view/1942240122",
+          "label": "State of Nebraska Dept of Admin Services, other name Lincoln Regional Center, taxonomies incl. PRTF (MHC005NE)",
+          "kind": "government",
+          "source": "PRTF state and CMS records check, Nov 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "Nebraska's PRTF roster (7/15/2026) lists LRC Whitehall Psychiatric Residential Treatment Facility at 5845 Huntington Avenue, Lincoln, with 24 beds. It is part of the state's Lincoln Regional Center. (accessed 2026-11-30)"
+      ]
+    }
   }
 ]
