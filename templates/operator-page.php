@@ -593,6 +593,10 @@ $kop_op_edit = function_exists('kop_ie_attr') ? kop_ie_attr('operator:' . (int) 
         <?php endif; ?>
         <span>Generated from the Kids Over Profits facility database.</span>
         <a href="<?php echo esc_url($page['submit_url']); ?>" rel="nofollow">Suggest a correction</a>
+        <?php $kop_op_cx = function_exists('kop_corrections_count') ? kop_corrections_count('company', (int) $page['id']) : 0;
+        if ($kop_op_cx) : ?>
+            <a href="<?php echo esc_url(kop_corrections_record_url('company', (int) $page['id'])); ?>"><?php echo esc_html(kop_corrections_link_label($kop_op_cx)); ?></a>
+        <?php endif; ?>
     </footer>
 
 </article>

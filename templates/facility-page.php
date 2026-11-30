@@ -1477,6 +1477,10 @@ get_header();
         <?php endif; ?>
         <span>Generated from the Kids Over Profits facility database.</span>
         <a href="<?php echo esc_url($page['submit_url']); ?>" rel="nofollow">Suggest a correction</a>
+        <?php $kop_fp_cx = function_exists('kop_corrections_count') ? kop_corrections_count('facility', (int) $page['id']) : 0;
+        if ($kop_fp_cx) : ?>
+            <a href="<?php echo esc_url(kop_corrections_record_url('facility', (int) $page['id'])); ?>"><?php echo esc_html(kop_corrections_link_label($kop_fp_cx)); ?></a>
+        <?php endif; ?>
         <?php if ($kop_fp_profile) edit_post_link('Edit this profile', '<span class="kop-fp-edit">', '</span>', $kop_fp_profile->ID); ?>
     </footer>
     <?php if ($kop_fp_profile) wp_reset_postdata(); ?>

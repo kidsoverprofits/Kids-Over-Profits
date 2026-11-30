@@ -189,3 +189,32 @@ php scripts/test-defer-folds.php [--pages=<dir of saved pages>]
 # note under the summary and an "Also see" line on its company page and on each program page it covers ({page slug => its
 # page there}; related records' slugs work too). First: the Teen Challenge Research Map (2026-11-02). Add a project there.
 ```
+
+## Corrections log (/corrections/)
+
+```bash
+# What counts as a correction, the Undo checks, and that re-saving every record in tmp/prod.sqlite logs nothing
+php -d extension=pdo_sqlite -d extension=mbstring scripts/test-record-corrections.php [--list]
+```
+
+- Every fact on a facility or company record that is changed, taken off or moved to another list (a current
+  operator filed as a past one) is a row in `{prefix}kop_corrections`, written as the save happens
+  (`inc/record-corrections.php`, owner 2026-11-30). New facts are not corrections and are never shown; case,
+  spacing and punctuation changes are left off. `kop_corrections_specs()` names every compared field: testimony,
+  notes, field notes, provenance, legacy and folders are never compared. A new public field that should be
+  listed goes there.
+- Facility writes are logged inside `kop_facility_save()`. Company writes are logged at each writer
+  (`kop_v2_save_operator_project()`, inline edit, data audit, Drive Docs, the operator seed in `inc/admin.php`)
+  with `kop_corrections_record_json()`; a new path that writes `kop_operators.json_data` calls it too.
+- How a change was made and its source come from `kop_corrections_context_push()` / `kop_corrections_with()`:
+  suggestion approval (`batch` suggestion:<id>), data audit (the card's first source, batch data-audit:<key>),
+  merges (one "Duplicate record" row, batch merge:<dropped id>), seeds. Those Undos call
+  `kop_corrections_undo_batch()`. Any other Undo that re-saves the record is caught by the reversal check: a
+  change back within 24 hours marks the row undone (additions are kept that long, never shown, for this).
+  A maintenance pass that only reshapes records pushes `array('log' => false)`.
+- Shown on /corrections/ (`inc/corrections-page.php`, `templates/corrections.php`, `?record=facility-<id>` or
+  `company-<id>`), the `kop/v1/corrections` feed, the open data "corrections" dataset, and as "Corrections to
+  this record (N)" in the footer of facility and company pages and the app (payload `corrections_url`,
+  `corrections_count`). Admins see Hide from readers on each row (a row that carried something private).
+  Who made a change is stored and never shown.
+

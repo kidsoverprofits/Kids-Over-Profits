@@ -2329,6 +2329,10 @@ if (!function_exists('kop_facility_save')) {
                 $opts
             );
             $status = 'updated';
+            // Facts changed or taken away go on the public corrections log (inc/record-corrections.php).
+            if (empty($opts['related']) && function_exists('kop_corrections_record')) {
+                kop_corrections_record($opts, 'facility', $id, (string) ($doc['identification']['name'] ?? ''), $existing['doc'], $doc);
+            }
             if (empty($opts['skip_memberships'])
                 && !kop_facility_same_document($existing['doc']['location'] ?? null, $doc['location'])) {
                 kop_facility_rebuild_memberships($id, $doc, $opts);

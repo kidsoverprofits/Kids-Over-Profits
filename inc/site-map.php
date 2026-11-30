@@ -488,6 +488,9 @@ if (!function_exists('kop_site_map_build')) {
         if (function_exists('kop_how_to_use_url')) {
             $sections['reference']['items'][] = kop_site_map_item('How to use this site', kop_how_to_use_url(), 'Where to start, and how to search');
         }
+        if (function_exists('kop_corrections_url')) {
+            $sections['reference']['items'][] = kop_site_map_item('Corrections', kop_corrections_url(), 'Every fact on a program or company record that was changed or taken off, as it happens');
+        }
         if (function_exists('kop_feat_url')) {
             $sections['sources']['items'][] = kop_site_map_item('Essential reporting', kop_feat_url(), 'The reporting on the industry we recommend most');
         }

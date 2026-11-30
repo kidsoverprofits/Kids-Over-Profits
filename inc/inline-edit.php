@@ -1528,6 +1528,7 @@ function kop_ie_operator_save(array $p, array $v) {
     $opts = kop_ie_facility_opts();
     kop_v2_with_write_lock($opts['pdo'], function () use ($opts, $id, $raw, $v, $wpdb) {
         list($row, $json) = kop_ie_operator_row($opts['pdo'], $id);
+        $before = $json;
         if ($raw) {
             $new = json_decode((string) ($v['json'] ?? ''), true);
             if (!is_array($new) || !isset($new['operator']) || !is_array($new['operator'])) {
@@ -1539,6 +1540,11 @@ function kop_ie_operator_save(array $p, array $v) {
             $json = $new;
         } else {
             $json['operator'] = kop_ie_operator_apply_values($json['operator'], $v);
+        }
+        if (is_array($before) && function_exists('kop_corrections_record_json')) {
+            kop_corrections_with(array('via' => 'inline-edit'), function () use ($opts, $id, $before, $json) {
+                return kop_corrections_record_json($opts, 'company', $id, '', $before, $json);
+            });
         }
         $opts['pdo']->prepare('UPDATE `' . $wpdb->prefix . 'kop_operators` SET json_data = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
             ->execute(array(json_encode($json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));

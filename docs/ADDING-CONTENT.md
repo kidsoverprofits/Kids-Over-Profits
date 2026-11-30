@@ -419,6 +419,13 @@ when its version moves, and most never change a record that is already on file.
   links back by hand calls only `kop_record_changed()`. Facility documents
   always go through `kop_facility_save()`. Anything else that changes what a
   page shows calls `kop_record_changed()` (inc/record-events.php).
+- **Corrections log**: `kop_facility_save()` logs changed and removed facts on
+  /corrections/ by itself. A new path that writes a company row's `json_data`
+  calls `kop_corrections_record_json()` first; a new save path with a source or
+  an Undo of its own wraps the save in `kop_corrections_with()` (via, source,
+  batch) and its Undo calls `kop_corrections_undo_batch()`. A new public field
+  on facility or company records that should be listed goes in
+  `kop_corrections_specs()` (docs/claude/facility-pages.md, "Corrections log").
   [DATA-FLOWS.md](DATA-FLOWS.md) has the whole map.
 - **Code in two languages must match**: several rules exist in both PHP and JS
   (or Python), and each has a parity test. Change both sides and run it:

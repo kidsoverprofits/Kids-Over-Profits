@@ -71,6 +71,9 @@ request.
 
 ### Facility record (`facilities_v2`)
 
+- **Corrections log.** `kop_facility_save()` logs every fact it changes or takes off in
+  `{prefix}kop_corrections` (inc/record-corrections.php), shown on /corrections/. A raw write of a facility or
+  company row (an Undo's restore) calls `kop_corrections_record_json()` or `kop_corrections_undo_batch()`.
 - **Writes.** All of these go through `kop_facility_save()`:
   - the data form (api/save-master.php)
   - suggested-edit approval (api/lib-suggested-edits.php:740)

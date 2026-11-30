@@ -243,6 +243,8 @@ if (!function_exists('kop_fmerge_ref_tables')) {
             array('t' => $prefix . 'kop_investor_links', 'c' => 'facility_id', 'k' => 'id'),
             // Staff notes (inc/staff-notes.php): private notes on a record.
             array('t' => $prefix . 'kop_staff_notes', 'c' => 'facility_id', 'k' => 'id'),
+            // Corrections log (inc/record-corrections.php): a merged record's corrections follow it.
+            array('t' => $prefix . 'kop_corrections', 'c' => 'record_id', 'k' => 'id', 'where' => "record_kind = 'facility'"),
             // Research library documents filed under a facility.
             array('t' => $prefix . 'postmeta', 'c' => 'meta_value', 'k' => 'id', 'where' => "meta_key = 'kop_research_facilities'"),
         ), $prefix);
@@ -1242,6 +1244,30 @@ if (!function_exists('kop_fmerge_do_merge')) {
      * the two is marked "Not a rename" at Map Renames (Undo puts it back).
      */
     function kop_fmerge_do_merge(PDO $pdo, $prefix, $keep, $drop, $login, array $rename = null, $as_duplicate = false) {
+        // On the public corrections log: one row saying the two records were one program, plus what the
+        // kept record's facts lost; the merge's Undo takes them back (inc/record-corrections.php).
+        if (!function_exists('kop_corrections_with')) return kop_fmerge_do_merge_run($pdo, $prefix, $keep, $drop, $login, $rename, $as_duplicate);
+        $d = kop_fmerge_row($pdo, $drop);
+        $k = kop_fmerge_row($pdo, $keep);
+        return kop_corrections_with(array('via' => 'merge', 'batch' => 'merge:' . (int) $drop), function () use ($pdo, $prefix, $keep, $drop, $login, $rename, $as_duplicate, $d, $k) {
+            $out = kop_fmerge_do_merge_run($pdo, $prefix, $keep, $drop, $login, $rename, $as_duplicate);
+            if ($d && $k) {
+                $place = function ($doc) {
+                    $l = $doc['location'] ?? array();
+                    return trim(implode(', ', array_filter(array((string) ($l['city'] ?? ''), (string) ($l['state'] ?? '')))));
+                };
+                $dn = (string) ($d['doc']['identification']['name'] ?? '');
+                $kn = (string) ($k['doc']['identification']['name'] ?? '');
+                kop_corrections_note(array('pdo' => $pdo, 'prefix' => $prefix), 'facility', (int) $keep, $kn, 'record',
+                    $rename !== null ? 'Earlier name of this program' : 'Duplicate record', 'merged',
+                    $dn . ($place($d['doc']) !== '' ? ' (' . $place($d['doc']) . ')' : ''),
+                    $kn . ($place($k['doc']) !== '' ? ' (' . $place($k['doc']) . ')' : ''));
+            }
+            return $out;
+        });
+    }
+
+    function kop_fmerge_do_merge_run(PDO $pdo, $prefix, $keep, $drop, $login, array $rename = null, $as_duplicate = false) {
         if (function_exists('kop_v2_writes_active') && !kop_v2_writes_active($pdo, $prefix)) {
             throw new RuntimeException('The v2 write switch is off, so a merge would not stick.');
         }
@@ -1331,6 +1357,9 @@ if (!function_exists('kop_fmerge_do_undo')) {
         kop_v2_with_write_lock($pdo, function () use ($pdo, $prefix, $entry) {
             return kop_fmerge_undo($pdo, $prefix, $entry);
         });
+        if (function_exists('kop_corrections_undo_batch') && !empty($entry['undo']['drop_raw']['id'])) {
+            kop_corrections_undo_batch(array('pdo' => $pdo, 'prefix' => $prefix), 'merge:' . (int) $entry['undo']['drop_raw']['id']);
+        }
         if (!empty($entry['map_rename']['key']) && function_exists('kop_network_renames_decisions')) {
             // The map's line goes back to what Map Renames had.
             $decisions = kop_network_renames_decisions();

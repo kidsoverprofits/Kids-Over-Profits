@@ -1,0 +1,115 @@
+/* /corrections/ (templates/corrections.php): the list of corrections to records. Panel and trail from css/site-map.css. */
+
+.kop-cx-lede {
+    max-width: 65ch;
+    margin: 0 0 0.5rem;
+    line-height: 1.6;
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-cx-back,
+.kop-cx-empty {
+    margin: 0.5rem 0 1rem;
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-cx-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.kop-cx-item {
+    margin: 0 0 0.9rem;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    color: var(--kop-midnight-blue, #000435);
+    border: 1px solid var(--kop-sand, #F2EEDF);
+    border-left: 4px solid var(--kop-teal, #33A7B5);
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.kop-cx-item.is-hidden {
+    border-left-color: var(--kop-coral-pink, #FE8088);
+    background: var(--kop-sand, #F2EEDF);
+}
+
+.kop-cx-item p {
+    margin: 0 0 0.35rem;
+}
+
+.kop-cx-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+}
+
+.kop-cx-head time,
+.kop-cx-how,
+.kop-cx-note {
+    color: var(--kop-text-muted, #4A5568);
+    font-size: 0.92rem;
+}
+
+.kop-cx-record {
+    font-weight: 700;
+    color: var(--kop-navy-blue, #000080);
+}
+
+.kop-cx-all {
+    font-size: 0.88rem;
+}
+
+.kop-cx-values {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.2rem 0.75rem;
+    margin: 0.35rem 0 0.5rem;
+}
+
+.kop-cx-values dt {
+    font-weight: 700;
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-cx-values dd {
+    margin: 0;
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-cx-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: baseline;
+    margin: 1rem 0;
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-cx-admin {
+    margin-top: 0.5rem;
+}
+
+button.kop-cx-hide,
+button.kop-cx-hide:hover,
+button.kop-cx-hide:focus,
+button.kop-cx-hide:active {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.88rem;
+    border: 1px solid var(--kop-teal-ink, #24757F);
+    border-radius: 4px;
+}
+
+button.kop-cx-hide {
+    background: #fff;
+    color: var(--kop-teal-ink, #24757F);
+}
+
+button.kop-cx-hide:hover,
+button.kop-cx-hide:focus,
+button.kop-cx-hide:active {
+    background: var(--kop-teal-fill, #24757F);
+    color: #fff;
+}

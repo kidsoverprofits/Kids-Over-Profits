@@ -258,6 +258,8 @@ if (!function_exists('kop_undo_suggested_edit')) {
             }
 
             $pdo->prepare("UPDATE `" . kop_resolve_table_name($pdo, 'suggested_edits', $prefix) . "` SET status = 'pending' WHERE id = ?")->execute(array($id));
+            // Its corrections are taken off the public log (inc/record-corrections.php).
+            if (function_exists('kop_corrections_undo_batch')) kop_corrections_undo_batch($opts, 'suggestion:' . $id);
             if ($own) $pdo->commit();
         } catch (Throwable $e) {
             if ($own && $pdo->inTransaction()) $pdo->rollBack();

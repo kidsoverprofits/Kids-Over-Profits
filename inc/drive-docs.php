@@ -680,6 +680,13 @@ function kop_gdl_company_load($oid) {
 /** Save a company's JSON; its page and the company index start over. */
 function kop_gdl_company_save($oid, array $json) {
     global $wpdb;
+    if (function_exists('kop_corrections_record_json')) {
+        try {
+            kop_corrections_record_json(array(), 'company', (int) $oid, '', kop_gdl_company_load($oid), $json);
+        } catch (Throwable $e) {
+            // A company that is gone has nothing to compare.
+        }
+    }
     $wpdb->query($wpdb->prepare('UPDATE ' . $wpdb->prefix . 'kop_operators SET json_data = %s, updated_at = %s WHERE id = %d',
         wp_json_encode($json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), current_time('mysql', true), (int) $oid));
     if (function_exists('kop_operator_pages_flush_index')) kop_operator_pages_flush_index();

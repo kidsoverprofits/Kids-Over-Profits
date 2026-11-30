@@ -50,6 +50,8 @@ require_once get_stylesheet_directory() . '/inc/database.php';
 // Canonical facility store: normalizer, validator, location text parser
 // (pure functions; see docs/FACILITY-SCHEMA.md)
 require_once get_stylesheet_directory() . '/inc/facility-store.php';
+// Corrections log: facts changed or taken away on facility and company records, logged as they are saved
+require_once get_stylesheet_directory() . '/inc/record-corrections.php';
 require_once get_stylesheet_directory() . '/inc/facility-v2-readers.php';
 require_once get_stylesheet_directory() . '/inc/facility-v2-sync.php';
 
@@ -161,6 +163,8 @@ require_once get_stylesheet_directory() . '/inc/site-map.php';
 
 // /how-to-use-this-site/: where to start, the main destinations grouped by what a reader came to do.
 require_once get_stylesheet_directory() . '/inc/how-to-use.php';
+// /corrections/: the public list of corrections to facility and company records (inc/record-corrections.php logs them)
+require_once get_stylesheet_directory() . '/inc/corrections-page.php';
 // /questions/: "We have questions about..." one short question at a time about what records lack; answers settle by agreement or in the Review inbox
 require_once get_stylesheet_directory() . '/inc/questions.php';
 // Sensitivity reader survey on /volunteer/: answers read at KOP Tools > Sensitivity Survey

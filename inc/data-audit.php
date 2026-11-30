@@ -517,6 +517,8 @@ function kop_daudit_operator_json(array $opts, $id) {
 }
 
 function kop_daudit_operator_save(array $opts, $id, array $json) {
+    $before = kop_daudit_operator_json($opts, $id);
+    if ($before && function_exists('kop_corrections_record_json')) kop_corrections_record_json($opts, 'company', $id, '', $before, $json);
     $opts['pdo']->prepare("UPDATE `{$opts['prefix']}kop_operators` SET json_data = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
         ->execute(array(json_encode($json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), (int) $id));
 }
@@ -1024,7 +1026,23 @@ function kop_daudit_merge_rename_args(PDO $pdo, $keep, $drop, $year) {
  * the card ($picked given): the card shows the value it replaces. $years:
  * step index => rename year given on the card for a merge with none.
  */
+/**
+ * Approve a card. What it changes on records goes on the public corrections log with the
+ * card's first source, as one batch that the card's Undo takes back (inc/record-corrections.php).
+ */
 function kop_daudit_apply($key, $reviewer, $over_changes = false, $picked = null, array $years = array()) {
+    if (!function_exists('kop_corrections_with')) return kop_daudit_apply_run($key, $reviewer, $over_changes, $picked, $years);
+    $p = kop_daudit_proposals()[$key] ?? array();
+    $src = is_array($p['sources'][0] ?? null) ? $p['sources'][0] : array();
+    return kop_corrections_with(array(
+        'via' => 'data-audit', 'batch' => 'data-audit:' . $key,
+        'source_label' => (string) ($src['title'] ?? ''), 'source_url' => (string) ($src['url'] ?? ''),
+    ), function () use ($key, $reviewer, $over_changes, $picked, $years) {
+        return kop_daudit_apply_run($key, $reviewer, $over_changes, $picked, $years);
+    });
+}
+
+function kop_daudit_apply_run($key, $reviewer, $over_changes = false, $picked = null, array $years = array()) {
     $p = kop_daudit_proposals()[$key] ?? null;
     if (!$p) throw new RuntimeException('That proposal is not in the list any more.');
     $decisions = kop_daudit_decisions();
@@ -1217,6 +1235,15 @@ function kop_daudit_merge_apply(array $op, array $opts, $reviewer) {
 
 /** Put back what Approve changed. Returns the message. */
 function kop_daudit_undo($key) {
+    if (!function_exists('kop_corrections_with')) return kop_daudit_undo_run($key);
+    return kop_corrections_with(array('via' => 'data-audit', 'batch' => 'data-audit-undo:' . $key), function () use ($key) {
+        $out = kop_daudit_undo_run($key);
+        kop_corrections_undo_batch(kop_daudit_opts(), 'data-audit:' . $key);
+        return $out;
+    });
+}
+
+function kop_daudit_undo_run($key) {
     $decisions = kop_daudit_decisions();
     $d = $decisions[$key] ?? null;
     if (!$d) throw new RuntimeException('Nothing to undo.');

@@ -144,6 +144,10 @@ if (!function_exists('kop_mobile_facility_payload')) {
             if ($canonical !== '') $out['url'] = $canonical;
         }
         $out['news'] = array_map('kop_mobile_news_card', kop_mobile_news_feat_first((array) ($page['news'] ?? array())));
+        // The footer's "Corrections to this record" link (inc/corrections-page.php); '' when the record has none.
+        $cx = function_exists('kop_corrections_count') && !empty($out['id']) ? kop_corrections_count('facility', (int) $out['id']) : 0;
+        $out['corrections_count'] = $cx;
+        $out['corrections_url'] = $cx ? kop_corrections_record_url('facility', (int) $out['id']) : '';
 
         $insp =isset($page['inspections']) && is_array($page['inspections']) ? $page['inspections'] : null;
         if ($insp) {
@@ -654,6 +658,10 @@ if (!function_exists('kop_mobile_operator_payload')) {
             if (array_key_exists($k, $page)) $out[$k] = $page[$k];
         }
         $out['news'] = array_map('kop_mobile_news_card', kop_mobile_news_feat_first((array) ($page['news'] ?? array())));
+        // The footer's "Corrections to this record" link (inc/corrections-page.php); '' when the record has none.
+        $cx = function_exists('kop_corrections_count') && !empty($page['id']) ? kop_corrections_count('company', (int) $page['id']) : 0;
+        $out['corrections_count'] = $cx;
+        $out['corrections_url'] = $cx ? kop_corrections_record_url('company', (int) $page['id']) : '';
         $history = isset($page['history']) && is_array($page['history']) ? $page['history'] : null;
         $out['history'] = $history ? array(
             'status'     => (string) ($history['status'] ?? ''),

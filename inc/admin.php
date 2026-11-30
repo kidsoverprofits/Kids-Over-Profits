@@ -1486,7 +1486,14 @@ function kop_apply_facility_record_seeds() {
     if ($v2_prefix !== null) {
         foreach ($entries as $entry) {
             try {
-                if (kop_v2_apply_facility_record_seed($pdo, $v2_prefix, (array) $entry)) {
+                $seed_ctx = array('via' => 'seed', 'source_label' => (string) ($entry['source'] ?? ''), 'source_url' => (string) ($entry['source_url'] ?? ''));
+                if (function_exists('kop_corrections_context_push')) kop_corrections_context_push($seed_ctx);
+                try {
+                    $applied = kop_v2_apply_facility_record_seed($pdo, $v2_prefix, (array) $entry);
+                } finally {
+                    if (function_exists('kop_corrections_context_pop')) kop_corrections_context_pop();
+                }
+                if ($applied) {
                     $done[] = (int) $entry['id'];
                 }
             } catch (Throwable $e) {
@@ -1754,6 +1761,13 @@ function kop_apply_operator_record_seeds() {
                             // In the seed's (date) order, notes added by hand after them.
                             $seed = array_values((array) ($entry['operator']['notes'] ?? array()));
                             $json['operator']['notes'] = array_merge($seed, array_values(array_diff($notes, $seed)));
+                        }
+                        if (function_exists('kop_corrections_record_json')) {
+                            $was = $pdo->prepare("SELECT json_data FROM `{$prefix}kop_operators` WHERE id = ?");
+                            $was->execute(array($id));
+                            kop_corrections_with(array('via' => 'seed'), function () use ($pdo, $prefix, $id, $was, $json) {
+                                return kop_corrections_record_json(array('pdo' => $pdo, 'prefix' => $prefix), 'company', $id, '', (string) $was->fetchColumn(), $json);
+                            });
                         }
                         $pdo->prepare("UPDATE `{$prefix}kop_operators` SET json_data = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
                             ->execute(array(json_encode($json, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id));

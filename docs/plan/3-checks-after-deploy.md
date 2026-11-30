@@ -292,3 +292,11 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
 - **Lawsuit seed 2026-11-28** (after the owner's yes and the push): option `kop_lawsuit_updates_applied` reads 2026-11-28 and
   `kop_lawsuit_updates_result` has no `skipped` or `dupes_skipped`; /lawsuits/ shows one card each for Bence, Markel v.
   Clearview Horizon and DuPuis; the Teen Challenge page lists the nine cases moved onto it; Liparote shows in progress.
+
+- **Corrections log 2026-11-30** (session check, after the push deploys): option `kop_corrections_db` reads 1 and the
+  table `wpdl_kop_corrections` exists; https://kidsoverprofits.org/corrections/ loads and says "0 corrections" until
+  the first edit; https://kidsoverprofits.org/wp-json/kop/v1/corrections returns JSON; the site map lists Corrections.
+  After the owner's next change to a fact on a record (any screen), the row is on /corrections/ within a page load,
+  the record's footer shows "Corrections to this record (1)", and Undo on that screen takes the row off. Run
+  `python scripts/check-bare-text.py`, `python -u scripts/check-contrast.py` and `python -u scripts/check-mobile-overflow.py /corrections/`
+  once a row is listed.

@@ -576,6 +576,9 @@ if (!function_exists('kop_v2_save_operator_project')) {
 
         if ($op) {
             $operator_id = (int)$op['id'];
+            if (function_exists('kop_corrections_record_json')) {
+                kop_corrections_record_json(array('pdo' => $pdo, 'prefix' => $prefix), 'company', $operator_id, $name, (string)$op['json_data'], $json);
+            }
             $pdo->prepare("UPDATE `{$t['operators']}` SET name = ?, json_data = ?, document_folder_id = ? WHERE id = ?")
                 ->execute(array($name, $json, $folder, $operator_id));
         } else {

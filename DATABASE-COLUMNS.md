@@ -338,6 +338,7 @@ Since the 2026-09-18 write switch every reader and writer uses these tables; `fa
 | `{prefix}kop_review_holds` | Snoozed items and items handed to one admin | `inc/review-inbox-log.php` |
 | `{prefix}kop_review_tags` | Tags on review inbox items | `inc/review-inbox.php` |
 | `{prefix}kop_research_tasks` / `{prefix}kop_research_task_log` | Open research questions: title, details, facility ids (`records`, JSON `[{"id": n}]`), status, assignee (owner, claude, volunteer + project), answer, settled line; the log holds each change's rows as they were (Undo) | `inc/research-tasks.php` |
+| `{prefix}kop_corrections` | The public corrections log: id, record_kind (facility/company), record_id, record_name, field, field_label, change_kind (changed/removed/moved/merged; added = kept a day for the Undo check, never shown), before_value, after_value, source_label, source_url, via, batch, user_login (never shown), created_at (UTC), undone_at, hidden, hidden_by, hidden_note | `inc/record-corrections.php` |
 | `{prefix}kop_staff_notes` | Private notes on a facility record: facility_id, note, source, created_by, created_at, deleted_at (soft delete for Undo); never read by anything public | `inc/staff-notes.php` |
 | `{prefix}kop_volunteers` / `{prefix}kop_volunteer_recs` | Volunteer reviewers (hash of their link's token only) and their approve/reject/not sure recommendations | `inc/review-volunteers.php` |
 | `{prefix}kop_auto_connect` | Exact-name connections made without a click, so an undone one is never redone | `inc/auto-connect.php` |

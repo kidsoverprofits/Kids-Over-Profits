@@ -641,6 +641,13 @@ if (!function_exists('kop_apply_suggested_edit')) {
      *          'error' => string|null, 'httpCode' => int].
      */
     function kop_apply_suggested_edit(PDO $pdo, $id, $wp_prefix = '') {
+        // What it changes on a record is logged as one batch, taken back by its Undo (inc/record-corrections.php).
+        if (!function_exists('kop_corrections_with')) return kop_apply_suggested_edit_run($pdo, $id, $wp_prefix);
+        return kop_corrections_with(array('via' => 'suggestion', 'batch' => 'suggestion:' . (int) $id),
+            function () use ($pdo, $id, $wp_prefix) { return kop_apply_suggested_edit_run($pdo, $id, $wp_prefix); });
+    }
+
+    function kop_apply_suggested_edit_run(PDO $pdo, $id, $wp_prefix = '') {
         $id = (int) $id;
         if ($id <= 0) {
             return ['success' => false, 'projectName' => null, 'error' => 'Invalid submission ID', 'httpCode' => 400];

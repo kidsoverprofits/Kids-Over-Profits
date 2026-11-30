@@ -247,6 +247,18 @@ function kop_open_data_datasets() {
         },
     );
 
+    if (function_exists('kop_corrections_public_rows')) {
+        $sets['corrections'] = array(
+            'title'       => 'Corrections',
+            'group'       => 'Facilities and operators',
+            'description' => 'Every fact on a facility or company record that was changed, taken off, moved to another list (a current operator filed as a past one) or found to be a duplicate record, logged when the change was saved: the record (record_kind facility or company, record_id matching the facilities or operators dataset), the field, what it said before and after, how the change was made and its source. Changes later taken back, and new facts added to a record, are not included. The same list is live at /corrections/.',
+            'rows'        => static function () {
+                $rows = kop_corrections_public_rows(null, 1, 0)['rows'];
+                return array_reverse($rows);
+            },
+        );
+    }
+
     $sets['facility-addresses'] = array(
         'title'       => 'Facility addresses over time',
         'group'       => 'Facilities and operators',
