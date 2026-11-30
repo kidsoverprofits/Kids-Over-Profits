@@ -317,6 +317,15 @@
         if (e.target.closest('.kop-pb-dismiss')) { notice(''); return; }
         if (e.target.closest('.kop-pb-toggle-done')) { state.showDone = !state.showDone; filter(); return; }
         if (e.target.closest('.kop-pb-new-add')) { addItem(); return; }
+        // A Claude chat link: the item's prompt goes to the clipboard while the link opens a new chat.
+        var chat = e.target.closest('a.kop-pb-claude');
+        if (chat) {
+            var where = chat.closest('.kop-pb-card');
+            var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(chat.dataset.prompt || '') : Promise.reject();
+            copied.then(function () { if (where) say(where, 'Copied. In the new Claude chat press Ctrl+V (Cmd+V on a Mac), then send.'); },
+                function () { if (where) say(where, 'Could not copy the item. Open "Notes for Claude" and copy it from there.', true); });
+            return;
+        }
         var head = e.target.closest('.kop-pb-head');
         if (head) { var hc = head.closest('.kop-pb-card'); setOpen(hc, head.getAttribute('aria-expanded') !== 'true'); return; }
         var btn = e.target.closest('button[data-act]');

@@ -204,9 +204,13 @@ function kop_pb_item_brief(array $it, array $steps, $left) {
     return implode("\n", $lines);
 }
 
-/** A claude.ai link that opens a new chat with $prompt already typed in. The owner presses send. */
-function kop_pb_claude_url($prompt) {
-    return 'https://claude.ai/new?q=' . rawurlencode(mb_substr($prompt, 0, 5000));
+/**
+ * A link that opens a new claude.ai chat and copies $prompt to the clipboard on the way (js/plan-board.js), for the
+ * owner to paste in. claude.ai does not take a message from the address (tried 2026-11-30: "?q=" is dropped).
+ */
+function kop_pb_claude_link($label, $prompt) {
+    return '<a class="button kop-ak-btn kop-ak-btn--quiet kop-pb-go kop-pb-claude" href="https://claude.ai/new" target="_blank" rel="noopener"'
+        . ' data-prompt="' . esc_attr(mb_substr($prompt, 0, 6000)) . '">' . esc_html($label) . ' <span aria-hidden="true">&#8599;</span></a>';
 }
 
 /** "Break it down": the prompt for one step that is too big. */

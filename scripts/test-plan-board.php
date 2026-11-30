@@ -334,11 +334,14 @@ $check('export: a started item carries its name and is marked started', count($e
 $pasted = kop_pb_pasted_steps("Steps:\n- Open the report\n2. List the three names\n* [ ] Write to the editor\n\n");
 $check('a pasted list loses its heading, bullets, numbers and tick boxes', $pasted === array('Open the report', 'List the three names', 'Write to the editor'), json_encode($pasted));
 $c = kop_pb_card_html($st, array(), array());
-preg_match('#href="https://claude\.ai/new\?q=([^"]+)"#', $c, $m1);
-$check('the next step has a Break it down link to a claude.ai chat carrying the step', !empty($m1) && strpos(rawurldecode(html_entity_decode($m1[1])), 'Task to break down: ' . kop_pb_plain($s0['label'])) !== false
-    && strpos($c, 'data-act="open-split"') !== false && strpos($c, 'data-act="stepsplit" data-step="' . $s0['id'] . '"') !== false, $c);
-$check('the card has a Talk to Claude link with the item and its steps', strpos($c, 'Talk to Claude about this') !== false
-    && strpos(rawurldecode(html_entity_decode($c)), 'Start by asking what I want to talk about') !== false && strpos(rawurldecode(html_entity_decode($c)), '[next] ' . kop_pb_plain($s0['label'])) !== false);
+preg_match_all('#<a class="[^"]*kop-pb-claude" href="https://claude\.ai/new"[^>]* data-prompt="([^"]+)">([^<]+)#', $c, $m1, PREG_SET_ORDER);
+$prompts = array();
+foreach ($m1 as $m) $prompts[trim($m[2])] = html_entity_decode($m[1], ENT_QUOTES);
+$check('the next step has a Break it down link to a claude.ai chat carrying the step', isset($prompts['Too big? Break it down with Claude'])
+    && strpos($prompts['Too big? Break it down with Claude'], 'Task to break down: ' . kop_pb_plain($s0['label'])) !== false
+    && strpos($c, 'data-act="open-split"') !== false && strpos($c, 'data-act="stepsplit" data-step="' . $s0['id'] . '"') !== false, json_encode(array_keys($prompts)));
+$check('the card has a Talk to Claude link with the item and its steps', isset($prompts['Talk to Claude about this'])
+    && strpos($prompts['Talk to Claude about this'], 'Start by asking what I want to talk about') !== false && strpos($prompts['Talk to Claude about this'], '[next] ' . kop_pb_plain($s0['label'])) !== false);
 $c = kop_pb_card_html($first, $ropen, array());
 $check('a card with Claude has no chat links', strpos($c, 'claude.ai/new') === false);
 $body = kop_pb_steps_change($st, array(), array(), 'replace', $s0['id'], array('Small one', 'Small two'));

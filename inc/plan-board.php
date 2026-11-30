@@ -431,7 +431,7 @@ function kop_pb_card_html(array $it, array $open, array $folded, $check = null, 
             . kop_ak_button('Done, next', $next['url'] !== '' ? 'secondary' : 'primary', 'data-act="step" data-step="' . esc_attr($next['id']) . '"')
             . kop_ak_button('Skip', 'quiet', 'data-act="skip" data-step="' . esc_attr($next['id']) . '"') . '</div>'
             // Too big: a Claude chat breaks it down, and the smaller steps are pasted back in its place.
-            . '<div class="kop-pb-buttons kop-pb-split-bar">' . kop_pb_link_button('Too big? Break it down with Claude', kop_pb_claude_url(kop_pb_breakdown_prompt($it, $steps, $left, $next)), 'quiet')
+            . '<div class="kop-pb-buttons kop-pb-split-bar">' . kop_pb_claude_link('Too big? Break it down with Claude', kop_pb_breakdown_prompt($it, $steps, $left, $next))
             . kop_ak_button('Paste the smaller steps', 'quiet', 'data-act="open-split"') . '</div>'
             . '<div class="kop-pb-form" data-form="split" hidden><label for="' . esc_attr('pb-split-' . $key) . '">Paste the steps Claude gave you, one per line. They take the place of this step.</label>'
             . '<textarea id="' . esc_attr('pb-split-' . $key) . '" class="kop-pb-split-text kop-pb-grow" rows="4" maxlength="4000" placeholder="- First small step&#10;- Second small step"></textarea>'
@@ -492,7 +492,7 @@ function kop_pb_card_html(array $it, array $open, array $folded, $check = null, 
         $out .= '</select></span>';
         if ($status === 'active' && !$is_pick) $out .= kop_ak_button('Work on this next', 'secondary', 'data-act="next"');
         // A claude.ai chat that starts with the item filled in; new steps from it go in the add-step box.
-        $out .= kop_pb_link_button('Talk to Claude about this', kop_pb_claude_url(kop_pb_chat_prompt($it, $steps, $left)), 'quiet');
+        $out .= kop_pb_claude_link('Talk to Claude about this', kop_pb_chat_prompt($it, $steps, $left));
     }
     $out .= '</div>';
     $out .= '<div class="kop-pb-form" data-form="edit" hidden>' . kop_pb_edit_form_html($it) . '</div>';

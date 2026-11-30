@@ -88,8 +88,9 @@ Finished (folded); a left-off note on every item; steps the owner ticks, rewords
 typed note per step; an item whose last step is ticked moves to Finished by itself; "Start an item" at the bottom.
 The tracker's two AI features go through the owner's own claude.ai account, not an API call (owner 2026-11-30: Groq and
 Gemini are too often out of tokens, and an API key bills per use): "Too big? Break it down with Claude" on the next
-step and "Talk to Claude about this" on the card are links to `https://claude.ai/new?q=...` with the item, its
-left-off note and its steps filled in (`kop_pb_breakdown_prompt()`, `kop_pb_chat_prompt()`). Claude answers with
+step and "Talk to Claude about this" on the card open a new chat at `https://claude.ai/new` and copy a message with the
+item, its left-off note and its steps to the clipboard for the owner to paste (`kop_pb_breakdown_prompt()`,
+`kop_pb_chat_prompt()`; claude.ai drops a message given in the address, `?q=`, tried 2026-11-30). Claude answers with
 steps one per line; "Paste the smaller steps" puts them in the step's place (`stepsplit`), and a list pasted into the
 add-step box becomes that many steps (`kop_pb_pasted_steps()`). Both save as the usual `steps` row.
 Each of those is one more answer row, shown at once and folded in by a pass like the others. A pass (when the owner asks, or at the start of any plan work):
