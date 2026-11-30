@@ -3,10 +3,10 @@
   "slug": "natsap-reputation-plans",
   "post_type": "page",
   "status": "draft",
-  "seed_version": 5,
+  "seed_version": 6,
   "allow_published": true,
-  "last_seed_modified_gmt": "2026-10-02 22:16:12",
+  "last_seed_modified_gmt": "2026-11-30 21:19:17",
   "content_file": "reputation/natsap-reputation-plans.html",
-  "excerpt": "NATSAP's own newsletters, strategic plans and public relations toolkits, from 1999 to 2024, treat survivor websites, reviews and negative press as threats and answer them with public relations, and the statements it later deleted.",
+  "excerpt": "NATSAP says it was founded to end abuse. Its own newsletters, strategic plans and consultant's toolkit, from 1999 to 2024, treat survivors, reviews and the press as threats to its members and answer them with public relations.",
   "template": "page-article.php"
 }
