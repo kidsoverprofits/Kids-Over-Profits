@@ -56,7 +56,7 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 // The store's identity lookup uses MySQL's JSON_UNQUOTE when it cannot see the generated columns.
 $pdo->sqliteCreateFunction('JSON_UNQUOTE', function ($v) { return $v; }, 1);
 $pdo->exec('ATTACH DATABASE ' . $pdo->quote($db_path) . ' AS src');
-$tables = array('facilities_v2', 'related_facilities', 'news_submissions');
+$tables = array('facilities_v2', 'related_facilities', 'news_submissions', 'news_facility_candidates');
 foreach (kop_fmerge_ref_tables($prefix) as $r) $tables[] = $r['t'];
 foreach (array_merge(kop_rmove_kept_tables($prefix), kop_rmove_dropped_tables($prefix)) as $r) $tables[] = $r['t'];
 // related_facilities as MySQL makes it, with the generated columns the name lookups read (scripts/kop-test-related.php).
@@ -165,6 +165,23 @@ foreach ((array) $entries as $e) {
             check(min($links) > $tti_first, "$label: article #$nid is linked to no TTI record, so the TTI news lists leave it out");
         }
     }
+}
+foreach ((array) $entries as $e) {
+    if (empty($e['drop'])) continue;
+    $l = $log[kop_related_record_seed_key($e)];
+    foreach ((array) $l['dropped_records'] as $did => $d) {
+        check(!$col('SELECT id FROM related_facilities WHERE id = ?', array((int) $did)), "{$e['name']}: the pending duplicate #$did is gone");
+        foreach ((array) ($d['links']['news_facility_links'] ?? array()) as $link) {
+            check(in_array((int) $l['record'], array_map('intval', $col('SELECT facility_id FROM news_facility_links WHERE news_id = ?', array((int) $link['news_id']))), true),
+                "{$e['name']}: article #{$link['news_id']} is linked to the kept record #{$l['record']}");
+        }
+        foreach (array_keys((array) $d['candidates']) as $cid) {
+            $det = json_decode((string) ($col('SELECT detail FROM news_facility_candidates WHERE id = ?', array((int) $cid))[0] ?? ''), true);
+            check((int) ($det['related_id'] ?? 0) === (int) $l['record'], "{$e['name']}: the news scan's card #$cid points at #{$l['record']}");
+        }
+    }
+    check(!array_filter(array_map(function ($n) use ($e, $opts) { return kop_related_find($e['category'], $n, null, $opts); }, (array) $e['drop'])),
+        "{$e['name']}: no record of a dropped name is left");
 }
 $excluded = (function () use ($pdo, $tti_first) {
     // kop_related_news_ids() reads once per request; the same query, here.

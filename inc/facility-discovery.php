@@ -669,7 +669,15 @@ function kop_facdisc_elite_school(PDO $pdo, array $entry, array $news) {
     $opts = array('pdo' => $pdo, 'prefix' => isset($wpdb) ? $wpdb->prefix : 'wp_', 'skip_memberships' => true);
     $state = ($entry['state'] ?? '') !== '' ? $entry['state'] : null;
     $id = 0;
-    foreach (array_merge(array($entry['officialName'] ?? '', $entry['name']), (array) ($entry['otherNames'] ?? array())) as $n) {
+    $names = array_merge(array($entry['officialName'] ?? '', $entry['name']), (array) ($entry['otherNames'] ?? array()));
+    // "Gordonstoun School" is the record "Gordonstoun" (owner 2026-11-30: the scan made a duplicate): each
+    // name is also tried with a trailing "School" taken off, and with one added.
+    foreach ($names as $n) {
+        $n = trim((string) $n);
+        if ($n === '') continue;
+        $names[] = preg_match('/\s+school$/i', $n) ? preg_replace('/\s+school$/i', '', $n) : $n . ' School';
+    }
+    foreach ($names as $n) {
         if (trim((string) $n) !== '' && ($id = kop_related_find(KOP_FACDISC_ELITE, $n, $state, $opts))) break;
     }
     if (!$id) {

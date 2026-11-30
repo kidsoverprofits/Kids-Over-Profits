@@ -8,14 +8,19 @@
  * Each entry, applied once (the log, option kop_related_record_seed_log, keeps it):
  *   {category, name, find?: [names a record already on file may have, such as one a related move
  *    brought over], other_names?, city?, state?, country?, status?, start_year?, note?,
- *    news?: [article ids], drop_links?: {article id: [record ids]}}
+ *    news?: [article ids], drop_links?: {article id: [record ids]},
+ *    drop?: [names of duplicates of this record still waiting for review]}
  * A record of that name (or a find name) in the category is reused; found under a find name it
  * takes the entry's name and keeps the old one as another name. Otherwise one is made, approved.
  * Each article is linked to the record and approved if it was not; an article in an entry whose
  * name is '' is filed under the category in general (related_category_news) instead.
  * drop_links takes an article's links to the listed TTI records off (a link an import guessed).
+ * drop rejects a duplicate the news scan made (kop_facdisc_elite_school()) while it is still pending:
+ * its article links move to the kept record, the scan's cards point at the kept record, and the
+ * duplicate is deleted. An approved record named there is left alone (the entry fails and logs why).
+ * An entry with drop has its own key, so it runs even when an entry of the same name already ran.
  * kop_related_record_seed_undo() puts each article's status, notes and links back, a renamed record's
- * row back, and deletes a record the seed made.
+ * row back, a dropped duplicate back with its links and cards, and deletes a record the seed made.
  */
 
 if (!defined('ABSPATH')) {
@@ -31,7 +36,9 @@ if (!function_exists('kop_related_record_seed_log')) {
 
 if (!function_exists('kop_related_record_seed_key')) {
     function kop_related_record_seed_key(array $e) {
-        return (string) ($e['category'] ?? '') . '|' . (string) ($e['name'] ?? '');
+        $key = (string) ($e['category'] ?? '') . '|' . (string) ($e['name'] ?? '');
+        if (!empty($e['drop'])) $key .= '|drop:' . implode(',', array_map('strval', (array) $e['drop']));
+        return $key;
     }
 }
 
@@ -127,7 +134,75 @@ if (!function_exists('kop_related_record_seed_apply')) {
                 $log['notes'][$nid] = $row['reviewer_notes'];
             }
         }
+        if ($name !== '' && !empty($e['drop'])) {
+            $log['dropped_records'] = kop_related_record_seed_drop($pdo, $category, (int) $log['record'], (array) $e['drop'], $opts, $by);
+        }
         return $log;
+    }
+}
+
+if (!function_exists('kop_related_record_seed_drop')) {
+    /**
+     * Reject the duplicates named in an entry's drop list in favour of record $keep: each must be a pending
+     * record of the category (an approved one stops the entry). Its article links move to $keep, the news
+     * scan's cards that point at it (news_facility_candidates detail.related_id) point at $keep, and it is
+     * deleted with its company, news and case links. Returns what Undo needs: [{row, links, candidates}].
+     */
+    function kop_related_record_seed_drop(PDO $pdo, $category, $keep, array $names, array $opts, $by = 'seed') {
+        $out = array();
+        $plan = array();
+        foreach ($names as $n) {
+            $did = kop_related_find($category, (string) $n, null, $opts);
+            if (!$did) continue;   // already gone
+            if ($did === (int) $keep) throw new RuntimeException('"' . $n . '" is the record this entry keeps.');
+            $row = $pdo->prepare('SELECT id, category, review, unique_name, json_data, created_at, updated_at FROM related_facilities WHERE id = ?');
+            $row->execute(array($did));
+            $r = $row->fetch(PDO::FETCH_ASSOC);
+            $row->closeCursor();
+            if (!$r || $r['review'] !== 'pending') throw new RuntimeException('"' . $n . '" (#' . $did . ') is not waiting for review; an approved record is never dropped by a seed.');
+            $plan[$did] = $r;
+        }
+        $link_tables = array('news_facility_links', 'lawsuit_facility_links', kop_facility_table('operator_facilities', $opts));
+        foreach ($plan as $did => $r) {
+            $entry = array('row' => $r, 'links' => array(), 'candidates' => array(), 'moved' => array());
+            foreach ($link_tables as $t) {
+                try {
+                    $s = $pdo->prepare("SELECT * FROM `$t` WHERE facility_id = ?");
+                    $s->execute(array($did));
+                    $rows = $s->fetchAll(PDO::FETCH_ASSOC);
+                } catch (Throwable $ex) {
+                    continue;   // a table this site does not have
+                }
+                if ($rows) $entry['links'][$t] = $rows;
+            }
+            $has = $pdo->prepare('SELECT 1 FROM news_facility_links WHERE news_id = ? AND facility_id = ?');
+            foreach ((array) ($entry['links']['news_facility_links'] ?? array()) as $l) {
+                $has->execute(array((int) $l['news_id'], (int) $keep));
+                $linked = (bool) $has->fetchColumn();
+                $has->closeCursor();
+                if ($linked) continue;
+                $pdo->prepare("INSERT INTO news_facility_links (news_id, facility_id, link_type, created_by) VALUES (?, ?, 'related', ?)")
+                    ->execute(array((int) $l['news_id'], (int) $keep, $by));
+                $entry['moved'][] = (int) $l['news_id'];
+            }
+            try {
+                $c = $pdo->prepare('SELECT id, detail FROM news_facility_candidates WHERE detail LIKE ?');
+                $c->execute(array('%"related_id":' . $did . '%'));
+                foreach ($c->fetchAll(PDO::FETCH_ASSOC) as $cand) {
+                    $d = json_decode((string) $cand['detail'], true);
+                    if (!is_array($d) || (int) ($d['related_id'] ?? 0) !== $did) continue;
+                    $d['related_id'] = (int) $keep;
+                    $pdo->prepare('UPDATE news_facility_candidates SET detail = ? WHERE id = ?')
+                        ->execute(array(json_encode($d, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), (int) $cand['id']));
+                    $entry['candidates'][(int) $cand['id']] = (string) $cand['detail'];
+                }
+            } catch (Throwable $ex) {
+                // no news scan table on this site
+            }
+            kop_related_delete($did, $opts);
+            $out[$did] = $entry;
+        }
+        return $out;
     }
 }
 
@@ -185,6 +260,25 @@ if (!function_exists('kop_related_record_seed_undo')) {
             $b = $l['before_row'];
             $pdo->prepare('UPDATE related_facilities SET json_data = ?, unique_name = ?, updated_at = ? WHERE id = ?')
                 ->execute(array($b['json_data'], $b['unique_name'], $b['updated_at'], (int) $l['record']));
+            if (function_exists('kop_related_flush')) kop_related_flush();
+        }
+        foreach ((array) ($l['dropped_records'] ?? array()) as $did => $d) {
+            $r = $d['row'];
+            $pdo->prepare('INSERT INTO related_facilities (id, category, review, unique_name, json_data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+                ->execute(array((int) $r['id'], $r['category'], $r['review'], $r['unique_name'], $r['json_data'], $r['created_at'], $r['updated_at']));
+            foreach ((array) $d['links'] as $t => $rows) {
+                foreach ($rows as $row) {
+                    $cols = array_keys($row);
+                    $pdo->prepare('INSERT INTO `' . $t . '` (' . implode(', ', $cols) . ') VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')
+                        ->execute(array_values($row));
+                }
+            }
+            foreach ((array) $d['moved'] as $nid) {
+                $pdo->prepare('DELETE FROM news_facility_links WHERE news_id = ? AND facility_id = ?')->execute(array((int) $nid, (int) $l['record']));
+            }
+            foreach ((array) $d['candidates'] as $cid => $detail) {
+                $pdo->prepare('UPDATE news_facility_candidates SET detail = ? WHERE id = ?')->execute(array((string) $detail, (int) $cid));
+            }
             if (function_exists('kop_related_flush')) kop_related_flush();
         }
         if (!empty($l['made']) && !empty($l['record'])) kop_related_delete((int) $l['record'], array('pdo' => $pdo));
