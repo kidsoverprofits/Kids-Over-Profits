@@ -300,3 +300,7 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   the record's footer shows "Corrections to this record (1)", and Undo on that screen takes the row off. Run
   `python scripts/check-bare-text.py`, `python -u scripts/check-contrast.py` and `python -u scripts/check-mobile-overflow.py /corrections/`
   once a row is listed.
+
+- **News AI read status codes** (fc3f6431, 2026-11-30): over SSH, the `kids-over-profits-enrich/1.0` lines in
+  ~/access-logs/kidsoverprofits.org after 15:22 CST Nov 30 show 429 (budget or rate limit) or 422 (unreadable
+  article), not 500; a 500 there now means a real fault: read its line in wp-content/themes/child/api/error_log.
