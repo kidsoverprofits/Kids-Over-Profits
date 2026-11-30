@@ -121,7 +121,7 @@ if (!function_exists('kop_related_record_seed_apply')) {
             }
             $log['news'][$nid] = (string) $old;
             if (!in_array($old, array('approved', 'published'), true)) {
-                $note = 'Filed under ' . kop_related_category($category)['label'] . ' (seeds/related-records.json, owner decision 2026-11-28); was ' . $old . '.';
+                $note = 'Filed under ' . kop_related_category($category)['label'] . ' (seeds/related-records.json, owner decision); was ' . $old . '.';
                 $pdo->prepare("UPDATE news_submissions SET status = 'approved', reviewer_notes = ? WHERE id = ?")
                     ->execute(array(trim(trim((string) $row['reviewer_notes']) . ' ' . $note), $nid));
                 $log['notes'][$nid] = $row['reviewer_notes'];

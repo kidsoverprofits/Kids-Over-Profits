@@ -221,5 +221,27 @@
       1714
     ],
     "note": "The Guardian 2026-10-12 on child-on-child sexual abuse at UK boarding schools: about the schools in general."
+  },
+  {
+    "category": "disability-group-homes",
+    "name": "Choate Mental Health and Developmental Center",
+    "other_names": [
+      "Choate Developmental Center",
+      "Choate Mental Health and Rehabilitation Center"
+    ],
+    "state": "IL",
+    "country": "United States",
+    "news": [
+      8881,
+      8883,
+      9200,
+      9295,
+      9948,
+      10199,
+      10211,
+      10219,
+      10220
+    ],
+    "note": "State-run institution in southern Illinois that houses people with intellectual and developmental disabilities and mental illnesses (Chicago Sun-Times 2023-06-15). Added 2026-11-30 with its news articles, which had been deleted from the news queue as not TTI (owner decision 2026-11-30)."
   }
 ]
