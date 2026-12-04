@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04 23:07 UTC",
- "source": "200df5fd1edc9b7c137ea757971a28557d84e2dd",
+ "built": "2026-12-04 23:12 UTC",
+ "source": "8a76f3157dcb946ca0c3753fded4f59c057a238e",
  "sections": [
   {
    "key": "2",
@@ -5697,6 +5697,24 @@
        "status": "",
        "touched": "",
        "hash": "47091d9a6604"
+      },
+      {
+       "id": "4.4:the-whole-site-returned-500s-for-a-few-minutes-on-2026-12-04",
+       "lead": "The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC",
+       "text": "**The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC** (owner: \"review inbox suddenly won't load submissions\"). The homepage and the API returned an empty 500 or hung for 60 s, while wp-login.php and static files loaded. That was while five deploys landed in ten minutes (seed runs 209-213; 209 made seeds purge the LiteSpeed copy of every page they change, 6af7ba7b). By 23:12 everything answered and /admin-submissions/ loaded all queues (18 of 18 requests 200). One uncached request still took 6-16 s to start WordPress just after. Not settled: the cause. The server's error log for that window was not read (no SSH from this machine). The inbox's own requests are already limited to 3 at a time (`js/review-inbox.js`). a. Read the PHP error log and the LiteSpeed/cPanel resource usage (entry processes) for 23:00-23:15 UTC and say whether the seed runs, their purges or something else took the workers.",
+       "ask": "",
+       "date": "2026-12-04",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "ad1ea019e574"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
