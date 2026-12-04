@@ -2902,7 +2902,7 @@
     }
    ],
    "answer": {
-    "text": "Probably yes, but not in a way any source dates: J Bar J's own about-us page still describes the Academy at Sisters in a capture of 2025-11-07 and no longer does in a capture of 2026-03-02, so it closed (or was dropped) between those dates, not necessarily in 2025.. Medium sure. No news article or ODHS notice of a closure found (searches of Bulletin/Nugget-type queries returned nothing). Academy's own site academyatsisters.org last captured 2019-02. Wiki page itself could not be fetched (reddit blocked; mirror 410). Not checked: ODHS licensing database (needs interactive search); Sisters Nugget. Live page today shows no Academy.",
+    "text": "Probably yes, but not in a way any source dates: J Bar J's own about-us page still describes the Academy at Sisters in a capture of 2025-11-07 and no longer does in a capture of 2026-03-02, so it closed (or was dropped) between those dates, not necessarily in 2025.. Medium sure. No news article or ODHS notice of a closure found (searches of Bulletin/Nugget-type queries returned nothing). Academy's own site academyatsisters.org last captured 2019-02. Wiki page itself could not be fetched (reddit blocked; mirror 410). Not checked: ODHS licensing database (needs interactive search); Sisters Nugget. Live page today shows no Academy. Lead check of the PDF prints: the 2026-03-02 capture drops the Academy's own numbered entry (\"7. The Academy at Sisters (est.1994) is a therapeutic boarding school...\") but still says the school \"operates year-round for residents of the J Bar J Boys Ranch and the Academy at Sisters\", a leftover line. So the page suggests, but does not show, that it closed between November 2025 and March 2026.",
     "claims": [
      {
       "claim": "J Bar J's own page listed the Academy as operating in May 2025 and Nov 2025",
@@ -38945,5 +38945,5 @@
    ]
   }
  ],
- "built": "2026-12-04 23:21"
+ "built": "2026-12-04 23:26"
 }
