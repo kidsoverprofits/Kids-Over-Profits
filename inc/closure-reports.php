@@ -736,6 +736,14 @@ function kop_closure_resolve_facility(PDO $pdo, array $report, &$alias_index) {
     }
     $fid = kop_resolve_mention_to_facility($report['program'], $alias_index);
     if ($fid === null) {
+        // A name records in several states share ("Excelsior Youth Center": Aurora, CO and Spokane, WA) is left out
+        // of the exact names; the report's own location says which, as "Name (Place)" does for a mention.
+        $records = $alias_index['homonyms'][kop_normalize_name_key(kop_closure_name_head($report['program'])[0])] ?? null;
+        $state = $records ? kop_closure_location_state((string) ($report['location'] ?? '')) : '';
+        $hits = $state !== '' ? array_keys($records, $state, true) : array();
+        $fid = count($hits) === 1 ? (int) $hits[0] : null;
+    }
+    if ($fid === null) {
         return null;
     }
     // The index also holds operator projects; only a facility can close here.
@@ -1209,10 +1217,12 @@ function kop_closure_scan_cron() {
         // The queue as it stood before the 2026-10-20 rules, settled again once
         // ('b': the name match no longer counts "youth" or "systems"; 'c': rows
         // an earlier pass moved out of the queue are settled again too; '2026-10-21':
-        // a company name told again, "CEDU" five times, is one report).
-        if (get_option('kop_closure_resettled') !== '2026-10-21') {
+        // a company name told again, "CEDU" five times, is one report; '2026-12-04': a record from the article's links
+        // must be the one the report names (Okaloosa Youth Development Center off the open Okaloosa Youth Academy), and a
+        // name two states' records share goes by the report's state (Excelsior Youth Center, Lakeside Academy), owner's yes).
+        if (get_option('kop_closure_resettled') !== '2026-12-04') {
             $moved = kop_closure_resettle_open($pdo);
-            update_option('kop_closure_resettled', '2026-10-21', false);
+            update_option('kop_closure_resettled', '2026-12-04', false);
             error_log('kop closure resettle: ' . json_encode($moved));
         }
         // Past the keyword gate most rows cost nothing, so a run can look at

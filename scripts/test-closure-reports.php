@@ -272,6 +272,14 @@ foreach (array(
     if (!$pdo->query('SELECT 1 FROM facilities_v2 WHERE id = ' . (int) $c[1])->fetchColumn()) continue;
     $check('"' . $c[0] . '" ' . ($c[2] ? 'fits' : 'does not fit') . ' #' . $c[1], kop_closure_name_fits_record($pdo, $c[0], $c[1], $fit_index) === $c[2]);
 }
+// A name two states' records share goes by the report's state: Excelsior Youth Center in Aurora, CO is #12639, not
+// Spokane's (2026-12-04: it fell to unmatched, the shared name being left out of the exact names).
+if ($pdo->query('SELECT 1 FROM facilities_v2 WHERE id = 12639')->fetchColumn()) {
+    $got = kop_closure_resolve_facility($pdo, array('program' => 'Excelsior Youth Center', 'location' => 'Aurora, Colorado', 'facility_id' => null), $fit_index);
+    $check('"Excelsior Youth Center" in Aurora, Colorado is #12639', $got === 12639, var_export($got, true));
+    $got = kop_closure_resolve_facility($pdo, array('program' => 'Excelsior Youth Center', 'location' => '', 'facility_id' => null), $fit_index);
+    $check('...and with no place it stays unresolved', $got === null, var_export($got, true));
+}
 
 if ($pdo->query("SELECT name FROM sqlite_master WHERE name = 'facility_closure_reports'")->fetchColumn()) {
     echo "-- The waiting queue settled again (rolled back) --\n";
