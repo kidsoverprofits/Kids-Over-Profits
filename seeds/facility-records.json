@@ -16319,5 +16319,28 @@
         "Draft minutes of the Nevada Commission on Behavioral Health's meeting with the Division of Child and Family Services, Nov. 2, 2023, list McKaye Treanor as 'Owner, Aurora Youth Healing Center' and JayDee Porras-Grant as its executive director. Treanor described it as 'a 60-bed psychiatric residential treatment center located in Mineral County, Nevada' for teens 12-17. Asked about staff background checks 'in light of recent reports about police involvement at the facility', she said a staff member 'was naked and high', police were called, and screening was changed. The minutes record that 'In May 2023, State government investigations were conducted and four action plans of correction provided'. (KOP copy: https://kidsoverprofits.org/wp-content/uploads/COBH-with-DCFS-Meeting-Minutes-11.2.23-Wayback-2025-06-25.pdf ; Wayback capture: https://web.archive.org/web/20250625194643/https://dpbh.nv.gov/uploadedFiles/dpbhnvgov/content/Boards/CBH/Meetings/2024/Draft%20COBH%20with%20DCFS%20Meeting%20Minutes%2011.2.23_ADA.pdf ; accessed 2026-12-04)"
       ]
     }
+  },
+  {
+    "id": 12425,
+    "unique_name": "Aurora Center for Healing",
+    "version": 2,
+    "note": "Owner 2026-12-04: JayDee Porras-Grant, executive director, from the Nov. 2, 2023 COBH-with-DCFS minutes (KOP attachment 17885)",
+    "source": "Commission on Behavioral Health with DCFS, meeting minutes, Nov. 2, 2023",
+    "source_url": "https://kidsoverprofits.org/wp-content/uploads/COBH-with-DCFS-Meeting-Minutes-11.2.23-Wayback-2025-06-25.pdf",
+    "facility": {
+      "staff": {
+        "pastTTIJobs": [],
+        "notableStaff": [],
+        "administrator": [
+          {
+            "name": "JayDee Porras-Grant",
+            "role": "Executive Director (2023)",
+            "source": "Nevada Commission on Behavioral Health with DCFS, meeting minutes (draft), Nov. 2, 2023: 'JayDee Porras-Grant, Executive Director, Aurora Youth Healing Center' (KOP copy of Wayback capture, 2025-06-25)",
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/COBH-with-DCFS-Meeting-Minutes-11.2.23-Wayback-2025-06-25.pdf",
+            "pastJobs": ""
+          }
+        ]
+      }
+    }
   }
 ]
