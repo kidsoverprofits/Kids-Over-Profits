@@ -4,6 +4,19 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-04 (plan 4.3 #37 finished)
+
+### 4.3 Records, names and data quality
+
+37. **Excelsior Youth Center closure report falls out of "already recorded"** (found 2026-12-04, plan 5 #14 work).
+    Re-settling the queue moves report #279 (Excelsior Youth Center, Aurora, CO, closed 2017) from already #12639 to
+    unmatched, on main before the 2026-12-04 change too, although #12639 is the only Excelsior record in Colorado.
+    Find why the name match misses it before the queue is next settled again.
+    Done 2026-12-04 (5b41e027): Spokane's record carries the same name, so the alias index leaves "excelsior youth
+    center" out of its exact names and the closure match found nothing. kop_closure_resolve_facility() now takes the one
+    record of the report's state from the index's homonyms; it also moved three Kalamazoo Lakeside Academy reports off
+    the Utah record. On the live queue after the 2026-12-04 re-settle, #279 stays already #12639.
+
 ## Moved 2026-12-04 (plan 5 #14 finished)
 
 ### 5. Tests failing on main
