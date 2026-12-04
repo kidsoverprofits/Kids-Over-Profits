@@ -38910,7 +38910,40 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "company-histories:who-runs-les-peters-academy-in-tampa-florida-now",
+   "section": "Company histories",
+   "title": "Who runs Les Peters Academy in Tampa, Florida now: TrueCore Behavioral Solutions or Rite of Passage?",
+   "text": "KOP's record 11108 names TrueCore (G4S Youth Services' successor) as current operator. WTSP (2015, 2016) names G4S as the state's contracted provider in 2013-2016 (https://www.wtsp.com/article/news/juvenile-centers-make-hundreds-of-911-calls/67-61587873). A 2026-12-04 research agent saw a CARF listing and a job ad suggesting Rite of Passage runs it now, but did not cite them. Check Florida DJJ's current provider list and contract records. The answer changes record 11108's current operator and the G4S / TrueCore company pages.",
+   "context": "",
+   "records": [
+    11108
+   ],
+   "found": "found 2026-12-04, Claude session, Company histories research 2026-12-04",
+   "directions": [
+    {
+     "label": "News: 4 new charges filed against St. Petersburg juvenile justice program staffer (Tampa Bay Times, 2026-11-19)",
+     "url": "https://www.tampabay.com/news/crime/2026/11/19/les-peters-arrest-coach-st-petersburg-juvenile-justice/",
+     "kind": "news"
+    },
+    {
+     "label": "News: St. Petersburg Juvenile Staffer Arrested on Sexual Battery Charges (Hoodline, 2026-11-14)",
+     "url": "https://hoodline.com/2026/11/st-petersburg-juvenile-staffer-arrested-on-sexual-battery-charges/",
+     "kind": "news"
+    },
+    {
+     "label": "News: Staffer at St. Petersburg juvenile justice program arrested on sexual battery charges (Tampa Bay Times, 2026-11-13)",
+     "url": "https://www.tampabay.com/news/crime/2026/11/13/st-petersburg-djj-les-peters-academy-arrest-duran-johnson/",
+     "kind": "news"
+    },
+    {
+     "label": "News: A juvenile boys program in St. Pete closed. Where did the kids go? (Tampa Bay Times, 2026-09-29)",
+     "url": "https://www.tampabay.com/news/2026/09/29/florida-juvenile-detention-program-closing-britt-les-peters/",
+     "kind": "news"
+    }
+   ]
   }
  ],
- "built": "2026-12-04 23:19"
+ "built": "2026-12-04 23:21"
 }
