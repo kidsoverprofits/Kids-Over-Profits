@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04 23:22 UTC",
- "source": "5662f4e22d27fbab1b41fb8a31222e0eef87aef1",
+ "built": "2026-12-04 23:25 UTC",
+ "source": "f8489381672d5e81ecb178df7f6ca7b393c92c00",
  "sections": [
   {
    "key": "2",
@@ -7218,24 +7218,6 @@
        "status": "",
        "touched": "",
        "hash": "625e7f528645"
-      },
-      {
-       "id": "5:test-directory-feed-py-one-company-section-differs-per-run-a",
-       "lead": "test-directory-feed.py: one \"company section differs\" per run, a different company each time",
-       "text": "**test-directory-feed.py: one \"company section differs\" per run, a different company each time** (found 2026-11-16): the split feed and the whole feed draw a company's opened section differently for one or three companies per run (Psychiatric Solutions, Three Springs, WWASPS on one run; Straight Inc. on a run of unchanged main). Not the same company twice, so likely timing (link previews or document lists filled after the snapshot); make the test wait for them or diff the HTML to see what moves.",
-       "ask": "",
-       "date": "2026-11-16",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "34e4fb86872d"
       },
       {
        "id": "5:test-record-resync-some-live-articles-name-a-record-created",
