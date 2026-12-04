@@ -15900,5 +15900,99 @@
         "GEO's 2025 annual report (Form 10-K, filed 2026-02-25) lists Southern Peaks Regional Treatment Center as owned by GEO with a 'Third Party Tenant', so GEO no longer runs it there; the filing does not name the tenant. (accessed 2026-11-30)"
       ]
     }
+  },
+  {
+    "id": 13269,
+    "unique_name": "Ohio Wilderness Boys Camp",
+    "version": 1,
+    "note": "Owner request 2026-12-04: sourced records for Ohio Wilderness Boys Camp from the 2015 Seventh District opinion, Court News Ohio, the News and Sentinel (2019), The Times Leader (2023) and the Ohio House GOP blog (2012); the r/troubledteens wiki citation for the 2009 start year replaced (all sources read 2026-12-04)",
+    "source": "Ohio Dept. of Jobs & Family Servs. v. Ohio Wilderness Boys Camp, 2015-Ohio-2331; News and Sentinel, Jan. 20, 2019; The Times Leader, Sept. 26, 2023; Ohio House GOP blog, July 16, 2012",
+    "source_url": "https://www.supremecourt.ohio.gov/rod/docs/pdf/7/2015/2015-Ohio-2331.pdf",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": 2009,
+        "endYear": null,
+        "status": "Open",
+        "yearsOfOperation": "",
+        "notes": [
+          "Start year: 2009. Janelle Patterson, \"Troubled youth find guidance, camaraderie at Ohio Wilderness Boys Camp,\" News and Sentinel, January 20, 2019: the camp \"has been in operation since 2009\" (https://www.newsandsentinel.com/news/community-news/2019/01/troubled-youth-find-guidance-camaraderie-at-ohio-wilderness-boys-camp/). Robert A. DeFrank, \"Juvenile recovering after being hit by a rock,\" The Times Leader, September 26, 2023: Camp Director Joe Thompson said an incident this serious \"has not occurred since the camp opened in 2009\" (https://timesleaderonline.com/news/local-news/2023/09/juvenile-recovering-after-being-hit-by-a-rock)."
+        ]
+      },
+      "notes": [
+        "Location: the camp sits on the Noble-Monroe county line. News and Sentinel, January 20, 2019: \"along the Monroe and Noble county line\" (https://www.newsandsentinel.com/news/community-news/2019/01/troubled-youth-find-guidance-camaraderie-at-ohio-wilderness-boys-camp/). The Times Leader, September 26, 2023, Monroe County Sheriff Charles Black: \"this camp sits right on the county line. Half of it's in Noble County, half of it's in Monroe\" (https://timesleaderonline.com/news/local-news/2023/09/juvenile-recovering-after-being-hit-by-a-rock)."
+      ],
+      "facilityDetails": {
+        "type": "",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "min": 9,
+          "max": 16
+        },
+        "gender": "Boys"
+      },
+      "licensing": [
+        "Ohio Department of Job and Family Services certification under R.C. 5103.03, required by the Ohio Seventh District Court of Appeals' injunction of June 12, 2015 (Ohio Dept. of Jobs & Family Servs. v. Ohio Wilderness Boys Camp, 2015-Ohio-2331, https://www.supremecourt.ohio.gov/rod/docs/pdf/7/2015/2015-Ohio-2331.pdf). Licensed by the Ohio Department of Job and Family Services as of January 2019 (News and Sentinel, January 20, 2019, https://www.newsandsentinel.com/news/community-news/2019/01/troubled-youth-find-guidance-camaraderie-at-ohio-wilderness-boys-camp/)."
+      ],
+      "staff": {
+        "administrator": [
+          {
+            "name": "Joe Thompson",
+            "role": "Camp Director",
+            "pastJobs": "",
+            "source": "Ohio House GOP blog, July 16, 2012 (camp \"under the direction of Mr. Joe Thompson\"); News and Sentinel, January 20, 2019; The Times Leader, September 26, 2023",
+            "sourceUrl": "https://www.newsandsentinel.com/news/community-news/2019/01/troubled-youth-find-guidance-camaraderie-at-ohio-wilderness-boys-camp/"
+          }
+        ],
+        "notableStaff": [],
+        "pastTTIJobs": []
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2010-05: Sexual contact report: In May 2010 an incident of alleged sexual contact between two boys at the camp was reported to the Ohio Department of Job and Family Services, and an ODJFS agent made an unannounced site visit. (Ohio Dept. of Jobs & Family Servs. v. Ohio Wilderness Boys Camp, 2015-Ohio-2331, para. 5: https://www.supremecourt.ohio.gov/rod/docs/pdf/7/2015/2015-Ohio-2331.pdf)",
+          "2023-09: Assault: In September 2023 a boy at the camp was struck in the head with a rock by another boy and flown by helicopter for treatment. Monroe County Sheriff Charles Black said the two had an earlier, unreported altercation in which the boy who threw the rock pulled a knife on the other, and that deputies had responded to the camp before for runaways and fights. (The Times Leader, September 26, 2023: https://timesleaderonline.com/news/local-news/2023/09/juvenile-recovering-after-being-hit-by-a-rock)"
+        ]
+      },
+      "resourceLinks": [
+        {
+          "url": "https://ohiohousegop.blogspot.com/2012/07/rep-thompson-welcomes-campers-from-ohio.html",
+          "kind": "other",
+          "label": "Ohio House GOP blog, July 16, 2012: State Rep. Andy Thompson (R-Marietta) welcomed campers from the Ohio Wilderness Boys Camp to the Statehouse",
+          "source": "Ohio House GOP blog"
+        }
+      ],
+      "resources": {
+        "notes": [],
+        "hasNews": true,
+        "hasAudio": false,
+        "hasOther": false,
+        "hasStaff": false,
+        "hasVideo": false,
+        "hasNATSAP": false,
+        "hasParent": false,
+        "hasStudent": false,
+        "hasWebsite": false,
+        "hasLawsuits": true,
+        "hasResearch": false,
+        "newsDetails": "",
+        "hasFinancial": false,
+        "hasViolations": false,
+        "hasInspections": false,
+        "hasSettlements": false,
+        "hasSocialMedia": false,
+        "studentDetails": "",
+        "customResources": [],
+        "hasStateReports": false,
+        "hasPoliceReports": false,
+        "hasPressReleases": true,
+        "hasPropertyRecords": false,
+        "hasSurvivorStories": false,
+        "hasRegulatoryFilings": false,
+        "pressReleasesDetails": "Ohio House GOP blog, July 16, 2012: State Rep. Andy Thompson (R-Marietta) welcomed campers from the Ohio Wilderness Boys Camp to the Statehouse (https://ohiohousegop.blogspot.com/2012/07/rep-thompson-welcomes-campers-from-ohio.html)",
+        "hasEnrollmentDocuments": false,
+        "hasPromotionalMaterials": false,
+        "hasArticlesOfOrganization": false
+      }
+    }
   }
 ]

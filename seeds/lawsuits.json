@@ -2783,6 +2783,53 @@
       "news_ids": [
         213
       ]
+    },
+    {
+      "case_name": "Ohio Dept. of Jobs & Family Servs. v. Ohio Wilderness Boys Camp, et al.",
+      "case_number": "13 NO 403 (7th Dist.); Noble County C.P. No. 212-0197",
+      "court": "Ohio Court of Appeals, Seventh District (appeal from the Noble County Court of Common Pleas)",
+      "jurisdiction": "State",
+      "filing_date": "",
+      "status": "ruling",
+      "plaintiffs": [
+        "Ohio Department of Job and Family Services"
+      ],
+      "defendants": [
+        "Ohio Wilderness Boys Camp",
+        "Joe Thompson",
+        "Wayne Wengerd"
+      ],
+      "facilities_mentioned": [
+        "Ohio Wilderness Boys Camp"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [],
+      "claims": [
+        "Operating a facility that receives and cares for children without ODJFS certification (R.C. 5103.03)",
+        "Injunction under R.C. 5103.03(H)"
+      ],
+      "outcome": "Trial court denied the injunction Apr 11, 2013. Seventh District reversed and granted the injunction June 12, 2015 (Waite, J.; Donofrio, P.J., and Robb, J., concurring). Citation: 2015-Ohio-2331.",
+      "settlement_amount": "",
+      "summary": "The Ohio Department of Job and Family Services sued Ohio Wilderness Boys Camp and two of its leaders to stop the camp from operating without a state license. The camp opened in 2009 and had parents check boys out for a few hours every two weeks so it would not count as caring for children for two consecutive weeks. After a 2010 report of alleged sexual contact between two boys led to an unannounced visit, ODJFS ordered the camp to stop operating; the camp refused. The Noble County court accepted the check-out argument and denied an injunction in 2013. On appeal, the Seventh District held that the law applies to the organization, not each child, noted the camp had admitted the check-out was 'a mere ruse intended to bypass the statutes,' rejected its estoppel and parental-rights arguments, and granted the injunction. The court also noted that the governor had vetoed legislation seeking to exempt wilderness camps like this one from certain licensing rules.",
+      "source_urls": [
+        "https://www.supremecourt.ohio.gov/rod/docs/pdf/7/2015/2015-Ohio-2331.pdf",
+        "https://www.courtnewsohio.gov/cases/2015/COA/0616/2015-OH-2331.asp"
+      ],
+      "document_urls": [],
+      "tags": [
+        "licensing",
+        "unlicensed_operation",
+        "wilderness therapy"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 13269,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": [
+        11856
+      ]
     }
   ],
   "updates": [
