@@ -189,6 +189,3 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
     2026-11-26, mirror as of that day, while adding the base64 upload transport, which does not touch the cards):
     the roundup's links include a dailymail.com article address where the check expects only site pages. It also
     prints "no such column: satellite". Everything else passes. Needs `-d extension=gd -d memory_limit=2G` here.
-14. **test-closure-reports: "Okaloosa Youth Development Center" is not matched to #11120 (pending #11120), and
-    "the queue shrank" (72 left of 72)** (found 2026-11-30, mirror as of that day, failing on a clean worktree of main
-    at 52630ad3 too, so not from the local AI key change made then). Everything else in it passes.

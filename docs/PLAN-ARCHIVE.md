@@ -4,6 +4,24 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-04 (plan 5 #14 finished)
+
+### 5. Tests failing on main
+
+14. **test-closure-reports: "Okaloosa Youth Development Center" is not matched to #11120 (pending #11120), and
+    "the queue shrank" (72 left of 72)** (found 2026-11-30, mirror as of that day, failing on a clean worktree of main
+    at 52630ad3 too, so not from the local AI key change made then). Everything else in it passes.
+    Done 2026-12-04: report #297 (the Okaloosa Youth Development Center's 2017 closure) kept #11120, Okaloosa Youth
+    Academy, because article 8976 is linked to it and a record the model picks from an article's links was taken
+    unchecked. They are two programs: DJJ's page for the Academy (https://www.djj.state.fl.us/programs-facilities/
+    residential-facilities/okaloosa-youth-academy) gives its directions as "You will pass ... Okaloosa Youth
+    Development Center on your left ... The road will dead end at the facility", and WEAR (2017-07-10,
+    https://weartv.com/news/local/okaloosa-youth-offenders) says "other facilities on the campus ... continue to
+    operate". kop_closure_name_fits_record() now drops a linked record whose names share no distinctive word with
+    the report's or name another kind of place; over the mirror's 466 linked matches it drops 3 (#297, and #620/#621,
+    Bernalillo Academy and the Desert Hills Sub-Acute Unit swapped). "The queue shrank" passes again because
+    Mohican Young Star Academy's Nov 2025 suspension is now past the 365-day rule.
+
 ## Moved 2026-11-30 (plan 4.3 #34 finished)
 
 ### 4.3 Records, names and data quality

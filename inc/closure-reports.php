@@ -663,6 +663,68 @@ function kop_closure_parse_reply($reply, array $linked) {
     return $out;
 }
 
+/**
+ * Does a report's name fit a record the model picked from the article's links? An article linked to the wrong record
+ * (the Okaloosa Youth Development Center's 2017 closure, linked to Okaloosa Youth Academy, a separate DJJ program on the
+ * same road that is still open) must not close it. Fits when one of the record's names shares a distinctive word with
+ * the report's and their kinds of place do not differ ("Development Center" is not "Academy"); a name of descriptor
+ * words alone fits, since only the link tells it apart. Lenient on purpose: "Sequel's Lakeside Academy" fits Lakeside.
+ */
+function kop_closure_name_fits_record(PDO $pdo, $program, $fid, &$alias_index) {
+    list($mine, $my_kind) = kop_closure_name_words(kop_closure_name_head($program)[0]);
+    if (!$mine) {
+        return true;
+    }
+    if ($alias_index === null) {
+        require_once get_stylesheet_directory() . '/api/facility-aliases.php';
+        $alias_index = kop_build_facility_alias_index($pdo);
+    }
+    $names = array();
+    foreach ($alias_index['exact'] ?? array() as $key => $id) {
+        if ((int) $id === (int) $fid) $names[] = (string) $key;
+    }
+    // Every name on the record itself too: the index leaves out past names ("Mohican Young Star Academy" is
+    // Empowering to Elevate Academy's).
+    $own = $pdo->prepare('SELECT unique_name, json_data FROM facilities_v2 WHERE id = ?');
+    $own->execute(array((int) $fid));
+    $row = $own->fetch(PDO::FETCH_ASSOC) ?: array();
+    $names[] = (string) ($row['unique_name'] ?? '');
+    $ident = (json_decode((string) ($row['json_data'] ?? ''), true) ?: array())['identification'] ?? array();
+    foreach (array('name', 'currentName', 'legalName') as $k) $names[] = is_string($ident[$k] ?? null) ? $ident[$k] : '';
+    foreach (array('pastNames', 'otherNames', 'dbaNames') as $k) {
+        foreach ((array) ($ident[$k] ?? array()) as $n) $names[] = is_array($n) ? (string) ($n['name'] ?? '') : (string) $n;
+    }
+    // "Services" and "facility" tell no kind of place ("Never Give Up Youth Healing Center" is Healing Services,
+    // "J. DeWeese Carter Youth Facility" is the Carter Center); RTC is a residential treatment center (Parmadale RTC).
+    $soft = array('service' => true, 'services' => true, 'facility' => true, 'facilities' => true);
+    $expand = static function (array $kind) use ($soft) {
+        foreach (array('rtc', 'rtf', 'strtp') as $short) {
+            if (isset($kind[$short])) $kind += array('residential' => true, 'treatment' => true, 'center' => true);
+        }
+        return array_diff_key($kind, $soft);
+    };
+    $my_kind = $expand($my_kind);
+    // A misspelling is the same word: "Realations Group Home" is Realation Group Home.
+    $shares = static function (array $a, array $b) {
+        if (array_intersect_key($a, $b)) return true;
+        foreach (array_keys($a) as $x) {
+            foreach (array_keys($b) as $y) {
+                if (strlen($x) >= 5 && strlen($y) >= 5 && levenshtein((string) $x, (string) $y) <= 1) return true;
+            }
+        }
+        return false;
+    };
+    foreach ($names as $name) {
+        if (trim($name) === '') continue;
+        list($theirs, $their_kind) = kop_closure_name_words($name);
+        $their_kind = $expand($their_kind);
+        if (!$shares($mine, $theirs)) continue;
+        if ($my_kind && $their_kind && !array_intersect_key($my_kind, $their_kind)) continue;
+        return true;
+    }
+    return false;
+}
+
 /** A facility id from the article's own links, then the name/alias index. */
 function kop_closure_resolve_facility(PDO $pdo, array $report, &$alias_index) {
     if (!empty($report['facility_id'])) {
@@ -704,6 +766,10 @@ function kop_closure_settle_report(PDO $pdo, array $report, $published, &$alias_
     }
     if (kop_closure_is_vague_name($report['program'])) {
         return array(null, 'vague', null);
+    }
+    // A record from the article's links must be the one the report names (kop_closure_name_fits_record()).
+    if (!empty($report['facility_id']) && !kop_closure_name_fits_record($pdo, $report['program'], (int) $report['facility_id'], $alias_index)) {
+        $report['facility_id'] = null;
     }
     $fid = kop_closure_resolve_facility($pdo, $report, $alias_index);
     if ($fid && empty($report['facility_id']) && !kop_closure_name_words(kop_closure_name_head($report['program'])[0])[0]) {

@@ -255,6 +255,24 @@ $check('another closure year does not', !kop_closure_repeats_dismissed('2019', '
 $check('no dates: newer news than the dismissed one waits', !kop_closure_repeats_dismissed('', '2026-01-01', '', '2010-05-01'));
 $check('no dates: older news is a repeat', kop_closure_repeats_dismissed('', '2009-01-01', '', '2010-05-01'));
 
+echo "-- A record from the article's links must be the one the report names --\n";
+// DJJ's page for Okaloosa Youth Academy: "You will pass ... Okaloosa Youth Development Center on your left ... The road
+// will dead end at the facility": two programs, and the Development Center's 2017 closure is not the Academy's.
+$fit_index = null;
+foreach (array(
+    array('Okaloosa Youth Development Center', 11120, false),
+    array('Bernalillo Academy', 12748, false),                        // the model swapped two linked records
+    array('Mohican Young Star Academy', 100760, true),                // a past name on the record
+    array('Never Give Up Youth Healing Center', 12420, true),         // "Services" is no kind of place
+    array('Realations Group Home', 13587, true),                      // a misspelling
+    array('J. DeWeese Carter Youth Facility', 13740, true),           // nor is "Facility"
+    array('Parmadale Institute residential treatment center', 13271, true),   // RTC
+    array('youth facility', 11120, true),                             // descriptor words alone: the link decides
+) as $c) {
+    if (!$pdo->query('SELECT 1 FROM facilities_v2 WHERE id = ' . (int) $c[1])->fetchColumn()) continue;
+    $check('"' . $c[0] . '" ' . ($c[2] ? 'fits' : 'does not fit') . ' #' . $c[1], kop_closure_name_fits_record($pdo, $c[0], $c[1], $fit_index) === $c[2]);
+}
+
 if ($pdo->query("SELECT name FROM sqlite_master WHERE name = 'facility_closure_reports'")->fetchColumn()) {
     echo "-- The waiting queue settled again (rolled back) --\n";
     $before = $pdo->query("SELECT id, program_name, location, status, facility_id FROM facility_closure_reports WHERE status IN ('pending','unmatched')")->fetchAll(PDO::FETCH_ASSOC);
@@ -322,7 +340,13 @@ if ($pdo->query("SELECT name FROM sqlite_master WHERE name = 'facility_closure_r
     }
     $check('a name matched to a record keeps one card, its unmatched twin goes', $okaloosa <= 1, "$okaloosa waiting");
     $waiting = 0;
-    foreach ($after as $a) if (in_array($a['status'], kop_closure_open_statuses(), true)) $waiting++;
+    $was = array();
+    foreach ($before as $r) $was[(int) $r['id']] = true;
+    foreach ($after as $id => $a) {
+        if (!in_array($a['status'], kop_closure_open_statuses(), true)) continue;
+        $waiting++;
+        if (getenv('KOP_SHOW') && !isset($was[$id])) printf("  newly waiting: #%d %s%s\n", $id, $a['status'], $a['facility_id'] ? ' #' . $a['facility_id'] : '');
+    }
     $check('the queue shrank', $waiting < count($before), "$waiting left of " . count($before));
 }
 
