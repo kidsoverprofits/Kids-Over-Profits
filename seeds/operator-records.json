@@ -1275,5 +1275,236 @@
         "relationship": "past"
       }
     ]
+  },
+  {
+    "name": "Perseus House Inc.",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Erie, PA",
+      "notes": [
+        "Runs four psychiatric residential treatment facility sites in Erie County, PA, listed under Perseus House Inc. by the Pennsylvania Department of Health (DOH PRTF layer, December 2025): Andromeda House PRTF and Girls Enhanced RTF, 643 East 6th Street, Erie; Perseus House RTF, 516 West 7th Street, Erie; Enhanced PRTF, 132 West 26th Street, Erie; Brighter Horizons Girls RTF, 6101 West Road, McKean (https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10)"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100957,
+        "unique_name": "Perseus House - Andromeda House",
+        "relationship": "current"
+      },
+      {
+        "id": 100958,
+        "unique_name": "Perseus House RTF",
+        "relationship": "current"
+      },
+      {
+        "id": 100959,
+        "unique_name": "Perseus House - Enhanced PRTF",
+        "relationship": "current"
+      },
+      {
+        "id": 100960,
+        "unique_name": "Perseus House - Brighter Horizons",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Nevada Division of Child and Family Services",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Nevada",
+      "notes": [
+        "Runs Nevada's three state psychiatric residential treatment facilities for youth ages 6-18, per its brochure 'DCFS Psychiatric Residential Treatment Facilities' (v10.01.2020): PRTF Enterprise, 2655 Enterprise Road, Reno; PRTF North, 480 Galletti Way, Sparks; PRTF Oasis, 6171 West Charleston Blvd, Building 14, Las Vegas (https://dcfs.nv.gov/uploadedFiles/dcfsnvgov/content/Programs/CMH/DCFS_PRTFs_Brochure.pdf)"
+      ],
+      "otherNames": [
+        "Nevada DCFS"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 12423,
+        "unique_name": "Adolescent Treatment Center",
+        "relationship": "current"
+      },
+      {
+        "id": 12458,
+        "unique_name": "Nevada PRTF Services for Children – Oasis",
+        "relationship": "current"
+      },
+      {
+        "id": 12462,
+        "unique_name": "Northern Nevada PRTF Services for Children – Enterprise",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Spectrum Care Academy, Inc.",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Kentucky",
+      "notes": [
+        "Licensee of psychiatric residential treatment facilities in Columbia and Elizabethtown, KY, in the Kentucky Office of Inspector General's Miscellaneous Directory (November 2026): Spectrum Care Academy Bluegrass 1 and Bluegrass II, 1175 Cane Valley Road, Columbia (licences 18L045, 18L040); Spectrum Care Academy of Elizabethtown II, 461 Fowler Lane (18L019); Spectrum Care Academy of Columbia I and of Elizabethtown I, renewal pending (18L003, 18L018). Kentucky's Level 1 PRTF contact list names the Columbia and Elizabethtown programs Skopos Care (https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf)"
+      ],
+      "otherNames": [
+        "Skopos Care"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 13875,
+        "unique_name": "Spectrum Care Academy",
+        "relationship": "current"
+      },
+      {
+        "id": 100923,
+        "unique_name": "Skopos Care - Columbia",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Children's Home of Northern Kentucky, Inc.",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Covington, KY",
+      "notes": [
+        "Licensee of psychiatric residential treatment facilities in the Kentucky Office of Inspector General's Miscellaneous Directory (November 2026): 200 Home Road, Covington, Cottages A and B (licences 18L033, 18L034), and 4836 Idlewild Road, Burlington, PRTF B-1 and B-2 (18L041, 18L042), the Burlington licences doing business as OneQuest Health Residential (https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf)"
+      ],
+      "otherNames": [
+        "OneQuest Health Residential"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 13829,
+        "unique_name": "Children’s Home of Northern Kentucky",
+        "relationship": "current"
+      },
+      {
+        "id": 13825,
+        "unique_name": "Burlington Campus",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "SWIS Purchase, LLC",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Kentucky",
+      "notes": [
+        "Licensee of two psychiatric residential treatment facilities in the Kentucky Office of Inspector General's Miscellaneous Directory (November 2026): Purchase Youth Village, 473 Old Symsonia Road, Benton, and Heartland Youth Village, 1019 Granite Drive, Bardstown (licence 18L043, 'SWIS Purchase, LLC, dba Heartland Youth Village') (https://chfs.ky.gov/agencies/os/oig/dhc/Documents/Miscellaneous%20Directory.pdf)"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100925,
+        "unique_name": "Purchase Youth Village",
+        "relationship": "current"
+      },
+      {
+        "id": 100926,
+        "unique_name": "Heartland Youth Village",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Trillium Family Services, Inc.",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Oregon",
+      "notes": [
+        "Licensee of the residential programs at Parry Center for Children (Portland) and Children's Farm Home (Corvallis), per the Oregon Department of Human Services licensing site visit report of August 2021 (https://www.oregon.gov/odhs/licensing/childrens-care-agencies/reports/tfs-rc-lr-2021-08-24.pdf). CMS records list both campuses as psychiatric residential treatment facilities (https://npiregistry.cms.hhs.gov/provider-view/1093873382 ; https://npiregistry.cms.hhs.gov/provider-view/1316123326)"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 12400,
+        "unique_name": "Parry Center for Children",
+        "relationship": "current"
+      },
+      {
+        "id": 12342,
+        "unique_name": "Children’s Farm Home",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "K & B Health LLC",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Las Vegas, NV",
+      "notes": [
+        "Runs two psychiatric residential treatment facilities in Las Vegas under the name Momentum Centers, per their CMS provider records (https://npiregistry.cms.hhs.gov/provider-view/1033961289 ; https://npiregistry.cms.hhs.gov/provider-view/1033021183)"
+      ],
+      "otherNames": [
+        "Momentum Centers"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100942,
+        "unique_name": "Momentum Centers - Ann Road",
+        "relationship": "current"
+      },
+      {
+        "id": 100943,
+        "unique_name": "Momentum Centers - Darby",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "KC 1, Inc.",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Butler, PA",
+      "notes": [
+        "Runs two psychiatric residential treatment facility sites in Butler, PA, listed by the Pennsylvania Department of Health (DOH PRTF layer, December 2025): KC 1, Inc. - West Jefferson, 317 West Jefferson Street (state ID 11930601), and KC 1, Inc. - West New Castle, 564 West New Castle Street (11920601) (https://mapservices.pasda.psu.edu/server/rest/services/pasda/DepHealth/MapServer/10). Its CMS record gives the former legal name Kids Count Inc (https://npiregistry.cms.hhs.gov/provider-view/1659429389)"
+      ],
+      "otherNames": [
+        "Kids Count Inc"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100961,
+        "unique_name": "KC 1, Inc. - West Jefferson",
+        "relationship": "current"
+      },
+      {
+        "id": 100962,
+        "unique_name": "KC 1, Inc. - West New Castle",
+        "relationship": "current"
+      }
+    ]
+  },
+  {
+    "name": "Connecticut Department of Children and Families",
+    "note": "Company record created 2026-12-04 (owner): operator of two or more PRTF records from the GAO PRTF cross-check.",
+    "operator": {
+      "location": "Connecticut",
+      "notes": [
+        "Runs the Albert J. Solnit Children's Center, one psychiatric residential treatment facility on two campuses: Solnit North, East Windsor (30 beds, boys 13-17), and Solnit South, Middletown (21 beds, girls 13-17), per a March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee (https://prdext2.cga.ct.gov/app/tfs/20230703_Transforming%20Children's%20Behavioral%20Health%20Policy%20and%20Planning/20260304/PRTF%20TCB%20Meeting%20Slides.pdf)"
+      ],
+      "otherNames": [
+        "DCF"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 100963,
+        "unique_name": "Albert J. Solnit Children's Center - North Campus",
+        "relationship": "current"
+      },
+      {
+        "id": 100964,
+        "unique_name": "Albert J. Solnit Children's Center - South Campus",
+        "relationship": "current"
+      }
+    ]
   }
 ]
