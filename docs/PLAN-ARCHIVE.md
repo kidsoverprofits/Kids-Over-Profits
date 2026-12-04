@@ -4,6 +4,19 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-04 (plan 5 #6 finished)
+
+### 5. Tests failing on main
+
+6. **test-facility-pages: "every map slice holds its root and only graph names, under 120 KB"** (found 2026-11-11 on
+   main, mirror of 2026-11-10): Aspen Education Group (100001), SUWS of the Carolinas, Provo Canyon School, Aspen
+   Achievement Academy and Asheville Academy for Girls fail the slice check. It reads kop-data's network/graph.json,
+   which the About rewrite work did not touch; check whether a graph rebuild changed those slices.
+   Done 2026-12-04: not a graph change. 390880b (2026-10-28) stopped trimming slices of names with more than 40
+   connections and moved scripts/test-network-embed.js to "none left out" and 150 KB, but left this PHP check
+   expecting the old cap note and 120 KB. The check now matches it (623 slices, largest Provo Canyon School at
+   146 KB); test-facility-pages and test-network-embed both pass.
+
 ## Moved 2026-12-04 (plan 4.3 #37 finished)
 
 ### 4.3 Records, names and data quality

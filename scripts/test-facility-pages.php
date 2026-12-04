@@ -225,16 +225,13 @@ if (function_exists('kop_network_map_facility_urls') && function_exists('kop_net
 
     // Every facility the map draws gets a slice for its page's map: the
     // root in it, every name and both ends of every line in graph.json,
-    // small enough to print inline, and the cap note only on a capped root.
-    // scripts/test-network-embed.js holds each one to what the map shows.
+    // small enough to print inline, and no names left out: focus.js has no
+    // cap, so neither has the slice (390880b, 2026-10-28; Provo Canyon School,
+    // the largest, is about 146 KB). scripts/test-network-embed.js holds each
+    // one to what the map shows, with the same 150 KB bound.
     $graph = kop_network_map_graph();
     $graph_nodes = array();
     foreach ($graph['nodes'] as $n) $graph_nodes[(string) $n['id']] = true;
-    $direct = array();
-    foreach ($graph['edges'] as $e) {
-        $direct[$e['source']] = ($direct[$e['source']] ?? 0) + 1;
-        $direct[$e['target']] = ($direct[$e['target']] ?? 0) + 1;
-    }
     $bad = array();
     $largest = array(0, '');
     foreach ($drawn as $fid => $entry) {
@@ -247,11 +244,11 @@ if (function_exists('kop_network_map_facility_urls') && function_exists('kop_net
             if (!isset($ids[$e['source']], $ids[$e['target']])) { $ends = false; break; }
         }
         if (!$slice || !isset($ids[$entry['node']]) || !$ends || array_diff_key($ids, $graph_nodes)
-            || $bytes > 120 * 1024 || (($slice['more'] ?? 0) > 0) !== (($direct[$entry['node']] ?? 0) > 40)) {
+            || $bytes > 150 * 1024 || !empty($slice['more'])) {
             $bad[] = $fid . ' ' . $entry['name'];
         }
     }
-    $check('every map slice holds its root and only graph names, under 120 KB', !$bad,
+    $check('every map slice holds its root and only graph names, under 150 KB, none left out', !$bad,
         $bad ? implode('; ', array_slice($bad, 0, 5)) : count($drawn) . ' slices, largest ' . $largest[1] . ' at ' . (int) ($largest[0] / 1024) . ' KB');
 } else {
     $check('network map module loads with a graph', false, 'inc/network-map.php or js/data/network/graph.json missing');

@@ -161,10 +161,6 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
    `kop-fp-siblings` once per page, but since 75481c13 the related-programs list (templates/operator-page.php line 261)
    has the same class, so Embark (which has related programs) counts 2. The page is right; the test needs to count only the
    first list (e.g. a class of its own on the related list). The rest of the test passes, timelines included.
-6. **test-facility-pages: "every map slice holds its root and only graph names, under 120 KB"** (found 2026-11-11 on
-   main, mirror of 2026-11-10): Aspen Education Group (100001), SUWS of the Carolinas, Provo Canyon School, Aspen
-   Achievement Academy and Asheville Academy for Girls fail the slice check. It reads kop-data's network/graph.json,
-   which the About rewrite work did not touch; check whether a graph rebuild changed those slices.
 7. **test-directory-feed.py: one "company section differs" per run, a different company each time** (found 2026-11-16):
    the split feed and the whole feed draw a company's opened section differently for one or three companies per run
    (Psychiatric Solutions, Three Springs, WWASPS on one run; Straight Inc. on a run of unchanged main). Not the same
