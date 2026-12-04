@@ -12711,5 +12711,74 @@
         "A March 4, 2026 presentation to the Connecticut General Assembly's Transforming Children's Behavioral Health Policy and Planning Committee lists Boys & Girls Village among Connecticut's PRTFs: 'Kraft House sits on our 11 acre campus in Milford', 12 beds, ages 11 to 18, all boys. The street address is from its CMS provider record (NPI 1477583581), which carries the psychiatric residential treatment facility taxonomy. (accessed 2026-11-30)"
       ]
     }
+  },
+  {
+    "location_id": 7,
+    "location_name": "FLORIDA",
+    "provenance_source": "Florida DJJ, WEAR, Northwest Florida Daily News and Polk County Sheriff's Office, read 2026-12-04 (closure report #297)",
+    "facility": {
+      "identification": {
+        "name": "Okaloosa Youth Development Center",
+        "currentName": "",
+        "currentOperator": "Gulf Coast Youth Services",
+        "currentOwner": "",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Crestview",
+        "state": "FL",
+        "country": "United States",
+        "additionalLocations": []
+      },
+      "location": "Crestview, FL",
+      "address": "",
+      "otherOperators": [],
+      "pastOperators": [],
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": 2017,
+        "status": "Closed",
+        "yearsOfOperation": "",
+        "notes": []
+      },
+      "staff": {
+        "administrator": [],
+        "notableStaff": [],
+        "pastTTIJobs": []
+      },
+      "profileLinks": [
+        "https://www.nwfdailynews.com/story/news/2017/06/24/state-shuts-down-youth-detention-center-in-crestview/20398020007/",
+        "https://weartv.com/news/local/okaloosa-youth-offenders",
+        "https://bradley.polksheriff.org/news-investigations/2017/08/18/three-former-department-of-juvenile-justice-g4s-highlands-youth-academy-staff-members-arrested-for-multiple-felonies"
+      ],
+      "facilityDetails": {
+        "type": "Juvenile Correctional Facility",
+        "capacity": null,
+        "currentCensus": null,
+        "ageRange": {
+          "min": null,
+          "max": null
+        },
+        "gender": ""
+      },
+      "accreditations": {
+        "current": [],
+        "past": []
+      },
+      "memberships": [],
+      "certifications": [],
+      "licensing": [],
+      "notes": [
+        "The Florida Department of Juvenile Justice shut the Okaloosa Youth Development Center, a state juvenile residential commitment facility south of Crestview, in June 2017 and moved all 39 youths held there to other facilities ([source](https://www.nwfdailynews.com/story/news/2017/06/24/state-shuts-down-youth-detention-center-in-crestview/20398020007/); [source](https://weartv.com/news/local/okaloosa-youth-offenders)).",
+        "DJJ said the facility was unsafe and closed it for failing to meet its standards; other facilities on the campus kept operating ([source](https://weartv.com/news/local/okaloosa-youth-offenders)).",
+        "Gulf Coast Youth Services ran it ([source](https://bradley.polksheriff.org/news-investigations/2017/08/18/three-former-department-of-juvenile-justice-g4s-highlands-youth-academy-staff-members-arrested-for-multiple-felonies)).",
+        "Its facility administrator, Johnny Hart, was arrested there on August 17, 2017, in the Polk County Sheriff's Office investigation of Highlands Youth Academy, where he had been assistant administrator under G4S ([source](https://bradley.polksheriff.org/news-investigations/2017/08/18/three-former-department-of-juvenile-justice-g4s-highlands-youth-academy-staff-members-arrested-for-multiple-felonies)).",
+        "It is a separate program from Okaloosa Youth Academy, which stands at the end of the same road, Straightline Road ([source](https://www.djj.state.fl.us/programs-facilities/residential-facilities/okaloosa-youth-academy)).",
+        "Added 2026-12-04 at the owner's request, after its 2017 closure had been filed on Okaloosa Youth Academy (#11120) (seeds/new-facilities.json)."
+      ]
+    }
   }
 ]
