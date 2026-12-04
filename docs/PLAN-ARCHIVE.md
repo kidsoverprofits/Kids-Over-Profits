@@ -4,6 +4,21 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-04 (plan 5 #7 finished)
+
+### 5. Tests failing on main
+
+7. **test-directory-feed.py: one "company section differs" per run, a different company each time** (found 2026-11-16):
+   the split feed and the whole feed draw a company's opened section differently for one or three companies per run
+   (Psychiatric Solutions, Three Springs, WWASPS on one run; Straight Inc. on a run of unchanged main). Not the same
+   company twice, so likely timing (link previews or document lists filled after the snapshot); make the test wait for
+   them or diff the HTML to see what moves.
+   Done 2026-12-04: timing, as guessed. js/url-labels.js turns a bare URL in a note into a link on the animation
+   frame after a change, and the test read a section the moment its body appeared, so one drawing sometimes had the
+   link and the other not (MONTANA on a 2026-12-04 run: the HEAL archive URL in an Acadia Montana note). The test
+   now reads each company and place section once it has been still for 400 ms, and a section that differs is saved
+   to tmp/directory-feed/differs-*.html with the place the two drawings part printed. Passed 3 runs, and 1 at --cpu 4.
+
 ## Moved 2026-12-04 (plan 4.3 #36 finished)
 
 ### 4.3 Records, names and data quality

@@ -75,13 +75,27 @@ async (terms) => {
 # The bug reporter adds its links 250 ms after any change: left out.
 STRIP_BUG_LINKS = r"html.replace(/<a class=\"kop-bug-report-link[\s\S]*?<\/a>/g, '')"
 
+# A section is read once it has been still for 400 ms: js/url-labels.js turns bare URLs into links on
+# the animation frame after a change, and other fills land later still (plan 5 #7). Up to 10 s.
+SETTLED = r"""
+  const settled = el => new Promise(resolve => {
+    let timer, last;
+    const done = () => { observer.disconnect(); clearTimeout(last); resolve(); };
+    const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(done, 400); });
+    observer.observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
+    timer = setTimeout(done, 400);
+    last = setTimeout(done, 10000);
+  });
+"""
+
 COMPANY_BODIES = r"""
 async () => {
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const wait = ms => new Promise(r => setTimeout(r, ms));""" + SETTLED + r"""
   const out = {};
   for (const section of document.querySelectorAll('#facilities-container details.operator-section')) {
     section.open = true;
     for (let k = 0; k < 150 && !section.querySelector('.operator-content-scrollable'); k++) await wait(100);
+    await settled(section);
     const body = section.querySelector('.operator-content-scrollable');
     const html = body ? body.outerHTML : 'not drawn';
     out[section.dataset.operator] = """ + STRIP_BUG_LINKS + r""";
@@ -92,7 +106,7 @@ async () => {
 
 PLACES = r"""
 async (names) => {
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const wait = ms => new Promise(r => setTimeout(r, ms));""" + SETTLED + r"""
   document.getElementById('kop-dir-tab-location').click();
   for (let k = 0; k < 300 && !document.querySelector('#locations-container details.operator-section'); k++) await wait(100);
   const all = () => Array.from(document.querySelectorAll('#locations-container details.operator-section'));
@@ -102,6 +116,7 @@ async (names) => {
     if (!section) { out[name] = 'missing'; continue; }
     section.open = true;
     for (let k = 0; k < 150 && !section.querySelector('.operator-content-scrollable'); k++) await wait(100);
+    await settled(section);
     const body = section.querySelector('.operator-content-scrollable');
     const html = body ? body.outerHTML : 'not drawn';
     out[name] = """ + STRIP_BUG_LINKS + r""";
@@ -183,6 +198,20 @@ def run(split, feed_path, split_dir, cpu, terms, places):
         return stats, lists, bodies, place_data
 
 
+def first_difference(name, whole_html, split_html):
+    """Save both drawings of a section under tmp/directory-feed/ and say where they part."""
+    whole_html, split_html = whole_html or '', split_html or 'missing'
+    slug = hashlib.md5(name.encode('utf-8')).hexdigest()[:8]
+    for kind, html in (('whole', whole_html), ('split', split_html)):
+        with open(os.path.join(WORK, 'differs-%s-%s.html' % (slug, kind)), 'w', encoding='utf-8') as fh:
+            fh.write(html)
+    i = 0
+    while i < min(len(whole_html), len(split_html)) and whole_html[i] == split_html[i]:
+        i += 1
+    return '\n      whole: ...%s\n      split: ...%s\n      (tmp/directory-feed/differs-%s-*.html)' % (
+        whole_html[max(0, i - 80):i + 120], split_html[max(0, i - 80):i + 120], slug)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--feed', default=os.path.join(WORK, 'full.json'))
@@ -217,11 +246,13 @@ def main():
         if split[1].get(key) != value:
             failures.append('company list differs: ' + key)
     for name, html in whole[2].items():
-        if split[2].get(name) != html:
-            failures.append('company section differs: ' + name)
+        other = split[2].get(name)
+        if other != html:
+            failures.append('company section differs: ' + name + first_difference(name, html, other))
     for key, value in whole[3].items():
         if split[3].get(key) != value:
-            failures.append('places differ: ' + key)
+            failures.append('places differ: ' + key + (first_difference(key, value, split[3].get(key))
+                                                       if isinstance(value, str) else ''))
     print('compared %d list states, %d companies, %d places (%ds)' % (
         len(whole[1]), len(whole[2]), len(whole[3]) - 2, time.time() - t))
     if failures:
