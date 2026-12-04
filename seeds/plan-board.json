@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04 23:00 UTC",
- "source": "5f13b06e50ad57e8a47f24278463d432fee034a5",
+ "built": "2026-12-04 23:07 UTC",
+ "source": "200df5fd1edc9b7c137ea757971a28557d84e2dd",
  "sections": [
   {
    "key": "2",
@@ -7175,24 +7175,6 @@
        "status": "",
        "touched": "",
        "hash": "625e7f528645"
-      },
-      {
-       "id": "5:test-facility-pages-every-map-slice-holds-its-root-and-only",
-       "lead": "test-facility-pages: \"every map slice holds its root and only graph names, under 120 KB\"",
-       "text": "**test-facility-pages: \"every map slice holds its root and only graph names, under 120 KB\"** (found 2026-11-11 on main, mirror of 2026-11-10): Aspen Education Group (100001), SUWS of the Carolinas, Provo Canyon School, Aspen Achievement Academy and Asheville Academy for Girls fail the slice check. It reads kop-data's network/graph.json, which the About rewrite work did not touch; check whether a graph rebuild changed those slices.",
-       "ask": "",
-       "date": "2026-11-11",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "6901d3670b1b"
       },
       {
        "id": "5:test-directory-feed-py-one-company-section-differs-per-run-a",
