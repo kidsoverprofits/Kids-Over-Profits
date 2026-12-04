@@ -2715,7 +2715,29 @@
      "url": "https://patch.com/illinois/naperville/an--shut-up-skinny-bitches-author-to-hold-book-signinea2c114b36",
      "kind": "news"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Charter Medical's own FY1994 10-K lists Charter Provo Canyon School as acquired or opened by the company in December 1985, so 1985 is the better-sourced date; the 1986 date appears only in later secondary sources.. Fairly sure of December 1985 as the company's date. The 10-K column covers 'acquisition or opening', and 'Charter Canyon BHS' (Salt Lake City) is dated January 1986, a possible source of the 1986 confusion (my inference, not sourced). No 1985-86 newspaper report or pre-1994 EDGAR filing was found (EDGAR starts ~1993; Deseret News search returned only 1988/1989 items showing Charter ownership by 1988). Not read: the Tribune and StrugglingTeens quotes are from search-result excerpts. SEC site was readable only through WebFetch, first 100000 characters of the 10-K.",
+    "claims": [
+     {
+      "claim": "Charter's 10-K gives December 1985 under 'Date of Acquisition or Opening by the Company'",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000019411/000001941194000008/0000019411-94-000008.txt",
+      "quote": "Charter Provo Canyon School(2)(3) Utah Provo 212 December 1985"
+     },
+     {
+      "claim": "1997 StrugglingTeens item also says 1985",
+      "url": "https://strugglingteens.com/archives/1997/2/news01.html",
+      "quote": "In 1985, Provo Canyon School was purchased by Charter Medical Corporation, which today is called Charter Behavioral Health Systems"
+     },
+     {
+      "claim": "Salt Lake Tribune (2020) says 1986",
+      "url": "https://www.sltrib.com/news/2020/09/20/provo-canyon-schools/",
+      "quote": "in 1986, Charter Behavioral Health Systems bought the original Provo campus"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:g4s-youth-services",
@@ -2783,7 +2805,59 @@
      "url": "https://web.archive.org/web/2*/https://www.djj.state.fl.us/programs-facilities/residential-facilities/everglades-youth-academy",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Both: the grand jury's dated incidents include staff sexual assaults in September 2001 and March 2002 and a broken arm in 2002 (all before the June 30, 2003 sale), and two broken-arm restraints on July 6 and July 16, 2003 (after it); the facility's contract holder was Ramsay Youth Services, Inc., renamed Premier Behavioral Solutions.. High confidence on dates; the abuse spans both sides of the sale. Sexual abuse reported by the grand jury (Sept 2001, March 2002) and a 2002 broken arm were under Ramsay. The July 2003 broken arms were after the sale, but the grand jury still names the operator 'Premier Behavioral Solutions f/k/a Ramsay Youth Services, Inc.' (same corporate entity, a PSI subsidiary after the sale; a later SEC filing lists Premier Behavioral Solutions of Florida among PSI subsidiaries per search summary, not read directly). The Palm Beach Post articles were not found online; the PLN broken-arm item is therefore dated July 2003 by the grand jury, not PLN. Not found: DJJ inspection reports, lawsuits. Searched KOP holdings (operator record 500009 already carries Orlando Weekly, St Pete Times, PLN), SEC, web. Note record 11128 is Everglades Youth Academy (Okeechobee, YOI-run since 2009), unrelated to Ramsay; the task is attached to it only via the DJJ link. The card was tied to record 11128, which is Everglades Youth Academy, not the Florida Institute for Girls; KOP has no record for FIG.",
+    "claims": [
+     {
+      "claim": "Sale closed June 30, 2003",
+      "url": "https://www.sec.gov/Archives/edgar/data/829608/000095014403008321/g83657e8vk.htm",
+      "quote": "On June 30, 2003, . . . issued a press release announcing the completion of the acquisition of Ramsay Youth Services, Inc. (8-K, date of report July 1, 2003 (June 30, 2003); value approx. $77.0 million)"
+     },
+     {
+      "claim": "Ramsay Youth Services held the FIG contract from January 2000; facility opened April 2000",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "The award went to Ramsay Youth Services, Inc. (presently known as Premier Behavioral Solutions). ... The original contract was negotiated and executed in January 2000."
+     },
+     {
+      "claim": "Operator named in the grand jury report",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "a private for-profit corporation called Premier Behavioral Solutions f/k/a as Ramsay Youth Services, Inc. (hereinafter referred to as Premier), the contracted provider responsible for F.I.G."
+     },
+     {
+      "claim": "Staff sexual assault, Sept 2001 (before sale)",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "In September of 2001, Jason Crawford, a 24-year-old male, employed at F.I.G. as a youth care worker, sexually assaulted a minor juvenile offender."
+     },
+     {
+      "claim": "Staff sexual activity with two girls, March 2002 (before sale)",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "In March of 2002, Larry Curry, a 29 year old male, was employed at F.I.G. as a youth care worker. ... had unlawful sexual activity with two juvenile offenders, one of which was a minor."
+     },
+     {
+      "claim": "Broken arm 2002 (before sale)",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "one specific case of a broken arm that occurred in 2002 was only revealed through reports to the Child Abuse Hotline."
+     },
+     {
+      "claim": "Two broken arms July 2003 (after sale)",
+      "url": "https://web.archive.org/web/2005/http://floridaschildrenfirst.org/04_reports/proj/Delinquency/State/gjfinal.pdf",
+      "quote": "One case that occurred on July 6, 2003 was completed on November 3, 2003. Another case that occurred on July 16, 2003 was completed on November 6, 2003."
+     },
+     {
+      "claim": "Grand jury investigation began June 2003, report dated Jan 29, 2004",
+      "url": "https://www.floridaschildrenfirst.org/investigation-of-florida-institute-of-girls-palm-beach-county/",
+      "quote": "January 29, 2004 (page header; facility described as run by Premier Behavioral Solutions)"
+     },
+     {
+      "claim": "Press timeline: Ramsay operated FIG, opened April 2000",
+      "url": "https://www.prisonlegalnews.org/news/2005/oct/15/sexual-and-physical-abuse-at-florida-girls-prison-under-investigation/",
+      "quote": "Ramsey Youth Services Inc., now known as Premier Behavioral Services ran the facility; 'In June, 2003, The State Attorney for Florida's Palm Beach County' began the grand jury investigation."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:j-bar-j-youth-services",
@@ -2826,7 +2900,24 @@
      "url": "https://web.archive.org/web/2*/http://www.academyatsisters.org/",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Probably yes, but not in a way any source dates: J Bar J's own about-us page still describes the Academy at Sisters in a capture of 2025-11-07 and no longer does in a capture of 2026-03-02, so it closed (or was dropped) between those dates, not necessarily in 2025.. Medium sure. No news article or ODHS notice of a closure found (searches of Bulletin/Nugget-type queries returned nothing). Academy's own site academyatsisters.org last captured 2019-02. Wiki page itself could not be fetched (reddit blocked; mirror 410). Not checked: ODHS licensing database (needs interactive search); Sisters Nugget. Live page today shows no Academy.",
+    "claims": [
+     {
+      "claim": "J Bar J's own page listed the Academy as operating in May 2025 and Nov 2025",
+      "url": "https://web.archive.org/web/20251107132717/https://jbarj.org/about-us/",
+      "quote": "The Academy at Sisters (est.1994) is a therapeutic boarding school for at-risk young women ages 13-17"
+     },
+     {
+      "claim": "The Mar 2026 and Jun 2026 captures of the same page have no mention of the Academy (checked by text search of the raw captures)",
+      "url": "https://web.archive.org/web/20260302013309/https://jbarj.org/about-us/",
+      "quote": "(absence: no occurrence of 'Academy at Sisters' in the page)"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:mansfield-juvenile-treatment-center-ar",
@@ -2968,7 +3059,34 @@
      "url": "https://web.archive.org/web/2*/http://www.heal-online.org/oakley.htm",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "InnerChange partnered with Oakley School from August 2013 (announced as a partnership with new leadership, not a purchase) and by February 2017 listed it as one of its own programs; no source read shows Aspen Education Group ever operated it.. Medium. The 2013 release calls it a partnership by a consulting organization; the 2017 InnerChange site presents Oakley as one of its programs; no source read states a purchase or ownership change. The Aspen link on record 10349 looks like an import artifact: the record's provenance shows sourceProject 'Aspen' and sourceOperator Aspen Education Group, and no Woodbury page, Oakley page or InnerChange page read names Aspen as Oakley's operator (Aspen appears only in staff past-jobs). Oakley's archived own site (oakleyschool.com, 2016-2017 captures) names no owner. Searched: prod mirror (doc text, facilities_v2), Woodbury 2013 issues, innerchange.com and oakleyschool.com CDX. Not searched: state business registry for the owning entity.",
+    "claims": [
+     {
+      "claim": "Aug 2, 2013 release announced the partnership and a new executive director (Paul Taylor); founder James Meyer left the director post; no ownership stated",
+      "url": "https://strugglingteens.com/artman/publish/printer_OakleySchoolBN130802.shtml",
+      "quote": "Partnering with Oakley - our first co-ed partnership - is an exciting venture for us. (Dustin Tibbitts, InnerChange President)"
+     },
+     {
+      "claim": "Woodbury Reports, Sept 2013 pp. 10-11",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0913.pdf#page=10",
+      "quote": "DeLaMare Welcomes Oakley To The InnerChange Family ... Oakley Partners with InnerChange: InnerChange, a clinical and operational consulting organization supporting residential treatment centers, today announced a new partnership with the Oakley School"
+     },
+     {
+      "claim": "InnerChange's own site lists Oakley among its programs in Feb 2017",
+      "url": "https://web.archive.org/web/20170215023609/http://www.innerchange.com/about/our-programs/",
+      "quote": "InnerChange is a family of seven long-term residential treatment programs and one community-based, outpatient treatment program ... Therapeutic Boarding School Male and Female Age 14-18 Oakley, UT The Oakley School focuses not just on academics and college preparedness"
+     },
+     {
+      "claim": "Oakley's own closing notice (May 2017): ran 19 years (opened about 1998); no mention of InnerChange or Aspen",
+      "url": "https://web.archive.org/web/20170521094149/http://oakleyschool.com/",
+      "quote": "The Oakley School has provided families and college-bound adolescents a supportive, quality education and college preparatory program for the last 19 years."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:sequel-tsi",
@@ -3061,7 +3179,49 @@
      "url": "https://kidsoverprofits.org/operator/sequel-tsi/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Not Sequel: in March 2003 and December 2007 Red Rock Canyon School was run by Red Rock Canyon School, LLC and the Centers for Adolescent Recovery and Education (CARE); Sequel bought it on August 16, 2016.. Fairly sure Sequel did not run Red Rock in 2003 or 2007: the Aug 16, 2016 purchase is in the SEC proxy (primary) and the 2019 Tribune says Sequel bought it in 2016. The record's 'Sequel 1999-2019' comes from the proxy table's 1999 column, which is the school's opening year under CARE. Who exactly ran it in March 2003 is not stated in anything I could open: the Robertson complaint names Red Rock Canyon School, LLC and owner Melanie Habibian for 2001; Todd Hockenbury was admissions director in 2001 (complaint) and 2007 (Woodbury Apr 2007 p. 29), which suggests continuity; the 2016 deal lists Red Rock Canyon School, LLC as a CARE entity; Dec 2008 Woodbury says CARE. I have no source linking Habibian to CARE by name. The Deseret 2003 article does not name the girl, so 'Autumn Sunbear' and 'medical neglect' are NOT confirmed by it. The December 2007 suicide is NOT confirmed: searched Deseret, SLTrib, KSL, St George News and general web; nothing. KOP's memorial entry (unnamed boy, Dec 2007) has no news source I could find; a Fornits thread mentions a suicide at the school at an unknown date. Utah business registry not reachable by me, not checked. The NATSAP 2003 profile PDF is image-only (no text extracted), not read.",
+    "claims": [
+     {
+      "claim": "Sequel acquired Red Rock Canyon School, LLC and its sister entities from CARE on Aug 16, 2016",
+      "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390017000665/prem14a0117_globalpartner.htm",
+      "quote": "On August 16, 2016, Sequel acquired certain non-real estate assets and assumed certain liabilities of Falcon Ridge Ranch Inc., Red Rock Canyon School, LLC, Lava Heights Academy, Inc., Mount Pleasant Academy, LLC, Red Rock Canyon School, NFP, Falcon Ridge Ranch, NFP, Red Rock Canyon CRT (collectively, the 'CARE Schools Acquisition')."
+     },
+     {
+      "claim": "The proxy's facility table gives Red Rock Canyon School 1999 as its start and 2016 as the year it joined Sequel (so KOP's 'Sequel 1999-2019' reads the school's own opening year as Sequel's)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390017000665/prem14a0117_globalpartner.htm",
+      "quote": "27 Red Rock Canyon School Staff-secure residential St George, UT 140 Male & Female, ages 12-18 1999 2016"
+     },
+     {
+      "claim": "CARE, established 1999, ran four Utah RTCs before Sequel",
+      "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390017000665/prem14a0117_globalpartner.htm",
+      "quote": "Care Schools oversees four facilities in the state of Utah all of which are licensed with the state of Utah as residential treatment centers with a total capacity of 240 beds."
+     },
+     {
+      "claim": "Salt Lake Tribune (June 2019): Sequel bought the school in 2016 (WebFetch summary of article; quotes as returned)",
+      "url": "https://www.sltrib.com/news/2019/06/23/violence-often-instigated/",
+      "quote": "Abuse has been reported at Red Rock Canyon School even before Sequel bought the facility in 2016."
+     },
+     {
+      "claim": "Dec 2008: Red Rock was a CARE school",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0209.pdf#page=20",
+      "quote": "CARE Centers include Falcon Ridge Ranch and Red Rock Canyon School in Utah."
+     },
+     {
+      "claim": "2001 (suit filed 2005): owner/CEO Melanie Habibian, Red Rock Canyon School LLC plus a non-profit",
+      "url": "https://kidsoverprofits.org/robertson-et-al-v-red-rock-canyon-school-llc-et-al-d-utah-205-cv-758-first-amended-complaint-2008-01-28-heal-copy-wayback-2022-04-02/",
+      "quote": "Malanie Habibian, the owner and Chief Executive Officer of Red Rock Canyon School, is a citizen of the state of Utah, with her principal place of business in St. George, Utah."
+     },
+     {
+      "claim": "March 2003 death at Red Rock Canyon School confirmed by contemporary news (girl; unnamed in text read)",
+      "url": "https://www.deseret.com/2003/3/7/19708276/police-investigate-schoolgirl-s-death/",
+      "quote": "\"When we arrived, we found out they were doing CPR.\" (police spokesman Craig Harding); Red Rock officials said the girl had been sick for a few days and had seen the school nurse."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:uhs",
@@ -3077,7 +3237,29 @@
    "companies": [
     25
    ],
-   "directions": []
+   "directions": [],
+   "answer": {
+    "text": "Table of all 93 records (88 linked to UHS plus 5 that name it in text), with class, confidence and source, in kop-pipeline tmp/research/uhs-facility-classes-2026-12-04.csv. Counts: 46 youth residential (RTC/PRTF/school), 29 psychiatric hospitals with a youth residential unit, 9 psychiatric hospitals with no youth residential unit found (9690, 10619, 10620, 10707, 11359, 11573, 12018, 14164, 100377), 4 other, 5 unclassified. Only 8 rows are high confidence and 57 are low: UHS's 10-K lists name, city and beds, and names RTCs only for SandyPines, North Star DeBarr, North Star Palmer and Cedar Ridge; most classes rest on the KOP record or directory listings, and no facility website was read. Cedar Ridge Behavioral Hospital (13542) is a hospital; the 10-K lists a separate Cedar Ridge Residential Treatment Center in Oklahoma City. Also found: Provo Canyon School (10371) is listed as operating in the 10-K but KOP says Closed; 100023 and 11279, and 100661 and 12419, look like duplicate pairs. Not settled: the low-confidence rows need each facility's own site before any record's type is changed.",
+    "claims": [
+     {
+      "claim": "UHS's 2025 10-K facility table gives name, location, type and beds; its Inpatient Behavioral Health list names Cedar Ridge Behavioral Hospital and a separate Cedar Ridge Residential Treatment Center, both Oklahoma City",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm",
+      "quote": "Item 2 tables give each facility's name, location, and type, plus the number of licensed beds (paraphrase of intro); entries: 'Cedar Ridge Behavioral Hospital / Oklahoma City, OK' and 'Cedar Ridge Residential Treatment Center / Oklahoma City, OK'"
+     },
+     {
+      "claim": "The 10-K's behavioral list names only a few RTCs outright (SandyPines, North Star DeBarr, North Star Palmer, Cedar Ridge); it does not label other facilities by type in the text read",
+      "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm",
+      "quote": "North Star DeBarr Residential Treatment Center/Anchorage, Alaska/30; SandyPines Residential Treatment Center/Jupiter, Florida/149"
+     },
+     {
+      "claim": "Wyoming Behavioral Institute is a UHS hospital on the state's PRTF list for youth 5-17",
+      "url": "https://health.wyo.gov/wp-content/uploads/2026/08/PRTF-List-and-Placement-Information-v12-1.pdf",
+      "quote": "Youth ages 5-17 (from search summary of the state list; the state also notes a PRTF is not a hospital)"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "wiki-update-drafts-kop-pipeline:chrysalis-247",
@@ -6836,7 +7018,39 @@
      "url": "https://patch.com/illinois/naperville/an--shut-up-skinny-bitches-author-to-hold-book-signinea2c114b36",
      "kind": "news"
     }
-   ]
+   ],
+   "answer": {
+    "text": "He died at Charter's hospital in Greensboro, North Carolina (Guilford County) on 4 March 1998; CBS's 'Change May Be Coming' saying Charlotte is the outlier, and CBS's own FAQ says Greensboro.. Confident: Greensboro. Contemporary Courant (primary-style reporting), the local paper, a Guilford County indictment and CBS's own FAQ agree; one CBS page says Charlotte (probable error; the CBS FAQ and the Courant disagree with it). The exact legal hospital name (e.g. Charter Behavioral Health System of Greensboro) was not found; Courant calls it 'Charter Greensboro'. NC court record and wrongful-death suit not located online (a WFMY 'Tristan's Quest' page timed out; search excerpt says the family settled with Charter). KOP memorial row 162 already says Charter Greensboro, date 1998-03-04. Greensboro News & Record article and Find a Grave page were blocked (paywall/403); their text is from search excerpts.",
+    "claims": [
+     {
+      "claim": "CBS FAQ places the death in Greensboro",
+      "url": "https://www.cbsnews.com/news/unsafe-haven-faq",
+      "quote": "We heard a strange story about a 16-year-old boy who had died in Greensboro, North Carolina."
+     },
+     {
+      "claim": "CBS 'Change May Be Coming' says Charlotte",
+      "url": "https://www.cbsnews.com/news/change-may-be-coming/",
+      "quote": "was admitted to a Charter psychiatric hospital in Charlotte, North Carolina"
+     },
+     {
+      "claim": "Hartford Courant 'Deadly Restraint' Day One sidebar names the hospital Charter Greensboro",
+      "url": "https://www.charlydmiller.com/LIB05/1998hartfordcourant11.html",
+      "quote": "Patient at: Charter Greensboro, psychiatric hospital in North Carolina."
+     },
+     {
+      "claim": "Greensboro News & Record headline (1999-05-28)",
+      "url": "https://greensboro.com/da-ends-probe-of-charter-patients-death-no-further-charges-will-be-filed-in-the/article_5d9d9070-4000-54ef-8418-f2ec44b34758.html",
+      "quote": "DA ENDS PROBE OF CHARTER PATIENT'S DEATH NO FURTHER CHARGES WILL BE FILED IN THE INVESTIGATION INTO TRISTAN SOVERN'S DEATH AT A GREENSBORO PSYCHIATRIC FACILITY."
+     },
+     {
+      "claim": "Guilford County grand jury charged a former Greensboro Charter worker (quoted via search excerpt of a Find a Grave reprint of news coverage)",
+      "url": "https://www.findagrave.com/memorial/26178905/tristan-sovern",
+      "quote": "A Guilford County grand jury charged a former Greensboro Charter psychiatric hospital worker with involuntary manslaughter Monday in the asphyxiation death of 16-year-old Tristan Sovern on March 4."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:what-source-links-linden-oaks-hospital-in-naperv",
@@ -6884,6 +7098,10 @@
     ],
     "by": "Claude session (pending suggested_edits review, 2026-11-19)",
     "at": "2026-11-19"
+   },
+   "settled": {
+    "text": "Applied 2026-11-19: seeds/operator-records.json links Charter (#500010) to Linden Oaks (100402) as a past company, June 1994 to September 1999, with the 10-K quotes in the note. Checked live 2026-12-04: https://kidsoverprofits.org/operator/charter-behavioral-health-systems/ lists Linden Oaks.",
+    "at": "2026-12-04"
    }
   },
   {
@@ -6898,7 +7116,39 @@
     23,
     500008
    ],
-   "directions": []
+   "directions": [],
+   "answer": {
+    "text": "The Florida juvenile contracts came from Securicor New Century (a Securicor company that ran Florida DJJ programs by 2000-2002, renamed G4S Youth Services in 2005 per a secondary source), with Sunshine Youth Services added in 2009; no source read ties them to Wackenhut.. Moderately sure: Securicor New Century to G4S Youth Services is supported by the 2000-01 JJEEP table, the 2007 G4S facility list and one secondary rename date (Zippia, not verified). Not found: a Sunbiz record (site returns 403), who ran Hastings/Jacksonville/Okeechobee before 2005 (no DJJ contract records found), and any document linking Wackenhut Corp. to the youth business; Wackenhut Corrections (GEO) is a separate firm. Correction to my own table: Securicor New Century ran Avon Park in 2000-01 by that table, which also shows Securicor at Youth Achievement Center (Highlands). Searched: KOP prod mirror (doc_text nearly empty), JJEEP 2000-2001 report, CSC 10-K FY2002, G4S announcements, web searches.",
+    "claims": [
+     {
+      "claim": "By 2000-2001 Securicor New Century, Inc. was a for-profit Florida DJJ provider running Avon Park Youth Academy (Polk).",
+      "url": "https://criminology.fsu.edu/sites/g/files/upcbnu3076/files/2021-03/JJEEP-2000-2001-Annual-Report.pdf",
+      "quote": "Securicor New Century, Inc. (provider) / Avon Park Youth Academy ... Polk (JJEEP QA review table, For Profit commitment programs; table text, no sentence)"
+     },
+     {
+      "claim": "Securicor New Century, LLC became G4S Youth Services, LLC in August 2005 (secondary jobs-site summary; not verified on Sunbiz, which returned 403).",
+      "url": "https://www.zippia.com/g4s-youth-services-careers-24180",
+      "quote": "G4S Youth Services, LLC was formerly known as Securicor New Century, LLC and changed its name to G4S Youth Services, LLC in August 2005 (as summarized by a search of the page; page itself behind a bot check)"
+     },
+     {
+      "claim": "Cypress Creek was run by Correctional Services Corp. (CSC) until June 2003, then awarded to a different provider.",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000914670/000104596903000848/d10k.txt",
+      "quote": "The Polk Youth Development Center, Cypress Creek Academy and Bartow Youth Training Academy contracts expire in 2003, and have been awarded to a different provider."
+     },
+     {
+      "claim": "G4S bought Sunshine Youth Services' assets on 16 April 2009 (a separate Tampa-based DJJ provider, not Securicor).",
+      "url": "https://www.g4s.com/investors/regulatory-announcements/2009/04/16/acquisition-of-sunshine-youth-services-inc",
+      "quote": "G4S, the international security solutions group, announces that it has acquired substantially all the assets of Sunshine Youth Services, Inc. (SYS) and its various subsidiaries."
+     },
+     {
+      "claim": "A 2007 press item lists G4S's Florida juvenile facilities (Avon Park, Cypress Creek, Hastings, Okeechobee, Polk City, Sago Palm) and calls Wackenhut a different G4S/Group 4 Securicor subsidiary (guards).",
+      "url": "https://www.lawfuel.com/g4s-troubles-extend-to-u-s-juvenile-detention-centers-with-alleg/",
+      "quote": "Cypress Creek Juvenile Offender Correctional Center, Lecanto, FL; Hastings Youth Academy, Hasting, FL; Okeechobee Juvenile Offender Correctional Facility, Okeechobee, FL (2007-03-24); Group 4 Securicor described as 'parent company of the U.S. government's largest supplier of private guards, Wackenhut.'"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:on-what-dates-did-g4s-buy-sunshine-youth-service",
@@ -6945,7 +7195,39 @@
     500008,
     23
    ],
-   "directions": []
+   "directions": [],
+   "answer": {
+    "text": "Cypress Creek: a March 2007 press item lists Cypress Creek Juvenile Offender Correctional Center, Lecanto, among G4S's juvenile facilities (it was CSC's until June 2003); Les Peters Academy: 2015 and 2016 WTSP reports name G4S as the state's contracted provider.. Les Peters is well sourced for 2015-2016 only (WTSP; KOP already holds both as news 10737 and 2738). Start year for Les Peters not found: the 2000-01 JJEEP names it 'Leslie Peters Halfway House' with a Hillsborough school education provider, operator unnamed. CARF and a job ad suggest Rite of Passage runs it now (secondary; not G4S/TrueCore), which conflicts with KOP's record 11108 listing TrueCore as current operator; check DJJ and the Sep 2026 Tampa Bay Times article (news 10736). Cypress Creek after 2007: CARF and Citrus schools page name TrueCore at the address (search summary only). No DJJ contract or monitoring report naming G4S for either site found.",
+    "claims": [
+     {
+      "claim": "G4S ran Cypress Creek in 2007.",
+      "url": "https://www.lawfuel.com/g4s-troubles-extend-to-u-s-juvenile-detention-centers-with-alleg/",
+      "quote": "Cypress Creek Juvenile Offender Correctional Center, Lecanto, FL;"
+     },
+     {
+      "claim": "CSC (not G4S) ran Cypress Creek through June 2003; the contract was then awarded to another provider.",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000914670/000104596903000848/d10k.txt",
+      "quote": "The Polk Youth Development Center, Cypress Creek Academy and Bartow Youth Training Academy contracts expire in 2003, and have been awarded to a different provider."
+     },
+     {
+      "claim": "Same site named Cypress Creek Academy, Lecanto, 2855 W. Woodland Ridge Dr., in 2000-01.",
+      "url": "https://criminology.fsu.edu/sites/g/files/upcbnu3076/files/2021-03/JJEEP-2000-2001-Annual-Report.pdf",
+      "quote": "Cypress Creek Academy / Cypress Creek Correction Institute, 2855 W. Woodland Ridge Dr., Lecanto, FL 34461 (provider Correctional Services Corporation, education by Youthtrack)"
+     },
+     {
+      "claim": "G4S ran Les Peters Academy in March 2015.",
+      "url": "https://www.wtsp.com/article/news/local/third-juvenile-riot-raises-security-concerns/67-236696509",
+      "quote": "was notified by its contracted provider, G4S, of an incident early Monday morning at Les Peters Academy"
+     },
+     {
+      "claim": "G4S ran the Bay area facilities including Les Peters in 2013-2016.",
+      "url": "https://www.wtsp.com/article/news/juvenile-centers-make-hundreds-of-911-calls/67-61587873",
+      "quote": "all privately run by the company G4S ... At Les Peters Academy on West Martin Luther King Boulevard, from 2013 to 2015, Tampa police handled another 71 calls."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:when-was-ramsay-youth-services-founded-and-by-wh",
@@ -6964,7 +7246,39 @@
      "url": "https://web.archive.org/web/2*/https://www.djj.state.fl.us/programs-facilities/residential-facilities/everglades-youth-academy",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "1983, in Delaware (Healthcare Services of America, Inc., Birmingham, Alabama); the founders Charles A. Speir and Kerry G. Teel are named by one secondary source only.. Year 1983 has two independent sources (SEC filing exhibit and FundingUniverse/IDCH). Founders: only FundingUniverse; no SEC filing or news found stating it; a web search for Speir/Teel returned nothing. Ramsay Health Care was not founded by Paul Ramsay: he bought in 1987 (FundingUniverse: Paul Ramsay Group acquired a controlling stake August 1987; Univ. of Wollongong page: 'about 1987'). Ramsay-HMO was a separate company (sold to United HealthCare 1994), as the KOP record already notes.",
+    "claims": [
+     {
+      "claim": "Primary: the company was Healthcare Services of America, Inc., a Delaware corporation, bylaws adopted August 19, 1983; later Ramsay Health Care Inc (name change Nov 20, 1988)",
+      "url": "https://www.sec.gov/Archives/edgar/data/773136/0000950134-94-001156.txt",
+      "quote": "HEALTHCARE SERVICES OF AMERICA, INC. BYLAWS (Incorporated Under the Laws of the State of Delaware) Adopted: August 19, 1983 (Exhibit 3.4); header: FORMER CONFORMED NAME: HEALTHCARE SERVICES OF AMERICA INC, DATE OF NAME CHANGE: 19881120"
+     },
+     {
+      "claim": "First hospitals acquired 1983 (Auburn Hills MI Nov 1983, Jacksonville NC Dec 1983)",
+      "url": "https://www.sec.gov/Archives/edgar/data/773136/0000950134-94-001156.txt",
+      "quote": "Auburn Hills, MI . . . November 1983 120; Jacksonville, NC . . . December 1983 76"
+     },
+     {
+      "claim": "Founders",
+      "url": "https://www.fundinguniverse.com/company-histories/ramsay-youth-services-inc-history/",
+      "quote": "It was founded by Charles A. Speir and Kerry G. Teel."
+     },
+     {
+      "claim": "Speir was an early officer (partial corroboration)",
+      "url": "https://www.sec.gov/Archives/edgar/data/773136/0000950134-94-001156.txt",
+      "quote": "January, 1986 by Charles A. Speir, as President of Bethany Psychiatric Hospital, Inc., an Oklahoma corporation (exhibit; no founder statement)"
+     },
+     {
+      "claim": "Paul Ramsay bought in about 1987",
+      "url": "https://documents.uow.edu.au/~bmartin/dissent/documents/health/ramsay_internat.html",
+      "quote": "Paul Ramsay bought US psychiatric hospitals establishing Ramsay Health Care Inc. in the USA in about 1987."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:did-a-former-student-sue-j-bar-j-youth-services",
@@ -7003,7 +7317,24 @@
      "url": "https://web.archive.org/web/2*/http://www.academyatsisters.org/",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Yes: The Bulletin of 2021-08-03 reports a $2.3 million suit filed (apparently Monday 2021-08-02) in Deschutes County Circuit Court by a former student ('Kay Roe', attorney Tim Williams); the article gives no case number and I could not reach Oregon eCourt to get it.. Article by Garrett Andrews, 3:30 pm 2021-08-03. The Bulletin URL in KOP's wiki-derived source was 404; this is the working URL. Outcome unknown. Case number would need Oregon eCourt (OECI) search, Deschutes County, plaintiff Roe/J Bar J Youth Services, 2021 CV filing; not accessible here. Not in CourtListener/PACER (state court). Sent to lawsuit review.",
+    "claims": [
+     {
+      "claim": "Suit, amount, court, plaintiff pseudonym, attorney, incident date Jan. 27, 2019",
+      "url": "https://bendbulletin.com/2021/08/03/bend-youth-organization-sued-after-student-allegedly-terrorized-other-girls/",
+      "quote": "Deschutes County Circuit Court ... $2.3 million ... 'Kay Roe' ... Tim Williams ... Jan. 27, 2019 (fetched summary, fragments not verbatim sentences)"
+     },
+     {
+      "claim": "J Bar J response",
+      "url": "https://bendbulletin.com/2021/08/03/bend-youth-organization-sued-after-student-allegedly-terrorized-other-girls/",
+      "quote": "The nonprofit organization has yet to respond to the claims in the suit."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:was-j-bar-j-youth-services-in-bend-oregon-founde",
@@ -7042,7 +7373,39 @@
      "url": "https://web.archive.org/web/2*/http://www.academyatsisters.org/",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Neither: J Bar J was founded in 1968 (tax-exempt since November 1972); 1994 and 1995 are the two start years given for the Academy at Sisters (J Bar J's own page says est. 1994, The Bulletin 2018 says it started in 1995).. The 1994/1995 question is about the Academy, not the company (the card title is mislabeled). J Bar J's page (primary, but retrospective) says 1994; the Bulletin (secondary, 2018, quotes staff) says 1995 and also dates the BBBS affiliation to 1994, so the Bulletin may have conflated. jbarj.org about-us also dates BBBS est. 1994. Oregon SOS registry not retrievable by search (interactive). Wayback holds jbarj.org/academy pages from 2001 that might settle it; the one I tried returned 404. The 1994/1995 pair is the Academy at Sisters' start year, not the company's: J Bar J itself dates from 1968.",
+    "claims": [
+     {
+      "claim": "Company founded 1968",
+      "url": "https://jbarj.org/about-us/",
+      "quote": "501 © (3) non-profit corporation founded in 1968."
+     },
+     {
+      "claim": "Bulletin: ranch founded 1968",
+      "url": "https://bendbulletin.com/?p=684689",
+      "quote": "Lyle Jarvis, 87, founded the J Bar J Boys Ranch in 1968 with his wife, Mary, and friend, Bill Jones"
+     },
+     {
+      "claim": "Tax ruling date",
+      "url": "https://projects.propublica.org/nonprofits/organizations/930677650",
+      "quote": "ruling_date 1972-11-01 (ProPublica API field)"
+     },
+     {
+      "claim": "Academy est. 1994 per J Bar J",
+      "url": "https://web.archive.org/web/20250519213834/https://www.jbarj.org/about-us/",
+      "quote": "The Academy at Sisters (est.1994) is a therapeutic boarding school for at-risk young women ages 13-17"
+     },
+     {
+      "claim": "Academy 1995 per Bulletin; BBBS 1994",
+      "url": "https://bendbulletin.com/?p=684689",
+      "quote": "In 1994, the ranch became an affiliate of the Big Brothers Big Sisters program, and in 1995 it started the The Academy in Sisters"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:did-j-bar-j-youth-services-run-the-dennis-malone",
@@ -7083,7 +7446,24 @@
      "url": "https://web.archive.org/web/2*/http://www.academyatsisters.org/",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No source says J Bar J runs the building: the county lists the Dennis Maloney Community Justice Center as its own Juvenile Community Justice office, while J Bar J's J5 program is in the same Britta Street complex.. Fairly sure. KOP's current note (county building housing J5, not linked) is consistent. Quote fragments are from fetch summaries, not verbatim page sentences.",
+    "claims": [
+     {
+      "claim": "County lists the center as its juvenile office",
+      "url": "http://www.deschutescounty.gov/272/Community-Justice",
+      "quote": "Dennis Maloney Community Justice Center ... 63360 NW Britta Street, Building 1 (Juvenile Community Justice)"
+     },
+     {
+      "claim": "J5 sits in the same complex as county detention",
+      "url": "https://jbarj.org/j-bar-j-boys-ranch/j5/",
+      "quote": "While in the same complex as the Deschutes County Juvenile Detention facility at 63360 NW Britta Street, Bend Oregon"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:does-family-help-wellness-the-utah-company-that",
@@ -7113,7 +7493,24 @@
      "url": "https://kidsoverprofits.org/operator/eosis/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No source settles it. The sale is confirmed by EOSIS's release of June 23, 2026, which names Family Help & Wellness as seller, but whether Family Help & Wellness still exists as a company could not be confirmed.. The seller is now sourced to the release itself. Not found: price or closing date (none given); Utah or Oregon registry status (OpenCorporates returned 403, web search found no registry page); FHW's website (familyhelpandwellness.com has a TLS certificate mismatch and could not be read). Wikipedia (https://en.wikipedia.org/wiki/Family_Help_%26_Wellness) says nothing about 2026, cites a 2017 WSJ headline 'Trinity Hunt-Backed Family Help & Wellness Weighs Sale', and says Trails Carolina and Asheville Academy have been shut down (Asheville Academy closed May 31, 2025). Next step: Oregon Secretary of State and Utah Division of Corporations searches by hand; Wayback CDX listing of familyhelpandwellness.com.",
+    "claims": [
+     {
+      "claim": "EOSIS names Family Help & Wellness as seller of the five Utah programs, release dated June 23, 2026",
+      "url": "https://eosisrecovery.com/eosis-expands-national-footprint-through-acquisition-of-five-utah-behavioral-health-programs/",
+      "quote": "the acquisition of five Utah-based behavioral health programs from Family Help & Wellness"
+     },
+     {
+      "claim": "The five programs",
+      "url": "https://eosisrecovery.com/eosis-expands-national-footprint-through-acquisition-of-five-utah-behavioral-health-programs/",
+      "quote": "Elevations, Seven Stars, Solstice West, The Approach, and ViewPoint"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:in-what-year-was-eosis-formerly-meridian-behavio",
@@ -7143,7 +7540,24 @@
      "url": "https://kidsoverprofits.org/operator/eosis/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No source settles it. No primary source gives a founding year: EOSIS says it has 'more than 35 years of experience', Wikipedia says its operations go back to the 1970s through Twin Town Treatment Center, and one aggregator (CB Insights) says 2006.. EOSIS about page (https://eosisrecovery.com/about-us/) and the Feb 2025 rename release (https://www.prnewswire.com/news-releases/meridian-behavioral-health-is-now-eosis-302377969.html) give no founding year; the latter says only 'With a long history of providing addiction and mental health treatment services'. CB Insights lists 2006 (https://www.cbinsights.com/investor/meridian-behavioral-health), an unsourced aggregator. Not checked: Minnesota Secretary of State formation date (OpenCorporates blocked). A state filing would give the LLC's formation year, which differs from the 1970s lineage.",
+    "claims": [
+     {
+      "claim": "EOSIS says it has 35+ years of experience (release of June 23, 2026)",
+      "url": "https://eosisrecovery.com/eosis-expands-national-footprint-through-acquisition-of-five-utah-behavioral-health-programs/",
+      "quote": "more than 35 years of experience"
+     },
+     {
+      "claim": "Wikipedia: operations date to the 1970s, citing a 1979 US Dept of Health directory (p. 176)",
+      "url": "https://en.wikipedia.org/wiki/Meridian_Behavioral_Health",
+      "quote": "its operations date back to the 1970s through Twin Town Treatment Center"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:where-is-the-approach-a-program-run-by-eosis-and",
@@ -7173,7 +7587,29 @@
      "url": "https://kidsoverprofits.org/operator/eosis/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "The Approach is a 12-bed, coeducational transitional residential program in Syracuse, Utah, for ages 15-19 who have finished prior treatment, tied to Elevations RTC (2650 W 2700 S, Syracuse 84075 is Elevations' licensed address; The Approach's own street address is not published).. theapproachhome.com redirects (302) to the Elevations page. No separate licence for The Approach found; it appears to run under Elevations' licence 93443 (inference from the seal link; the licence record does not name The Approach). The EOSIS release does not describe The Approach separately. KOP has facilities_v2 id 100684 with type Therapeutic Boarding School, no city, no ages.",
+    "claims": [
+     {
+      "claim": "Location and size",
+      "url": "https://www.elevationsrtc.com/the-approach-home/",
+      "quote": "The Approach is a 12-bed, coeducational transitional residential program in Syracuse, Utah."
+     },
+     {
+      "claim": "Ages",
+      "url": "https://www.elevationsrtc.com/the-approach-home/",
+      "quote": "serving adolescents and young adults ages 15–19"
+     },
+     {
+      "claim": "The page's Utah licence seal links to #93443, which is Elevations RTC in the state record",
+      "url": "https://cclapi.dlbc.utah.gov/api/public/facilities/93443",
+      "quote": "F22-93443, Elevations RTC, 2650 W 2700 S, Syracuse UT 84075, Residential Treatment, capacity 90, REGULATED, expires 2027-07-31 (API JSON fields)"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:did-the-number-of-youth-at-solstice-west-rtc-in",
@@ -7203,7 +7639,29 @@
      "url": "https://kidsoverprofits.org/operator/eosis/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No: Utah licensing checklists show 22 residents present on June 24, 2026 and 13 on July 7, 2026, never 3; the '3' matches a licensor note that capacity was cut by 3 (44 to 41), not a census.. Residents present per checklist (endpoint /api/public/checklist/<id>?dl=1): 2024-03-12 22; 2024-06-03 20; 2024-08-26 16; 2024-11-12 16; 2025-03-25 16; 2025-05-19 18; 2025-07-15 15; 2025-11-13 12; 2026-03-10 11; 2026-06-24 22; 2026-07-07 13. Inspections on 2026-07-14 (annual) and 2026-07-16 (investigation) have no checklist in the API, so a later count of 3 cannot be ruled out but is not in public data. The census fell from 22 to 13 between June 24 and July 7, 2026 (the EOSIS sale was announced June 23). Facility endpoint: https://cclapi.dlbc.utah.gov/api/public/facilities/<licence number> (the bare /api/public/ root returns HTTP 500).",
+    "claims": [
+     {
+      "claim": "June 24, 2026 unannounced inspection: capacity 44, residents present 22",
+      "url": "https://cclapi.dlbc.utah.gov/api/public/checklist/1080003?dl=1",
+      "quote": "Approved Capacity: 44 # of Present Residents\\Clients: 22"
+     },
+     {
+      "claim": "July 7, 2026 checklist: 13 present; capacity reduced by 3 to 41",
+      "url": "https://cclapi.dlbc.utah.gov/api/public/checklist/1117764?dl=1",
+      "quote": "the facility's capacity needs to be decreased by 3, bringing the total approved capacity to 41 residents."
+     },
+     {
+      "claim": "Licence 93639 is Solstice West, 1904 W Gordon Ave, Layton",
+      "url": "https://cclapi.dlbc.utah.gov/api/public/facilities/93639",
+      "quote": "F22-93639, Solstice West, 1904 W Gordon Ave Layton UT 84041, capacity 44, REGULATED (API JSON fields)"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:when-did-vive-dragonfly-transitions-and-the-prog",
@@ -7317,7 +7775,39 @@
      "url": "https://web.archive.org/web/2*/http://www.heal-online.org/oakley.htm",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Potomac Pathways was an outpatient counseling and intensive-outpatient program for teens and young adults in the Washington, DC area (Maryland), operating since 2006 under Brooke Brody; it was not an InnerChange program but a separate company that joined Embark in 2018 and combined with Vive in 2019 as Potomac Programs.. High for kind, place and 2006 start (own archived sites). Cabin John, MD comes from directory listings (Psychology Today, X profile) seen only as search results, not read directly; the 2008 site shows a Maryland-licensed clinician. It was outpatient (First Step IOP, aftercare, later PHP day treatment), not residential. A search result says a Pacific Pathways bio credits Brody with founding it in 2006 and running it 14 years; not read directly. The task title's premise is wrong: it was never part of InnerChange. Vive joined InnerChange in 2015, and Potomac Pathways joined Embark in 2018 as a sister company. Searched: prod doc text (no mentions), CDX of potomacpathways.org/.com and potomacprograms.com.",
+    "claims": [
+     {
+      "claim": "Kind of program (2008 own site)",
+      "url": "https://web.archive.org/web/20080609223028/http://www.potomacpathways.org:80/about-us/what-we-do/",
+      "quote": "Potomac Pathways provides counseling and wellness services for teens, young adults, and families."
+     },
+     {
+      "claim": "Maryland-licensed lead clinician",
+      "url": "https://web.archive.org/web/20080609223034/http://www.potomacpathways.org:80/about-us/who-we-are/",
+      "quote": "Brooke is a licensed clinical social worker in the state of Maryland, and also a licensed clinical drug and alcohol counselor."
+     },
+     {
+      "claim": "2014 services: First Step IOP and aftercare",
+      "url": "https://web.archive.org/web/20140627155026/http://www.potomacpathways.org:80/about/who-we-are/",
+      "quote": "FIRST STEP IOP: Intensive Outpatient Program for Teens / AFTERCARE: Continuing Care for teens and young adults"
+     },
+     {
+      "claim": "Start year 2006; merged with Vive into Potomac Programs under Embark",
+      "url": "https://web.archive.org/web/20190819170714/https://www.potomacprograms.com/",
+      "quote": "Since 2006, Potomac Programs offers a full continuum of behavioral healthcare for teens and young adults (14-24) ... We at Embark Behavioral Health are excited to announce the joining of Potomac Pathways and Vive Family Support Programs to create our newest company Potomac Programs."
+     },
+     {
+      "claim": "Named as a separate company beside InnerChange in the Oct 31, 2018 Embark announcement (page text as returned by a fetch tool)",
+      "url": "https://strugglingteens.com/artman/publish/EmbarkBH_BN10312018.shtml",
+      "quote": "four familiar companies: Calo Programs, InnerChange Programs, New Vision Wilderness Programs and Potomac Pathways (paraphrase of the page's intro)"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:in-what-year-did-lake-house-a-program-of-innerch",
@@ -7356,7 +7846,34 @@
      "url": "https://web.archive.org/web/2*/http://www.heal-online.org/oakley.htm",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Lake House Academy opened in 2010; it signed a nine-month consulting agreement with InnerChange in August 2011 and formally joined InnerChange on December 18, 2014.. High for 2010 (school's own site; Yelp and Rehab.com agree but are secondary). Caveat: an ownership sale reported in Oct 2010 suggests operations began early in 2010 at the latest; no source gives a month. KOP's note 'about 2014' is the join year, not the opening year. The release places the school in Asheville; other sources say Flat Rock. The release states no price or prior owner, so KOP's 'bought' (from the r/troubledteens wiki) is unsupported: it says 'joined'. Searched: Woodbury issues 2010-2013 (public PDFs, my own pdftotext), lakehouseacademy.com CDX, innerchange.com CDX.",
+    "claims": [
+     {
+      "claim": "Opening year, school's own history page",
+      "url": "https://web.archive.org/web/20170112225918/http://www.lakehouseacademy.com:80/history-lake-house/",
+      "quote": "Lake House Academy opened its doors as a therapeutic boarding school in 2010."
+     },
+     {
+      "claim": "Aug 15, 2011 consulting agreement, before the join",
+      "url": "https://web.archive.org/web/20120418165508/http://innerchange.com:80/2011/08/15/lake-house-academy-signs-management-contract-with-innerchange/",
+      "quote": "InnerChange has entered into a nine-month consulting agreement with Lake House Academy. Lake House's ownership has engaged InnerChange to provide the expertise of Senior Vice President, Kimball DeLaMare, LCSW."
+     },
+     {
+      "claim": "Dec 18, 2014 join date",
+      "url": "https://www.prnewswire.com/news-releases/east-coast-therapeutic-boarding-school-joins-innerchange-300012312.html",
+      "quote": "PROVO, Utah, Dec. 18, 2014 /PRNewswire/ (release: Lake House Academy has joined the InnerChange family of programs; collaborated formally and informally over the past three years; paraphrase from fetch)"
+     },
+     {
+      "claim": "Oct 2010 Woodbury: ownership change at an already-operating school",
+      "url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1010.pdf#page=10",
+      "quote": "Greenwich Education Group owners, Vicky and Peter Newman have reached an agreement with Catherine \"Cat\" Jennings, executive director of Lake House Academy, to sell their interest in the academy to Jennings for an undisclosed sum."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:in-what-year-did-sequel-buy-pomegranate-health-s",
@@ -7446,7 +7963,29 @@
      "url": "https://kidsoverprofits.org/operator/sequel-tsi/",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "2016: Sequel bought Pomegranate Health Systems in October 2016 (closed October 27, 2016) for $54.5 million.. Sure. The proxy (KOP already holds it as a website record) gives price and month; the PRWeb press release (issued Nov 12, 2016) gives the day. Proxy also says Sequel then sold some Pomegranate real estate for $16.0 million and leased it back. The proxy text is not in wpdl_kop_doc_text, so searching there finds nothing.",
+    "claims": [
+     {
+      "claim": "Price $54.5 million",
+      "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390017000665/prem14a0117_globalpartner.htm",
+      "quote": "The total purchase price for this acquisition was $54.5 million for certain business assets and real estate properties and assumption of certain liabilities."
+     },
+     {
+      "claim": "Year: October 2016",
+      "url": "https://www.sec.gov/Archives/edgar/data/1643953/000121390017000665/prem14a0117_globalpartner.htm",
+      "quote": "In October 2016, Sequel completed its most recent acquisition with its acquisition of the business of Pomegranate Health Systems of Central Ohio ('Pomegranate')"
+     },
+     {
+      "claim": "Closing day Oct 27, 2016",
+      "url": "https://www.prweb.com/releases/pomegranate_health_systems_acquired_by_sequel_youth_and_family_services_inc_/prweb13835455.htm",
+      "quote": "Pomegranate Health Systems of Central Ohio, Inc. was acquired October 27th, 2016 by Sequel Youth and Family Services, Inc."
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "company-histories:which-company-owns-brighter-path-courtland-and-p",
@@ -7518,7 +8057,39 @@
      "url": "https://web.archive.org/web/20001209190500/http://www.threesprings.com/programs/tphfg.shtml",
      "kind": "website"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No source settles it. Not settled: Vivant told the US Senate in Oct 2023 it was divesting its Alabama facilities 'under new management', so Vivant is probably not the owner now, but no source I could open names the new owner of either program.. Courtland (13639): operator is Brighter Path Alabama, LLC (renamed Sequel Alabama company); who owns it after Vivant's 2023 divestiture is not in any source I read. KOP's record lists 'TrueCore Acquisitions, LLC' as current owner from the owner's Google sheet; I found no public source for TrueCore and did not open the sheet. Pathway (13678): operator Pathway of Madison County, LLC (formerly Pathway Inc., per KOP notes); WAFF and 256 Today (Oct 2026) name no parent. Not checked or not reachable: Alabama Secretary of State filings, DHR/DYS license lists, any current Brighter Path or Pathway website (Vivant has no website per APM 2022).",
+    "claims": [
+     {
+      "claim": "Vivant divested its Alabama RTFs",
+      "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/sfc_report_warehouses_of_neglect.pdf",
+      "quote": "Vivant has made the business decision to divest from our RTFs in Alabama and Florida, with those RTFs continuing operation under new management."
+     },
+     {
+      "claim": "Senate report: no longer in Alabama",
+      "url": "https://www.finance.senate.gov/wp-content/uploads/media/doc/sfc_report_warehouses_of_neglect.pdf",
+      "quote": "While Vivant owned and operated the Brighter Path Tuskegee (Sequel/Vivant; Alabama) at the time of the child's death, the company has since divested from all Alabama facilities."
+     },
+     {
+      "claim": "Vivant took over Sequel's Alabama programs in 2021",
+      "url": "https://www.apmreports.org/story/2022/04/26/sequel-closes-sells-youth-treatment-centers",
+      "quote": "Most of the former Sequel treatment centers that remain open are now controlled by Vivant Behavioral Healthcare, which was founded in 2021 by Jay Ripley"
+     },
+     {
+      "claim": "Oct 2026 operator of the Owens Cross Roads site (13678)",
+      "url": "https://www.waff.com/2026/10/11/6-juveniles-escape-pathway-facility-owens-cross-roads/",
+      "quote": "juvenile girls 'housed at Pathway of Madison County, LLC' (Mayor Tony Craig, as returned by fetch); no parent company named"
+     },
+     {
+      "claim": "NPI registry (via search summary; page not opened) lists Brighter Path Alabama, LLC at 349 Madison St, Courtland, with parent organization SYFS SALECO, LLC",
+      "url": "https://npiscan.com/npi/1871822205",
+      "quote": "BRIGHTER PATH ALABAMA, LLC"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "wiki-update-drafts-kop-pipeline:how-did-the-lawsuit-against-discovery-academy-in",
@@ -13836,7 +14407,49 @@
      "url": "https://ecorp.sos.ga.gov/BusinessSearch",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "No source settles it. Not confirmed: no Heartland site or page found names Heartland Academy LLC (or Teen Challenge of Florida / Global Teen Challenge) as operator; the sites name only 'Heartland Southeast' and call Heartland a nonprofit, and the Georgia SOS record could not be reached.. Campuses found: (1) Seale AL (near Columbus GA), Heartland Girls Academy Alabama, former Columbus Girls Academy / Teen Challenge Columbus Girls Academy; (2) Bonifay FL, Heartland Boys Academy Florida, KOP facility 100549 West Florida Teen Challenge Boys Ranch (site also uses 'Gateway Boys Academy: Florida Panhandle'); (3) Meansville GA, Heartland Boys Academy Georgia, former Pine Mountain Boys Academy / Prayer Mountain Boys Academy; (4) Nebo KY, Heartland Boys Academy Kentucky, 6065 Manitou Road, KOP facility 13813; (5) Kansas City MO, KC Girls Academy / Heartland Girls Academy Missouri (KOP 11356, 100807), formerly Highlands Girls Academy, listed on the girls site as Midwest. Entity per sites: 'Heartland Southeast' (boys site footer), no LLC. No state licence found for any campus: Seale/Nebo sites say no clinical licence; Kentucky school says it runs a KDE-registered nonpublic school; Florida/Georgia/Alabama licences not found (FL DCF, GA DECAL/DFCS, AL DHR not searched in their databases). Georgia SOS (ecorp.sos.ga.gov) returned 403, so control no. 25243527, Martin Tate, Brice Maddock and the Teen Challenge of Florida sole-member claim are unverified by me. Search for Heartland Academy LLC found nothing. A separate Kentucky corp 'Heartland Academy Incorporated' (KY SOS 0850171, formed 2013-02-15, president Tonia Barnes in 2017) exists: https://web.sos.ky.gov/corpscans/71/0850171-09-99999-20170613-ARA-6906521-PU.pdf; unrelated-looking, not verified. KOP news/doc holdings for Heartland and Teen Challenge turned up only the 2001 Heartland Christian Academy (Missouri) items, unrelated. Several fetches were via a summarising tool, so quotes marked paraphrase are not verbatim. KC Star article not fetchable.",
+    "claims": [
+     {
+      "claim": "Teen Challenge's own locations page lists four youth campuses under the Heartland name: Heartland Girls Academy Alabama (Seale AL), Heartland Boys Academy Florida (Bonifay FL), Georgia (Meansville GA), Kentucky (Nebo KY)",
+      "url": "https://teenchallenge.cc/find-help/",
+      "quote": "Heartland Girls Academy Alabama: Seale, AL; Heartland Boys Academy Florida: Bonifay, FL; Heartland Boys Academy Georgia: Meansville, GA; Heartland Boys Academy Kentucky: Nebo, KY (WebFetch summary of page, not verbatim)"
+     },
+     {
+      "claim": "Boys site footer names Heartland Southeast, not an LLC",
+      "url": "https://schoolforstrugglingboys.com/",
+      "quote": "Copyright 2026 Heartland Southeast. Privacy Policy"
+     },
+     {
+      "claim": "Privacy policy calls Heartland a nonprofit, names no entity or address",
+      "url": "https://schoolforstrugglingboys.com/privacy-policy/",
+      "quote": "Heartland is a nonprofit organization diligent in providing cost-effective programs for teenagers."
+     },
+     {
+      "claim": "Girls site: two campuses KC Girls Academy (Midwest) and Columbus Girls Academy (Southeast); no entity",
+      "url": "https://schoolforstrugglinggirls.com/privacy-policy/",
+      "quote": "We are nonprofit, diligent in providing cost-effective programs for teenagers."
+     },
+     {
+      "claim": "Teen Challenge Schools directory says Columbus Girls Academy is now Heartland Girls Academy; program has no clinical licence; page publisher is Exceed Marketing Solutions LLC",
+      "url": "https://teenchallengeschools.com/columbus-girls-academy/",
+      "quote": "The Teen Challenge Schools directory now identifies the program as Heartland Girls Academy (paraphrase via fetch); 'the program itself does not operate under a clinical license'"
+     },
+     {
+      "claim": "Global Teen Challenge Inc (EIN 59-2479228, Columbus GA) files Form 990; FY2024 revenue $20,661,026, filed 2025-11-13; ProPublica shows no name-change note",
+      "url": "https://projects.propublica.org/nonprofits/organizations/592479228",
+      "quote": "Source: Form 990 tax filings from 2011 to 2024."
+     },
+     {
+      "claim": "KOP holds Kansas City Girls Academy as purchased by Teen Challenge, formerly Highlands Girls Academy (r/troubledteens wiki, secondary)",
+      "url": "https://www.reddit.com/r/troubledteens/wiki/index/kansascitytc",
+      "quote": "purchased by Teen Challenge and reopened as Highlands Girls Academy"
+     }
+    ],
+    "by": "Claude session (research agents, checked by the lead)",
+    "at": "2026-12-04"
+   }
   },
   {
    "key": "news-records-and-reporting-kop-l:where-can-the-court-records-be-found-for-the-49",
@@ -38299,5 +38912,5 @@
    ]
   }
  ],
- "built": "2026-11-30 22:08"
+ "built": "2026-12-04 23:19"
 }
