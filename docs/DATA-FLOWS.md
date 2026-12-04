@@ -47,10 +47,12 @@ Contents:
 - **`kop_facility_v2_request_sync()` does nothing since the write switch.**
   save-master.php:94, admin.php:2481 and save-wiki-submission call it as if
   it refreshed something.
-- **LiteSpeed caches pages in front of all of this.** Only inline edit,
-  doc types, doc placement, featured reporting, the glossary, page text and
-  program-homes-convert purge it. Every other writer relies on the
-  LiteSpeed TTL.
+- **LiteSpeed caches pages in front of all of this** (a copy is kept up to a
+  week). Only inline edit, doc types, doc placement, featured reporting, the
+  glossary, page text, program-homes-convert and the page seeds in
+  `inc/admin.php` (seed posts, text fixes, draft trackers, slug renames, trashed
+  pages and template assignments, through `kop_seed_purge_post()`, since
+  2026-12-04) purge it. Every other writer relies on the LiteSpeed TTL.
 - **Links between records are written when a record is saved,** never
   re-checked afterwards:
   - `kop_sync_lawsuit_facility_links`, `kop_sync_news_facility_links`
