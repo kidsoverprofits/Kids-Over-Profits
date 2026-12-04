@@ -1,6 +1,6 @@
 {
- "built": "2026-11-30 22:34 UTC",
- "source": "01b61e395b5d34b7107fbdb72d0866e334b7f30a",
+ "built": "2026-12-04 22:51 UTC",
+ "source": "330fd8585fe8edc6202eaf909da0fe31e2a5cbb3",
  "sections": [
   {
    "key": "2",
@@ -5115,6 +5115,42 @@
        "status": "",
        "touched": "",
        "hash": "51f44e3d09bd"
+      },
+      {
+       "id": "4.3:okaloosa-youth-development-center-closure-report-and-news-li",
+       "lead": "Okaloosa Youth Development Center: closure report and news links on the wrong record",
+       "text": "**Okaloosa Youth Development Center: closure report and news links on the wrong record** (found 2026-12-04). Report #297 in the closure queue still waits on #11120 Okaloosa Youth Academy (Open); confirming it would close the Academy. Articles 10687 (WEAR, approved) and 8976 (deleted) about the Development Center's 2017 closure are linked to #11120, so the Academy's page shows another program's closure. They are two DJJ programs on Straightline Road (DJJ's Academy page names both). The fix in inc/closure-reports.php re-files #297 only when the queue is settled again (bump `kop_closure_resettled` in kop_closure_scan_cron(); on the mirror that moves about 20 unreviewed reports). The Development Center has no record of its own; it could get one (Closed, 2017) to take the report and the news.",
+       "ask": "Say yes to re-settling the closure queue and to taking the two articles off Okaloosa Youth Academy",
+       "date": "2026-12-04",
+       "why": "Until then the queue offers to mark an open program closed.",
+       "go": [],
+       "choices": [],
+       "time": "2 min",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "2026-12-04",
+       "hash": "1a1b3d5cbfbb"
+      },
+      {
+       "id": "4.3:excelsior-youth-center-closure-report-falls-out-of-already-r",
+       "lead": "Excelsior Youth Center closure report falls out of \"already recorded\"",
+       "text": "**Excelsior Youth Center closure report falls out of \"already recorded\"** (found 2026-12-04, plan 5 #14 work). Re-settling the queue moves report #279 (Excelsior Youth Center, Aurora, CO, closed 2017) from already #12639 to unmatched, on main before the 2026-12-04 change too, although #12639 is the only Excelsior record in Colorado. Find why the name match misses it before the queue is next settled again.",
+       "ask": "",
+       "date": "2026-12-04",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "b7142ef3508c"
       }
      ]
     },
@@ -7301,24 +7337,6 @@
        "status": "",
        "touched": "",
        "hash": "9eb3fc6af5c1"
-      },
-      {
-       "id": "5:test-closure-reports-okaloosa-youth-development-center-is-no",
-       "lead": "test-closure-reports: \"Okaloosa Youth Development Center\" is not matched to #11120 (pending #11120), and \"the queue shrank\" (72 left of 72)",
-       "text": "**test-closure-reports: \"Okaloosa Youth Development Center\" is not matched to #11120 (pending #11120), and \"the queue shrank\" (72 left of 72)** (found 2026-11-30, mirror as of that day, failing on a clean worktree of main at 52630ad3 too, so not from the local AI key change made then). Everything else in it passes.",
-       "ask": "",
-       "date": "2026-11-30",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "1829e7679f8a"
       }
      ]
     }
