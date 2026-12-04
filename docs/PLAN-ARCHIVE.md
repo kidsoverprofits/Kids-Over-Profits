@@ -4,6 +4,33 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-04 (plan 4.3 #36 finished)
+
+### 4.3 Records, names and data quality
+
+36. **Okaloosa Youth Development Center: the rest** (found 2026-12-04). Done the same day (owner's yes): the closure
+    queue was settled again (5b41e027, 22:59 UTC: #297 is unmatched, off the open Okaloosa Youth Academy #11120) and the
+    news-discovery links of articles 10687 (WEAR) and 8976 to #11120 were deleted. Still open:
+    - Article 10423 (Polk County Sheriff, 2017-08-18) is on #11120 through the same mistake: the release never names the
+      Academy ("He was arrested yesterday at the Okaloosa Youth Development Center in Crestview, FL, where he is a
+      Facility Administrator"), but its stored mentions carry "Okaloosa Youth Academy" with id 11120.
+    - Facilities from News candidate #902 holds "Okaloosa Youth Development Center" as matched to #11120 (the AI's
+      sameAs, 2026-10-15), and a later article naming the Development Center is linked to the Academy from it.
+      kop_facdisc_unlink(902) puts it back in To decide and takes 10423's link off; the mention needs taking off too.
+    - The Development Center has no record. One (Closed 2017, Gulf Coast Youth Services per the sheriff's release)
+      would take #297, the three articles and the 2017 closure.
+    - Closure card #554 (Newport Academy, Pleasanton clinics) now waits on #100284 Newport Academy (CA, no city); the
+      clinics have their own cards (Happy Valley, Willow Hill), so it repeats them: dismiss it.
+    Ask: Say yes to taking article 10423 and candidate #902 off Okaloosa Youth Academy, and whether to make the record
+    Why: Until then the Academy's page shows another program's arrest news, and new Development Center news follows it.
+    Time: 2 min
+    Touched: 2026-12-04
+    Done 2026-12-04 (owner's yes): new record Okaloosa Youth Development Center #100972 (ae296064, template 212;
+    https://kidsoverprofits.org/facility/okaloosa-youth-development-center-fl/). Candidate #902 is matched to it
+    (Remove, then linked by hand); article 10423 lost its "Okaloosa Youth Academy" mention and its link to #11120 and
+    is on #100972, as is 10687; closure report #297 is already recorded on #100972. The Academy's page shows neither
+    article. DJJ's Academy page went to Websites Sent In. Card #554 (Newport Academy) is still the owner's to dismiss.
+
 ## Moved 2026-12-04 (plan 5 #6 finished)
 
 ### 5. Tests failing on main
