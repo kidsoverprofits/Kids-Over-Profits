@@ -12,10 +12,23 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/** Items waiting across every queue, from the saved counts only (never counted on a menu load). */
+/**
+ * Items waiting that need this admin, from the saved counts only (never counted on a menu load): the queues
+ * people send to ("Sent in by people") and the admin's pinned queues. The backlogs (scans, imports, checks)
+ * are not counted (owner 2026-12-05: "only what needs me"; the sum of every queue was ~46,000).
+ */
 function kop_rinbox_menu_waiting() {
     $counts = function_exists('kop_rinbox_counts') ? kop_rinbox_counts() : array();
-    return is_array($counts) ? array_sum(array_map('intval', array_filter($counts, 'is_numeric'))) : 0;
+    if (!is_array($counts) || !function_exists('kop_rinbox_sources') || !function_exists('kop_rinbox_area')) return 0;
+    $keys = function_exists('kop_rinbox_pins') ? array_flip(array_map('strval', (array) kop_rinbox_pins())) : array();
+    foreach (kop_rinbox_sources() as $key => $src) {
+        if (kop_rinbox_area($src) === 'people') $keys[(string) $key] = true;
+    }
+    $sum = 0;
+    foreach (array_keys($keys) as $key) {
+        if (isset($counts[$key]) && is_numeric($counts[$key])) $sum += (int) $counts[$key];
+    }
+    return $sum;
 }
 
 /**

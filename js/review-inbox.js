@@ -135,12 +135,23 @@
         { key: '_new', label: 'Just in', help: 'What arrived in the last few days, newest first.' },
         { key: 'news', label: 'News', help: 'Every news article waiting for review, wherever it came from: people, the daily news scans and the imports.' },
         { key: 'people', label: 'Sent in by people', help: 'What readers, volunteers, the app and the browser extension sent in, and what admins added by hand.' },
-        { key: 'scans', label: 'Daily news scans', help: 'What the daily news scans (Google News and Reddit) found: articles, closures, status changes and new facilities.' },
-        { key: 'found', label: 'Found by imports and inspections', help: 'What the imports (Drive Docs, Fornits, Woodbury, write-ups, ...) and the state inspection scans found.' },
-        { key: 'checks', label: 'Checks and cleanup', help: 'Matches, merges, conflicts, wiki changes and other checks the site suggests on records it already has.' },
         { key: '_yours', label: 'Your inbox', help: 'What is assigned to you, set aside, sent for research or recommended by volunteers, and everything done here lately.' },
+        { key: '_backlogs', label: 'Backlogs', help: 'What the daily news scans, the imports and inspection scans, and the site’s own checks found. None of it needs you: '
+            + 'it is here for when you want it, or for volunteers and Claude. Its counts show only on this page. Pin a queue (the star) to keep it in view.' },
         { key: '_tools', label: 'All tools', help: '' }
     ];
+    /*
+     * Only what needs the owner is counted (owner 2026-12-05: "only what needs me"): the scans', imports' and
+     * checks' tabs are one "Backlogs" tab with no count on it; each keeps its queues, under its old name.
+     */
+    var BACKLOG_AREAS = [
+        { key: 'scans', label: 'Daily news scans' },
+        { key: 'found', label: 'Found by imports and inspections' },
+        { key: 'checks', label: 'Checks and cleanup' }
+    ];
+    function backlogArea(key) {
+        return BACKLOG_AREAS.some(function (b) { return b.key === key; });
+    }
     var areaRow = el('div', { class: 'rinbox-areas', role: 'tablist', 'aria-label': 'Review areas' });
     var findInput = el('input', { type: 'search', class: 'rinbox-find', placeholder: 'Find a queue…', 'aria-label': 'Find a queue by name' });
     var queueRow = el('div', { class: 'rinbox-queues' });
@@ -207,6 +218,15 @@
             return Object.keys(SPECIAL).map(function (k) {
                 return { key: k, label: SPECIAL[k].label, group: '', count: SPECIAL[k].count(), active: state.special === k, open: function () { openSpecial(k); } };
             });
+        }
+        if (area === '_backlogs') {
+            var all = [];
+            BACKLOG_AREAS.forEach(function (b) {
+                areaEntries(b.key).forEach(function (e) {
+                    all.push(Object.assign({}, e, { group: b.label + (e.group ? ': ' + e.group : '') }));
+                });
+            });
+            return all;
         }
         // News has its own tab and is in no other.
         if (area === 'news') return state.byKey.news ? [queueEntry(state.byKey.news)] : [];
@@ -338,6 +358,11 @@
     }
 
     function currentArea() {
+        var a = currentAreaKey();
+        return backlogArea(a) ? '_backlogs' : a;
+    }
+
+    function currentAreaKey() {
         if (state.areaPage) return state.areaPage;
         if (state.special === '_new' || state.special === '_tools') return state.special;
         if (state.special) return '_yours';
@@ -357,7 +382,7 @@
         var cur = currentArea();
         areaRow.innerHTML = '';
         AREAS.forEach(function (a) {
-            var t = a.key === '_tools' ? null : areaTotal(a.key);
+            var t = a.key === '_tools' || a.key === '_backlogs' ? null : areaTotal(a.key);
             areaRow.appendChild(el('button', {
                 type: 'button', role: 'tab', class: 'rinbox-area' + (cur === a.key ? ' is-current' : ''),
                 'aria-selected': cur === a.key ? 'true' : 'false', 'data-area': a.key,
@@ -1684,7 +1709,7 @@
         });
         panel.appendChild(el('div', { class: 'rinbox-head' }, [
             el('h2', { text: 'Just in' }),
-            el('p', { class: 'rinbox-help', text: 'What people sent in lately, newest first in each queue: approve or reject it right here. What the daily news scans, the imports and the checks found is counted underneath; open a queue to go through it.' })
+            el('p', { class: 'rinbox-help', text: 'What people sent in lately, newest first in each queue: approve or reject it right here. What the daily news scans, the imports and the checks found is folded underneath with no count (it is in Backlogs and needs nobody now).' })
         ]));
         panel.appendChild(el('div', { class: 'rinbox-toolbar' }, [el('span', { class: 'rinbox-filters' }, [daySel])]));
         statusEl = el('p', { class: 'rinbox-status', role: 'status', text: 'Reading the queues…' });
@@ -1716,13 +1741,13 @@
             panel.appendChild(box);
             return { box: box, list: list, sum: sum, title: title, n: 0 };
         }
-        var scansFold = fold('Found by the daily news scans');
-        var otherFold = fold('Found by imports, inspections and checks');
+        var scansFold = fold('Also new in Backlogs: the daily news scans');
+        var otherFold = fold('Also new in Backlogs: imports, inspections and checks');
 
         function countLine(f, s, n, label, open) {
             f.n += n;
             f.box.hidden = false;
-            f.sum.textContent = f.title + ': ' + fmtCount(f.n) + ' new';
+            f.sum.textContent = f.title; // no count on the screen (owner 2026-12-05); the lines inside have them
             f.list.appendChild(el('li', {}, [
                 el('span', { text: (label || s.label) + ' ' }),
                 el('span', { class: 'tab-count has-items', text: fmtCount(n) }),
@@ -2798,7 +2823,8 @@
             if (rec) state.record = { kind: rec[1], id: +rec[2] };
         } catch (e) { wanted = null; }
         if (wanted && (SPECIAL[wanted] || wanted === '_tools' || wanted === '_new')) openSpecial(wanted);
-        else if (wanted && ['people', 'scans', 'found', 'checks', '_yours'].indexOf(wanted) !== -1) openArea(wanted);
+        else if (wanted && ['people', '_yours', '_backlogs'].indexOf(wanted) !== -1) openArea(wanted);
+        else if (wanted && backlogArea(wanted)) openArea('_backlogs');
         else if (wanted && state.byKey[wanted] && !state.byKey[wanted].native) openSource(wanted);
         else if (wanted === 'news') { state.nativeArea = 'news'; renderTabs(); }
         else if (!wanted) openSpecial('_new'); // the page opens on what just came in

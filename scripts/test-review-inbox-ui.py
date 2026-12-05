@@ -340,7 +340,7 @@ def main():
             pg.goto(BASE, wait_until="load")
             pg.wait_for_selector("button.rinbox-area")
             areas = [t.replace("\n", " ") for t in pg.locator("button.rinbox-area").all_inner_texts()]
-            want = ["Just in", "News", "Sent in by people", "Daily news scans", "Found by imports and inspections", "Checks and cleanup", "Your inbox", "All tools"]
+            want = ["Just in", "News", "Sent in by people", "Your inbox", "Backlogs", "All tools"]
             check(pg.locator(".type-tabs").is_hidden() and [a.split(" ")[0] for a in areas] == [w.split(" ")[0] for w in want]
                   and all(any(a.startswith(w) for a in areas) for w in want), f"@{width} the queues are in area tabs, the page's own type tabs hidden", " | ".join(areas))
             check("is-current" in (pg.locator("button.rinbox-area", has_text="Just in").get_attribute("class") or ""), f"@{width} the page opens on Just in")
@@ -351,8 +351,8 @@ def main():
             check(len(heads) == 2 and pg.locator(".rinbox-justin .rinbox-card").count() == 2, f"@{width} Just in shows a section per queue people sent to, with their cards", " | ".join(heads))
             check(any(c[0] == "recent" and "days=2" in c[2] for c in calls), f"@{width} Just in asks for the last 2 days")
             scans = pg.locator(".rinbox-justin-fold summary").all_inner_texts()
-            check(len(scans) == 2 and "daily news scans: 5 new" in scans[0] and "checks: 5 new" in scans[1],
-                  f"@{width} the daily news scans and the imports are folded counts of their own", " | ".join(scans))
+            check(scans == ["Also new in Backlogs: the daily news scans", "Also new in Backlogs: imports, inspections and checks"],
+                  f"@{width} the daily news scans and the imports are folded, with no count on the screen", " | ".join(scans))
             news_card = pg.locator(".rinbox-justin .rinbox-card[data-key='546']")
             news_card.locator(".rinbox-justin-decide button", has_text="Approve").click()
             pg.wait_for_function("() => /Approved\\. Undo is under/.test(document.querySelector(\".rinbox-card[data-key='546']\").textContent)")
@@ -362,16 +362,18 @@ def main():
             check(wide["page"] <= width and not wide["out"], f"@{width} Just in fits the screen", f"{wide}")
             pg.screenshot(path=str(shots / f"just-in-{width}.png"), full_page=True)
 
-            # The daily news scans have a tab of their own; News is in its own tab, never here.
-            pg.locator("button.rinbox-area", has_text="Daily news scans").click()
+            # The scans', imports' and checks' queues are one Backlogs tab with no count on it (owner 2026-12-05); News is never there.
+            backlogs = pg.locator("button.rinbox-area", has_text="Backlogs")
+            check(backlogs.inner_text().strip() == "Backlogs", f"@{width} the Backlogs tab carries no count", backlogs.inner_text())
+            backlogs.click()
             rows = pg.locator(".rinbox-area-row").all_inner_texts()
-            check(any("Closure reports" in r for r in rows) and not any("News" in r for r in rows),
-                  f"@{width} Daily news scans lists its queues, without News", " | ".join(r.replace(chr(10), " ") for r in rows))
+            check(any("Closure reports" in r for r in rows) and any("Drive Docs" in r for r in rows) and not any(r.startswith("News") for r in rows),
+                  f"@{width} Backlogs lists the scans' and the imports' queues, without News", " | ".join(r.replace(chr(10), " ") for r in rows))
             pg.locator("button.rinbox-area", has_text="Sent in by people").click()
             rows = pg.locator(".rinbox-area-row").all_inner_texts()
             check(any("Nominated" in r for r in rows) and not any(r.startswith("News") for r in rows),
                   f"@{width} Sent in by people leaves News out", " | ".join(r.replace(chr(10), " ") for r in rows))
-            pg.locator("button.rinbox-area", has_text="Daily news scans").click()
+            pg.locator("button.rinbox-area", has_text="Backlogs").click()
             qs = pg.locator("button.rinbox-q").all_inner_texts()
             check(any("Closure reports" in q for q in qs), f"@{width} the open tab's queues stay in view as buttons", " | ".join(q.replace(chr(10), " ") for q in qs))
             wide = pg.evaluate(WIDTH_JS)
@@ -385,7 +387,7 @@ def main():
                   f"@{width} the pinned row shows the saved pins", " | ".join(pinned))
             check(pg.locator(".rinbox-area-row-wrap .rinbox-pin[data-pin='closure']").get_attribute("aria-pressed") == "true",
                   f"@{width} an area page's row has its star, pressed when pinned")
-            pg.locator("button.rinbox-area", has_text="Found by imports").click()
+            pg.locator("button.rinbox-area", has_text="Backlogs").click()
             pg.locator(".rinbox-queues .rinbox-pin[data-pin='drive']").click()
             check(pg.locator(".rinbox-pins button.rinbox-q", has_text="Drive Docs").count() == 1
                   and [c[1] for c in calls if c[0] == "pins"][-1:] == [{"pins": ["closure", "drive"]}],
@@ -401,17 +403,17 @@ def main():
                   f"@{width} the star in the pinned row unpins it; focus moves to the queue's own star")
             pg.locator(".rinbox-pins button.rinbox-q", has_text="Closure reports").click()
             pg.wait_for_selector(".rinbox-card[data-key='36']")
-            check("is-current" in (pg.locator("button.rinbox-area", has_text="Daily news scans").get_attribute("class") or ""),
+            check("is-current" in (pg.locator("button.rinbox-area", has_text="Backlogs").get_attribute("class") or ""),
                   f"@{width} a pinned queue opens under its own tab")
 
             # Find a queue: by name, from any tab.
             pg.locator("input.rinbox-find").fill("drive")
             hit = pg.locator("button.rinbox-q", has_text="Drive Docs")
-            check(hit.count() == 1 and "imports" in hit.inner_text().lower(), f"@{width} Find a queue lists it with its tab", hit.inner_text() if hit.count() else "")
+            check(hit.count() == 1 and "backlogs" in hit.inner_text().lower(), f"@{width} Find a queue lists it with its tab", hit.inner_text() if hit.count() else "")
             pg.locator("input.rinbox-find").press("Enter")
             pg.wait_for_selector(".rinbox-card[data-key='a1']")
-            check("is-current" in (pg.locator("button.rinbox-area", has_text="Found by imports").get_attribute("class") or ""), f"@{width} Enter opens it, under its own tab")
-            pg.wait_for_function("() => [...document.querySelectorAll('button.rinbox-area')].some(b => /imports/.test(b.textContent) && /5/.test(b.textContent))")
+            check("is-current" in (pg.locator("button.rinbox-area", has_text="Backlogs").get_attribute("class") or ""), f"@{width} Enter opens it, under its own tab")
+            pg.wait_for_function("() => [...document.querySelectorAll('.rinbox-queues .rinbox-q')].some(b => /Drive Docs/.test(b.textContent) && /5/.test(b.textContent))")
             check(any(c[0] == "counts" and "sources=drive" in c[2] for c in calls), f"@{width} a stale count is recounted after the page draws")
 
             # The page's own News list: its own tab, every origin.
@@ -459,7 +461,7 @@ def main():
             check(wide["page"] <= width and not wide["out"], f"@{width} the page's own card fits the screen", f"{wide}")
             pg.screenshot(path=str(shots / f"native-{width}.png"), full_page=True)
 
-            open_queue(pg, "Daily news scans", "Closure reports")
+            open_queue(pg, "Backlogs", "Closure reports")
             pg.wait_for_selector(".rinbox-card")
             check(pg.locator(".rinbox-card").first.locator(".rinbox-details").inner_text().find("Open") >= 0, f"@{width} facts show on the card")
             audio = pg.locator(".rinbox-card .rinbox-audio audio")
@@ -575,7 +577,7 @@ def main():
             pg.screenshot(path=str(shots / f"closure-{width}.png"), full_page=True)
 
             # A queue's own dropdowns, tab counts, sure matches ticked, optional values in bulk, names looked up as typed.
-            open_queue(pg, "Found by imports", "Drive Docs")
+            open_queue(pg, "Backlogs", "Drive Docs")
             pg.wait_for_selector(".rinbox-card[data-key='a2']")
             check("Added (7)" in pg.locator(".rinbox-views").inner_text(), f"@{width} the view tabs show their counts", pg.locator(".rinbox-views").inner_text())
             ticked = pg.evaluate("() => [...document.querySelectorAll('.rinbox-card .rinbox-select')].map(c => c.checked)")

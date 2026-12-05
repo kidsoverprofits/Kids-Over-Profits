@@ -17,13 +17,14 @@ for it go here, not in CLAUDE.md. `(kop-pipeline)` = run from that checkout.
 # (holds.research = 1: off every queue into Your inbox > Needs research until "Back to the queue" or a decision; review-inbox/research), Preview
 # (review-inbox/preview: framed where allowed, else a reading copy)
 # Tabs (owner, 2026-10-25: no dropdowns, the daily news scans always their own tab, News one top-level tab of its own): Just in / News /
-# Sent in by people / Daily news scans / Found by imports and inspections / Checks and cleanup / Your inbox / All tools (js/review-inbox.js
-# renderTabs()); the open tab's queues are a row of buttons under it, "Find a queue" searches every tab. A queue's tab is kop_rinbox_area()
+# Sent in by people / Your inbox / Backlogs / All tools (js/review-inbox.js renderTabs()). Backlogs (owner 2026-12-05, "only what needs
+# me") holds the areas 'scans', 'found' and 'checks' (BACKLOG_AREAS), each queue under "<old tab name>: <group>", and carries no count on
+# its tab; the sidebar's Review Inbox count is only the 'people' queues plus the admin's pins (kop_rinbox_menu_waiting()); the open tab's queues are a row of buttons under it, "Find a queue" searches every tab. A queue's tab is kop_rinbox_area()
 # (inc/review-inbox-recent.php), read from its 'group' or its own 'area' ('people' | 'scans' | 'found' | 'checks'). News is in no other tab:
 # its tab opens the one list on every origin ("Came from" narrows it: 'people', 'scans' = Google News + Reddit, 'imports' = SCIAD NET,
 # Google Docs, the wiki, Scraper finds...). Other native queues' imports show as "<Queue> (imports)" under Found by imports; counts from
 # kop_rinbox_native_split_counts(). The page's own five
-# type tabs stay hidden. ?type= takes a queue, a special list (_new, _done...) or an area (people, scans, found, checks, _yours)
+# type tabs stay hidden. ?type= takes a queue, a special list (_new, _done...) or an area (people, _yours, _backlogs; scans/found/checks open Backlogs)
 # Pinned row above the tabs (2026-11-11): each admin's own queues (user meta kop_rinbox_pins; 'pins' in review-inbox/sources,
 # saved whole by POST review-inbox/pins). Unset = kop_rinbox_default_pins() (News, Answers to our questions, Serious violations,
 # Websites sent in, Bill and lawsuit updates). A star beside every queue button, Find result and area-page row pins or unpins
@@ -36,7 +37,7 @@ for it go here, not in CLAUDE.md. `(kop-pipeline)` = run from that checkout.
 # '2026-11-11b'). A researcher's data loaded with the key ("<name> (researcher upload)", Amber Foster's map) is people's (owner 2026-11-11)
 # Just in (the page opens on it; review-inbox/recent?sources=a,b&days=1|2|3|7): waiting items created in the window. People's are cards
 # (News/Data/Wiki/Lawsuits/Legislation get Approve/Reject posting to api/manage-submissions.php, so Undo is in Recently done); the scans'
-# and the imports' are counts per queue in two folds. A source answers with 'recent' (native: by created_at) or 'recent_count'
+# and the imports' are two folds titled with no count ("Also new in Backlogs: ..."), the counts per queue inside. A source answers with 'recent' (native: by created_at) or 'recent_count'
 # (Drive Docs, Fornits, Woodbury Facts: SQL count, their cards are slow; Program practices: 0, undated); else its waiting view is read
 # 20 then 100 at a time up to 300, stopping once a newest-first page passes the cutoff. Undated items never show
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-review-inbox.php --source=recent   # areas, window, people vs scans, every queue timed
