@@ -210,6 +210,8 @@ request.
   "Undo move" on its card (option `kop_review_inbox_moves`) and a Recently done line; it
   is then listed on the related record's page and left off the TTI news lists by
   `kop_related_news_ids()`. An undone one is never filed again (option `kop_related_autofiled`).
+  Last, `kop_facdisc_approve_agent_news()` approves a waiting research-agent article linked to a
+  program with a summary (and rejects one repeating a live link), then resyncs it like Approve.
   A company's name resolves to its operator id, which the sync writes to
   `kop_operator_links` (link_kind 'news'; lawsuits the same), never to
   `news_facility_links` (2026-10-28; before that 382 such rows sat there, read by no page).

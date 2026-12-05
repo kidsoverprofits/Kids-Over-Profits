@@ -59,6 +59,10 @@ php scripts/discover-articles.php --dry-run --max-facilities 40 --no-topics   # 
 # Challenge, young adult program...; no TTI program) under that industry, approved by 'auto' (kop_facdisc_file_related(),
 # owner 2026-12-05, following the 2026-11-28 elite schools decision); "Undo move" on the card and in Recently done puts it
 # back to waiting for good (option kop_related_autofiled). An article that also links a program keeps waiting
+# Then a waiting article from a Claude research agent (submitted_by KOP_AGENT_NEWS_SENDER) linked to a TTI program, with a
+# summary and not a front page title (kop_facdisc_site_title()), is approved by 'auto'; one whose link is already live is
+# rejected as a duplicate (kop_facdisc_approve_agent_news(), owner 2026-12-05). Undo in Recently done; never decided twice
+# (option kop_agent_news_auto). People's articles, imports and the daily scan's finds still wait for a person
 # A name records in two or more states carry (kop_alias_homonyms(), api/facility-aliases.php; Lakeside Academy MI/MN/UT) never
 # resolves bare, even where it is one record's unique name: "Lakeside Academy (Kalamazoo, Michigan)" resolves by the state given,
 # a bare mention waits for a person (a curated matchAlias still wins). Same-state groups (homes of one program) are not affected.

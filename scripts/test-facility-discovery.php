@@ -272,5 +272,46 @@ $s->exec("UPDATE news_submissions SET status = 'submitted' WHERE id = 1");
 $check('an undone filing is never redone', kop_facdisc_file_related($s, true) === array());
 $GLOBALS['kop_test_wpdb_writes'] = false;
 
+// ---------------------------------------------------------------------------
+echo "-- Research agents' articles linked to a program, with a summary, are approved (owner 2026-12-05) --\n";
+$would = kop_facdisc_approve_agent_news($pdo, false, 5000);
+$counts = array_count_values(array_map(static function ($w) { return $w === 'approved' ? 'approved' : 'duplicate'; }, $would));
+echo '  the mirror would decide ' . count($would) . ': ' . json_encode($counts) . "\n";
+$check('most waiting agent articles are approved', ($counts['approved'] ?? 0) > 100);
+
+$a = new PDO('sqlite::memory:');
+$a->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$a->exec("CREATE TABLE news_submissions (id INTEGER PRIMARY KEY, article_title TEXT, article_url TEXT, summary TEXT, status TEXT,
+    submitted_by TEXT, reviewer_notes TEXT, reviewed_by TEXT, reviewed_at TEXT)");
+$a->exec("CREATE TABLE news_facility_links (news_id INTEGER, facility_id INTEGER, link_type TEXT)");
+$agent = KOP_AGENT_NEWS_SENDER;
+$ins = $a->prepare('INSERT INTO news_submissions (id, article_title, article_url, summary, status, submitted_by, reviewer_notes) VALUES (?, ?, ?, ?, ?, ?, ?)');
+foreach (array(
+    array(1, 'Linked, summary', 'https://a.example/1', 'A summary.', 'submitted', $agent, 'agent note'),
+    array(2, 'Linked, no summary', 'https://a.example/2', '', 'submitted', $agent, null),
+    array(3, 'Not linked', 'https://a.example/3', 'A summary.', 'submitted', $agent, null),
+    array(4, 'A person sent it', 'https://a.example/4', 'A summary.', 'submitted', 'Amber Foster (researcher upload)', null),
+    array(5, 'Same link as a live one', 'http://www.a.example/9/', 'A summary.', 'submitted', $agent, null),
+    array(6, 'Live one', 'https://a.example/9', 'A summary.', 'approved', 'admin', null),
+    array(7, 'Only a related record', 'https://a.example/7', 'A summary.', 'submitted', $agent, null),
+    array(8, 'Salt Lake Tribune Home Page', 'https://a.example/8', 'A summary.', 'submitted', $agent, null),
+) as $row) $ins->execute($row);
+$a->exec("INSERT INTO news_facility_links VALUES (1, 10370, 'mentioned'), (2, 10370, 'mentioned'), (4, 10370, 'mentioned'), (5, 10370, 'mentioned'), (7, 901019, 'related'), (8, 10370, 'mentioned')");
+$check('a front page title is the site\'s, an article\'s with one "|" is not', kop_facdisc_site_title('Salt Lake Tribune Home Page')
+    && kop_facdisc_site_title('FOX 5 Atlanta | Local News, Weather, and Live Streams | WAGA-TV')
+    && !kop_facdisc_site_title('Abraxas Academy escape: All 9 escapees taken into custody | 6abc.com'));
+$GLOBALS['kop_test_wpdb_writes'] = true;
+$done = kop_facdisc_approve_agent_news($a, true);
+$check('only the linked agent article with a summary is approved, and the repeat of a live link rejected',
+    $done === array(1 => 'approved', 5 => 'duplicate of #6'), json_encode($done));
+$r1 = $a->query('SELECT status, reviewed_by, reviewer_notes FROM news_submissions WHERE id = 1')->fetch(PDO::FETCH_ASSOC);
+$check('approved by auto, its notes kept', $r1['status'] === 'approved' && $r1['reviewed_by'] === 'auto' && strpos($r1['reviewer_notes'], 'agent note') === 0);
+$check('the duplicate is rejected', $a->query('SELECT status FROM news_submissions WHERE id = 5')->fetchColumn() === 'rejected');
+$check('a person\'s article, one with no summary, one with no program and one with a front page title keep waiting',
+    $a->query("SELECT COUNT(*) FROM news_submissions WHERE id IN (2, 3, 4, 7, 8) AND status = 'submitted'")->fetchColumn() == 5);
+$a->exec("UPDATE news_submissions SET status = 'submitted' WHERE id IN (1, 5)");   // Undo in Recently done
+$check('an undone decision is never made again', kop_facdisc_approve_agent_news($a, true) === array());
+$GLOBALS['kop_test_wpdb_writes'] = false;
+
 echo $failures ? "\n$failures FAILED\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);

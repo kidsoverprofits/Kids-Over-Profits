@@ -1464,6 +1464,108 @@ function kop_facdisc_file_related(PDO $pdo, $write = true, $limit = 200) {
     return $out;
 }
 
+/** The submitted_by of an article a Claude research agent sent with the research key (inc/mobile-submit.php). */
+if (!defined('KOP_AGENT_NEWS_SENDER')) {
+    define('KOP_AGENT_NEWS_SENDER', 'Claude research agent (research key)');
+}
+
+/** A link as a key: no scheme, www, query, fragment or trailing slash, lower case. */
+function kop_facdisc_url_key($url) {
+    $u = strtolower(trim((string) $url));
+    $u = preg_replace('#^https?://(www\.)?#', '', $u);
+    $u = preg_replace('/[?#].*$/', '', $u);
+    return rtrim($u, '/');
+}
+
+/**
+ * A title that is the site's, not the article's ("Salt Lake Tribune Home Page", "FOX 5 Atlanta | Local News,
+ * Weather, and Live Streams | ..."): the page read was a front page, so a person fixes the title first.
+ */
+function kop_facdisc_site_title($title) {
+    $t = trim((string) $title);
+    return $t === '' || preg_match('/\bhome ?page\b|local news, weather|live streams|page not found|just a moment|access denied/i', $t)
+        || substr_count($t, ' | ') >= 2;
+}
+
+/**
+ * Research agents' articles, approved with no click (owner 2026-12-05, asked whether agent articles should keep
+ * waiting for them: "Auto-approve linked ones"). A waiting article sent by a Claude research agent that is linked to
+ * at least one troubled teen program (news_facility_links, an id below KOP_RELATED_FIRST_ID) and carries a summary
+ * is approved as 'auto'; one whose link is the same as an article already on the site is rejected as a duplicate.
+ * Anything else an agent sent (no program linked, no summary) keeps waiting. Each shows in Recently done with
+ * Undo (back to waiting), and an article once decided here is never decided again (option kop_agent_news_auto).
+ * Runs after the scan and its links. Returns news id => 'approved' | 'duplicate of #N'.
+ */
+function kop_facdisc_approve_agent_news(PDO $pdo, $write = true, $limit = 500) {
+    $first = defined('KOP_RELATED_FIRST_ID') ? (int) KOP_RELATED_FIRST_ID : 900000;
+    try {
+        $st = $pdo->prepare("SELECT n.id, n.article_title, n.article_url, n.summary, n.reviewer_notes,
+                (SELECT COUNT(*) FROM news_facility_links l WHERE l.news_id = n.id AND l.facility_id < $first) AS programs
+              FROM news_submissions n WHERE n.status = 'submitted' AND n.submitted_by = ? ORDER BY n.id");
+        $st->execute(array(KOP_AGENT_NEWS_SENDER));
+        $rows = $st->fetchAll(PDO::FETCH_ASSOC);
+        $live = array();
+        foreach ($pdo->query("SELECT id, article_url FROM news_submissions WHERE status IN ('approved', 'published') ORDER BY id") as $r) {
+            $k = kop_facdisc_url_key($r['article_url']);
+            if ($k !== '' && !isset($live[$k])) $live[$k] = (int) $r['id'];
+        }
+    } catch (PDOException $e) {
+        return array();
+    }
+    $decided = get_option('kop_agent_news_auto', array());
+    $decided = is_array($decided) ? $decided : array();
+    $out = array();
+    $approved = array();
+    foreach ($rows as $r) {
+        $nid = (int) $r['id'];
+        if (isset($decided[$nid])) continue;
+        $k = kop_facdisc_url_key($r['article_url']);
+        if ($k !== '' && isset($live[$k])) {
+            $out[$nid] = 'duplicate of #' . $live[$k];
+        } elseif ((int) $r['programs'] > 0 && trim((string) $r['summary']) !== '' && !kop_facdisc_site_title($r['article_title'])) {
+            $out[$nid] = 'approved';
+        } else {
+            continue;
+        }
+        if (count($out) >= $limit) break;
+    }
+    if (!$write) return $out;
+    foreach ($out as $nid => $what) {
+        $title = '';
+        $notes = '';
+        foreach ($rows as $r) if ((int) $r['id'] === $nid) { $title = (string) $r['article_title']; $notes = (string) $r['reviewer_notes']; break; }
+        $dup = $what !== 'approved';
+        $note = $dup ? 'Rejected automatically: the same link as article ' . substr($what, 13) . ', already on the site.'
+            : 'Approved automatically: sent by a Claude research agent, linked to a program, with a summary (owner 2026-12-05).';
+        $pdo->prepare("UPDATE news_submissions SET status = ?, reviewed_by = 'auto', reviewed_at = CURRENT_TIMESTAMP,
+                reviewer_notes = ? WHERE id = ? AND status = 'submitted'")
+            ->execute(array($dup ? 'rejected' : 'approved', trim($notes . "\n" . $note), $nid));
+        $decided[$nid] = $what;
+        if (!$dup) $approved[] = $nid;
+        if (function_exists('kop_rinbox_log_insert')) {
+            try {
+                kop_rinbox_log_insert(array(
+                    'source' => 'news', 'item_key' => (string) $nid, 'title' => $title,
+                    'action' => 'auto', 'action_label' => $dup ? 'Rejected automatically (duplicate)' : 'Approved automatically (research agent)',
+                    'style' => $dup ? 'reject' : 'approve', 'message' => $note, 'user_login' => 'auto',
+                    'undo_action' => 'restore', 'undo_params' => array('status' => 'submitted'),
+                ));
+            } catch (Throwable $e) {
+                // The log never stops the decision.
+            }
+        }
+    }
+    if ($out) update_option('kop_agent_news_auto', $decided, false);
+    if ($approved && function_exists('kop_resync_after_status')) {
+        try {
+            kop_resync_after_status($pdo, 'news', $approved, 'approved', 'auto');
+        } catch (Throwable $e) {
+            error_log('kop_facdisc_approve_agent_news: ' . $e->getMessage());
+        }
+    }
+    return $out;
+}
+
 /** Run kop_facdisc_relink_resolved() once over every live article; what it did is kept in kop_facdisc_relink_log. */
 function kop_facdisc_maybe_relink() {
     $version = '1';
@@ -1516,6 +1618,8 @@ function kop_facdisc_cron() {
         kop_facdisc_relink_resolved($pdo);
         // A waiting article whose links are all related records (an elite boarding school...) is filed there.
         kop_facdisc_file_related($pdo);
+        // A research agent's article linked to a program, with a summary, goes live (owner 2026-12-05).
+        kop_facdisc_approve_agent_news($pdo);
     } catch (Throwable $e) {
         error_log('kop facility discovery: ' . $e->getMessage());
     } finally {

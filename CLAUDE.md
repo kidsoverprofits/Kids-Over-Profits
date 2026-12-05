@@ -98,7 +98,10 @@ unprompted. Research agents do the same: every agent prompt that involves web re
    `legislation` (bills) -> legislation review; `website` (everything else: forum posts, Reddit threads, blogs, program pages,
    directories, reports) -> Websites Sent In. A `website` may add `"website_kind"`: forum, reddit, blog, social, program, directory, marketing (marketing group or
    referral service), business (business or property record), staff (staff profile or resume), report, government, media,
-   archive or other (kop_ext_website_kinds(); guessed from the address when left out). Nothing is published: it all waits in Review inbox. Never send the user's email.
+   archive or other (kop_ext_website_kinds(); guessed from the address when left out). It all waits in Review inbox, except
+   an `article` sent with the research key that ends up linked to a program and carries a `summary` and the article's own
+   title: the hourly run approves it, live on the site (owner 2026-12-05, `kop_facdisc_approve_agent_news()`), so send only
+   articles that belong on the program's page, with the real headline. Never send the user's email.
    **Fill every field the source gives before sending, not just title and notes (owner 2026-11-23).** All types:
    `summary` (plain, what it reports), `tags` (list), `facility` (names, `;`-separated or a list). `article`: `site_name`
    (outlet), `author`, `published` (YYYY-MM-DD), `archive_url`, and with `"full": true` the processor's fields:
@@ -107,7 +110,7 @@ unprompted. Research agents do the same: every agent prompt that involves web re
    `filing_date`, `status`, `outcome`, `settlement_amount`, `plaintiffs`, `defendants`, `facilities_mentioned`,
    `staff_mentioned`, `organizations_mentioned`, `claims`, `document_urls`, `source_urls`. `legislation`: `bill_number`,
    `jurisdiction`, `session`. `website`: `website_kind`, `site_name`, `author`, `published`. Summary, tags and the full
-   set are kept only on research-key sends (`inc/mobile-submit.php`); nothing is ever published from this route. Not-sent
+   set are kept only on research-key sends (`inc/mobile-submit.php`); the route itself publishes nothing (the agent articles above go live in the hourly run). Not-sent
    JSON files carry the same keys; `send-sources.py` passes them all through.
 3. Wayback-only sources still follow the archive rule below (PDF into the media library); submit the original URL with the
    archive link in `archive_url` (articles) or `notes`.
