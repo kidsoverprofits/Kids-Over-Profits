@@ -231,5 +231,46 @@ $check('the dry run files it at Elite Boarding Schools, not as a new facility',
     kop_facdisc_apply_entry($pdo, $ee['Choate'], array('id' => 519), false) === array('elite_school', null));
 $check('the review screen names the decision', isset(kop_facdisc_decisions()['elite_school']));
 
+// ---------------------------------------------------------------------------
+echo "-- Waiting articles about a related industry only are filed there (owner 2026-12-05) --\n";
+$would = kop_facdisc_file_related($pdo, false, 5000);
+$by_cat = array_count_values($would);
+echo '  the mirror would file ' . count($would) . ': ' . json_encode($by_cat) . "\n";
+$check('the waiting elite boarding school articles would be filed', ($by_cat['elite-boarding-schools'] ?? 0) > 0);
+$mixed = 0;
+foreach (array_keys($would) as $nid) {
+    $st = $pdo->prepare('SELECT MIN(facility_id) FROM news_facility_links WHERE news_id = ?');
+    $st->execute(array($nid));
+    if ((int) $st->fetchColumn() <= KOP_RELATED_FIRST_ID) $mixed++;
+}
+$check('none of them links a troubled teen program', $mixed === 0, $mixed . ' do');
+
+// On a scratch copy: one related-only article, one that also names a program, one with no links.
+$s = new PDO('sqlite::memory:');
+$s->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$s->exec("CREATE TABLE related_facilities (id INTEGER PRIMARY KEY, category TEXT)");
+$s->exec("CREATE TABLE news_submissions (id INTEGER PRIMARY KEY, article_title TEXT, status TEXT, reviewer_notes TEXT, reviewed_by TEXT, reviewed_at TEXT)");
+$s->exec("CREATE TABLE news_facility_links (news_id INTEGER, facility_id INTEGER, link_type TEXT)");
+$s->exec("INSERT INTO related_facilities VALUES (901019, 'elite-boarding-schools'), (900005, 'young-adult-programs')");
+$s->exec("INSERT INTO news_submissions (id, article_title, status, reviewer_notes) VALUES
+    (1, 'Choate report', 'submitted', 'sent by a research agent'), (2, 'Choate and a program', 'submitted', NULL),
+    (3, 'Nothing linked', 'submitted', NULL), (4, 'Already approved', 'approved', NULL)");
+$s->exec("INSERT INTO news_facility_links VALUES (1, 901019, 'related'), (2, 901019, 'related'), (2, 10370, 'mentioned'), (4, 901019, 'related')");
+$GLOBALS['kop_test_wpdb_writes'] = true;
+$filed = kop_facdisc_file_related($s, true);
+$check('only the related-only waiting article is filed', $filed === array(1 => 'elite-boarding-schools'), json_encode($filed));
+$row = $s->query('SELECT status, reviewed_by, reviewer_notes FROM news_submissions WHERE id = 1')->fetch(PDO::FETCH_ASSOC);
+$check('it is approved by auto, its notes kept and the filing added', $row['status'] === 'approved' && $row['reviewed_by'] === 'auto'
+    && strpos($row['reviewer_notes'], 'sent by a research agent') === 0 && strpos($row['reviewer_notes'], 'Filed under') !== false);
+$check('the one that also links a program keeps waiting',
+    $s->query('SELECT status FROM news_submissions WHERE id = 2')->fetchColumn() === 'submitted');
+$move = get_option('kop_review_inbox_moves', array())['news:1'] ?? array();
+$check('its card gets "Undo move", back to waiting with the old notes', ($move['prev_status'] ?? '') === 'submitted'
+    && ($move['prev_notes'] ?? '') === 'sent by a research agent' && !empty($move['done']['self']));
+// Undo (kop_rinbox_native_unmove()) puts it back to waiting; the next run leaves it there.
+$s->exec("UPDATE news_submissions SET status = 'submitted' WHERE id = 1");
+$check('an undone filing is never redone', kop_facdisc_file_related($s, true) === array());
+$GLOBALS['kop_test_wpdb_writes'] = false;
+
 echo $failures ? "\n$failures FAILED\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);

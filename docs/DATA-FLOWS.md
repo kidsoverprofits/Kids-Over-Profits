@@ -205,6 +205,11 @@ request.
   that another record repeats with a "(...)" ("Lakeside Academy" beside
   "Lakeside Academy (MI)"), because the exact match always takes the bare
   one; a save still links it (open, plan 4.3 item 22).
+  After those two, `kop_facdisc_file_related()` approves a *waiting* article whose every
+  link is a related record (no TTI program among them), as reviewed_by 'auto', with
+  "Undo move" on its card (option `kop_review_inbox_moves`) and a Recently done line; it
+  is then listed on the related record's page and left off the TTI news lists by
+  `kop_related_news_ids()`. An undone one is never filed again (option `kop_related_autofiled`).
   A company's name resolves to its operator id, which the sync writes to
   `kop_operator_links` (link_kind 'news'; lawsuits the same), never to
   `news_facility_links` (2026-10-28; before that 382 such rows sat there, read by no page).

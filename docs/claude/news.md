@@ -55,6 +55,10 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-discovery-priorit
 php scripts/discover-articles.php --dry-run --max-facilities 40 --no-topics   # against the live API, submits nothing (local php needs -d curl.cainfo=)
 # Facilities the news mentions that have no record (inc/facility-discovery.php): the hourly scan creates
 # them from the article, or links a known one; KOP Tools > Facilities from News to remove or create by hand
+# Then the same run files a waiting article whose every link is a related record (elite boarding school, adult Teen
+# Challenge, young adult program...; no TTI program) under that industry, approved by 'auto' (kop_facdisc_file_related(),
+# owner 2026-12-05, following the 2026-11-28 elite schools decision); "Undo move" on the card and in Recently done puts it
+# back to waiting for good (option kop_related_autofiled). An article that also links a program keeps waiting
 # A name records in two or more states carry (kop_alias_homonyms(), api/facility-aliases.php; Lakeside Academy MI/MN/UT) never
 # resolves bare, even where it is one record's unique name: "Lakeside Academy (Kalamazoo, Michigan)" resolves by the state given,
 # a bare mention waits for a person (a curated matchAlias still wins). Same-state groups (homes of one program) are not affected.

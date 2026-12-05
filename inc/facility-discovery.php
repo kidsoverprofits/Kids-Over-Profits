@@ -1376,6 +1376,94 @@ function kop_facdisc_relink_resolved(PDO $pdo, $write = true, $limit = 100) {
     return $out;
 }
 
+/**
+ * Waiting articles about a related industry only, filed with no click (owner 2026-12-05: "articles that are
+ * just about related industries should already be marked appropriately"). An article waiting in the news
+ * queue whose every record link is a related record (ids above KOP_RELATED_FIRST_ID: an elite boarding school,
+ * a Christian rehab for adults, a young adult program...; no troubled teen program among them) is approved,
+ * as the owner decided for the elite boarding schools on 2026-11-28 (seeds/related-records.json): it is listed
+ * on the record's page and stays off the TTI news lists (kop_related_news_ids()). An article that also links a
+ * program, or links nothing yet, keeps waiting; the scan's links come first, so this runs after it.
+ * Each filing is a move in kop_review_inbox_moves ("Undo move to ..." on its card) and a line in Recently done
+ * by 'auto'; an undone one is never filed again (option kop_related_autofiled keeps every id filed once).
+ * Returns news id => category slug.
+ */
+function kop_facdisc_file_related(PDO $pdo, $write = true, $limit = 200) {
+    $first = defined('KOP_RELATED_FIRST_ID') ? (int) KOP_RELATED_FIRST_ID : 900000;
+    try {
+        $cats = array();
+        foreach ($pdo->query('SELECT id, category FROM related_facilities') as $r) $cats[(int) $r['id']] = (string) $r['category'];
+        $rows = $pdo->query("SELECT n.id, n.article_title, n.status, n.reviewer_notes, MIN(l.facility_id) AS first_id
+              FROM news_submissions n JOIN news_facility_links l ON l.news_id = n.id
+             WHERE n.status = 'submitted'
+             GROUP BY n.id, n.article_title, n.status, n.reviewer_notes
+            HAVING MIN(l.facility_id) > $first
+             ORDER BY n.id")->fetchAll(PDO::FETCH_ASSOC);
+        $links = $pdo->prepare('SELECT facility_id FROM news_facility_links WHERE news_id = ?');
+    } catch (PDOException $e) {
+        return array();   // no related records or link table here
+    }
+    $done_before = get_option('kop_related_autofiled', array());
+    $done_before = is_array($done_before) ? $done_before : array();
+    $kinds = function_exists('kop_related_kinds') ? array_flip(kop_related_kinds()) : array();
+    $out = array();
+    foreach ($rows as $r) {
+        $nid = (int) $r['id'];
+        if (isset($done_before[$nid])) continue;
+        $links->execute(array($nid));
+        $slugs = array();
+        $gone = false;
+        foreach ($links->fetchAll(PDO::FETCH_COLUMN) as $fid) {
+            if (isset($cats[(int) $fid])) $slugs[$cats[(int) $fid]] = true;
+            else $gone = true;   // a link to a record that is no longer on file: a person looks
+        }
+        if (!$slugs || $gone) continue;
+        $slug = array_keys($slugs)[0];
+        $out[$nid] = $slug;
+        if (!$write) {
+            if (count($out) >= $limit) break;
+            continue;
+        }
+
+        $cat = function_exists('kop_related_category') ? kop_related_category($slug) : null;
+        $label = $cat ? $cat['label'] : $slug;
+        $kind = $kinds[$slug] ?? '';
+        $to = $kind === 'ya' ? 'young_adult' : 'related_' . $kind;
+        $prev_notes = (string) ($r['reviewer_notes'] ?? '');
+        $message = 'Filed under ' . $label . ' automatically: every record it is linked to is one of theirs, none a troubled teen program. '
+            . 'It is listed on that record\'s page and stays off the news list.';
+        $pdo->prepare("UPDATE news_submissions SET status = 'approved', reviewed_by = 'auto', reviewed_at = CURRENT_TIMESTAMP, reviewer_notes = ? WHERE id = ? AND status = 'submitted'")
+            ->execute(array(trim($prev_notes . "\n" . $message), $nid));
+        $done_before[$nid] = $slug;
+        $moves = get_option('kop_review_inbox_moves', array());
+        $moves = is_array($moves) ? $moves : array();
+        $moves['news:' . $nid] = array('to' => $to, 'done' => array('to' => $to, 'self' => true, 'auto' => true, 'category' => $slug),
+            'prev_status' => 'submitted', 'prev_notes' => $prev_notes, 'by' => 'auto', 'at' => time());
+        update_option('kop_review_inbox_moves', $moves, false);
+        if (function_exists('kop_rinbox_log_insert')) {
+            try {
+                kop_rinbox_log_insert(array(
+                    'source' => 'news', 'item_key' => (string) $nid, 'title' => (string) $r['article_title'],
+                    'action' => 'auto', 'action_label' => 'Filed under ' . $label . ' automatically', 'style' => 'approve',
+                    'message' => $message, 'undo_action' => 'unmove', 'user_login' => 'auto',
+                ));
+            } catch (Throwable $e) {
+                // The log never stops the filing.
+            }
+        }
+        if (function_exists('kop_resync_news')) {
+            try {
+                kop_resync_news($pdo, array($nid), 'auto');
+            } catch (Throwable $e) {
+                error_log("kop_facdisc_file_related($nid): " . $e->getMessage());
+            }
+        }
+        if (count($out) >= $limit) break;
+    }
+    if ($write && $out) update_option('kop_related_autofiled', $done_before, false);
+    return $out;
+}
+
 /** Run kop_facdisc_relink_resolved() once over every live article; what it did is kept in kop_facdisc_relink_log. */
 function kop_facdisc_maybe_relink() {
     $version = '1';
@@ -1426,6 +1514,8 @@ function kop_facdisc_cron() {
         }
         // A record created since (by this run, by hand) links the older articles naming it.
         kop_facdisc_relink_resolved($pdo);
+        // A waiting article whose links are all related records (an elite boarding school...) is filed there.
+        kop_facdisc_file_related($pdo);
     } catch (Throwable $e) {
         error_log('kop facility discovery: ' . $e->getMessage());
     } finally {
