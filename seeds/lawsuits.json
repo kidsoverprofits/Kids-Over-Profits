@@ -2830,6 +2830,109 @@
       "news_ids": [
         11856
       ]
+    },
+    {
+      "case_name": "Chivers-King v. Wyoming Department of Family Services",
+      "case_number": "1:24-cv-00039-SWS",
+      "court": "U.S. District Court for the District of Wyoming",
+      "jurisdiction": "Federal",
+      "filing_date": "2024-02-26",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Blaise Chivers-King",
+        "Charles \"Rees\" Karn",
+        "Dylan Tolar",
+        "D.H. (minor)",
+        "Haiden Willis",
+        "Koby Cranford"
+      ],
+      "defendants": [
+        "Wyoming Department of Family Services",
+        "Wyoming Boys' School",
+        "Dale Weber",
+        "Elsa Olson",
+        "Amanda Turner",
+        "Tate Adams",
+        "Mike Nelson",
+        "Mark Nelson",
+        "Thad Shaffer",
+        "John Schwalbe",
+        "Kevin McGinty",
+        "Margaret Dahlke",
+        "Darryl Coronado",
+        "Jim Haun",
+        "Del Olson",
+        "Clark Les Urbin"
+      ],
+      "facilities_mentioned": [
+        "Wyoming Boys’ School (Worland, Wyoming)"
+      ],
+      "staff_mentioned": [
+        "Dale Weber (superintendent)",
+        "Mike Nelson (dorm supervisor)",
+        "Thad Shaffer",
+        "Del Olson"
+      ],
+      "organizations_mentioned": [
+        "Wyoming Department of Family Services"
+      ],
+      "claims": [
+        "Fourteenth Amendment: punitive isolation",
+        "procedural due process",
+        "excessive force (restraints and force)",
+        "failure to intervene",
+        "deliberate indifference to medical needs",
+        "Americans with Disabilities Act",
+        "Rehabilitation Act"
+      ],
+      "outcome": "On November 19, 2026, after a trial in Casper that began November 9, a jury returned a verdict for Blaise Chivers-King. WyoFile reported a $6 million award ($1 million compensatory and $5 million punitive, per Cowboy State Daily) on his Fourteenth Amendment claims against Superintendent Dale Weber and dorm supervisor Mike Nelson over punitive isolation in 2020 and 2021 and denial of due process. The jury found for Thad Shaffer on the excessive-force claim. Weber, Nelson and Shaffer had moved for judgment as a matter of law during trial. Before trial, Judge Scott W. Skavdahl's summary judgment ruling, reported October 2, 2026, sent Chivers-King's punitive isolation, procedural due process, failure-to-intervene and two excessive-force claims to the jury, and kept a third excessive-force claim and his disability-based claims out; the medical-needs claim was conceded. Dylan Tolar's trial, set for December 7 to 11, 2026, was vacated on November 30, and the court ordered in-person mediation for December 7 and 8, 2026. Cowboy State Daily reported that Chivers-King, Tolar, Haiden Willis and Koby Cranford are taking part and that Karn and the minor plaintiff are not. No judgment on the verdict appears on the docket yet, and Cowboy State Daily reported the state could still appeal.",
+      "settlement_amount": null,
+      "summary": "Former residents of the Wyoming Boys' School, a state-run juvenile facility in Worland, sued the Wyoming Department of Family Services, the school and its staff in federal court on February 26, 2024. The complaint alleged an \"unconstitutional policy, pattern, and practice of the punitive and inhumane use of isolation and restraints\" and sought damages for emotional distress and other harms. Three former residents filed the suit; later amendments added three more plaintiffs and more staff defendants. The claims cover isolation, restraints and force, medical care and due process, plus claims under the Americans with Disabilities Act and the Rehabilitation Act. The plaintiffs are represented by ALM Law and Rathod Mohamedbhai. WyoFile reported that DFS has since eliminated detention rooms except in extreme circumstances, added crisis intervention training in November 2023, revised its head-shaving policy in April 2024 and created a compliance officer role.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/68283370/chivers-king-v-wyoming-department-of-family-services/",
+        "https://wyofile.com/boys-abused-at-wyoming-run-juvenile-facility-suit-claims/",
+        "https://www.nbcnews.com/news/us-news/3-former-residents-allege-abused-teens-state-run-juvenile-home-wyoming-rcna140787",
+        "https://cowboystatedaily.com/2024/07/31/another-boy-claims-he-was-abused-at-wyoming-boys-school",
+        "https://cowboystatedaily.com/2026/10/02/judge-jury-should-consider-solitary-confinement-tackling-incidents-at-boys-school/",
+        "https://www.newsfromthestates.com/article/jury-awards-6-million-former-wyoming-boys-school-resident-punitive-isolation",
+        "https://cowboystatedaily.com/2026/11/20/lawmaker-wants-boys-school-overhauled-after-jury-awards-former-resident-6-million/",
+        "https://cowboystatedaily.com/2026/11/28/man-awarded-6m-in-wyoming-boys-school-trial-agrees-to-negotiate-with-state/",
+        "https://wyofile.com/after-6-million-verdict-prospects-grow-for-settlement-in-wyoming-boys-school-abuse-lawsuits/"
+      ],
+      "document_urls": [
+        "https://wyofile.com/wp-content/uploads/2024/05/Boys-School-answer.pdf",
+        "https://wyofile.com/wp-content/uploads/238.pdf"
+      ],
+      "tags": [
+        "Wyoming",
+        "state-run",
+        "juvenile facility",
+        "isolation",
+        "solitary confinement",
+        "restraints",
+        "excessive force",
+        "ADA",
+        "jury verdict",
+        "mediation"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 13439,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": [
+        209,
+        208,
+        1159,
+        1165,
+        10515,
+        11093,
+        11590,
+        11641,
+        11646,
+        11721
+      ]
     }
   ],
   "updates": [

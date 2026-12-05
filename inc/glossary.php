@@ -502,7 +502,7 @@ function kop_glossary_render_page($program, $query, $page_url) {
             </p>
         </div>
 
-        <form class="kop-gl-filter" method="get" action="<?php echo esc_url($page_url); ?>" role="search" id="kop-gl-results">
+        <form class="kop-gl-filter" method="get" action="<?php echo esc_url($page_url); ?>" role="search" id="kop-gl-results" data-kop-bug-feature="glossary/search" data-kop-bug-label="Glossary Search">
             <div class="kop-gl-field kop-gl-field--search">
                 <label for="kop-gl-q">Search the glossary</label>
                 <input type="search" id="kop-gl-q" name="q" value="<?php echo esc_attr($query); ?>"

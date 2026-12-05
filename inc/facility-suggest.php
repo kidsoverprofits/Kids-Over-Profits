@@ -64,7 +64,7 @@ if (!function_exists('kop_facility_suggest')) {
         if (mb_strlen($phrase) < 3 || mb_strlen($phrase) > 100) return array();
         $limit = max(1, min(15, (int) $limit));
 
-        $cache_key = 'kop_fsug2_' . md5(mb_strtolower($phrase) . '|' . $limit);
+        $cache_key = 'kop_fsug3_' . md5(mb_strtolower($phrase) . '|' . $limit);
         $cached = get_transient($cache_key);
         if (is_array($cached)) return $cached;
 
@@ -82,7 +82,9 @@ if (!function_exists('kop_facility_suggest')) {
                 'name'   => (string) $f['display'],
                 'place'  => $location,
                 'status' => $status,
-                'hint'   => function_exists('kop_v2_search_alias_hint') ? kop_v2_search_alias_hint($f) : '',
+                // "Formerly X", else "Close spelling" (fuzzy search) or "Mentioned in its record".
+                'hint'   => (function_exists('kop_v2_search_alias_hint') ? kop_v2_search_alias_hint($f) : '')
+                    ?: (function_exists('kop_v2_search_match_note') ? kop_v2_search_match_note($f) : ''),
                 // The record's own page ('' when it has none), so the mobile app opens it directly.
                 'url'    => (string) ($f['profile_url'] ?? ''),
             );
@@ -97,7 +99,7 @@ if (!function_exists('kop_mobile_suggest')) {
      * Suggestions as you type for the mobile app (kop/v1/mobile/suggest): facility records and
      * companies matching the phrase, by current, past and other names (kop_v2_search(), which keeps
      * a third of the slots for alternate-name hits). Each item: {kind: 'facility'|'operator', id,
-     * name, hint ("Formerly X"), place, status, slug, url, names, places}; names are its other names (the one that
+     * name, hint ("Formerly X", or "Close spelling" for a close spelling), match (kop_v2_search(): name, words, alias, close, text), place, status, slug, url, names, places}; names are its other names (the one that
      * matched first) and places its other and former places (kop_v2_search(), as the website's search shows them); slug is the record's page slug ('' when
      * it has no page), which the app opens as its own screen. Facilities first, then companies.
      */
@@ -108,7 +110,7 @@ if (!function_exists('kop_mobile_suggest')) {
         if (!$kinds) return array();
         $limit = max(1, min(15, (int) $limit));
 
-        $cache_key = 'kop_msug2_' . md5(mb_strtolower($phrase) . '|' . implode(',', $kinds) . '|' . $limit);
+        $cache_key = 'kop_msug3_' . md5(mb_strtolower($phrase) . '|' . implode(',', $kinds) . '|' . $limit);
         $cached = get_transient($cache_key);
         if (is_array($cached)) return $cached;
 
@@ -118,14 +120,18 @@ if (!function_exists('kop_mobile_suggest')) {
         $slug_of = function ($url, $kind) {
             return preg_match('~/' . $kind . '/([^/?#]+)/?$~', (string) $url, $m) ? rawurldecode($m[1]) : '';
         };
+        // "Formerly X", else "Close spelling" for a close spelling (fuzzy search).
         $hint = function ($r) {
-            return function_exists('kop_v2_search_alias_hint') ? kop_v2_search_alias_hint($r) : '';
+            $h = function_exists('kop_v2_search_alias_hint') ? kop_v2_search_alias_hint($r) : '';
+            return $h !== '' ? $h : (function_exists('kop_v2_search_match_note') ? kop_v2_search_match_note($r) : '');
         };
         // kop_v2_search() fills spare slots with records matching only somewhere in their text; as-you-type
         // suggestions keep the records whose current or alternate name matches.
         $want = function_exists('kop_facility_name_key') ? kop_facility_name_key($phrase) : mb_strtolower($phrase);
         $named = function ($r) use ($want) {
             if (!empty($r['matched_name'])) return true;
+            // Matched word by word or by a close spelling (kop_v2_search() match).
+            if (in_array($r['match'] ?? '', array('name', 'words', 'alias', 'close'), true)) return true;
             $have = function_exists('kop_facility_name_key') ? kop_facility_name_key((string) $r['display']) : mb_strtolower((string) $r['display']);
             return $want === '' || mb_strpos($have, $want) !== false;
         };
@@ -141,7 +147,7 @@ if (!function_exists('kop_mobile_suggest')) {
             $url = (string) ($f['profile_url'] ?? '');
             $out[] = array(
                 'kind' => 'facility', 'id' => (int) ($f['id'] ?? 0), 'name' => (string) $f['display'],
-                'hint' => $hint($f), 'place' => $place, 'status' => $status,
+                'hint' => $hint($f), 'match' => (string) ($f['match'] ?? ''), 'place' => $place, 'status' => $status,
                 'slug' => $slug_of($url, 'facility'), 'url' => $url,
                 'names' => array_values((array) ($f['names'] ?? array())), 'places' => array_values((array) ($f['places'] ?? array())),
             );
@@ -152,7 +158,7 @@ if (!function_exists('kop_mobile_suggest')) {
             $n = (int) ($o['fac_count'] ?? 0);
             $out[] = array(
                 'kind' => 'operator', 'id' => (int) ($o['id'] ?? 0), 'name' => (string) $o['display'],
-                'hint' => $hint($o), 'place' => $n ? $n . ' program' . ($n === 1 ? '' : 's') : '', 'status' => '',
+                'hint' => $hint($o), 'match' => (string) ($o['match'] ?? ''), 'place' => $n ? $n . ' program' . ($n === 1 ? '' : 's') : '', 'status' => '',
                 'slug' => $slug_of($url, 'operator'), 'url' => $url,
                 'names' => array_values((array) ($o['names'] ?? array())), 'places' => array_values((array) ($o['places'] ?? array())),
             );

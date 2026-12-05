@@ -103,6 +103,23 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-name-under-operat
 # the admin finder, facility-search.php (Data Manager, news processor, wiki picker), the data forms' autocompletes
 # (js/autocomplete.js alternateNameDetail()), the wizard and the map search carry the kind too. A new box does the same
 php scripts/test-search-aliases.php               # against tmp/prod.sqlite
+# Word by word (owner 2026-12-05, "Ohio Wilderness Boys Camp" missed): a search of two or more words also finds a name that has
+# every word in any order, each at the start of a word ("ohio wilderness camp"); for a facility a word may also be its city or
+# full state name. kop_v2_search_words() / kop_v2_search_words_in() in inc/facility-v2-readers.php (score 4, city/state 5, after
+# every whole-phrase hit); the directory's tabs do the same in the browser (directoryTextMatches() in js/tti-program-index.js,
+# hasEveryWord() in js/location-index.js). The company tab lists only facilities with a known parent company: while a search is
+# typed it says so and offers the same search By location (updateCompanyTabSearchNote()). Every search box carries a
+# "Report a problem" flag (data-kop-bug-feature); a new box gets one too
+# Close spellings (fuzzy search, owner 2026-12-05: "fuzzy search but ... not a million irrelevant hits"): only when a search
+# finds fewer than 3 by name does kop_v2_search() add near misses, at most 5 facilities and 2 companies, the closest only, after
+# every name hit, each with match 'close' (results also carry match name/words/alias/text). Rules (kop_v2_search_word_cost()): no
+# typo allowed under 4 letters, 1 letter off for 4-7, 2 for 8+, a side-by-side swap is one, the first letter must be right under 6
+# letters, a one-word search needs 5+ letters, two name words run together count ("turnabout"). Names come from the cached
+# kop_v2_search_name_index() (facilities, companies, past/other names, city and state). The popup and search.php show them under
+# their own "Did you mean" heading, the header dropdown, the forms' and the app's suggestions say "Close spelling" (hint), a
+# text-only hit says "Mentioned in its record". The directory tabs offer "Did you mean" buttons (directoryCloseMatches(), the same
+# rules in JS) when fewer than 3 facilities show. A new box reads match, never mixes close spellings in with name hits
+php scripts/test-search-fuzzy.php                 # offline, no mirror
 # Search previews (owner 2026-11-11): each kop_v2_search() facility/company result carries names (its other names worded by
 # kop_alias_label(), the one that matched first) and places (facility: "Also at <city, ST>", "Formerly in <city, ST> (years)";
 # company: "Based in <headquarters>"). The header dropdown and search.php print them as kop_v2_search_preview_lines(); the popup

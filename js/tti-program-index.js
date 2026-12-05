@@ -2724,9 +2724,149 @@ function setupAlternateNames(container) {
     });
 }
 
+// Word-by-word matching for the directory's search boxes, the same rules as
+// kop_v2_search_words() in inc/facility-v2-readers.php: a search of two or
+// more words finds text that has every word, in any order, each at the start
+// of a word ("ohio wilderness camp" finds "Ohio Wilderness Boys Camp").
+function directorySearchTokens(text) {
+    return String(text || '').toLowerCase()
+        .replace(/['\u2018\u2019.]/g, '')
+        .replace(/\s*&\s*/g, ' and ')
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+}
+function directorySearchWords(term) {
+    return Array.from(new Set(directorySearchTokens(term).filter(w => w.length >= 2 && w !== 'the')));
+}
+function directoryWordHay(text) {
+    return ' ' + directorySearchTokens(text).join(' ') + ' ';
+}
+// term: the lower-cased search; words: directorySearchWords(term); hay: a
+// directoryWordHay() of the text, or a function that makes one when needed.
+function directoryTextMatches(text, term, words, hay) {
+    if (!term) return true;
+    if (String(text || '').toLowerCase().includes(term)) return true;
+    if (words.length < 2) return false;
+    const h = typeof hay === 'function' ? hay() : (hay || directoryWordHay(text));
+    return words.every(w => h.includes(' ' + w));
+}
+window.kopDirectoryTextMatches = directoryTextMatches;
+window.kopDirectorySearchWords = directorySearchWords;
+
+// Close spellings (fuzzy search) for the directory's search boxes, the same
+// rules as kop_v2_search_word_cost() / kop_v2_search_close_cost() /
+// kop_v2_search_close_hits() in inc/facility-v2-readers.php. Offered as
+// "Did you mean" buttons only when a search finds fewer than 3 facilities,
+// so a search that works is never padded with near misses.
+function directoryLevenshtein(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+    }
+    return prev[b.length];
+}
+// Letters a typed word is off from the nearest token, 0 when a token starts
+// with it, null when none is close: none allowed under 4 letters, 1 for 4 to
+// 7, 2 for 8+; a swap of two letters side by side counts as one; the first
+// letter must be right under 6 letters; a 5+ letter word is also compared
+// with the start of a longer word.
+function directoryWordCost(w, tokens) {
+    const wl = w.length;
+    const allowed = wl < 4 ? 0 : (wl < 8 ? 1 : 2);
+    let best = null;
+    for (const t of tokens) {
+        if (t.startsWith(w)) return 0;
+        if (!allowed) continue;
+        if (wl < 6 && t[0] !== w[0]) continue;
+        const tries = [];
+        if (Math.abs(t.length - wl) <= allowed) tries.push(t);
+        if (wl >= 5 && t.length > wl) tries.push(t.slice(0, wl));
+        for (const u of tries) {
+            let d = directoryLevenshtein(w, u);
+            if (d === 2 && u.length === wl) {
+                const diff = [];
+                for (let i = 0; i < wl && diff.length <= 2; i++) if (w[i] !== u[i]) diff.push(i);
+                if (diff.length === 2 && diff[1] === diff[0] + 1
+                    && w[diff[0]] === u[diff[1]] && w[diff[1]] === u[diff[0]]) d = 1;
+            }
+            if (d <= allowed && (best === null || d < best)) best = d;
+        }
+    }
+    return best;
+}
+// Letters off in all for every typed word, or null. Needs a 5+ letter word
+// for a one-word search, a 4+ letter word otherwise. Two words of the name
+// run together count as one ("turnabout" finds "Turn-About").
+function directoryCloseCost(words, tokens, extra) {
+    if (!words.length) return null;
+    const longest = Math.max(...words.map(w => w.length));
+    if (longest < (words.length === 1 ? 5 : 4)) return null;
+    const all = tokens.concat(extra || []);
+    for (let i = 1; i < tokens.length; i++) all.push(tokens[i - 1] + tokens[i]);
+    let sum = 0;
+    for (const w of words) {
+        const c = directoryWordCost(w, all);
+        if (c === null) return null;
+        sum += c;
+    }
+    return sum;
+}
+// entries: [{key, label, tokens, extra}]; returns up to max labels, the
+// closest only (one letter more while fewer than 3 are that close), then
+// the names with the fewest extra words.
+function directoryCloseMatches(term, entries, max) {
+    const words = directorySearchWords(term);
+    if (!words.length) return [];
+    const found = new Map();
+    entries.forEach(e => {
+        const cost = directoryCloseCost(words, e.tokens, e.extra);
+        if (cost === null) return;
+        const had = found.get(e.key);
+        if (!had || cost < had.cost) found.set(e.key, { label: e.label, cost, extra: Math.max(0, e.tokens.length - words.length) });
+    });
+    const list = Array.from(found.values()).sort((a, b) => a.cost - b.cost || a.extra - b.extra || compareText(a.label, b.label));
+    if (!list.length) return [];
+    const best = list[0].cost;
+    const cut = list.filter(f => f.cost === best).length >= 3 ? best : best + 1;
+    return list.filter(f => f.cost <= cut).slice(0, max || 5).map(f => f.label);
+}
+function compareText(a, b) {
+    return String(a).localeCompare(String(b), undefined, { sensitivity: 'base' });
+}
+// A "Did you mean:" line of buttons in note; a press puts the name in input
+// and runs its search.
+function directoryCloseLine(note, names, input) {
+    if (!names.length) return;
+    const line = document.createElement('span');
+    line.className = 'kop-dir-close';
+    line.appendChild(document.createTextNode('Did you mean: '));
+    names.forEach(name => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kop-dir-company-note-go kop-dir-close-pick';
+        b.textContent = name;
+        b.addEventListener('click', () => {
+            if (!input) return;
+            input.value = name;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+        });
+        line.appendChild(b);
+    });
+    note.appendChild(line);
+}
+window.kopDirectoryCloseMatches = directoryCloseMatches;
+window.kopDirectoryCloseLine = directoryCloseLine;
+window.kopDirectorySearchTokens = directorySearchTokens;
+
 function filterFacilities() {
     const searchInput = document.getElementById('searchInput');
-    const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+    const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const searchWords = directorySearchWords(searchTerm);
     const statusFilterSelect = document.getElementById('statusFilter');
     const statusFilter = statusFilterSelect ? statusFilterSelect.value : '';
     const letterFilter = (window.currentLetterFilter || '').toLowerCase();
@@ -2736,6 +2876,9 @@ function filterFacilities() {
     const violationsOnly = !!sortSelect && sortSelect.value === 'violations-only';
 
     const operatorSections = document.querySelectorAll('#facilities-container .operator-section');
+    let shownSections = 0;
+    let shownFacilities = 0;
+    const shownNames = new Set();
 
     operatorSections.forEach(section => {
         const operatorName = (section.dataset.operatorShown || section.dataset.operator).toLowerCase();
@@ -2754,11 +2897,15 @@ function filterFacilities() {
         // yet filters the same as an open one.
         const visibleNames = new Set();
         facilities.forEach(facility => {
-            const matchesSearch = operatorSearch.includes(searchTerm) || (facility.searchLower || (facility.searchLower = facility.search.toLowerCase())).includes(searchTerm);
+            const facilityText = facility.searchLower || (facility.searchLower = facility.search.toLowerCase());
+            const matchesSearch = operatorSearch.includes(searchTerm) || facilityText.includes(searchTerm)
+                || directoryTextMatches(operatorSearch + ' | ' + facilityText, searchTerm, searchWords,
+                    () => facility.searchHay || (facility.searchHay = directoryWordHay(operatorSearch + ' | ' + facilityText)));
             const matchesStatus = !statusFilter || facility.status === statusFilter;
             const matchesViolations = !violationsOnly || facility.violations;
             if (matchesLetter && matchesSearch && matchesStatus && matchesViolations) {
                 visibleNames.add(facility.name);
+                shownNames.add(facility.name);
             }
         });
 
@@ -2768,7 +2915,10 @@ function filterFacilities() {
 
         // Hide operator section if no facilities match
         section.style.display = visibleNames.size > 0 ? 'block' : 'none';
+        if (visibleNames.size > 0) shownSections += 1;
+        shownFacilities += visibleNames.size;
     });
+    updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities, shownNames);
 
     // The Alternate names table: the same search and letter (on the old
     // name); hidden under a status or violations filter.
@@ -2779,7 +2929,7 @@ function filterFacilities() {
             const alias = (row.dataset.alias || '').toLowerCase();
             const text = (alias + ' ' + (row.dataset.aliasTarget || '') + ' ' + (row.dataset.aliasFacility || '') + ' '
                 + (row.dataset.aliasOperators || '')).toLowerCase();
-            const show = (!letterFilter || alias.startsWith(letterFilter)) && text.includes(searchTerm);
+            const show = (!letterFilter || alias.startsWith(letterFilter)) && directoryTextMatches(text, searchTerm, searchWords);
             row.hidden = !show;
             if (show) shown += 1;
         });
@@ -2789,6 +2939,51 @@ function filterFacilities() {
     }
 }
 
+
+// This tab lists facilities under their parent company only, so a facility
+// with no company on record is not in it (it is in the By location tab).
+// While a search is typed, a line under the controls says so and opens the
+// same search there; with no match here it says that first.
+function updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities, shownNames) {
+    const controls = document.querySelector('#kop-dir-panel-company .controls');
+    if (!controls) return;
+    let note = document.getElementById('kop-dir-company-note');
+    if (!searchTerm) {
+        if (note) note.hidden = true;
+        return;
+    }
+    if (!note) {
+        note = document.createElement('p');
+        note.id = 'kop-dir-company-note';
+        note.className = 'kop-dir-company-note';
+        note.setAttribute('role', 'status');
+        controls.insertAdjacentElement('afterend', note);
+    }
+    note.hidden = false;
+    note.innerHTML = (shownSections > 0
+        ? 'Not here? This tab lists facilities under their parent company, so facilities with no known company are only in the By location tab. '
+        : 'No facility under a known parent company matches. Facilities with no known company are only in the By location tab. ')
+        + '<button type="button" class="kop-dir-company-note-go">Search by location</button>';
+    note.querySelector('.kop-dir-company-note-go').addEventListener('click', () => {
+        const locInput = document.getElementById('loc-searchInput');
+        if (locInput) locInput.value = (document.getElementById('searchInput') || {}).value || '';
+        const tab = document.getElementById('kop-dir-tab-location');
+        if (tab) tab.click();
+        if (locInput) locInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // Fewer than 3 found: close spellings of the search among this tab's
+    // facilities, as "Did you mean" buttons. Facilities already shown are left
+    // out, so a picked name doesn't keep suggesting itself.
+    if (shownFacilities < 3 && searchTerm.length >= 4) {
+        const entries = [];
+        directorySections.forEach(entry => (entry && entry.facilities || []).forEach(facility => {
+            if (!facility.name || (shownNames && shownNames.has(facility.name))) return;
+            entries.push({ key: facility.name, label: facility.name,
+                tokens: facility.nameTokens || (facility.nameTokens = directorySearchTokens(facility.name)) });
+        }));
+        directoryCloseLine(note, directoryCloseMatches(searchTerm, entries, 5), document.getElementById('searchInput'));
+    }
+}
 
 // Functions for your template features
 function clearSearch() {

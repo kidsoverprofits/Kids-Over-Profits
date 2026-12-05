@@ -241,6 +241,23 @@ global $wpdb;
             $any_master_results = true;
         }
     }
+    // Close spellings (fuzzy search, only when few names match) under their
+    // own heading after the name matches, so a near miss never reads as a
+    // match (kop_v2_search_close_hits()).
+    if ($kop_v2_search !== null && !empty($master_sections[0]['results'])) {
+        $kop_named = array();
+        $kop_close = array();
+        foreach ($master_sections[0]['results'] as $r) {
+            if (($r['match'] ?? '') === 'close') $kop_close[] = $r; else $kop_named[] = $r;
+        }
+        if ($kop_close) {
+            $master_sections[0]['results'] = $kop_named;
+            array_splice($master_sections, 1, 0, array(array_merge($master_sections[0], array(
+                'title'   => 'Did you mean: close spellings of your search',
+                'results' => $kop_close,
+            ))));
+        }
+    }
     ?>
 
     <?php foreach ($master_sections as $section): ?>
@@ -275,6 +292,10 @@ global $wpdb;
                         <?php endif; ?>
                         <?php if ($r['location']): ?>
                             <span class="kop-result-meta"><?php echo esc_html($r['location']); ?></span>
+                        <?php endif; ?>
+                        <?php // Found only in its record's text: says so ?>
+                        <?php if (($r['match'] ?? '') === 'text'): ?>
+                            <span class="kop-result-meta">Mentioned in its record</span>
                         <?php endif; ?>
                         <?php // Its other names (the one that matched first) and its other and former places (kop_v2_search_preview_lines()) ?>
                         <?php $kop_preview = function_exists('kop_v2_search_preview_lines') ? kop_v2_search_preview_lines($r, 8, 6, true) : array(); ?>

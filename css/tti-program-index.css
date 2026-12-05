@@ -1871,3 +1871,48 @@ details.operator-section:not([open]) {
     color: var(--kop-text-primary, #000435);
     line-height: 1.5;
 }
+
+/* Company tab: the line that says facilities with no known company are only
+   in the By location tab, with a button that runs the same search there
+   (updateCompanyTabSearchNote() in js/tti-program-index.js). */
+.kop-dir-company-note {
+    margin: 10px 0 14px;
+    color: var(--kop-text-muted, #4A5568);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.kop-dir-company-note[hidden] {
+    display: none;
+}
+button.kop-dir-company-note-go,
+button.kop-dir-company-note-go:hover,
+button.kop-dir-company-note-go:focus,
+button.kop-dir-company-note-go:active {
+    display: inline;
+    margin-left: 4px;
+    padding: 2px 10px;
+    border: 1px solid var(--kop-teal-fill, #1F6F79);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--kop-midnight-blue, #000435);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+button.kop-dir-company-note-go:hover,
+button.kop-dir-company-note-go:focus {
+    background: var(--kop-sand, #F2EEDF);
+    text-decoration: underline;
+}
+/* "Did you mean:" close spellings (fuzzy search), one button per name */
+.kop-dir-company-note .kop-dir-close {
+    display: block;
+    margin-top: 6px;
+}
+button.kop-dir-close-pick,
+button.kop-dir-close-pick:hover,
+button.kop-dir-close-pick:focus,
+button.kop-dir-close-pick:active {
+    margin: 2px 4px 2px 0;
+}

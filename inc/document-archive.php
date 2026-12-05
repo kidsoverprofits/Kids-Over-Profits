@@ -525,7 +525,7 @@ function kop_doc_archive_render_landing() {
     <?php if ($data['programs']) : ?>
     <section class="kop-da-section kop-da-programs" aria-labelledby="kop-da-all">
         <h2 id="kop-da-all" class="kop-da-h">Every program archive, A to Z</h2>
-        <div class="kop-da-filter" hidden>
+        <div class="kop-da-filter" hidden data-kop-bug-feature="document-archive/search" data-kop-bug-label="Document Archive Search">
             <label for="kop-da-filter-input">Find a program or company</label>
             <input id="kop-da-filter-input" type="search" autocomplete="off" placeholder="Type a name, e.g. Provo">
             <p class="kop-da-filter-empty" hidden>No archive by that name. Try part of the name, or <a href="<?php echo esc_url(home_url('/?s=')); ?>">search the whole site</a>.</p>

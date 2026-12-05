@@ -33,7 +33,7 @@ get_header();
             <p class="kop-sm-standfirst">Every public page of the site in one place. Type in the box to narrow the list, or search inside every record, report and document instead.<?php if (function_exists('kop_how_to_use_url')) : ?> New here? Read <a href="<?php echo esc_url(kop_how_to_use_url()); ?>">how to use this site</a>.<?php endif; ?></p>
         </header>
 
-        <form class="kop-sm-filter" role="search" action="<?php echo esc_url($kop_sm_search); ?>" method="get" data-kop-sm-filter>
+        <form class="kop-sm-filter" role="search" action="<?php echo esc_url($kop_sm_search); ?>" method="get" data-kop-sm-filter data-kop-bug-feature="site-map/search" data-kop-bug-label="Site Map Search">
             <label class="kop-sm-filter__label" for="kop-sm-filter-input">Find a page</label>
             <div class="kop-sm-filter__row">
                 <input id="kop-sm-filter-input" class="kop-sm-filter__input" type="search" name="s" autocomplete="off"

@@ -685,8 +685,29 @@ function initLocationIndex() {
 
     let currentAlphaFilter = '';
 
+    // Word by word, the same rules as the company tab and kop_v2_search_words()
+    // (inc/facility-v2-readers.php): two or more words match a facility whose
+    // names, place, state or country hold every word, in any order, each at
+    // the start of a word ("ohio wilderness camp", "boys camp summerfield").
+    function searchTokens(text) {
+        return String(text || '').toLowerCase()
+            .replace(/['\u2018\u2019.]/g, '')
+            .replace(/\s*&\s*/g, ' and ')
+            .split(/[^\p{L}\p{N}]+/u)
+            .filter(Boolean);
+    }
+    function searchWordsOf(query) {
+        return Array.from(new Set(searchTokens(query).filter(w => w.length >= 2 && w !== 'the')));
+    }
+    function hasEveryWord(words, texts) {
+        if (words.length < 2) return false;
+        const hay = ' ' + searchTokens(texts.join(' ')).join(' ') + ' ';
+        return words.every(w => hay.includes(' ' + w));
+    }
+
     function filterAndRender() {
-        const query = searchInput.value.toLowerCase();
+        const query = searchInput.value.trim().toLowerCase();
+        const words = searchWordsOf(query);
         const typeQuery = typeFilter.value;
 
         filteredLocations = allLocations.map(loc => {
@@ -707,7 +728,10 @@ function initLocationIndex() {
                 const otherNames = collectUniqueTexts(
                     getValueFromKeys(facility, ['identification.otherNames', 'otherNames'])
                 );
-                return formerNames.concat(otherNames).some(n => n.toLowerCase().includes(query));
+                if (formerNames.concat(otherNames).some(n => n.toLowerCase().includes(query))) return true;
+                const place = getMergedLocation(facility);
+                return hasEveryWord(words, [loc.name, name, getFacilityPopularName(facility), typeof place === 'string' ? place : '']
+                    .concat(formerNames, otherNames));
             });
 
             if (matchingFacilities.length > 0) {
@@ -715,6 +739,8 @@ function initLocationIndex() {
             }
             return null;
         }).filter(l => l !== null);
+
+        updateCloseNote(query, words);
 
         const sortVal = sortBy.value;
         filteredLocations.sort((a, b) => {
@@ -724,6 +750,54 @@ function initLocationIndex() {
         });
 
         renderList();
+    }
+
+    // Fewer than 3 facilities found: close spellings of the search (fuzzy
+    // search, kopDirectoryCloseMatches() in js/tti-program-index.js, the
+    // rules of kop_v2_search_close_hits()) as "Did you mean" buttons under
+    // the controls. A place name that matches counts as found. Facilities
+    // already shown are left out, so a picked name doesn't suggest itself.
+    function updateCloseNote(query, words) {
+        let note = document.getElementById('kop-loc-close-note');
+        const found = filteredLocations.reduce((n, loc) => n + (loc.base ? loc.facilities.length : 3), 0);
+        if (!query || query.length < 4 || found >= 3 || typeof window.kopDirectoryCloseMatches !== 'function') {
+            if (note) note.hidden = true;
+            return;
+        }
+        const shown = new Set();
+        filteredLocations.forEach(loc => { if (loc.base) loc.facilities.forEach(f => shown.add(f)); });
+        const entries = [];
+        allLocations.forEach(loc => {
+            const placeTokens = loc.placeTokens || (loc.placeTokens = searchTokens(loc.name));
+            loc.facilities.forEach(facility => {
+                if (shown.has(facility)) return;
+                if (!facility.closeNames) {
+                    const display = getFacilityDisplayName(facility);
+                    const names = [display, getFacilityPopularName(facility)].concat(
+                        collectUniqueTexts(getValueFromKeys(facility, ['identification.pastNames', 'pastNames', 'identification.formerNames', 'formerNames'])),
+                        collectUniqueTexts(getValueFromKeys(facility, ['identification.otherNames', 'otherNames'])));
+                    facility.closeNames = Array.from(new Set(names.filter(Boolean))).map(n => ({ name: n, tokens: searchTokens(n) }));
+                }
+                facility.closeNames.forEach(n => entries.push({ key: n.name.toLowerCase(), label: n.name, tokens: n.tokens, extra: placeTokens }));
+            });
+        });
+        const names = window.kopDirectoryCloseMatches(query, entries, 5);
+        if (!names.length) {
+            if (note) note.hidden = true;
+            return;
+        }
+        if (!note) {
+            note = document.createElement('p');
+            note.id = 'kop-loc-close-note';
+            note.className = 'kop-dir-company-note';
+            note.setAttribute('role', 'status');
+            const controls = searchInput.closest('.controls');
+            if (controls) controls.insertAdjacentElement('afterend', note);
+            else return;
+        }
+        note.hidden = false;
+        note.textContent = '';
+        window.kopDirectoryCloseLine(note, names, searchInput);
     }
 
     function renderList() {
