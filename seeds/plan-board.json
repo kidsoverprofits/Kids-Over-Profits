@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05 17:39 UTC",
- "source": "eeb0fd4429e75d6e4528c35525a8beb2cf3f585c",
+ "built": "2026-12-05 17:55 UTC",
+ "source": "62471d3bbefae047df6aad34233228122364414d",
  "sections": [
   {
    "key": "2",
@@ -3672,6 +3672,24 @@
        "status": "",
        "touched": "",
        "hash": "8ae876625f8b"
+      },
+      {
+       "id": "3:close-spellings-fuzzy-search",
+       "lead": "Close spellings (fuzzy search)",
+       "text": "**Close spellings (fuzzy search)** (2026-12-05): logged out, the Search popup and [?s=ohio wildrness camp](https://kidsoverprofits.org/?s=ohio+wildrness+camp) show Ohio Wilderness Boys Camp under \"Did you mean\", never mixed with name hits; a search that works (`?s=academy`) shows no \"Did you mean\" at all. The [Directory](https://kidsoverprofits.org/tti-program-index/?view=location) location tab with \"ohio wildrness camp\" offers it as a \"Did you mean\" button that finds it. Watch the popup's speed on a misspelled search the first time after a deploy (the name index is built once a day) and whether near misses look unrelated; report them with the popup's flag.",
+       "ask": "",
+       "date": "2026-12-05",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "b4002fc67911"
       }
      ]
     }
