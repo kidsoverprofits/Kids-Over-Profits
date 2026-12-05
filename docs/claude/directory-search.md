@@ -103,6 +103,13 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-name-under-operat
 # the admin finder, facility-search.php (Data Manager, news processor, wiki picker), the data forms' autocompletes
 # (js/autocomplete.js alternateNameDetail()), the wizard and the map search carry the kind too. A new box does the same
 php scripts/test-search-aliases.php               # against tmp/prod.sqlite
+# Word by word (owner 2026-12-05, "Ohio Wilderness Boys Camp" missed): a search of two or more words also finds a name that has
+# every word in any order, each at the start of a word ("ohio wilderness camp"); for a facility a word may also be its city or
+# full state name. kop_v2_search_words() / kop_v2_search_words_in() in inc/facility-v2-readers.php (score 4, city/state 5, after
+# every whole-phrase hit); the directory's tabs do the same in the browser (directoryTextMatches() in js/tti-program-index.js,
+# hasEveryWord() in js/location-index.js). The company tab lists only facilities with a known parent company: while a search is
+# typed it says so and offers the same search By location (updateCompanyTabSearchNote()). Every search box carries a
+# "Report a problem" flag (data-kop-bug-feature); a new box gets one too
 # Search previews (owner 2026-11-11): each kop_v2_search() facility/company result carries names (its other names worded by
 # kop_alias_label(), the one that matched first) and places (facility: "Also at <city, ST>", "Formerly in <city, ST> (years)";
 # company: "Based in <headquarters>"). The header dropdown and search.php print them as kop_v2_search_preview_lines(); the popup

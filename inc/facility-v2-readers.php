@@ -886,7 +886,56 @@ if (!function_exists('kop_v2_search_score')) {
         if (preg_match('/(^|[^\p{L}\p{N}])' . preg_quote($p, '/') . '/u', $n)
             || ($pk !== '' && strpos(' ' . $nk, ' ' . $pk) !== false)) return 2;
         if (mb_strpos($n, $p) !== false || ($pk !== '' && strpos($nk, $pk) !== false)) return 3;
+        // Every word typed, in any order, each at the start of a word in the
+        // name: "ohio wilderness camp" finds "Ohio Wilderness Boys Camp".
+        if (kop_v2_search_words_in(kop_v2_search_words($p), $n)) return 4;
         return null;
+    }
+}
+
+if (!function_exists('kop_v2_search_tokens')) {
+    /**
+     * The words of a name or a typed search, lower case, apostrophes and
+     * other marks dropped ("St. Mary's" -> st, marys), & read as "and".
+     */
+    function kop_v2_search_tokens($text) {
+        $s = mb_strtolower((string)$text);
+        $s = str_replace(array("'", "\u{2019}", "\u{2018}", '.'), '', $s);
+        $s = preg_replace('/\s*&\s*/u', ' and ', $s);
+        $s = preg_replace('/[^\p{L}\p{N}]+/u', ' ', $s);
+        return preg_split('/\s+/u', trim($s), -1, PREG_SPLIT_NO_EMPTY);
+    }
+}
+
+if (!function_exists('kop_v2_search_words')) {
+    /**
+     * The words of a typed search that a word-by-word match needs: two or
+     * more letters, "the" left out, each once. A search of one word returns
+     * that word; the caller decides whether one word is a word match.
+     */
+    function kop_v2_search_words($phrase) {
+        $out = array();
+        foreach (kop_v2_search_tokens($phrase) as $w) {
+            if (mb_strlen($w) < 2 || $w === 'the') continue;
+            $out[$w] = true;
+        }
+        return array_keys($out);
+    }
+}
+
+if (!function_exists('kop_v2_search_words_in')) {
+    /**
+     * True when there are two or more words and each starts a word of
+     * $text (or of one of $extra, for a city or state that is not in the
+     * name). "wild" matches "Wilderness"; "erness" does not.
+     */
+    function kop_v2_search_words_in(array $words, $text, array $extra = array()) {
+        if (count($words) < 2) return false;
+        $hay = ' ' . implode(' ', kop_v2_search_tokens($text . ' ' . implode(' ', $extra))) . ' ';
+        foreach ($words as $w) {
+            if (mb_strpos($hay, ' ' . $w) === false) return false;
+        }
+        return true;
     }
 }
 
@@ -1140,6 +1189,59 @@ if (!function_exists('kop_v2_search')) {
             return $out;
         };
 
+        // Word by word: a search of two or more words also finds a name that
+        // has every word in any order, with words left out between them
+        // ("ohio wilderness camp", "boys camp ohio wilderness"). For a
+        // facility a word can also be its city or its state ("boys camp
+        // summerfield", "wilderness camp ohio"). Ranked after every whole-
+        // phrase hit (kop_v2_search_score() 4, a city or state word 5).
+        $words = kop_v2_search_words($phrase);
+        $word_hits = function ($table, $is_facility) use ($wpdb, $words) {
+            if (count($words) < 2) return array();
+            $where = array();
+            $args = array();
+            $states = array();
+            foreach ($words as $w) {
+                $wl = '%' . $wpdb->esc_like($w) . '%';
+                $or = array('name LIKE %s', 'unique_name LIKE %s');
+                array_push($args, $wl, $wl);
+                if ($is_facility) {
+                    $or[] = 'name_key LIKE %s';
+                    $or[] = 'city LIKE %s';
+                    array_push($args, $wl, $wl);
+                    // A full state name ("ohio"), never a two-letter word ("in", "or").
+                    $code = mb_strlen($w) > 2 && function_exists('kop_facility_state_code') ? kop_facility_state_code($w) : null;
+                    if ($code) {
+                        $or[] = 'state = %s';
+                        $args[] = $code;
+                        $states[$w] = $code;
+                    }
+                }
+                $where[] = '(' . implode(' OR ', $or) . ')';
+            }
+            $cols = $is_facility ? 'id, name, city, state' : 'id, name';
+            $args[] = 60;
+            $rows = $wpdb->get_results($wpdb->prepare(
+                "SELECT {$cols} FROM {$table} WHERE " . implode(' AND ', $where) . " ORDER BY name LIMIT %d",
+                $args
+            ), ARRAY_A);
+            $out = array();
+            foreach ((array)$rows as $r) {
+                if (kop_v2_search_words_in($words, $r['name'])) {
+                    $score = 4;
+                } elseif ($is_facility && kop_v2_search_words_in($words, $r['name'], array_merge(
+                    array((string)$r['city'], (string)$r['state']),
+                    array_keys(array_filter($states, function ($code) use ($r) { return $code === $r['state']; }))
+                ))) {
+                    $score = 5;
+                } else {
+                    continue; // a word found inside another word only ("camp" in "Scampi")
+                }
+                $out[] = array('id' => (int)$r['id'], 'score' => $score, 'alias' => false, 'name' => (string)$r['name']);
+            }
+            return $out;
+        };
+
         if ($operator_limit > 0) {
             $ops_table = $wpdb->prefix . 'kop_operators';
             $direct = $wpdb->get_results($wpdb->prepare(
@@ -1148,7 +1250,7 @@ if (!function_exists('kop_v2_search')) {
                   ORDER BY name LIMIT %d",
                 $like, $like, max(30, $operator_limit * 4)
             ), ARRAY_A);
-            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $alias_hits($aliases['operators'])), $operator_limit);
+            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits($ops_table, false), $alias_hits($aliases['operators'])), $operator_limit);
             $op_rows = array();
             if ($picked) {
                 $ids = implode(',', array_map('intval', wp_list_pluck($picked, 'id')));
@@ -1192,7 +1294,7 @@ if (!function_exists('kop_v2_search')) {
                   LIMIT %d",
                 $like, $key_like, $like, $wpdb->esc_like($phrase) . '%', max(40, $facility_limit * 4)
             ), ARRAY_A);
-            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $alias_hits($aliases['facilities'])), $facility_limit);
+            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits('facilities_v2', true), $alias_hits($aliases['facilities'])), $facility_limit);
 
             // Search the remaining record fields after names and aliases. Keep
             // the candidate set bounded; these JSON blobs are not indexed.

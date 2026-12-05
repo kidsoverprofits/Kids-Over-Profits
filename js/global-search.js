@@ -112,6 +112,10 @@
         resultsEl.setAttribute('role', 'listbox');
 
         var footer = el('div', 'kop-global-search__footer');
+        // The "Report a problem" flag (js/bug-reporter.js picks the tag up),
+        // so a search that misses something can be reported from where it missed.
+        footer.setAttribute('data-kop-bug-feature', 'search/overlay');
+        footer.setAttribute('data-kop-bug-label', 'Site Search');
         footerLink = el('a', 'kop-global-search__all-link', 'View all results');
         footerLink.hidden = true;
         var hints = el('span', 'kop-global-search__hints', 'Enter to open · Arrow keys to move · Esc to close');

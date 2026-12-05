@@ -685,8 +685,29 @@ function initLocationIndex() {
 
     let currentAlphaFilter = '';
 
+    // Word by word, the same rules as the company tab and kop_v2_search_words()
+    // (inc/facility-v2-readers.php): two or more words match a facility whose
+    // names, place, state or country hold every word, in any order, each at
+    // the start of a word ("ohio wilderness camp", "boys camp summerfield").
+    function searchTokens(text) {
+        return String(text || '').toLowerCase()
+            .replace(/['\u2018\u2019.]/g, '')
+            .replace(/\s*&\s*/g, ' and ')
+            .split(/[^\p{L}\p{N}]+/u)
+            .filter(Boolean);
+    }
+    function searchWordsOf(query) {
+        return Array.from(new Set(searchTokens(query).filter(w => w.length >= 2 && w !== 'the')));
+    }
+    function hasEveryWord(words, texts) {
+        if (words.length < 2) return false;
+        const hay = ' ' + searchTokens(texts.join(' ')).join(' ') + ' ';
+        return words.every(w => hay.includes(' ' + w));
+    }
+
     function filterAndRender() {
-        const query = searchInput.value.toLowerCase();
+        const query = searchInput.value.trim().toLowerCase();
+        const words = searchWordsOf(query);
         const typeQuery = typeFilter.value;
 
         filteredLocations = allLocations.map(loc => {
@@ -707,7 +728,10 @@ function initLocationIndex() {
                 const otherNames = collectUniqueTexts(
                     getValueFromKeys(facility, ['identification.otherNames', 'otherNames'])
                 );
-                return formerNames.concat(otherNames).some(n => n.toLowerCase().includes(query));
+                if (formerNames.concat(otherNames).some(n => n.toLowerCase().includes(query))) return true;
+                const place = getMergedLocation(facility);
+                return hasEveryWord(words, [loc.name, name, getFacilityPopularName(facility), typeof place === 'string' ? place : '']
+                    .concat(formerNames, otherNames));
             });
 
             if (matchingFacilities.length > 0) {

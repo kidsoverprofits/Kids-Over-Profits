@@ -2724,9 +2724,39 @@ function setupAlternateNames(container) {
     });
 }
 
+// Word-by-word matching for the directory's search boxes, the same rules as
+// kop_v2_search_words() in inc/facility-v2-readers.php: a search of two or
+// more words finds text that has every word, in any order, each at the start
+// of a word ("ohio wilderness camp" finds "Ohio Wilderness Boys Camp").
+function directorySearchTokens(text) {
+    return String(text || '').toLowerCase()
+        .replace(/['\u2018\u2019.]/g, '')
+        .replace(/\s*&\s*/g, ' and ')
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+}
+function directorySearchWords(term) {
+    return Array.from(new Set(directorySearchTokens(term).filter(w => w.length >= 2 && w !== 'the')));
+}
+function directoryWordHay(text) {
+    return ' ' + directorySearchTokens(text).join(' ') + ' ';
+}
+// term: the lower-cased search; words: directorySearchWords(term); hay: a
+// directoryWordHay() of the text, or a function that makes one when needed.
+function directoryTextMatches(text, term, words, hay) {
+    if (!term) return true;
+    if (String(text || '').toLowerCase().includes(term)) return true;
+    if (words.length < 2) return false;
+    const h = typeof hay === 'function' ? hay() : (hay || directoryWordHay(text));
+    return words.every(w => h.includes(' ' + w));
+}
+window.kopDirectoryTextMatches = directoryTextMatches;
+window.kopDirectorySearchWords = directorySearchWords;
+
 function filterFacilities() {
     const searchInput = document.getElementById('searchInput');
-    const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+    const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const searchWords = directorySearchWords(searchTerm);
     const statusFilterSelect = document.getElementById('statusFilter');
     const statusFilter = statusFilterSelect ? statusFilterSelect.value : '';
     const letterFilter = (window.currentLetterFilter || '').toLowerCase();
@@ -2736,6 +2766,7 @@ function filterFacilities() {
     const violationsOnly = !!sortSelect && sortSelect.value === 'violations-only';
 
     const operatorSections = document.querySelectorAll('#facilities-container .operator-section');
+    let shownSections = 0;
 
     operatorSections.forEach(section => {
         const operatorName = (section.dataset.operatorShown || section.dataset.operator).toLowerCase();
@@ -2754,7 +2785,10 @@ function filterFacilities() {
         // yet filters the same as an open one.
         const visibleNames = new Set();
         facilities.forEach(facility => {
-            const matchesSearch = operatorSearch.includes(searchTerm) || (facility.searchLower || (facility.searchLower = facility.search.toLowerCase())).includes(searchTerm);
+            const facilityText = facility.searchLower || (facility.searchLower = facility.search.toLowerCase());
+            const matchesSearch = operatorSearch.includes(searchTerm) || facilityText.includes(searchTerm)
+                || directoryTextMatches(operatorSearch + ' | ' + facilityText, searchTerm, searchWords,
+                    () => facility.searchHay || (facility.searchHay = directoryWordHay(operatorSearch + ' | ' + facilityText)));
             const matchesStatus = !statusFilter || facility.status === statusFilter;
             const matchesViolations = !violationsOnly || facility.violations;
             if (matchesLetter && matchesSearch && matchesStatus && matchesViolations) {
@@ -2768,7 +2802,9 @@ function filterFacilities() {
 
         // Hide operator section if no facilities match
         section.style.display = visibleNames.size > 0 ? 'block' : 'none';
+        if (visibleNames.size > 0) shownSections += 1;
     });
+    updateCompanyTabSearchNote(searchTerm, shownSections);
 
     // The Alternate names table: the same search and letter (on the old
     // name); hidden under a status or violations filter.
@@ -2779,7 +2815,7 @@ function filterFacilities() {
             const alias = (row.dataset.alias || '').toLowerCase();
             const text = (alias + ' ' + (row.dataset.aliasTarget || '') + ' ' + (row.dataset.aliasFacility || '') + ' '
                 + (row.dataset.aliasOperators || '')).toLowerCase();
-            const show = (!letterFilter || alias.startsWith(letterFilter)) && text.includes(searchTerm);
+            const show = (!letterFilter || alias.startsWith(letterFilter)) && directoryTextMatches(text, searchTerm, searchWords);
             row.hidden = !show;
             if (show) shown += 1;
         });
@@ -2789,6 +2825,39 @@ function filterFacilities() {
     }
 }
 
+
+// This tab lists facilities under their parent company only, so a facility
+// with no company on record is not in it (it is in the By location tab).
+// While a search is typed, a line under the controls says so and opens the
+// same search there; with no match here it says that first.
+function updateCompanyTabSearchNote(searchTerm, shownSections) {
+    const controls = document.querySelector('#kop-dir-panel-company .controls');
+    if (!controls) return;
+    let note = document.getElementById('kop-dir-company-note');
+    if (!searchTerm) {
+        if (note) note.hidden = true;
+        return;
+    }
+    if (!note) {
+        note = document.createElement('p');
+        note.id = 'kop-dir-company-note';
+        note.className = 'kop-dir-company-note';
+        note.setAttribute('role', 'status');
+        controls.insertAdjacentElement('afterend', note);
+    }
+    note.hidden = false;
+    note.innerHTML = (shownSections > 0
+        ? 'Not here? This tab lists facilities under their parent company, so facilities with no known company are only in the By location tab. '
+        : 'No facility under a known parent company matches. Facilities with no known company are only in the By location tab. ')
+        + '<button type="button" class="kop-dir-company-note-go">Search by location</button>';
+    note.querySelector('.kop-dir-company-note-go').addEventListener('click', () => {
+        const locInput = document.getElementById('loc-searchInput');
+        if (locInput) locInput.value = (document.getElementById('searchInput') || {}).value || '';
+        const tab = document.getElementById('kop-dir-tab-location');
+        if (tab) tab.click();
+        if (locInput) locInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+}
 
 // Functions for your template features
 function clearSearch() {

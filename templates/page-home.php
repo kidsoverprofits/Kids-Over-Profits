@@ -198,7 +198,7 @@ $kop_reports_hub_url = !empty($kop_reports_hub_pages) ? get_permalink($kop_repor
     </section>
     <?php kop_ie_html_end(); ?>
 
-    <section class="kop-home-search-section">
+    <section class="kop-home-search-section" data-kop-bug-feature="search/home" data-kop-bug-label="Home Page Search">
         <form role="search" method="get" class="kop-home-search" action="<?php echo esc_url(home_url('/')); ?>">
             <label class="screen-reader-text" for="kop-home-search-input">Search the site</label>
             <input type="search" id="kop-home-search-input" name="s" value=""

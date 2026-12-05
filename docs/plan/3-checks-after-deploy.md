@@ -314,3 +314,10 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   job and status over SSH. Answered jobs should be few and recent: an answer more than a day old that nothing has
   taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few
   this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.
+
+51. **Search word by word** (2026-12-05): logged out, the Search popup and
+   [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;
+   "boys camp summerfield" too. [Directory](https://kidsoverprofits.org/tti-program-index/?search=ohio%20wilderness%20camp):
+   the company tab shows the "Search by location" line and its button finds the camp. "Report a problem" flags on the
+   search popup's footer, the home page search, the glossary, document archive and site map boxes and a state page's
+   facilities, at 390 and 1280 px (check-mobile-overflow.py); search stays quick (the word query runs only for 2+ words).
