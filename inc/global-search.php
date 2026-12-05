@@ -114,13 +114,28 @@ function kop_global_search_collect($phrase) {
             if ($alias_hint !== '' && !$names) {
                 $meta = $meta !== '' ? $meta . ' - ' . $alias_hint : $alias_hint;
             }
+            // A record found only in its text says so (kop_v2_search_match_note()).
+            if (($r['match'] ?? '') === 'text') {
+                $meta = $meta !== '' ? $meta . ' - Mentioned in its record' : 'Mentioned in its record';
+            }
             // kind: the popup pills companies and facilities (inc/kind-pill.php),
             // one name can be both
             return array('title' => $r['display'], 'url' => $url, 'meta' => $meta, 'kind' => $r['kind'], 'names' => $names, 'places' => $places);
         };
-        $items = array_map($to_item, array_merge($v2['operators'], $v2['facilities']));
+        // Name matches first; close spellings (fuzzy search, only when few
+        // names match) in a group of their own, so a near miss never reads
+        // as a match.
+        $named = array();
+        $close = array();
+        foreach (array_merge($v2['operators'], $v2['facilities']) as $r) {
+            if (($r['match'] ?? '') === 'close') $close[] = $r; else $named[] = $r;
+        }
+        $items = array_map($to_item, $named);
         if ($items) {
             $groups[] = array('key' => 'facilities', 'label' => 'Facilities & programs', 'items' => array_slice($items, 0, 8));
+        }
+        if ($close) {
+            $groups[] = array('key' => 'close', 'label' => 'Did you mean', 'items' => array_map($to_item, $close));
         }
         $places = array_map($to_item, $v2['places']);
         if ($places) {

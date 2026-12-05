@@ -740,6 +740,8 @@ function initLocationIndex() {
             return null;
         }).filter(l => l !== null);
 
+        updateCloseNote(query, words);
+
         const sortVal = sortBy.value;
         filteredLocations.sort((a, b) => {
             if (sortVal === 'name') return compareDisplayText(a.name, b.name);
@@ -748,6 +750,50 @@ function initLocationIndex() {
         });
 
         renderList();
+    }
+
+    // Fewer than 3 facilities found: close spellings of the search (fuzzy
+    // search, kopDirectoryCloseMatches() in js/tti-program-index.js, the
+    // rules of kop_v2_search_close_hits()) as "Did you mean" buttons under
+    // the controls. A place name that matches counts as found.
+    function updateCloseNote(query, words) {
+        let note = document.getElementById('kop-loc-close-note');
+        const found = filteredLocations.reduce((n, loc) => n + (loc.base ? loc.facilities.length : 3), 0);
+        if (!query || query.length < 4 || found >= 3 || typeof window.kopDirectoryCloseMatches !== 'function') {
+            if (note) note.hidden = true;
+            return;
+        }
+        const entries = [];
+        allLocations.forEach(loc => {
+            const placeTokens = loc.placeTokens || (loc.placeTokens = searchTokens(loc.name));
+            loc.facilities.forEach(facility => {
+                if (!facility.closeNames) {
+                    const display = getFacilityDisplayName(facility);
+                    const names = [display, getFacilityPopularName(facility)].concat(
+                        collectUniqueTexts(getValueFromKeys(facility, ['identification.pastNames', 'pastNames', 'identification.formerNames', 'formerNames'])),
+                        collectUniqueTexts(getValueFromKeys(facility, ['identification.otherNames', 'otherNames'])));
+                    facility.closeNames = Array.from(new Set(names.filter(Boolean))).map(n => ({ name: n, tokens: searchTokens(n) }));
+                }
+                facility.closeNames.forEach(n => entries.push({ key: n.name.toLowerCase(), label: n.name, tokens: n.tokens, extra: placeTokens }));
+            });
+        });
+        const names = window.kopDirectoryCloseMatches(query, entries, 5);
+        if (!names.length) {
+            if (note) note.hidden = true;
+            return;
+        }
+        if (!note) {
+            note = document.createElement('p');
+            note.id = 'kop-loc-close-note';
+            note.className = 'kop-dir-company-note';
+            note.setAttribute('role', 'status');
+            const controls = searchInput.closest('.controls');
+            if (controls) controls.insertAdjacentElement('afterend', note);
+            else return;
+        }
+        note.hidden = false;
+        note.textContent = '';
+        window.kopDirectoryCloseLine(note, names, searchInput);
     }
 
     function renderList() {

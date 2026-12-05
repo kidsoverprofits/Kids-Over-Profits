@@ -71,11 +71,13 @@ function kop_asl_collect_database_matches($phrase) {
         foreach (array_merge($v2['operators'], $v2['facilities'], $v2['places']) as $r) {
             $link = kop_search_v2_result_url($r);
             $alias_hint = function_exists('kop_v2_search_alias_hint') ? kop_v2_search_alias_hint($r) : '';
+            // "Close spelling" / "Mentioned in its record" (kop_v2_search_match_note()).
+            $note = function_exists('kop_v2_search_match_note') ? kop_v2_search_match_note($r) : '';
             $items[] = array(
                 'title' => $r['display'],
                 'link'  => $link !== '' ? $link : home_url('/?s=' . rawurlencode($phrase)),
                 // Its other names and places (kop_v2_search_preview_lines()): why an old name found it, and where it is.
-                'meta'  => $labels[$r['kind']] . ($r['location'] !== '' ? ' - ' . $r['location'] : '')
+                'meta'  => ($note !== '' ? $note . ': ' : '') . $labels[$r['kind']] . ($r['location'] !== '' ? ' - ' . $r['location'] : '')
                     . (function_exists('kop_v2_search_preview_lines') && kop_v2_search_preview_lines($r, 4, 3, true)
                         ? '. ' . implode('. ', kop_v2_search_preview_lines($r, 4, 3, true))
                         : ($alias_hint !== '' ? ' (' . $alias_hint . ')' : '')),

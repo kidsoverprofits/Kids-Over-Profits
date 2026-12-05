@@ -939,6 +939,168 @@ if (!function_exists('kop_v2_search_words_in')) {
     }
 }
 
+if (!function_exists('kop_v2_search_word_cost')) {
+    /**
+     * Close spellings (fuzzy search): how many letters a typed word is off
+     * from the nearest of $tokens, 0 when a token starts with it, null when
+     * none is close enough. Allowed: none under 4 letters, 1 for 4 to 7, 2
+     * for 8 or more; two letters swapped side by side count as one; the
+     * first letter must be right in a word under 6 letters ("camo" never
+     * finds "lamp"). A 4-letter word is compared with whole words only, a
+     * longer one also with the start of a longer word ("wildrness" finds
+     * "Wilderness", "wildrn" finds it too). Same rules as
+     * directoryWordCost() in js/tti-program-index.js.
+     */
+    function kop_v2_search_word_cost($w, array $tokens) {
+        $wl = strlen($w);
+        $allowed = $wl < 4 ? 0 : ($wl < 8 ? 1 : 2);
+        $best = null;
+        foreach ($tokens as $t) {
+            if (strncmp($t, $w, $wl) === 0) return 0;
+            if (!$allowed) continue;
+            if ($wl < 6 && $t[0] !== $w[0]) continue;
+            $tl = strlen($t);
+            $try = array();
+            if (abs($tl - $wl) <= $allowed) $try[] = $t;
+            if ($wl >= 5 && $tl > $wl) $try[] = substr($t, 0, $wl);
+            foreach ($try as $u) {
+                $d = levenshtein($w, $u);
+                if ($d === 2 && strlen($u) === $wl) {
+                    // One swap of two letters side by side ("wilderenss").
+                    $diff = array();
+                    for ($i = 0; $i < $wl && count($diff) <= 2; $i++) if ($w[$i] !== $u[$i]) $diff[] = $i;
+                    if (count($diff) === 2 && $diff[1] === $diff[0] + 1
+                        && $w[$diff[0]] === $u[$diff[1]] && $w[$diff[1]] === $u[$diff[0]]) $d = 1;
+                }
+                if ($d <= $allowed && ($best === null || $d < $best)) $best = $d;
+            }
+        }
+        return $best;
+    }
+}
+
+if (!function_exists('kop_v2_search_close_cost')) {
+    /**
+     * The letters off, in all, for every typed word against a name's words
+     * (and a facility's city and state, $extra); null when a word has no
+     * close match. Needs a word of 5+ letters for a one-word search and of
+     * 4+ letters otherwise, so short searches never spell-correct.
+     */
+    function kop_v2_search_close_cost(array $words, array $tokens, array $extra = array()) {
+        if (!$words) return null;
+        $longest = max(array_map('strlen', $words));
+        if ($longest < (count($words) === 1 ? 5 : 4)) return null;
+        $all = $extra ? array_merge($tokens, $extra) : $tokens;
+        // Two words of the name run together too ("turnabout" finds "Turn-About").
+        for ($i = 1, $n = count($tokens); $i < $n; $i++) $all[] = $tokens[$i - 1] . $tokens[$i];
+        $sum = 0;
+        foreach ($words as $w) {
+            $c = kop_v2_search_word_cost($w, $all);
+            if ($c === null) return null;
+            $sum += $c;
+        }
+        return $sum;
+    }
+}
+
+if (!function_exists('kop_v2_search_name_index')) {
+    /**
+     * Every facility and company name, and their past and other names,
+     * already cut into words, for close spellings: {facilities: [[id, words,
+     * place words, alias name or '', kind]], operators: [[id, words, '', ...]]}.
+     * Words are space-joined. Cached like kop_v2_alias_index().
+     */
+    function kop_v2_search_name_index() {
+        global $wpdb;
+        static $index = null;
+        if ($index !== null) return $index;
+        $ops_table = $wpdb->prefix . 'kop_operators';
+        $fp_f = $wpdb->get_row("SELECT COUNT(*), MAX(id), MAX(updated_at) FROM facilities_v2", ARRAY_N);
+        $fp_o = $wpdb->get_row("SELECT COUNT(*), MAX(id), MAX(updated_at) FROM {$ops_table}", ARRAY_N);
+        $cache_key = 'kop_v2_name_idx_' . md5(implode('|', (array)$fp_f) . '#' . implode('|', (array)$fp_o) . '#1');
+        $cached = get_transient($cache_key);
+        if (is_array($cached) && isset($cached['facilities'], $cached['operators'])) return $index = $cached;
+
+        $words = function ($text) { return implode(' ', kop_v2_search_tokens($text)); };
+        $index = array('facilities' => array(), 'operators' => array());
+        $places = array();
+        foreach ((array)$wpdb->get_results("SELECT id, name, city, state FROM facilities_v2", ARRAY_A) as $r) {
+            $state = (string)$r['state'];
+            $full = ($state !== '' && function_exists('kop_state_canonical_name')) ? (string)kop_state_canonical_name($state) : '';
+            $places[(int)$r['id']] = $words($r['city'] . ' ' . $full);
+            $index['facilities'][] = array((int)$r['id'], $words($r['name']), $places[(int)$r['id']], '', '');
+        }
+        foreach ((array)$wpdb->get_results("SELECT id, name FROM {$ops_table}", ARRAY_A) as $r) {
+            $index['operators'][] = array((int)$r['id'], $words($r['name']), '', '', '');
+        }
+        $aliases = kop_v2_alias_index();
+        foreach (array('facilities', 'operators') as $kind) {
+            foreach ((array)$aliases[$kind] as $a) {
+                $index[$kind][] = array((int)$a[0], $words($a[1]), $kind === 'facilities' ? ($places[(int)$a[0]] ?? '') : '', (string)$a[1], (string)$a[2]);
+            }
+        }
+        set_transient($cache_key, $index, DAY_IN_SECONDS);
+        return $index;
+    }
+}
+
+if (!function_exists('kop_v2_search_close_hits')) {
+    /**
+     * Close spellings of a search (fuzzy search) among facilities or
+     * companies ($kind), leaving out $skip ids: at most $max, only the
+     * closest (the fewest letters off, and one letter more only while fewer
+     * than 3 are that close), then the names with the fewest extra words.
+     * Each: {id, score 6 + letters off, alias, name, kind, close: true}.
+     */
+    function kop_v2_search_close_hits($phrase, $kind, array $skip, $max) {
+        if ($max <= 0) return array();
+        $words = kop_v2_search_words($phrase);
+        if (!$words) return array();
+        $found = array();
+        foreach (kop_v2_search_name_index()[$kind] as $e) {
+            if (isset($skip[$e[0]])) continue;
+            $tokens = $e[1] === '' ? array() : explode(' ', $e[1]);
+            $extra = $e[2] === '' ? array() : explode(' ', $e[2]);
+            $cost = kop_v2_search_close_cost($words, $tokens, $extra);
+            if ($cost === null) continue;
+            $extra_words = max(0, count($tokens) - count($words));
+            if (!isset($found[$e[0]]) || $cost < $found[$e[0]]['cost']) {
+                $found[$e[0]] = array('id' => $e[0], 'cost' => $cost, 'extra' => $extra_words,
+                    'alias' => $e[3] !== '', 'name' => $e[3], 'kind' => $e[4]);
+            }
+        }
+        if (!$found) return array();
+        usort($found, function ($a, $b) {
+            if ($a['cost'] !== $b['cost']) return $a['cost'] - $b['cost'];
+            if ($a['alias'] !== $b['alias']) return $a['alias'] ? 1 : -1;
+            return $a['extra'] - $b['extra'];
+        });
+        $best = $found[0]['cost'];
+        $at_best = count(array_filter($found, function ($f) use ($best) { return $f['cost'] === $best; }));
+        $cut = $at_best >= 3 ? $best : $best + 1;
+        $out = array();
+        foreach ($found as $f) {
+            if ($f['cost'] > $cut || count($out) >= $max) break;
+            $out[] = array('id' => $f['id'], 'score' => 6 + $f['cost'], 'alias' => $f['alias'], 'name' => $f['name'], 'kind' => $f['kind'], 'close' => true);
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('kop_v2_search_match_note')) {
+    /**
+     * Why a kop_v2_search() result is there when it is not a name match:
+     * "Close spelling" (fuzzy search) or "Mentioned in its record" (found in
+     * its text only); '' for a name, word or alternate-name match.
+     */
+    function kop_v2_search_match_note($r) {
+        $m = (string)($r['match'] ?? '');
+        if ($m === 'close') return 'Close spelling';
+        if ($m === 'text') return 'Mentioned in its record';
+        return '';
+    }
+}
+
 if (!function_exists('kop_v2_search_rank')) {
     /**
      * Direct name hits and alternate-name hits merged into $limit results.
@@ -1242,6 +1404,26 @@ if (!function_exists('kop_v2_search')) {
             return $out;
         };
 
+        // Close spellings (fuzzy search), only when the search found fewer
+        // than 3 by name, so a search that works is never padded with near
+        // misses: at most $max (5 facilities, 2 companies), after every name
+        // match, each marked match 'close' for the search boxes to label.
+        $with_close = function (array $picked, $kind, $limit, $max) use ($phrase) {
+            if (count($picked) >= 3 || mb_strlen($phrase) < 4 || !function_exists('kop_v2_search_close_hits')) return $picked;
+            $skip = array();
+            foreach ($picked as $c) $skip[$c['id']] = true;
+            return array_merge($picked, kop_v2_search_close_hits($phrase, $kind, $skip, min($max, $limit - count($picked))));
+        };
+        // What found it, for the search boxes: name, words (word by word),
+        // alias (a past or other name), close (close spelling), text (found
+        // only in its record's text, kop_v2_search_match_note()).
+        $match_of = function ($c) {
+            if (!empty($c['close'])) return 'close';
+            if (!empty($c['alias'])) return 'alias';
+            if (!isset($c['score'])) return 'text';
+            return $c['score'] >= 4 ? 'words' : 'name';
+        };
+
         if ($operator_limit > 0) {
             $ops_table = $wpdb->prefix . 'kop_operators';
             $direct = $wpdb->get_results($wpdb->prepare(
@@ -1250,7 +1432,7 @@ if (!function_exists('kop_v2_search')) {
                   ORDER BY name LIMIT %d",
                 $like, $like, max(30, $operator_limit * 4)
             ), ARRAY_A);
-            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits($ops_table, false), $alias_hits($aliases['operators'])), $operator_limit);
+            $picked = $with_close(kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits($ops_table, false), $alias_hits($aliases['operators'])), $operator_limit), 'operators', $operator_limit, 2);
             $op_rows = array();
             if ($picked) {
                 $ids = implode(',', array_map('intval', wp_list_pluck($picked, 'id')));
@@ -1278,6 +1460,7 @@ if (!function_exists('kop_v2_search')) {
                     'profile_url' => function_exists('kop_operator_page_url') ? kop_operator_page_url((int)$o['id']) : '',
                     'matched_name' => $preview['matched_name'],
                     'matched_kind' => $preview['matched_kind'],
+                    'match' => $match_of($c),
                     // Its other names and headquarters, for the previews (kop_v2_search_preview_lines()).
                     'names' => $preview['names'],
                     'places' => $preview['places'],
@@ -1294,7 +1477,7 @@ if (!function_exists('kop_v2_search')) {
                   LIMIT %d",
                 $like, $key_like, $like, $wpdb->esc_like($phrase) . '%', max(40, $facility_limit * 4)
             ), ARRAY_A);
-            $picked = kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits('facilities_v2', true), $alias_hits($aliases['facilities'])), $facility_limit);
+            $picked = $with_close(kop_v2_search_rank(array_merge($direct_hits($direct), $word_hits('facilities_v2', true), $alias_hits($aliases['facilities'])), $facility_limit), 'facilities', $facility_limit, 5);
 
             // Search the remaining record fields after names and aliases. Keep
             // the candidate set bounded; these JSON blobs are not indexed.
@@ -1329,6 +1512,7 @@ if (!function_exists('kop_v2_search')) {
                     $r['matched_name'] = $c['alias'] ? $c['name'] : null;
                     $r['matched_kind'] = $c['alias'] ? $c['kind'] : null;
                     $r['direct'] = !$c['alias'] && isset($c['score']);
+                    $r['match'] = $match_of($c);
                     $rows[] = $r;
                 }
             }
@@ -1349,6 +1533,7 @@ if (!function_exists('kop_v2_search')) {
                 'profile_url' => function_exists('kop_facility_page_url') ? kop_facility_page_url((int)$r['id']) : '',
                 'matched_name' => $preview['matched_name'],
                 'matched_kind' => $preview['matched_kind'],
+                'match' => $r['match'],
                 'names' => $preview['names'],
                 'places' => $preview['places'],
             );

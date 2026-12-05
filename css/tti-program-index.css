@@ -1905,3 +1905,14 @@ button.kop-dir-company-note-go:focus {
     background: var(--kop-sand, #F2EEDF);
     text-decoration: underline;
 }
+/* "Did you mean:" close spellings (fuzzy search), one button per name */
+.kop-dir-company-note .kop-dir-close {
+    display: block;
+    margin-top: 6px;
+}
+button.kop-dir-close-pick,
+button.kop-dir-close-pick:hover,
+button.kop-dir-close-pick:focus,
+button.kop-dir-close-pick:active {
+    margin: 2px 4px 2px 0;
+}
