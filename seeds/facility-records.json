@@ -2796,14 +2796,46 @@
   {
     "id": 13439,
     "unique_name": "Wyoming Boys’ School",
-    "version": 1,
-    "note": "city/street re-split from the raw address (data-shape fixes, 2026-09-18)",
+    "version": 2,
+    "note": "city/street re-split from the raw address (data-shape fixes, 2026-09-18); version 2 (owner request 2026-12-04): Chivers-King v. Wyoming Department of Family Services (D. Wyo. 1:24-cv-00039-SWS) added in seeds/lawsuits.json, so resources.hasLawsuits is on; the other resources flags are copied unchanged from the production copy of 2026-12-05",
     "facility": {
       "addressParts": {
         "street": "1550 Hwy 20 South",
         "city": "Worland",
         "state": "WY",
         "zip": "82401"
+      },
+      "resources": {
+        "notes": [],
+        "hasNews": false,
+        "hasAudio": false,
+        "hasOther": false,
+        "hasStaff": false,
+        "hasVideo": false,
+        "hasNATSAP": false,
+        "hasParent": false,
+        "hasStudent": false,
+        "hasWebsite": false,
+        "hasLawsuits": true,
+        "hasResearch": false,
+        "newsDetails": "",
+        "hasFinancial": false,
+        "hasViolations": false,
+        "hasInspections": false,
+        "hasSettlements": false,
+        "hasSocialMedia": false,
+        "studentDetails": "",
+        "customResources": [],
+        "hasStateReports": false,
+        "hasPoliceReports": false,
+        "hasPressReleases": false,
+        "hasPropertyRecords": false,
+        "hasSurvivorStories": false,
+        "hasRegulatoryFilings": false,
+        "pressReleasesDetails": "",
+        "hasEnrollmentDocuments": false,
+        "hasPromotionalMaterials": false,
+        "hasArticlesOfOrganization": false
       }
     }
   },
