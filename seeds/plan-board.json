@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05 17:55 UTC",
- "source": "62471d3bbefae047df6aad34233228122364414d",
+ "built": "2026-12-05 20:12 UTC",
+ "source": "c141957b680dd527d574a125fc7b4a7b515c0059",
  "sections": [
   {
    "key": "2",
@@ -7254,24 +7254,6 @@
        "status": "",
        "touched": "",
        "hash": "625e7f528645"
-      },
-      {
-       "id": "5:test-record-resync-some-live-articles-name-a-record-created",
-       "lead": "test-record-resync: \"some live articles name a record created or renamed after they were saved\"",
-       "text": "**test-record-resync: \"some live articles name a record created or renamed after they were saved\"** (found 2026-11-16, mirror of 2026-11-13): the check expects the mirror to hold at least one unlinked mention and found none (everything is linked). A data-dependent expectation; make it an info line or seed one unlinked mention.",
-       "ask": "",
-       "date": "2026-11-16",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "c1752497c1df"
       },
       {
        "id": "5:test-site-map-php-throws-in-kop-site-map-slug-place-hyde-sch",
