@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04 23:25 UTC",
- "source": "f8489381672d5e81ecb178df7f6ca7b393c92c00",
+ "built": "2026-12-05 17:39 UTC",
+ "source": "eeb0fd4429e75d6e4528c35525a8beb2cf3f585c",
  "sections": [
   {
    "key": "2",
@@ -3654,6 +3654,24 @@
        "status": "",
        "touched": "",
        "hash": "313dfa2d35bb"
+      },
+      {
+       "id": "3:search-word-by-word",
+       "lead": "Search word by word",
+       "text": "**Search word by word** (2026-12-05): logged out, the Search popup and [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp; \"boys camp summerfield\" too. [Directory](https://kidsoverprofits.org/tti-program-index/?search=ohio%20wilderness%20camp): the company tab shows the \"Search by location\" line and its button finds the camp. \"Report a problem\" flags on the search popup's footer, the home page search, the glossary, document archive and site map boxes and a state page's facilities, at 390 and 1280 px (check-mobile-overflow.py); search stays quick (the word query runs only for 2+ words).",
+       "ask": "",
+       "date": "2026-12-05",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "8ae876625f8b"
       }
      ]
     }
