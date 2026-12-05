@@ -132,6 +132,29 @@ function add_action() {}
 function get_stylesheet_directory() { return dirname(__DIR__); }
 require $root . '/inc/facility-discovery.php';
 $found = kop_facdisc_relink_resolved($pdo, false, 5000);
+if (!$found) {
+    // Production may have none left to resync (the hourly run links them). Make one: take off a live article's
+    // link to a record one of its names resolves to, as if the record had been created after the article was saved.
+    $index = kop_facdisc_alias_index($pdo);
+    $seeded = null;
+    $has = $pdo->prepare('SELECT * FROM news_facility_links WHERE news_id = ? AND facility_id = ?');
+    foreach ($pdo->query("SELECT id, facilities_mentioned FROM news_submissions WHERE status IN ('approved', 'published') ORDER BY id")->fetchAll() as $r) {
+        foreach (kop_normalize_facility_mentions($r['facilities_mentioned']) as $m) {
+            if (!empty($m['facility_id'])) continue;
+            $fid = kop_resolve_mention_to_facility((string) $m['name'], $index);
+            if ($fid === null || isset($index['operators'][$fid]) || preg_match('/\([^()]*\)\s*$/', (string) ($index['names'][$fid] ?? ''))) continue;
+            $has->execute(array((int) $r['id'], $fid));
+            $row = $has->fetch();
+            if (!$row) continue;
+            $pdo->prepare('DELETE FROM news_facility_links WHERE news_id = ? AND facility_id = ?')->execute(array((int) $r['id'], $fid));
+            $found = kop_facdisc_relink_resolved($pdo, false, 5000);
+            if (isset($found[(int) $r['id']][$fid])) { $seeded = array((int) $r['id'], $fid); break 2; }
+            $pdo->prepare('INSERT INTO news_facility_links (' . implode(', ', array_keys($row)) . ') VALUES (' . implode(', ', array_fill(0, count($row), '?')) . ')')->execute(array_values($row));
+            $found = array();
+        }
+    }
+    echo 'the mirror had none; seeded one by taking off ' . ($seeded ? "article #{$seeded[0]}'s link to #{$seeded[1]}" : 'nothing (no candidate)') . "\n";
+}
 $kinds = array_count_values(array_merge(array(), ...array_map('array_values', array_values($found ?: array(array())))));
 echo count($found) . ' live articles name a record they are not linked to: ' . json_encode($kinds) . "\n";
 check(count($found) > 0, 'some live articles name a record created or renamed after they were saved');

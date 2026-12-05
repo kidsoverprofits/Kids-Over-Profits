@@ -4247,3 +4247,12 @@ Owner 2026-11-30: one record per campus or site, and the state-run PRTFs are add
    Why: KOP has some state facilities (juvenile justice) but no rule for state psychiatric programs.
    Time: 2 min
    Choices: Add them | Leave state-run programs out
+
+## 5. Tests failing on main (done 2026-12-05)
+
+8. **test-record-resync: "some live articles name a record created or renamed after they were saved"** (found
+   2026-11-16, mirror of 2026-11-13): the check expects the mirror to hold at least one unlinked mention and found
+   none (everything is linked). A data-dependent expectation; make it an info line or seed one unlinked mention.
+   Fixed 2026-12-05: when the mirror holds no unlinked mention, the test takes off one live article's link to a record
+   one of its names resolves to (on the 2026-12-04 mirror, article #1381's link to #100740), so the relink checks run on
+   it; the run puts the link back. All checks pass.
