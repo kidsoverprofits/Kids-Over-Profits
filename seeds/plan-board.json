@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05 20:12 UTC",
- "source": "c141957b680dd527d574a125fc7b4a7b515c0059",
+ "built": "2026-12-05 20:16 UTC",
+ "source": "4ed6b293e7b38ef7361c4dece9b7641f5464e5a7",
  "sections": [
   {
    "key": "2",
@@ -5762,9 +5762,9 @@
       {
        "id": "4.4:the-whole-site-returned-500s-for-a-few-minutes-on-2026-12-04",
        "lead": "The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC",
-       "text": "**The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC** (owner: \"review inbox suddenly won't load submissions\"). The homepage and the API returned an empty 500 or hung for 60 s, while wp-login.php and static files loaded. That was while five deploys landed in ten minutes (seed runs 209-213; 209 made seeds purge the LiteSpeed copy of every page they change, 6af7ba7b). By 23:12 everything answered and /admin-submissions/ loaded all queues (18 of 18 requests 200). One uncached request still took 6-16 s to start WordPress just after. Not settled: the cause. The server's error log for that window was not read (no SSH from this machine). The inbox's own requests are already limited to 3 at a time (`js/review-inbox.js`). a. Read the PHP error log and the LiteSpeed/cPanel resource usage (entry processes) for 23:00-23:15 UTC and say whether the seed runs, their purges or something else took the workers.",
+       "text": "**The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC** (owner: \"review inbox suddenly won't load submissions\"). The homepage and the API returned an empty 500 or hung for 60 s, while wp-login.php and static files loaded. That was while five deploys landed in ten minutes (seed runs 209-213; 209 made seeds purge the LiteSpeed copy of every page they change, 6af7ba7b). By 23:12 everything answered and /admin-submissions/ loaded all queues (18 of 18 requests 200). One uncached request still took 6-16 s to start WordPress just after. Not settled: the cause. The server's error log for that window was not read (no SSH from this machine). The inbox's own requests are already limited to 3 at a time (`js/review-inbox.js`). a. Read the PHP error log and the LiteSpeed/cPanel resource usage (entry processes) for 23:00-23:15 UTC and say whether the seed runs, their purges or something else took the workers. Read 2026-12-05 over SSH (error log only, not the resource usage): `public_html/error_log` has \"DB Connection Failed: SQLSTATE[HY000] [1203] User kidsover_dani already has more than 'max_user_connections' active connections\" at 23:01:19, 23:03:05, 23:03:08, 23:03:18, 23:04:28, 23:04:56, 23:05:31, 23:05:38 (twice) and 23:05:40 UTC. The access log shows the owner's phone getting 500s from `api/manage-submissions.php` at 23:03-23:04 UTC; those were Approve clicks on news cards, and none saved (`wpdl_kop_review_log` has no entry for them). The same error is in the log on other days: 20 on Dec 4, 10 on Dec 2, 3 to 8 on most days since Nov 19. A session's `sync-prod-sqlite.py` run was refused by the same limit the same afternoon. Still not settled: what held the connections. b. Find what holds the database user's connections at those times (cPanel's MySQL connection limit for the account, long cron runs, the seed runs and their purges, scripts connecting over SSH) and say what to change.",
        "ask": "",
-       "date": "2026-12-04",
+       "date": "2026-12-05",
        "why": "",
        "go": [],
        "choices": [],
@@ -5775,7 +5775,25 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "ad1ea019e574"
+       "hash": "1f99fafe2bdb"
+      },
+      {
+       "id": "4.4:a-pending-news-article-that-a-published-lawsuit-cites-is-hid",
+       "lead": "A pending news article that a published lawsuit cites is hidden from the News queue",
+       "text": "**A pending news article that a published lawsuit cites is hidden from the News queue** (found 2026-12-05). The owner could not approve news 11856 (Court News Ohio on the Ohio Wilderness Boys Camp injunction): seed 210 published lawsuit 360 with that article's address in `source_urls` one minute after the article was sent, so `inc/review-inbox/_on-file.php` counted the article \"already on file\" and the News tab listed it only under \"Already on file\", which is meant for batch rejects. The Approve card never showed it (the items request at 08:56 CST on Dec 5 had 11857 but not 11856). Claude approved 11856 for the owner the way the card does. a. Decide the rule: a pending article whose address is on file only because a lawsuit or bill cites it should stay in Pending (it is not in the news yet). Change `kop_on_file_find()` for type news to skip those matches, with a case in `scripts/test-review-on-file.php`.",
+       "ask": "",
+       "date": "2026-12-05",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "d2bf71b74456"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
