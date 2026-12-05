@@ -755,7 +755,8 @@ function initLocationIndex() {
     // Fewer than 3 facilities found: close spellings of the search (fuzzy
     // search, kopDirectoryCloseMatches() in js/tti-program-index.js, the
     // rules of kop_v2_search_close_hits()) as "Did you mean" buttons under
-    // the controls. A place name that matches counts as found.
+    // the controls. A place name that matches counts as found. Facilities
+    // already shown are left out, so a picked name doesn't suggest itself.
     function updateCloseNote(query, words) {
         let note = document.getElementById('kop-loc-close-note');
         const found = filteredLocations.reduce((n, loc) => n + (loc.base ? loc.facilities.length : 3), 0);
@@ -763,10 +764,13 @@ function initLocationIndex() {
             if (note) note.hidden = true;
             return;
         }
+        const shown = new Set();
+        filteredLocations.forEach(loc => { if (loc.base) loc.facilities.forEach(f => shown.add(f)); });
         const entries = [];
         allLocations.forEach(loc => {
             const placeTokens = loc.placeTokens || (loc.placeTokens = searchTokens(loc.name));
             loc.facilities.forEach(facility => {
+                if (shown.has(facility)) return;
                 if (!facility.closeNames) {
                     const display = getFacilityDisplayName(facility);
                     const names = [display, getFacilityPopularName(facility)].concat(

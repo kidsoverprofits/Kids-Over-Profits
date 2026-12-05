@@ -2878,6 +2878,7 @@ function filterFacilities() {
     const operatorSections = document.querySelectorAll('#facilities-container .operator-section');
     let shownSections = 0;
     let shownFacilities = 0;
+    const shownNames = new Set();
 
     operatorSections.forEach(section => {
         const operatorName = (section.dataset.operatorShown || section.dataset.operator).toLowerCase();
@@ -2904,6 +2905,7 @@ function filterFacilities() {
             const matchesViolations = !violationsOnly || facility.violations;
             if (matchesLetter && matchesSearch && matchesStatus && matchesViolations) {
                 visibleNames.add(facility.name);
+                shownNames.add(facility.name);
             }
         });
 
@@ -2916,7 +2918,7 @@ function filterFacilities() {
         if (visibleNames.size > 0) shownSections += 1;
         shownFacilities += visibleNames.size;
     });
-    updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities);
+    updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities, shownNames);
 
     // The Alternate names table: the same search and letter (on the old
     // name); hidden under a status or violations filter.
@@ -2942,7 +2944,7 @@ function filterFacilities() {
 // with no company on record is not in it (it is in the By location tab).
 // While a search is typed, a line under the controls says so and opens the
 // same search there; with no match here it says that first.
-function updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities) {
+function updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities, shownNames) {
     const controls = document.querySelector('#kop-dir-panel-company .controls');
     if (!controls) return;
     let note = document.getElementById('kop-dir-company-note');
@@ -2970,11 +2972,12 @@ function updateCompanyTabSearchNote(searchTerm, shownSections, shownFacilities) 
         if (locInput) locInput.dispatchEvent(new Event('input', { bubbles: true }));
     });
     // Fewer than 3 found: close spellings of the search among this tab's
-    // facilities, as "Did you mean" buttons.
+    // facilities, as "Did you mean" buttons. Facilities already shown are left
+    // out, so a picked name doesn't keep suggesting itself.
     if (shownFacilities < 3 && searchTerm.length >= 4) {
         const entries = [];
         directorySections.forEach(entry => (entry && entry.facilities || []).forEach(facility => {
-            if (!facility.name) return;
+            if (!facility.name || (shownNames && shownNames.has(facility.name))) return;
             entries.push({ key: facility.name, label: facility.name,
                 tokens: facility.nameTokens || (facility.nameTokens = directorySearchTokens(facility.name)) });
         }));
