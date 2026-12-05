@@ -1506,5 +1506,22 @@
         "relationship": "current"
       }
     ]
+  },
+  {
+    "name": "Treanor Consulting, LLC",
+    "note": "Company record created 2026-12-05 (owner) from the CMS provider record of Aurora Center for Healing.",
+    "operator": {
+      "location": "Hawthorne, NV",
+      "notes": [
+        "Runs Aurora Center for Healing, 10 21st St, Hawthorne, Nevada, a psychiatric residential treatment facility: CMS lists Treanor Consulting, LLC, other name Aurora Center for Healing, with the Psychiatric Residential Treatment Facility taxonomy, enumerated 2022-09-21, authorized official Trisha Treanor, Owner/Executive Director (NPI 1609599034: https://npiregistry.cms.hhs.gov/provider-view/1609599034)"
+      ]
+    },
+    "facilities": [
+      {
+        "id": 12425,
+        "unique_name": "Aurora Center for Healing",
+        "relationship": "current"
+      }
+    ]
   }
 ]
