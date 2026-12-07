@@ -4276,3 +4276,12 @@ Owner 2026-11-30: one record per campus or site, and the state-run PRTFs are add
    Fixed 2026-12-05: when the mirror holds no unlinked mention, the test takes off one live article's link to a record
    one of its names resolves to (on the 2026-12-04 mirror, article #1381's link to #100740), so the relink checks run on
    it; the run puts the link back. All checks pass.
+
+## 5. Tests failing on main (done 2026-12-07)
+
+9. **test-site-map.php throws in kop_site_map_slug_place('Hyde School', 'hyde-school-ct')** (found 2026-11-19, mirror
+   of 2026-11-19, same on main before the contact form): the build stops at site-map.php:545 before any check runs.
+   Fixed 2026-12-07: the throw was the test's own remove_accents() stand-in, which called Normalizer (the intl
+   extension, not loaded by default here), not site-map.php. It now uses a table of the Latin accented letters when
+   intl is missing. The node lookup also used `command -v`, which cmd.exe lacks, so on Windows the PHP/JS fold check
+   was skipped; it now uses `where node` there. On the 2026-12-04 mirror: 69 of 69 pass, with and without intl.

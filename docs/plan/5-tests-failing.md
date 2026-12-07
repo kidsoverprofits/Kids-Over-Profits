@@ -161,13 +161,12 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
    `kop-fp-siblings` once per page, but since 75481c13 the related-programs list (templates/operator-page.php line 261)
    has the same class, so Embark (which has related programs) counts 2. The page is right; the test needs to count only the
    first list (e.g. a class of its own on the related list). The rest of the test passes, timelines included.
-9. **test-site-map.php throws in kop_site_map_slug_place('Hyde School', 'hyde-school-ct')** (found 2026-11-19, mirror
-   of 2026-11-19, same on main before the contact form): the build stops at site-map.php:545 before any check runs.
 10. **test-kop-tools-menu.php: "About rewrites (about-rewrites-screen.php) is on the sidebar but not in
     kop_tools_registry()"** (found 2026-11-19): `inc/about-rewrites-screen.php` registers `kop-about-rewrites` with no
     registry entry in `wp-plugins/kop-tools/kop-tools.php`; add one (and bump the plugin version).
 11. **test-mobile-api.php --fixture: "Hyde aka" comes back empty** (found 2026-11-19, failing on a clean checkout of main too,
-    so not from the incidents change): the made-up Hyde record's aka list is []; likely the same alias change as #9.
+    so not from the incidents change): the made-up Hyde record's aka list is []; not the same cause as the old #9 (that was the site-map test
+    needing the intl extension, fixed 2026-12-07; test-mobile-api has no such shim).
 12. **test-review-inbox: three checks fail on main** (found 2026-11-20 at 2fc4f197, mirror as of that day, the same three
     on a clean worktree of main, so not from the related-move change): "data-audit: every proposal is well formed"
     (326 proposals, 31 naming a record merged since; operator_profile-329 names #100001, which the mirror doesn't have

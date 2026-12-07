@@ -49,7 +49,24 @@ function wp_strip_all_tags($s) { return trim(strip_tags((string) $s)); }
 function wp_parse_url($url, $c = -1) { return parse_url($url, $c); }
 function sanitize_title($s) { $s = strtolower(remove_accents(trim((string) $s))); $s = preg_replace('/[^a-z0-9]+/', '-', $s); return trim($s, '-'); }
 // WordPress's remove_accents() maps every Latin accented letter to its base letter.
-function remove_accents($s) { return preg_replace('/\p{Mn}+/u', '', Normalizer::normalize((string) $s, Normalizer::FORM_D)); }
+// Without the intl extension (Normalizer), a table of the Latin accented letters does the same.
+function remove_accents($s) {
+    if (class_exists('Normalizer')) return preg_replace('/\p{Mn}+/u', '', Normalizer::normalize((string) $s, Normalizer::FORM_D));
+    static $map = null;
+    if ($map === null) {
+        $map = array();
+        $groups = array('A' => 'ÀÁÂÃÄÅĀĂĄ', 'a' => 'àáâãäåāăą', 'C' => 'ÇĆĈĊČ', 'c' => 'çćĉċč', 'D' => 'Ď', 'd' => 'ď',
+            'E' => 'ÈÉÊËĒĔĖĘĚ', 'e' => 'èéêëēĕėęě', 'G' => 'ĜĞĠĢ', 'g' => 'ĝğġģ', 'H' => 'Ĥ', 'h' => 'ĥ',
+            'I' => 'ÌÍÎÏĨĪĬĮİ', 'i' => 'ìíîïĩīĭį', 'J' => 'Ĵ', 'j' => 'ĵ', 'K' => 'Ķ', 'k' => 'ķ', 'L' => 'ĹĻĽ', 'l' => 'ĺļľ',
+            'N' => 'ÑŃŅŇ', 'n' => 'ñńņň', 'O' => 'ÒÓÔÕÖŌŎŐ', 'o' => 'òóôõöōŏő', 'R' => 'ŔŖŘ', 'r' => 'ŕŗř',
+            'S' => 'ŚŜŞŠ', 's' => 'śŝşš', 'T' => 'ŢŤ', 't' => 'ţť', 'U' => 'ÙÚÛÜŨŪŬŮŰŲ', 'u' => 'ùúûüũūŭůűų',
+            'W' => 'Ŵ', 'w' => 'ŵ', 'Y' => 'ÝŶŸ', 'y' => 'ýÿŷ', 'Z' => 'ŹŻŽ', 'z' => 'źżž');
+        foreach ($groups as $base => $letters) {
+            foreach (preg_split('//u', $letters, -1, PREG_SPLIT_NO_EMPTY) as $ch) $map[$ch] = $base;
+        }
+    }
+    return strtr((string) $s, $map);
+}
 function number_format_i18n($n) { return number_format((float) $n); }
 function get_transient($k) { return $GLOBALS['t_transients'][$k] ?? false; }
 function set_transient($k, $v, $ttl = 0) { $GLOBALS['t_transients'][$k] = $v; return true; }
@@ -284,7 +301,10 @@ check('404 suggestion never offers a hidden page', !$sugg);
 
 $samples = array('Élan School', 'Law &amp; Policy', "  Two   spaces\tTab ", 'ÉCOLE Ñandú');
 check('fold', kop_site_map_fold('Élan  School') === 'elan school' && kop_site_map_fold('Law &amp; Policy') === 'law & policy');
-$node = trim((string) shell_exec('command -v node 2>/dev/null'));
+// PHP's shell is cmd.exe on Windows, which has `where`, not `command -v`.
+$node = DIRECTORY_SEPARATOR === '\\'
+    ? trim((string) strtok((string) shell_exec('where node 2>NUL'), "\r\n"))
+    : trim((string) shell_exec('command -v node 2>/dev/null'));
 if ($node !== '') {
     $js = file_get_contents(ABSPATH . 'js/site-map.js');
     preg_match('/function fold\(text\) \{.*?\n    \}/s', $js, $m);
