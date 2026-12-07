@@ -1,6 +1,6 @@
 {
- "built": "2026-12-07 15:12 UTC",
- "source": "4b8ad62b11fe512107991c3449cf086ca46ebb88",
+ "built": "2026-12-07 15:13 UTC",
+ "source": "0ca2654314db710c0065707ab34720362e4f1fbe",
  "sections": [
   {
    "key": "2",
@@ -5690,9 +5690,9 @@
       {
        "id": "4.4:reorganize-the-review-inbox-around-how-the-owner-works",
        "lead": "Reorganize the Review inbox around how the owner works",
-       "text": "**Reorganize the Review inbox around how the owner works** (owner, 2026-11-11: \"too hard to navigate to the categories i use most often, too many useless categories, it's unclear what's going to be categorized where\"). Audit done, nothing built. Read on tmp/prod.sqlite (2026-11-10): saved counts (kop_review_inbox_counts), the review log (wpdl_kop_review_log, 30 days: 21,642 decisions, 17,729 by 'auto', 3,913 by the admin account) and each queue's table. The admin account's clicks are almost all in four queues: News 669, Serious violations 598, Answers to our questions 516, Document types 513; in the last 7 days only News, Answers, What readers remember, Glossary feedback, Data, Lawsuits, Legislation and Plain summaries had a click. 14 queues had no click in 30 days. Proposal sent to the owner: tabs by the kind of decision, not by where an item came from (Just in / News / From readers / Inspections / Fix records / Imports / Your inbox; All tools becomes a link); a pinned row of the queues used most; empty queues off the row; Wiki x5, Network map x3, filings x3, \"same or different?\" x6 merged; imports' badges count only what needs a person; cards show the decision buttons + Preview, the rest under More. Owner, same day: \"we def need bill and lawsuit updates. make it easy to pin and unpin categories\". Done: the pinned row (above). Open: a. Check after deploy: /admin-submissions/ shows \"Pinned\" with News, Answers to our questions, Serious violations, Websites sent in, Bill and lawsuit updates; a star beside any queue pins it, the star in the row unpins it, and a reload (or another device) keeps the choice. b. Owner, same day: \"make sure that only things that are ACTUALLY sent in by people are flagged that way\". Done: research-key sends are stored \"(research key)\" and count as imports, with clippings OCR and any \"(... import)\" sender; Websites sent in splits the same way. Owner: Amber Foster's 2026-10-28 research-map load is hers (\"rather show it as hers\"): a research-key send in a person's name is stored \"(researcher upload)\" and counts as people's; only Claude/agent sends are imports. On the mirror (2026-11-10) people's News 154 (all Amber's), Lawsuits 15, Websites 7 (6 Amber, 1 Seelie); Claude's 199 news and 207 websites are under Found by imports. Check after deploy: open any admin page once (the relabel, option kop_rinbox_research_relabel = '2026-11-11b', runs on admin_init), then Sent in by people shows News ~154, Lawsuits ~15, Websites sent in ~7; Found by imports lists \"News (imports)\" ~96+ and \"Websites sent in (imports)\" ~207. d. Owner 2026-12-05 (\"the rest of the inbox is still too much\"; asked, chose \"only what needs me\" and, for research agents' news, \"Auto-approve linked ones\"). Done: Daily news scans, Found by imports and Checks and cleanup are one Backlogs tab with no count; Just in's folds carry no count; the sidebar counts only people's queues + pins (was ~46,000); the hourly Facilities from News run files related-industry-only articles and approves agent articles linked to a program with a summary (inc/facility-discovery.php). Check after deploy: open https://kidsoverprofits.org/admin-submissions/ and see the tabs Just in / News / Sent in by people / Your inbox / Backlogs / All tools, Backlogs with no number, the sidebar's Review Inbox number in the hundreds, not tens of thousands; after the next hourly run, News waiting should drop by about 420 (Recently done lists them by 'auto'). Phone width of the Backlogs page was not checked: scripts/test-review-inbox-ui.py already timed out at \"Add: News queue: 1 done\" (line ~596, the Drive Docs bulk add) on the code before this change, so its 390 px pass never runs; fix that step. c. Still only proposed, waiting on the owner's go: regroup the tabs by kind of decision, empty queues off the row, imports' badges counting only what needs a person, the card's More fold, then the merges (Wiki x5, Network map x3, filings x3, \"same or different?\" x6). Recommended to the owner: Imports its own tab; Record cleanup, Wiki staff, Map questions and Podcasts off the rows (Find a queue still reaches them); Write-ups stays; lawsuits and bills in News.",
+       "text": "**Reorganize the Review inbox around how the owner works** (owner, 2026-11-11: \"too hard to navigate to the categories i use most often, too many useless categories, it's unclear what's going to be categorized where\"). Audit done, nothing built. Read on tmp/prod.sqlite (2026-11-10): saved counts (kop_review_inbox_counts), the review log (wpdl_kop_review_log, 30 days: 21,642 decisions, 17,729 by 'auto', 3,913 by the admin account) and each queue's table. The admin account's clicks are almost all in four queues: News 669, Serious violations 598, Answers to our questions 516, Document types 513; in the last 7 days only News, Answers, What readers remember, Glossary feedback, Data, Lawsuits, Legislation and Plain summaries had a click. 14 queues had no click in 30 days. Proposal sent to the owner: tabs by the kind of decision, not by where an item came from (Just in / News / From readers / Inspections / Fix records / Imports / Your inbox; All tools becomes a link); a pinned row of the queues used most; empty queues off the row; Wiki x5, Network map x3, filings x3, \"same or different?\" x6 merged; imports' badges count only what needs a person; cards show the decision buttons + Preview, the rest under More. Owner, same day: \"we def need bill and lawsuit updates. make it easy to pin and unpin categories\". Done: the pinned row (above). Open: a. Check after deploy: /admin-submissions/ shows \"Pinned\" with News, Answers to our questions, Serious violations, Websites sent in, Bill and lawsuit updates; a star beside any queue pins it, the star in the row unpins it, and a reload (or another device) keeps the choice. b. Owner, same day: \"make sure that only things that are ACTUALLY sent in by people are flagged that way\". Done: research-key sends are stored \"(research key)\" and count as imports, with clippings OCR and any \"(... import)\" sender; Websites sent in splits the same way. Owner: Amber Foster's 2026-10-28 research-map load is hers (\"rather show it as hers\"): a research-key send in a person's name is stored \"(researcher upload)\" and counts as people's; only Claude/agent sends are imports. On the mirror (2026-11-10) people's News 154 (all Amber's), Lawsuits 15, Websites 7 (6 Amber, 1 Seelie); Claude's 199 news and 207 websites are under Found by imports. Check after deploy: open any admin page once (the relabel, option kop_rinbox_research_relabel = '2026-11-11b', runs on admin_init), then Sent in by people shows News ~154, Lawsuits ~15, Websites sent in ~7; Found by imports lists \"News (imports)\" ~96+ and \"Websites sent in (imports)\" ~207. d. Owner 2026-12-05 (\"the rest of the inbox is still too much\"; asked, chose \"only what needs me\" and, for research agents' news, \"Auto-approve linked ones\"). Done: Daily news scans, Found by imports and Checks and cleanup are one Backlogs tab with no count; Just in's folds carry no count; the sidebar counts only people's queues + pins (was ~46,000); the hourly Facilities from News run files related-industry-only articles and approves agent articles linked to a program with a summary (inc/facility-discovery.php). Check after deploy: open https://kidsoverprofits.org/admin-submissions/ and see the tabs Just in / News / Sent in by people / Your inbox / Backlogs / All tools, Backlogs with no number, the sidebar's Review Inbox number in the hundreds, not tens of thousands; after the next hourly run, News waiting should drop by about 420 (Recently done lists them by 'auto'). Fixed 2026-12-07: scripts/test-review-inbox-ui.py had timed out at the Drive Docs bulk Add. A real bug: a card field's change event (fired on the mousedown that leaves it) redrew the bulk buttons, so the click landed on nothing. The buttons are now redrawn only when their text changes; the test passes in full (277 checks, 1280 and 390 px, Backlogs included). c. Still only proposed, waiting on the owner's go: regroup the tabs by kind of decision, empty queues off the row, imports' badges counting only what needs a person, the card's More fold, then the merges (Wiki x5, Network map x3, filings x3, \"same or different?\" x6). Recommended to the owner: Imports its own tab; Record cleanup, Wiki staff, Map questions and Podcasts off the rows (Find a queue still reaches them); Write-ups stays; lawsuits and bills in News.",
        "ask": "",
-       "date": "2026-12-05",
+       "date": "2026-12-07",
        "why": "",
        "go": [],
        "choices": [],
@@ -5703,7 +5703,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "c386c9c96e9e"
+       "hash": "86c492fcb24e"
       },
       {
        "id": "4.4:bulk-approving-was-slow-5-45-s-a-card",
@@ -7256,24 +7256,6 @@
        "hash": "625e7f528645"
       },
       {
-       "id": "5:test-site-map-php-throws-in-kop-site-map-slug-place-hyde-sch",
-       "lead": "test-site-map.php throws in kop_site_map_slug_place('Hyde School', 'hyde-school-ct')",
-       "text": "**test-site-map.php throws in kop_site_map_slug_place('Hyde School', 'hyde-school-ct')** (found 2026-11-19, mirror of 2026-11-19, same on main before the contact form): the build stops at site-map.php:545 before any check runs.",
-       "ask": "",
-       "date": "2026-11-19",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "2d520fbcb9af"
-      },
-      {
        "id": "5:test-kop-tools-menu-php-about-rewrites-about-rewrites-screen",
        "lead": "test-kop-tools-menu.php: \"About rewrites (about-rewrites-screen.php) is on the sidebar but not in kop_tools_registry()\"",
        "text": "**test-kop-tools-menu.php: \"About rewrites (about-rewrites-screen.php) is on the sidebar but not in kop_tools_registry()\"** (found 2026-11-19): `inc/about-rewrites-screen.php` registers `kop-about-rewrites` with no registry entry in `wp-plugins/kop-tools/kop-tools.php`; add one (and bump the plugin version).",
@@ -7294,9 +7276,9 @@
       {
        "id": "5:test-mobile-api-php-fixture-hyde-aka-comes-back-empty",
        "lead": "test-mobile-api.php --fixture: \"Hyde aka\" comes back empty",
-       "text": "**test-mobile-api.php --fixture: \"Hyde aka\" comes back empty** (found 2026-11-19, failing on a clean checkout of main too, so not from the incidents change): the made-up Hyde record's aka list is []; likely the same alias change as #9.",
+       "text": "**test-mobile-api.php --fixture: \"Hyde aka\" comes back empty** (found 2026-11-19, failing on a clean checkout of main too, so not from the incidents change): the made-up Hyde record's aka list is []; not the same cause as the old #9 (that was the site-map test needing the intl extension, fixed 2026-12-07; test-mobile-api has no such shim).",
        "ask": "",
-       "date": "2026-11-19",
+       "date": "2026-12-07",
        "why": "",
        "go": [],
        "choices": [],
@@ -7307,7 +7289,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "13b57f3789ef"
+       "hash": "ecb89badd597"
       },
       {
        "id": "5:test-review-inbox-three-checks-fail-on-main",
