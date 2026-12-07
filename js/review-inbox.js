@@ -787,6 +787,7 @@
         // down acts on them without scrolling back up (Claude note #6).
         var endCount = el('span', { class: 'rinbox-bulk-count', text: '0 selected' });
         var endButtons = el('span', { class: 'rinbox-bulk-actions' });
+        var latest = {}, lastSig = null; // update(): the buttons' current targets, and what the drawn buttons say
         all.addEventListener('change', function () {
             listEl.querySelectorAll('.rinbox-select').forEach(function (c) { if (!c.disabled) c.checked = all.checked; });
             update();
@@ -803,10 +804,8 @@
             var sel = selected();
             count.textContent = sel.length + ' selected';
             endCount.textContent = sel.length + ' selected';
-            buttons.innerHTML = '';
-            endButtons.innerHTML = '';
             if (bulkEndEl) bulkEndEl.hidden = !sel.length;
-            if (!sel.length) return;
+            var shown = [];
             // Every action any ticked card has, in the order the cards list them. A card without the action
             // is left out of that button and the button says so ("2 of 3"): one ticked question that is no
             // longer asked (Dismiss only) used to take "Use this answer" off the bar for all (Claude note #24).
@@ -838,13 +837,26 @@
                 var why = [];
                 if (sel.length - withIt.length) why.push((sel.length - withIt.length) + ' have no "' + a.label + '" button');
                 if (unfilled) why.push(unfilled + ' have no answer picked yet (pick one on the card to include it)');
+                shown.push({ a: a, having: having, style: a.style || 'neutral',
+                    text: a.label + ' (' + (skipped ? having.length + ' of ' + sel.length : sel.length) + ')',
+                    title: skipped ? 'Of the ticked cards, ' + why.join(' and ') + '; those are left as they are.' : '' });
+            });
+            // The buttons act on the cards as they are at the click (latest), and are drawn again only when what
+            // they say changes. A card field's change event fires on the mousedown that leaves it, so redrawing
+            // then put a new button under the mouseup and the click never happened (the Drive Docs bulk Add test).
+            latest = {};
+            shown.forEach(function (b) { latest[b.a.id] = b; });
+            var sig = JSON.stringify(shown.map(function (b) { return [b.a.id, b.style, b.text, b.title, !b.having.length]; }));
+            if (sig === lastSig) return;
+            lastSig = sig;
+            buttons.innerHTML = '';
+            endButtons.innerHTML = '';
+            shown.forEach(function (b) {
                 [buttons, endButtons].forEach(function (into) {
                     into.appendChild(el('button', {
-                        type: 'button', class: 'rinbox-btn rinbox-btn-' + (a.style || 'neutral'),
-                        text: a.label + ' (' + (skipped ? having.length + ' of ' + sel.length : sel.length) + ')',
-                        title: skipped ? 'Of the ticked cards, ' + why.join(' and ') + '; those are left as they are.' : '',
-                        disabled: having.length ? null : 'disabled',
-                        onclick: function () { if (having.length) runBulk(having, a); }
+                        type: 'button', class: 'rinbox-btn rinbox-btn-' + b.style, text: b.text, title: b.title,
+                        disabled: b.having.length ? null : 'disabled',
+                        onclick: function () { var cur = latest[b.a.id]; if (cur && cur.having.length) runBulk(cur.having, cur.a); }
                     }));
                 });
             });
