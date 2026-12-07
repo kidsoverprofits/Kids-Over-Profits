@@ -1,6 +1,6 @@
 {
- "built": "2026-12-05 20:20 UTC",
- "source": "6d27c9eda345419208d08739ec86da6c81eda9e3",
+ "built": "2026-12-07 15:12 UTC",
+ "source": "4b8ad62b11fe512107991c3449cf086ca46ebb88",
  "sections": [
   {
    "key": "2",
@@ -5776,24 +5776,6 @@
        "status": "",
        "touched": "",
        "hash": "1f99fafe2bdb"
-      },
-      {
-       "id": "4.4:a-pending-news-article-that-a-published-lawsuit-cites-is-hid",
-       "lead": "A pending news article that a published lawsuit cites is hidden from the News queue",
-       "text": "**A pending news article that a published lawsuit cites is hidden from the News queue** (found 2026-12-05). The owner could not approve news 11856 (Court News Ohio on the Ohio Wilderness Boys Camp injunction): seed 210 published lawsuit 360 with that article's address in `source_urls` one minute after the article was sent, so `inc/review-inbox/_on-file.php` counted the article \"already on file\" and the News tab listed it only under \"Already on file\", which is meant for batch rejects. The Approve card never showed it (the items request at 08:56 CST on Dec 5 had 11857 but not 11856). Claude approved 11856 for the owner the way the card does. a. Decide the rule: a pending article whose address is on file only because a lawsuit or bill cites it should stay in Pending (it is not in the news yet). Change `kop_on_file_find()` for type news to skip those matches, with a case in `scripts/test-review-on-file.php`.",
-       "ask": "",
-       "date": "2026-12-05",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "d2bf71b74456"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
