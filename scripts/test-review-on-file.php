@@ -55,6 +55,7 @@ $news = array(
     array(11, 'https://pending-twin.com/x', 'Twin', 'Twin', 'submitted'),
     array(12, 'https://pending-twin.com/x', 'Twin', 'Twin', 'submitted'),                                       // two pending: neither is a record
     array(13, 'https://programsite.com', 'Home', 'Program', 'submitted'),                                       // bare site
+    array(14, 'https://courtnews.org/ruling-camp', 'Court closes camp', 'Court News', 'submitted'),             // a kept case cites it: stays (plan 4.4 #26)
 );
 $st = $pdo->prepare("INSERT INTO news_submissions (id, article_url, article_title, publication_name, status, updated_at) VALUES (?, ?, ?, ?, ?, '2026-10-01')");
 foreach ($news as $r) $st->execute($r);
@@ -64,7 +65,7 @@ $pdo->exec("INSERT INTO facilities_v2 VALUES (1, 'Ranch Academy', " . $pdo->quot
 ))) . ", '2026-10-01')");
 
 $st = $pdo->prepare("INSERT INTO lawsuits (id, case_name, case_number, source_urls, document_urls, publication_status, updated_at) VALUES (?, ?, ?, ?, ?, ?, '2026-10-01')");
-$st->execute(array(1, 'Doe v. Ranch', '2:20-cv-01234', '["https://court.gov/case"]', '["https://court.gov/doc/77.pdf"]', 'published'));
+$st->execute(array(1, 'Doe v. Ranch', '2:20-cv-01234', '["https://court.gov/case", "https://www.courtnews.org/ruling-camp/"]', '["https://court.gov/doc/77.pdf"]', 'published'));
 $st->execute(array(2, 'Doe v. Ranch (again)', '2:20-CV-01234', '[]', '[]', 'pending'));                     // same case number
 $st->execute(array(3, 'Roe v. Camp', '', '["https://court.gov/case/"]', '[]', 'pending'));                  // same address
 $st->execute(array(4, 'Poe v. School', '12', '["https://news.com/poe"]', '[]', 'pending'));                 // short number, new address: stays
@@ -82,7 +83,7 @@ $n = kop_on_file_pending($pdo, 'news');
 foreach (array(2 => 'same address (www, utm, slash aside)', 6 => 'same headline and outlet', 8 => "a facility's Materials and links", 10 => "a kept lawsuit's document") as $id => $why) {
     check(isset($n[$id]), "news #$id on file: $why" . (isset($n[$id]) ? ' -> ' . $n[$id]['label'] : ''));
 }
-foreach (array(4 => 'matches only a rejected row', 7 => 'same headline from another outlet', 9 => 'only in notes', 11 => 'twin of another pending row', 12 => 'twin of another pending row', 13 => 'a bare site') as $id => $why) {
+foreach (array(4 => 'matches only a rejected row', 7 => 'same headline from another outlet', 9 => 'only in notes', 11 => 'twin of another pending row', 12 => 'twin of another pending row', 13 => 'a bare site', 14 => "only a kept case's source_urls cite it") as $id => $why) {
     check(!isset($n[$id]), "news #$id stays in Pending: $why");
 }
 check(strpos($n[8]['label'], 'Ranch Academy') !== false, 'the facility is named');

@@ -9,7 +9,10 @@
  * On file means one of:
  *   - the same address (kop_normalize_url()) on a kept record of any of the
  *     three types: news approved, published or Industry PR; lawsuits and bills
- *     published or saved as drafts (pending and rejected rows are not records)
+ *     published or saved as drafts (pending and rejected rows are not records).
+ *     For pending news, a case's source_urls (the coverage it cites) do not
+ *     count: the article is not in the news until it is approved. Its
+ *     document_urls (the case's own papers) do.
  *   - the same address in a facility's resourceLinks (its "Materials and
  *     links"); a link only mentioned in notes or a staff source does not count
  *   - the same address in a company's operator.resourceLinks ("Materials and
@@ -91,7 +94,8 @@ function kop_on_file_fingerprint(PDO $pdo, $type) {
     } catch (Throwable $e) {
         $parts[] = '';
     }
-    return md5($type . '|' . implode('|', $parts));
+    // The rule's version: a change to what counts as on file rebuilds every cached answer.
+    return md5('rules2|' . $type . '|' . implode('|', $parts));
 }
 
 function kop_on_file_ids(PDO $pdo, $type) {
@@ -145,7 +149,9 @@ function kop_on_file_find(PDO $pdo, $type) {
         }
     }
 
-    $found = kop_on_file_match_urls($pdo, $want, $type);
+    // A pending article that a case only cites (its source_urls) is not in the news yet: it stays in
+    // Pending. A case's own papers (document_urls) still count (plan 4.4 #26, 2026-12-07).
+    $found = kop_on_file_match_urls($pdo, $want, $type, false, $type === 'news' ? array('lawsuit.source_urls') : array());
     $mark = function ($id, $label, $url = '') use (&$found) {
         if (!isset($found[$id])) $found[$id] = array('label' => $label, 'url' => $url);
     };
@@ -204,9 +210,10 @@ function kop_on_file_find(PDO $pdo, $type) {
  * (kop_on_file_urls() gives the normalized form). Kept news, lawsuits and bills, and
  * facilities' resourceLinks; with $websites, also facilities' own website links
  * (profileLinks). A row of $self_type never matches itself (same id as the key).
+ * $skip: record columns that do not count, as "<kind>.<column>" (news skips 'lawsuit.source_urls').
  * Returns [key => {label, url}], the first place found for each key.
  */
-function kop_on_file_match_urls(PDO $pdo, array $want, $self_type = '', $websites = false) {
+function kop_on_file_match_urls(PDO $pdo, array $want, $self_type = '', $websites = false, array $skip = array()) {
     kop_on_file_load_libs();
     $found = array();
     if (!$want) return $found;
@@ -226,6 +233,7 @@ function kop_on_file_match_urls(PDO $pdo, array $want, $self_type = '', $website
         $q->execute($k['kept']);
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $rec) {
             foreach ($k['urls'] as $col) {
+                if (in_array($kind . '.' . $col, $skip, true)) continue;
                 foreach (kop_on_file_urls($rec[$col] ?? '') as $u) {
                     foreach ($want[$u] ?? array() as $id) {
                         if ($kind === $self_type && (string) $id === (string) $rec['id']) continue;

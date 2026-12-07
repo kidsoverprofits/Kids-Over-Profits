@@ -4,6 +4,26 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-07 (plan 4.4 #26 finished)
+
+### 4.4 Review inbox and admin screens
+
+26. **A pending news article that a published lawsuit cites is hidden from the News queue** (found 2026-12-05). The
+    owner could not approve news 11856 (Court News Ohio on the Ohio Wilderness Boys Camp injunction): seed 210
+    published lawsuit 360 with that article's address in `source_urls` one minute after the article was sent, so
+    `inc/review-inbox/_on-file.php` counted the article "already on file" and the News tab listed it only under
+    "Already on file", which is meant for batch rejects. The Approve card never showed it (the items request at
+    08:56 CST on Dec 5 had 11857 but not 11856). Claude approved 11856 for the owner the way the card does.
+    a. Decide the rule: a pending article whose address is on file only because a lawsuit or bill cites it should
+       stay in Pending (it is not in the news yet). Change `kop_on_file_find()` for type news to skip those matches,
+       with a case in `scripts/test-review-on-file.php`.
+    Fixed 2026-12-07 (owner approved): for pending news, a kept case's `source_urls` no longer count as on file; a
+    case's `document_urls` (its own papers) and bills' addresses still do, so a court filing sent in as news is still
+    caught. `kop_on_file_match_urls()` takes a skip list; the cache fingerprint carries a rule version so the cached
+    answers rebuild on deploy. Test case news #14. On the mirror, old and new rules differ only on five articles
+    cited by a case (four approved since); news 648 (CBS Chicago, Northern Illinois Academy) goes back to Pending.
+    The app opens the website's Review inbox in its web view, so it needs no change.
+
 ## Moved 2026-12-04 (plan 5 #7 finished)
 
 ### 5. Tests failing on main
