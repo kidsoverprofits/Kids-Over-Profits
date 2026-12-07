@@ -4285,3 +4285,9 @@ Owner 2026-11-30: one record per campus or site, and the state-run PRTFs are add
    extension, not loaded by default here), not site-map.php. It now uses a table of the Latin accented letters when
    intl is missing. The node lookup also used `command -v`, which cmd.exe lacks, so on Windows the PHP/JS fold check
    was skipped; it now uses `where node` there. On the 2026-12-04 mirror: 69 of 69 pass, with and without intl.
+10. **test-kop-tools-menu.php: "About rewrites (about-rewrites-screen.php) is on the sidebar but not in
+    kop_tools_registry()"** (found 2026-11-19): `inc/about-rewrites-screen.php` registers `kop-about-rewrites` with no
+    registry entry in `wp-plugins/kop-tools/kop-tools.php`; add one (and bump the plugin version).
+    Fixed 2026-12-07: kop_tools_registry() lists About rewrites under Review queue (screen kop-about-rewrites,
+    requires kop_ar_screen), plugin 2.5.20. test-kop-tools-menu: all checks pass. The app's Admin tab reads the
+    registry (kop/v1/app/tools), so the screen shows there too.

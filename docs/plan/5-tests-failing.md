@@ -161,9 +161,6 @@ rerun"). Run them one PHP process at a time from the real checkout, with the por
    `kop-fp-siblings` once per page, but since 75481c13 the related-programs list (templates/operator-page.php line 261)
    has the same class, so Embark (which has related programs) counts 2. The page is right; the test needs to count only the
    first list (e.g. a class of its own on the related list). The rest of the test passes, timelines included.
-10. **test-kop-tools-menu.php: "About rewrites (about-rewrites-screen.php) is on the sidebar but not in
-    kop_tools_registry()"** (found 2026-11-19): `inc/about-rewrites-screen.php` registers `kop-about-rewrites` with no
-    registry entry in `wp-plugins/kop-tools/kop-tools.php`; add one (and bump the plugin version).
 11. **test-mobile-api.php --fixture: "Hyde aka" comes back empty** (found 2026-11-19, failing on a clean checkout of main too,
     so not from the incidents change): the made-up Hyde record's aka list is []; not the same cause as the old #9 (that was the site-map test
     needing the intl extension, fixed 2026-12-07; test-mobile-api has no such shim).

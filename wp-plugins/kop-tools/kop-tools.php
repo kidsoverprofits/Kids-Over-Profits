@@ -2,7 +2,7 @@
 /**
  * Plugin Name: KOP Tools
  * Description: One menu for every Kids Over Profits admin tool: the admin pages (Submissions Review, Data Manager, Wiki Editor, ...), the theme's wp-admin screens (Bug Reports, Glossary Editor, ...) and the self-contained tools in the child theme's api/ directory. The wp-admin sidebar, the admin bar dropdown and the dashboard all read the same registry.
- * Version: 2.5.19
+ * Version: 2.5.20
  * Author: Kids Over Profits
  * License: GPL-2.0-or-later
  */
@@ -168,6 +168,13 @@ function kop_tools_registry() {
                 'type'     => 'screen',
                 'screen'   => 'kop-research-tasks',
                 'requires' => 'kop_rt_page',
+            ),
+            array(
+                'title'    => 'About rewrites',
+                'desc'     => 'Claude\'s rewrites of program and company Abouts beside the page\'s current text: publish, send back or undo; pick which records Claude writes next; company history and older AI drafts waiting to publish.',
+                'type'     => 'screen',
+                'screen'   => 'kop-about-rewrites',
+                'requires' => 'kop_ar_screen',
             ),
             array(
                 'title'    => 'Plan Board',
