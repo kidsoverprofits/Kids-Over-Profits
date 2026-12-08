@@ -210,6 +210,11 @@ request.
   "Undo move" on its card (option `kop_review_inbox_moves`) and a Recently done line; it
   is then listed on the related record's page and left off the TTI news lists by
   `kop_related_news_ids()`. An undone one is never filed again (option `kop_related_autofiled`).
+  Before it in the run, `kop_facdisc_sort_related()` has the AI say what each waiting article with a summary and
+  no record, company or on-record name is about (asked once, option `kop_related_ai_read`): one read as a related
+  industry only gets a `news_facility_links` row to that industry's record when it names one (then filed by
+  `kop_facdisc_file_related()`), else a `related_category_news` row (an `indigenous_school_news` row for the Indian
+  boarding schools) and the same 'auto' approval, move and Recently done line (`kop_facdisc_mark_filed()`).
   Last, `kop_facdisc_approve_agent_news()` approves a waiting research-agent article linked to a
   program with a summary (and rejects one repeating a live link), then resyncs it like Approve.
   A company's name resolves to its operator id, which the sync writes to

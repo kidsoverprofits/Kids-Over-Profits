@@ -661,6 +661,28 @@ if (!defined('KOP_FACDISC_ELITE')) {
 }
 
 /**
+ * The related record of category $slug that one of $names is, or 0. "Gordonstoun School" is the record
+ * "Gordonstoun" (owner 2026-11-30: the scan made a duplicate): each name is also tried with a trailing
+ * "School" taken off, and with one added.
+ */
+function kop_facdisc_related_by_names(PDO $pdo, $slug, array $names, $state = null) {
+    if (!function_exists('kop_related_find')) return 0;
+    $try = array();
+    foreach ($names as $n) {
+        $n = trim((string) $n);
+        if ($n === '') continue;
+        $try[] = $n;
+    }
+    foreach ($try as $n) {
+        $try[] = preg_match('/\s+school$/i', $n) ? preg_replace('/\s+school$/i', '', $n) : $n . ' School';
+    }
+    foreach ($try as $n) {
+        if ($id = kop_related_find($slug, $n, $state, array('pdo' => $pdo))) return (int) $id;
+    }
+    return 0;
+}
+
+/**
  * The elite boarding school's related record, found by its name (official, as written, or another
  * name the article gives) or made, waiting for review; the article is linked to it. Returns the id.
  */
@@ -668,18 +690,8 @@ function kop_facdisc_elite_school(PDO $pdo, array $entry, array $news) {
     global $wpdb;
     $opts = array('pdo' => $pdo, 'prefix' => isset($wpdb) ? $wpdb->prefix : 'wp_', 'skip_memberships' => true);
     $state = ($entry['state'] ?? '') !== '' ? $entry['state'] : null;
-    $id = 0;
     $names = array_merge(array($entry['officialName'] ?? '', $entry['name']), (array) ($entry['otherNames'] ?? array()));
-    // "Gordonstoun School" is the record "Gordonstoun" (owner 2026-11-30: the scan made a duplicate): each
-    // name is also tried with a trailing "School" taken off, and with one added.
-    foreach ($names as $n) {
-        $n = trim((string) $n);
-        if ($n === '') continue;
-        $names[] = preg_match('/\s+school$/i', $n) ? preg_replace('/\s+school$/i', '', $n) : $n . ' School';
-    }
-    foreach ($names as $n) {
-        if (trim((string) $n) !== '' && ($id = kop_related_find(KOP_FACDISC_ELITE, $n, $state, $opts))) break;
-    }
+    $id = kop_facdisc_related_by_names($pdo, KOP_FACDISC_ELITE, $names, $state);
     if (!$id) {
         $entry += array('officialName' => $entry['name'], 'otherNames' => array(), 'city' => '', 'state' => '', 'country' => '',
             'startYear' => null, 'endYear' => null, 'status' => 'Unknown', 'operator' => '', 'type' => '', 'gender' => '');
@@ -693,7 +705,11 @@ function kop_facdisc_elite_school(PDO $pdo, array $entry, array $news) {
 
 /** Link the article to the record; 'related' so a later edit's mention sync keeps it. */
 function kop_facdisc_link(PDO $pdo, $news_id, $facility_id) {
-    $pdo->prepare("INSERT IGNORE INTO news_facility_links (news_id, facility_id, link_type, created_by) VALUES (?, ?, 'related', 'news-discovery')")
+    // Asked first, not INSERT IGNORE: the tests run it on SQLite.
+    $have = $pdo->prepare('SELECT 1 FROM news_facility_links WHERE news_id = ? AND facility_id = ?');
+    $have->execute(array((int) $news_id, (int) $facility_id));
+    if ($have->fetchColumn()) return;
+    $pdo->prepare("INSERT INTO news_facility_links (news_id, facility_id, link_type, created_by) VALUES (?, ?, 'related', 'news-discovery')")
         ->execute(array((int) $news_id, (int) $facility_id));
 }
 
@@ -839,8 +855,8 @@ function kop_facdisc_scan_article(PDO $pdo, array $news, $write) {
             } elseif ($known['decision'] === 'indigenous_school' && function_exists('kop_ischools_find_by_name')
                 && ($school = kop_ischools_find_by_name($pdo, $known['mention'] ?? ''))) {
                 kop_ischools_link_news($pdo, (int) $school['id'], (int) $news['id'], 'news-discovery');
-            } elseif ($known['decision'] === 'elite_school' && function_exists('kop_related_find')
-                && ($rid = kop_related_find(KOP_FACDISC_ELITE, (string) ($known['mention'] ?? ''), null, array('pdo' => $pdo)))) {
+            } elseif ($known['decision'] === 'elite_school'
+                && ($rid = kop_facdisc_related_by_names($pdo, KOP_FACDISC_ELITE, array((string) ($known['mention'] ?? ''))))) {
                 kop_facdisc_link($pdo, $news['id'], $rid);
             }
         }
@@ -1405,7 +1421,6 @@ function kop_facdisc_file_related(PDO $pdo, $write = true, $limit = 200) {
     }
     $done_before = get_option('kop_related_autofiled', array());
     $done_before = is_array($done_before) ? $done_before : array();
-    $kinds = function_exists('kop_related_kinds') ? array_flip(kop_related_kinds()) : array();
     $out = array();
     foreach ($rows as $r) {
         $nid = (int) $r['id'];
@@ -1425,42 +1440,230 @@ function kop_facdisc_file_related(PDO $pdo, $write = true, $limit = 200) {
             continue;
         }
 
-        $cat = function_exists('kop_related_category') ? kop_related_category($slug) : null;
-        $label = $cat ? $cat['label'] : $slug;
-        $kind = $kinds[$slug] ?? '';
-        $to = $kind === 'ya' ? 'young_adult' : 'related_' . $kind;
-        $prev_notes = (string) ($r['reviewer_notes'] ?? '');
-        $message = 'Filed under ' . $label . ' automatically: every record it is linked to is one of theirs, none a troubled teen program. '
-            . 'It is listed on that record\'s page and stays off the news list.';
-        $pdo->prepare("UPDATE news_submissions SET status = 'approved', reviewed_by = 'auto', reviewed_at = CURRENT_TIMESTAMP, reviewer_notes = ? WHERE id = ? AND status = 'submitted'")
-            ->execute(array(trim($prev_notes . "\n" . $message), $nid));
+        kop_facdisc_mark_filed($pdo, $r, $slug, 'every record it is linked to is one of theirs, none a troubled teen program. '
+            . 'It is listed on that record\'s page and stays off the news list.');
         $done_before[$nid] = $slug;
-        $moves = get_option('kop_review_inbox_moves', array());
-        $moves = is_array($moves) ? $moves : array();
-        $moves['news:' . $nid] = array('to' => $to, 'done' => array('to' => $to, 'self' => true, 'auto' => true, 'category' => $slug),
-            'prev_status' => 'submitted', 'prev_notes' => $prev_notes, 'by' => 'auto', 'at' => time());
-        update_option('kop_review_inbox_moves', $moves, false);
-        if (function_exists('kop_rinbox_log_insert')) {
-            try {
-                kop_rinbox_log_insert(array(
-                    'source' => 'news', 'item_key' => (string) $nid, 'title' => (string) $r['article_title'],
-                    'action' => 'auto', 'action_label' => 'Filed under ' . $label . ' automatically', 'style' => 'approve',
-                    'message' => $message, 'undo_action' => 'unmove', 'user_login' => 'auto',
-                ));
-            } catch (Throwable $e) {
-                // The log never stops the filing.
-            }
-        }
-        if (function_exists('kop_resync_news')) {
-            try {
-                kop_resync_news($pdo, array($nid), 'auto');
-            } catch (Throwable $e) {
-                error_log("kop_facdisc_file_related($nid): " . $e->getMessage());
-            }
-        }
         if (count($out) >= $limit) break;
     }
     if ($write && $out) update_option('kop_related_autofiled', $done_before, false);
+    return $out;
+}
+
+/** The category's name as the screens show it ("Nursing Homes"). */
+function kop_facdisc_related_label($slug) {
+    $cat = function_exists('kop_related_category') ? kop_related_category($slug) : null;
+    return $cat ? $cat['label'] : (string) $slug;
+}
+
+/**
+ * Approve one waiting article ($r: id, article_title, reviewer_notes) as filed under related industry $slug, by 'auto'.
+ * Its notes gain "Filed under <label> automatically: $why", its card gets "Undo move to ..." (option
+ * kop_review_inbox_moves; $done adds what kop_rinbox_native_unmove() has to take off again: 'general' for a filing
+ * under the industry as a whole, 'to' => 'indigenous' + 'school_id' for the Indian boarding schools) and Recently
+ * done a line with Undo. The article's links are resynced like any approval.
+ */
+function kop_facdisc_mark_filed(PDO $pdo, array $r, $slug, $why, array $done = array()) {
+    $nid = (int) $r['id'];
+    $label = kop_facdisc_related_label($slug);
+    $kinds = function_exists('kop_related_kinds') ? array_flip(kop_related_kinds()) : array();
+    $kind = $kinds[$slug] ?? '';
+    $to = $done['to'] ?? ($kind === 'ya' ? 'young_adult' : 'related_' . $kind);
+    $prev_notes = (string) ($r['reviewer_notes'] ?? '');
+    $message = 'Filed under ' . $label . ' automatically: ' . $why;
+    $pdo->prepare("UPDATE news_submissions SET status = 'approved', reviewed_by = 'auto', reviewed_at = CURRENT_TIMESTAMP, reviewer_notes = ? WHERE id = ? AND status = 'submitted'")
+        ->execute(array(trim($prev_notes . "\n" . $message), $nid));
+    $moves = get_option('kop_review_inbox_moves', array());
+    $moves = is_array($moves) ? $moves : array();
+    $moves['news:' . $nid] = array('to' => $to, 'done' => array('to' => $to, 'self' => true, 'auto' => true, 'category' => $slug) + $done,
+        'prev_status' => 'submitted', 'prev_notes' => $prev_notes, 'by' => 'auto', 'at' => time());
+    update_option('kop_review_inbox_moves', $moves, false);
+    if (function_exists('kop_rinbox_log_insert')) {
+        try {
+            kop_rinbox_log_insert(array(
+                'source' => 'news', 'item_key' => (string) $nid, 'title' => (string) $r['article_title'],
+                'action' => 'auto', 'action_label' => 'Filed under ' . $label . ' automatically', 'style' => 'approve',
+                'message' => $message, 'undo_action' => 'unmove', 'user_login' => 'auto',
+            ));
+        } catch (Throwable $e) {
+            // The log never stops the filing.
+        }
+    }
+    if (function_exists('kop_resync_news')) {
+        try {
+            kop_resync_news($pdo, array($nid), 'auto');
+        } catch (Throwable $e) {
+            error_log("kop_facdisc_mark_filed($nid): " . $e->getMessage());
+        }
+    }
+}
+
+/** What the AI may answer for an article: 'tti', 'none', or a related industry's slug. */
+function kop_facdisc_about_choices() {
+    return array_merge(array('tti', 'none'), function_exists('kop_related_categories') ? array_keys(kop_related_categories()) : array());
+}
+
+/** The question for kop_facdisc_sort_related(): each article's title, outlet, summary, tags and names. */
+function kop_facdisc_about_prompt(array $rows) {
+    $p  = "You sort news articles for a research database of the troubled teen industry: residential programs that children and teenagers are placed in (residential treatment centers, therapeutic boarding schools, wilderness programs, boot camps, group homes for children, religious homes for youth, juvenile detention and correctional facilities), the companies that run them, and the laws, lawsuits and agencies that deal with them.\n\n";
+    $p .= "Some articles sent in are not about that industry but about a related one. For each article below, say what it is about.\n\n";
+    $p .= "\"about\" is exactly one of:\n";
+    $p .= "- \"tti\": any part of the article concerns a residential program for children or teenagers, a company's programs for them, or a law, lawsuit or investigation about such programs.\n";
+    foreach (kop_related_categories() as $slug => $c) {
+        $p .= '- "' . $slug . '": ' . $c['label'] . '. ' . $c['intro'] . "\n";
+    }
+    $p .= "- \"none\": none of these (a crime with no institution in it, a day school, a story about something else).\n\n";
+    $p .= "Rules:\n";
+    $p .= "- Answer a related industry only when the whole article is about it and nothing in it concerns a residential program for children or teenagers. If it is about both, answer \"tti\". If you are not sure, answer \"tti\".\n";
+    $p .= "- A boarding school that takes children because of their behavior, for therapy, or on a parent's or an agency's placement (therapeutic, emotional growth, military, religious discipline) is \"tti\", whatever it calls itself.\n";
+    $p .= "- A psychiatric hospital with a residential treatment program for children or teenagers is \"tti\". So is a group home, shelter or foster agency's residential campus where children live.\n";
+    $p .= "- A Teen Challenge or other religious program that takes teenagers is \"tti\". It is \"christian-adult-rehabs\" only when the article says the center takes adults. An article about Teen Challenge as an organization, its leaders or its history, or about a center whose residents' ages the article does not give, is \"tti\".\n";
+    $p .= "- Answer a related industry only when the article itself shows the place is of that kind. A \"group home\", \"facility\", \"clinic\" or \"center\" with nothing said about who lives there or what it is licensed as is \"none\" when its residents are adults, and \"tti\" when they are children or teenagers.\n";
+    $p .= "- A private academic boarding school that students apply to (a British public or prep school, a New England prep school) is \"elite-boarding-schools\", also when the article is about abuse there.\n";
+    $p .= "- Go by what the article reports, not by a name alone.\n\n";
+    $p .= 'Return ONLY a JSON object, one entry per article: {"articles":[{"id":123,"about":"...","why":"one short sentence saying what the article is about"}]}' . "\n\nArticles:\n";
+    foreach ($rows as $r) {
+        $names = array();
+        foreach (kop_normalize_facility_mentions($r['facilities_mentioned'] ?? '') as $m) $names[] = (string) $m['name'];
+        $tags = json_decode((string) ($r['tags'] ?? ''), true);
+        $p .= "\n#" . (int) $r['id'] . "\n";
+        $p .= 'Title: ' . trim((string) $r['article_title']) . "\n";
+        $p .= 'Outlet: ' . (trim((string) ($r['publication_name'] ?? '')) ?: 'unknown') . ', ' . (trim((string) ($r['publication_date'] ?? '')) ?: 'date unknown') . "\n";
+        $p .= 'Summary: ' . mb_substr(trim((string) $r['summary']), 0, 900) . "\n";
+        if (is_array($tags) && $tags) $p .= 'Tags: ' . implode(', ', array_slice(array_map('strval', $tags), 0, 8)) . "\n";
+        if ($names) $p .= 'Names in it: ' . implode('; ', array_slice($names, 0, 12)) . "\n";
+    }
+    return $p;
+}
+
+/**
+ * Waiting articles about a related industry that no record link shows it for (owner 2026-12-08: "related industry
+ * stories in the news review inbox still aren't automatically sorting when the ai processes them").
+ * kop_facdisc_file_related() only files an article already linked to a related record, and the scan's names know one
+ * related industry (elite boarding schools); on 2026-12-08 71 of the 287 waiting articles had no program link, among
+ * them stories on a psychiatric hospital, an adult Teen Challenge center and a foster care verdict, and none could be filed.
+ *
+ * Each run asks the AI about up to $limit waiting articles that have a summary (the processor has read them), no
+ * record link, no company link and no name that is a program's or company's on record: troubled teen industry, one of the related industries (kop_related_categories(),
+ * in the owner's own words for each), or neither. The answer is kept (option kop_related_ai_read) so an article is
+ * asked once; an unreadable answer is asked for once more. 'tti' and 'none' keep waiting for a person. For a related
+ * industry: a record of that industry among the article's names gets the link, and kop_facdisc_file_related(), next in
+ * the run, files it there; with no such record it is filed under the industry in general (related_category_news, as
+ * "Move to <industry>" with nothing picked does; an Indian boarding school story goes to that page, on the school
+ * when it is on file). Approved by 'auto', "Undo move" on the card and in Recently done, never filed twice.
+ * $ask(prompt) stands in for the AI in tests. Returns news id => category slug.
+ */
+function kop_facdisc_sort_related(PDO $pdo, $write = true, $limit = 10, $ask = null) {
+    if (!function_exists('kop_related_categories')) return array();
+    global $wpdb;
+    $first = defined('KOP_RELATED_FIRST_ID') ? (int) KOP_RELATED_FIRST_ID : 900000;
+    try {
+        $waiting = array_map('intval', $pdo->query("SELECT id FROM news_submissions WHERE status = 'submitted'")->fetchAll(PDO::FETCH_COLUMN));
+        $rows = $pdo->query("SELECT n.id, n.article_title, n.publication_name, n.publication_date, n.summary, n.tags,
+                    n.facilities_mentioned, n.reviewer_notes
+               FROM news_submissions n
+              WHERE n.status = 'submitted' AND n.summary IS NOT NULL AND TRIM(n.summary) <> ''
+                AND NOT EXISTS (SELECT 1 FROM news_facility_links l WHERE l.news_id = n.id)
+              ORDER BY n.id DESC")->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        return array();
+    }
+    $company = array();
+    try {
+        $t = (isset($wpdb) && !empty($wpdb->prefix) ? $wpdb->prefix : 'wp_') . 'kop_operator_links';
+        foreach ($pdo->query("SELECT link_id FROM `$t` WHERE link_kind = 'news'") as $r) $company[(int) $r['link_id']] = true;
+    } catch (Throwable $e) {
+        // No company links here: nothing more to hold back.
+    }
+    $filed = get_option('kop_related_autofiled', array());
+    $filed = is_array($filed) ? $filed : array();
+    $read = get_option('kop_related_ai_read', array());
+    // Only the waiting ones are kept: the list never outgrows the queue.
+    $read = is_array($read) ? array_intersect_key($read, array_flip($waiting)) : array();
+
+    $index = kop_facdisc_alias_index($pdo);
+    $batch = array();
+    foreach ($rows as $r) {
+        $nid = (int) $r['id'];
+        if (isset($filed[$nid]) || isset($company[$nid])) continue;
+        if (isset($read[$nid]) && (($read[$nid]['about'] ?? '') !== '' || (int) ($read[$nid]['tries'] ?? 0) >= 2)) continue;
+        if (function_exists('kop_news_error_page_summary') && kop_news_error_page_summary($r['summary'])) continue;
+        // A name that is a program's or a company's on record, not linked yet (links are made when an article is
+        // saved): it is about one of ours, so a person looks.
+        foreach (kop_normalize_facility_mentions($r['facilities_mentioned'] ?? '') as $m) {
+            $fid = !empty($m['facility_id']) ? (int) $m['facility_id'] : kop_resolve_mention_to_facility((string) $m['name'], $index);
+            if ($fid !== null && (int) $fid <= $first) continue 2;
+        }
+        $batch[$nid] = $r;
+        if (count($batch) >= $limit) break;
+    }
+    if (!$batch) return array();
+
+    try {
+        $prompt = kop_facdisc_about_prompt(array_values($batch));
+        require_once get_stylesheet_directory() . '/api/ai-providers.php';
+        $raw = $ask ? call_user_func($ask, $prompt) : kop_ai_generate_alternating($prompt, array('maxTokens' => 1500,
+            'temperature' => 0.1, 'localKey' => 'facdisc-about:' . md5(implode(',', array_keys($batch)))));
+        $data = is_array($raw) ? $raw : kop_ai_extract_json((string) $raw);
+    } catch (Throwable $e) {
+        // Out of calls or no answer: the same articles are asked about on a later run.
+        return array();
+    }
+    $answers = array();
+    $choices = kop_facdisc_about_choices();
+    foreach ((array) ($data['articles'] ?? array()) as $a) {
+        $nid = is_array($a) ? (int) ($a['id'] ?? 0) : 0;
+        $about = is_array($a) ? strtolower(trim((string) ($a['about'] ?? ''))) : '';
+        if (isset($batch[$nid]) && in_array($about, $choices, true)) {
+            $answers[$nid] = array('about' => $about, 'why' => mb_substr(trim((string) ($a['why'] ?? '')), 0, 300));
+        }
+    }
+
+    $out = array();
+    foreach ($batch as $nid => $r) {
+        if (!isset($answers[$nid])) {
+            $read[$nid] = array('about' => '', 'tries' => (int) ($read[$nid]['tries'] ?? 0) + 1, 'at' => time());
+            continue;
+        }
+        $read[$nid] = $answers[$nid] + array('at' => time());
+        $slug = $answers[$nid]['about'];
+        if ($slug === 'tti' || $slug === 'none') continue;
+        $out[$nid] = $slug;
+        if (!$write) continue;
+        $why = $answers[$nid]['why'];
+        $said = 'the AI read it as about that industry only' . ($why !== '' ? ' ("' . $why . '")' : '') . ', and it is linked to no troubled teen program or company. ';
+        $names = array();
+        foreach (kop_normalize_facility_mentions($r['facilities_mentioned'] ?? '') as $m) $names[] = (string) $m['name'];
+        try {
+            if (!empty(kop_related_category($slug)['page'])) {
+                // Indian boarding schools: their own records and page (inc/indigenous-schools.php), school 0 = the schools in general.
+                if (!function_exists('kop_ischools_link_news')) continue;
+                kop_ischools_install($pdo);
+                $school_id = 0;
+                foreach ($names as $n) {
+                    if ($school = kop_ischools_find_by_name($pdo, $n)) { $school_id = (int) $school['id']; break; }
+                }
+                kop_ischools_link_news($pdo, $school_id, $nid, 'auto');
+                kop_facdisc_mark_filed($pdo, $r, $slug, $said . 'It is listed on the Indian boarding schools page and stays off the news list.',
+                    array('to' => 'indigenous', 'school_id' => $school_id));
+                $filed[$nid] = $slug;
+            } elseif ($rid = kop_facdisc_related_by_names($pdo, $slug, $names)) {
+                // One of that industry's records is named: the link, and kop_facdisc_file_related() files it there.
+                kop_facdisc_link($pdo, $nid, $rid);
+            } else {
+                kop_related_news_link($pdo, $slug, $nid, 'auto');
+                kop_facdisc_mark_filed($pdo, $r, $slug, $said . 'It is listed on that industry\'s page and stays off the news list.',
+                    array('general' => true));
+                $filed[$nid] = $slug;
+            }
+        } catch (Throwable $e) {
+            error_log("kop_facdisc_sort_related($nid): " . $e->getMessage());
+            unset($out[$nid]);
+        }
+    }
+    if ($write) {
+        update_option('kop_related_ai_read', $read, false);
+        update_option('kop_related_autofiled', $filed, false);
+    }
     return $out;
 }
 
@@ -1616,6 +1819,9 @@ function kop_facdisc_cron() {
         }
         // A record created since (by this run, by hand) links the older articles naming it.
         kop_facdisc_relink_resolved($pdo);
+        // A waiting article with no record link that the AI reads as about a related industry only (a nursing home,
+        // foster care...) gets that industry's record or is filed under the industry in general (owner 2026-12-08).
+        kop_facdisc_sort_related($pdo);
         // A waiting article whose links are all related records (an elite boarding school...) is filed there.
         kop_facdisc_file_related($pdo);
         // A research agent's article linked to a program, with a summary, goes live (owner 2026-12-05).

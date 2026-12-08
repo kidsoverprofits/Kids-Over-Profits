@@ -59,6 +59,13 @@ php scripts/discover-articles.php --dry-run --max-facilities 40 --no-topics   # 
 # Challenge, young adult program...; no TTI program) under that industry, approved by 'auto' (kop_facdisc_file_related(),
 # owner 2026-12-05, following the 2026-11-28 elite schools decision); "Undo move" on the card and in Recently done puts it
 # back to waiting for good (option kop_related_autofiled). An article that also links a program keeps waiting
+# Just before that, kop_facdisc_sort_related() (owner 2026-12-08) asks the AI about up to 10 waiting articles a run that
+# have a summary, no record or company link and no name that is a program's or company's on record: troubled teen
+# industry, one related industry (the list and wording of kop_related_categories()), or neither; asked once (option
+# kop_related_ai_read). A related one gets that industry's record when its names hold one ("Gordonstoun School" finds
+# "Gordonstoun") and is filed by the step above, else it is filed under the industry in general (related_category_news,
+# as "Move to <industry>" with nothing picked; Indian boarding schools go to their own page). 'tti' and 'neither' wait.
+# The AI's one-sentence reason is in the article's notes and its Recently done line; Undo as above
 # Then a waiting article from a Claude research agent (submitted_by KOP_AGENT_NEWS_SENDER) linked to a TTI program, with a
 # summary and not a front page title (kop_facdisc_site_title()), is approved by 'auto'; one whose link is already live is
 # rejected as a duplicate (kop_facdisc_approve_agent_news(), owner 2026-12-05). Undo in Recently done; never decided twice

@@ -236,7 +236,10 @@ echo "-- Waiting articles about a related industry only are filed there (owner 2
 $would = kop_facdisc_file_related($pdo, false, 5000);
 $by_cat = array_count_values($would);
 echo '  the mirror would file ' . count($would) . ': ' . json_encode($by_cat) . "\n";
-$check('the waiting elite boarding school articles would be filed', ($by_cat['elite-boarding-schools'] ?? 0) > 0);
+// Once production has run it nothing is left to file: the ones it filed count instead.
+$auto_filed = (int) $pdo->query("SELECT COUNT(*) FROM news_submissions WHERE reviewed_by = 'auto' AND reviewer_notes LIKE '%Filed under % automatically%'")->fetchColumn();
+echo "  the mirror holds $auto_filed filed this way already\n";
+$check('waiting elite boarding school articles would be filed, or have been', ($by_cat['elite-boarding-schools'] ?? 0) > 0 || $auto_filed > 0);
 $mixed = 0;
 foreach (array_keys($would) as $nid) {
     $st = $pdo->prepare('SELECT MIN(facility_id) FROM news_facility_links WHERE news_id = ?');
@@ -273,11 +276,110 @@ $check('an undone filing is never redone', kop_facdisc_file_related($s, true) ==
 $GLOBALS['kop_test_wpdb_writes'] = false;
 
 // ---------------------------------------------------------------------------
+echo "-- Waiting articles the AI reads as about a related industry only are filed (owner 2026-12-08) --\n";
+$asked = '';
+kop_facdisc_sort_related($pdo, false, 5000, function ($prompt) use (&$asked) { $asked = $prompt; return '{"articles":[]}'; });
+preg_match_all('/^#(\d+)$/m', $asked, $m);
+$ask_ids = array_map('intval', $m[1]);
+echo '  the mirror has ' . count($ask_ids) . " waiting articles to ask about\n";
+if ($ask_ids) {
+    $in = implode(',', $ask_ids);
+    $check('every one asked about is waiting, has a summary and no record or company link',
+        (int) $pdo->query("SELECT COUNT(*) FROM news_submissions WHERE id IN ($in) AND status = 'submitted' AND TRIM(summary) <> ''")->fetchColumn() === count($ask_ids)
+        && (int) $pdo->query("SELECT COUNT(*) FROM news_facility_links WHERE news_id IN ($in)")->fetchColumn() === 0
+        && (int) $pdo->query("SELECT COUNT(*) FROM {$wpdb->prefix}kop_operator_links WHERE link_kind = 'news' AND link_id IN ($in)")->fetchColumn() === 0);
+}
+$about = kop_facdisc_about_prompt(array(array('id' => 7, 'article_title' => 'A verdict', 'summary' => 'A jury awarded damages.',
+    'tags' => '["Foster Care"]', 'facilities_mentioned' => '[{"name":"Familyworks","facility_id":null}]')));
+$every = true;
+foreach (kop_related_categories() as $slug => $c) $every = $every && strpos($about, '- "' . $slug . '": ' . $c['label'] . '. ' . $c['intro']) !== false;
+$check('the question gives every related industry in the page\'s own words, and the article\'s summary, tags and names',
+    $every && strpos($about, "#7\nTitle: A verdict") !== false && strpos($about, 'Tags: Foster Care') !== false && strpos($about, 'Names in it: Familyworks') !== false);
+$check('when unsure the answer is the troubled teen industry', strpos($about, 'If you are not sure, answer "tti"') !== false);
+
+// On a scratch copy: what each answer does.
+$q = new PDO('sqlite::memory:');
+$q->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$q->exec("CREATE TABLE related_facilities (id INTEGER PRIMARY KEY, category TEXT, review TEXT, unique_name TEXT, name TEXT, city TEXT, state TEXT,
+    country TEXT, status TEXT, start_year INTEGER, end_year INTEGER, json_data TEXT, created_at TEXT, updated_at TEXT)");
+$q->exec("INSERT INTO related_facilities (id, category, review, unique_name, name, json_data) VALUES
+    (901017, 'elite-boarding-schools', 'approved', 'Gordonstoun', 'Gordonstoun', '{}')");
+$q->exec("CREATE TABLE news_submissions (id INTEGER PRIMARY KEY, article_title TEXT, publication_name TEXT, publication_date TEXT, summary TEXT,
+    tags TEXT, facilities_mentioned TEXT, status TEXT, reviewer_notes TEXT, reviewed_by TEXT, reviewed_at TEXT)");
+$q->exec("CREATE TABLE news_facility_links (news_id INTEGER, facility_id INTEGER, link_type TEXT, created_by TEXT, UNIQUE (news_id, facility_id))");
+$ins = $q->prepare("INSERT INTO news_submissions (id, article_title, summary, facilities_mentioned, status, reviewer_notes) VALUES (?, ?, ?, ?, 'submitted', ?)");
+foreach (array(
+    array(1, 'Nursing home fined', 'A nursing home was fined.', '[]', 'sent by a person'),
+    array(2, 'Teacher jailed', 'A former teacher at Gordonstoun School was jailed.', '[{"name":"Gordonstoun School","facility_id":null}]', null),
+    array(3, 'Ranch for teens sued', 'A ranch for teenagers was sued.', '[]', null),
+    array(4, 'A shooting', 'A man was arrested after a shooting.', '[]', null),
+    array(5, 'No answer comes back', 'Something.', '[]', null),
+    array(6, 'Linked to a program', 'A program story.', '[]', null),
+    array(7, 'Not read yet', '', '[]', null),
+) as $row) $ins->execute($row);
+$q->exec("INSERT INTO news_facility_links VALUES (6, 10370, 'mentioned', 'x')");
+$calls = 0;
+$fake = function ($prompt) use (&$calls, &$asked) {
+    $calls++;
+    $asked = $prompt;
+    return json_encode(array('articles' => array(
+        array('id' => 1, 'about' => 'nursing-homes', 'why' => 'A nursing home for elderly adults was fined.'),
+        array('id' => 2, 'about' => 'elite-boarding-schools', 'why' => 'A teacher at a Scottish private boarding school was jailed.'),
+        array('id' => 3, 'about' => 'tti', 'why' => 'A ranch for teenagers.'),
+        array('id' => 4, 'about' => 'none', 'why' => 'A shooting.'),
+        array('id' => 5, 'about' => 'somewhere else', 'why' => ''),
+        array('id' => 6, 'about' => 'nursing-homes', 'why' => 'Never asked about.'),
+    )));
+};
+$GLOBALS['kop_test_options'] = array();   // the filings of the scratch copy above
+$dry = kop_facdisc_sort_related($q, false, 10, $fake);
+$check('the article linked to a program and the one with no summary are not asked about',
+    strpos($asked, "#6\n") === false && strpos($asked, "#7\n") === false && strpos($asked, "#5\n") !== false);
+$check('a dry run names the two and changes nothing', $dry === array(2 => 'elite-boarding-schools', 1 => 'nursing-homes')
+    && (int) $q->query("SELECT COUNT(*) FROM news_submissions WHERE status = 'submitted'")->fetchColumn() === 7, json_encode($dry));
+$GLOBALS['kop_test_wpdb_writes'] = true;
+$sorted = kop_facdisc_sort_related($q, true, 10, $fake);
+$check('the two related-industry articles are sorted', $sorted === array(2 => 'elite-boarding-schools', 1 => 'nursing-homes'), json_encode($sorted));
+$n1 = $q->query('SELECT status, reviewed_by, reviewer_notes FROM news_submissions WHERE id = 1')->fetch(PDO::FETCH_ASSOC);
+$check('the nursing home story is approved by auto under the industry in general, with the AI\'s sentence in its notes',
+    $n1['status'] === 'approved' && $n1['reviewed_by'] === 'auto' && strpos($n1['reviewer_notes'], 'sent by a person') === 0
+    && strpos($n1['reviewer_notes'], 'Filed under Nursing Homes automatically') !== false
+    && strpos($n1['reviewer_notes'], 'A nursing home for elderly adults was fined.') !== false
+    && (int) $q->query("SELECT COUNT(*) FROM related_category_news WHERE category = 'nursing-homes' AND news_id = 1")->fetchColumn() === 1);
+$mv = get_option('kop_review_inbox_moves', array())['news:1'] ?? array();
+$check('its card gets "Undo move to Nursing Homes", which takes the filing off', ($mv['to'] ?? '') === 'related_nursing'
+    && !empty($mv['done']['general']) && !empty($mv['done']['self']) && ($mv['done']['category'] ?? '') === 'nursing-homes'
+    && ($mv['prev_status'] ?? '') === 'submitted' && ($mv['prev_notes'] ?? '') === 'sent by a person');
+$check('the school story gets the school\'s record ("Gordonstoun School" is "Gordonstoun") and waits for the filing step',
+    (int) $q->query('SELECT facility_id FROM news_facility_links WHERE news_id = 2')->fetchColumn() === 901017
+    && $q->query('SELECT status FROM news_submissions WHERE id = 2')->fetchColumn() === 'submitted');
+$check('which files it on the record', kop_facdisc_file_related($q, true) === array(2 => 'elite-boarding-schools')
+    && $q->query('SELECT status FROM news_submissions WHERE id = 2')->fetchColumn() === 'approved');
+$check('a troubled teen story, one about neither and one with no usable answer keep waiting',
+    (int) $q->query("SELECT COUNT(*) FROM news_submissions WHERE id IN (3, 4, 5, 6, 7) AND status = 'submitted'")->fetchColumn() === 5);
+$calls = 0;
+kop_facdisc_sort_related($q, true, 10, $fake);
+$check('only the one with no usable answer is asked about again', $calls === 1 && strpos($asked, "#5\n") !== false
+    && strpos($asked, "#3\n") === false && strpos($asked, "#4\n") === false);
+$calls = 0;
+kop_facdisc_sort_related($q, true, 10, $fake);
+$check('and after two tries it is left for a person', $calls === 0);
+// Undo (kop_rinbox_native_unmove()) puts the nursing home story back to waiting; it is never filed or asked about again.
+$q->exec("UPDATE news_submissions SET status = 'submitted' WHERE id = 1");
+$q->exec("DELETE FROM related_category_news WHERE news_id = 1");
+$check('an undone filing is never redone', kop_facdisc_sort_related($q, true, 10, $fake) === array() && $calls === 0);
+$check('no answer at all (out of calls) changes nothing', kop_facdisc_sort_related($q, true, 10, function () { throw new Exception('rate limit'); }) === array());
+$GLOBALS['kop_test_wpdb_writes'] = false;
+$GLOBALS['kop_test_options'] = array();
+
+// ---------------------------------------------------------------------------
 echo "-- Research agents' articles linked to a program, with a summary, are approved (owner 2026-12-05) --\n";
 $would = kop_facdisc_approve_agent_news($pdo, false, 5000);
 $counts = array_count_values(array_map(static function ($w) { return $w === 'approved' ? 'approved' : 'duplicate'; }, $would));
 echo '  the mirror would decide ' . count($would) . ': ' . json_encode($counts) . "\n";
-$check('most waiting agent articles are approved', ($counts['approved'] ?? 0) > 100);
+$auto_approved = (int) $pdo->query("SELECT COUNT(*) FROM news_submissions WHERE reviewed_by = 'auto' AND reviewer_notes LIKE '%Approved automatically: sent by a Claude research agent%'")->fetchColumn();
+echo "  the mirror holds $auto_approved approved this way already\n";
+$check('most waiting agent articles are approved, or have been', ($counts['approved'] ?? 0) > 100 || $auto_approved > 100);
 
 $a = new PDO('sqlite::memory:');
 $a->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
