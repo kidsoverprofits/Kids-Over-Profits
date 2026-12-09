@@ -51,6 +51,15 @@ get_header();
 									</p>
 								<?php endif; ?>
 
+								<?php if ($report_slug === 'va-reports') : ?>
+									<?php // The DBHDS provider search's Azure gateway has answered 403 to every visitor since early December 2026; the scraper's last good DBHDS read was 2026-11-01. ?>
+									<p class="state-reports-notice">
+										The Department of Behavioral Health and Developmental Services' provider search has been refusing
+										visitors since early December 2026, so the reports from that agency on this page were last updated
+										on November 1, 2026. Department of Social Services reports are still being added.
+									</p>
+								<?php endif; ?>
+
 								<div id="last-updated" class="last-updated"></div>
 
 								<nav id="alphabet-filter" class="alphabet-filter">
