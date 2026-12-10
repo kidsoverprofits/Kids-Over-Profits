@@ -16702,5 +16702,114 @@
         }
       ]
     }
+  },
+  {
+    "id": 10349,
+    "unique_name": "Oakley School",
+    "version": 2,
+    "note": "Owner 2026-12-10 (company histories fix 4): InnerChange was the last operator, not Aspen. Aspen stays as a past operator: it bought the school in 2004 (Woodbury Reports). Copied from production 2026-12-10.",
+    "source": "InnerChange, Our Programs (Wayback 2017-02-15)",
+    "source_url": "https://kidsoverprofits.org/wp-content/uploads/InnerChange-Our-Programs-innerchange.com-Wayback-2017-02-15.pdf",
+    "facility": {
+      "identification": {
+        "name": "Oakley School",
+        "currentName": "",
+        "otherNames": [],
+        "pastNames": [],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "InnerChange",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      },
+      "pastOperators": [
+        "Aspen Education Group (since 2004)"
+      ],
+      "operatingPeriod": {
+        "startYear": 1998,
+        "endYear": 2017,
+        "status": "Closed",
+        "yearsOfOperation": "1998-2017",
+        "notes": [
+          "Ages 14-18 (Woodbury Reports, September 2013, p. 11: https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0913.pdf#page=11)",
+          "The Oakley School announced its closing in April 2017; students could stay until June 30, 2017. (The Oakley School announces closing, 2017-04-21: https://www.parkrecord.com/2017/04/21/the-oakley-school-announces-closing/)",
+          "migration: unparsed capacity: 75 teens",
+          "Aspen Education Group announced on November 30, 2004 that it had bought the Oakley School and Island View School. (Woodbury Reports, 2004-12-02: http://www.strugglingteens.com/news/aspenacquiresoakley-islandview.html)",
+          "InnerChange announced a partnership with the Oakley School in August 2013. (Woodbury Reports, September 2013, p. 11: https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0913.pdf#page=11)",
+          "InnerChange listed the Oakley School among its programs in February 2017. (InnerChange, Our Programs, Wayback 2017-02-15, Kids Over Profits copy: https://kidsoverprofits.org/wp-content/uploads/InnerChange-Our-Programs-innerchange.com-Wayback-2017-02-15.pdf)",
+          "The school's own notice gave June 30, 2017 as its closing date. (Oakley School closing notice, Wayback 2017-05-21, Kids Over Profits copy: https://kidsoverprofits.org/wp-content/uploads/Oakley-School-closing-notice-oakleyschool.com-Wayback-2017-05-21.pdf)"
+        ]
+      }
+    }
+  },
+  {
+    "id": 100684,
+    "unique_name": "The Approach",
+    "version": 1,
+    "note": "Owner 2026-12-10 (company histories fix 8): Elevations RTC's own page: a 12-bed, coeducational transitional residential program in Syracuse, Utah, ages 15-19. Copied from production 2026-12-10.",
+    "source": "Elevations RTC, The Approach Home",
+    "source_url": "https://www.elevationsrtc.com/the-approach-home/",
+    "facility": {
+      "locationDetails": {
+        "city": "Syracuse",
+        "state": "UT",
+        "country": "United States",
+        "zip": "",
+        "additionalLocations": [],
+        "formerLocations": []
+      },
+      "location": "Syracuse, UT",
+      "facilityDetails": {
+        "type": "Transitional Living Program",
+        "capacity": 12,
+        "currentCensus": null,
+        "ageRange": {
+          "max": 19,
+          "min": 15
+        },
+        "gender": "Co-ed"
+      },
+      "notes": [
+        "Added 2026-10-26 by the news scan from: EOSIS, \"EOSIS Expands National Footprint Through Acquisition of Five Utah Behavioral Health Programs\", 2026-06-23 https://eosisrecovery.com/eosis-expands-national-footprint-through-acquisition-of-five-utah-behavioral-health-programs/",
+        "Described as: a 12-bed, coeducational transitional residential program in Syracuse, Utah, for ages 15-19 who have finished prior treatment (Elevations RTC, The Approach Home) https://www.elevationsrtc.com/the-approach-home/"
+      ]
+    }
+  },
+  {
+    "id": 12329,
+    "unique_name": "Academy at Sisters",
+    "version": 2,
+    "note": "Owner 2026-12-10 (company histories fix 6): the 2021 lawsuit cites The Bulletin, the start year and the closing cite J Bar J's own page. Copied from production 2026-12-10.",
+    "source": "The Bulletin, 2021-08-03",
+    "source_url": "https://bendbulletin.com/2021/08/03/bend-youth-organization-sued-after-student-allegedly-terrorized-other-girls/",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": 1994,
+        "endYear": 2025,
+        "status": "Closed",
+        "yearsOfOperation": "",
+        "notes": [
+          "Type: Therapeutic Boarding School (Woodbury Reports, October 2012, p. 5: https://kidsoverprofits.org/wp-content/uploads/woodbury-1012.pdf#page=5)",
+          "Ages 13-18 (Woodbury Reports, May 2007 (#153), p. 20: https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0507.pdf#page=20)",
+          "Serves: Female (Woodbury Reports, May 2007 (#153), p. 20: https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0507.pdf#page=20)",
+          "Capacity: 16 (as of 2025) (r/troubledteens wiki, page \"Academy at Sisters\" (as of 2025-12-18): https://www.reddit.com/r/troubledteens/wiki/index/academysister)",
+          "J Bar J's about page listed the Academy on November 7, 2025 and no longer did on March 2, 2026; the r/troubledteens wiki lists it as closed in 2025. (J Bar J, About Us, Wayback 2026-03-02, Kids Over Profits copy: https://kidsoverprofits.org/wp-content/uploads/J-Bar-J-About-Us-jbarj.org-Wayback-2026-03-02.pdf)",
+          "J Bar J's own page says the school was established in 1994. (J Bar J, About Us, Wayback 2025-05-19, Kids Over Profits copy: https://kidsoverprofits.org/wp-content/uploads/J-Bar-J-About-Us-jbarj.org-Wayback-2025-05-19.pdf)"
+        ]
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2019-01-27: Injury: The lawsuit alleges that on January 27, 2019 a student attacked a resident for about 15 seconds while a staff member stood in the room, causing loss of consciousness and tooth injury, and that staff refused to take her to a doctor. (The Bulletin, \"Bend youth organization sued after student allegedly 'terrorized' other girls\", 2021-08-03: https://bendbulletin.com/2021/08/03/bend-youth-organization-sued-after-student-allegedly-terrorized-other-girls/)",
+          "2021-08-02: Lawsuit: A $2.3 million lawsuit filed August 2, 2021 against J Bar J Youth Services alleges a \"hands-off\" policy left a former resident with a traumatic brain injury and damaged teeth after an attack by another student. (The Bulletin, \"Bend youth organization sued after student allegedly 'terrorized' other girls\", 2021-08-03: https://bendbulletin.com/2021/08/03/bend-youth-organization-sued-after-student-allegedly-terrorized-other-girls/)",
+          "2020: Runaway: A 2020 survivor reports running away from the La Pine branch and hitchhiking 40 miles before being caught. (r/troubledteens wiki, page \"Academy at Sisters\" (as of 2025-12-18))",
+          "Reported 2025-12: Abuse: Survivors report psychological/emotional abuse, restricting food, medical neglect, violent physical restraints, solitary confinement tactics and forced manual labor. (r/troubledteens wiki, page \"Academy at Sisters\" (as of 2025-12-18))",
+          "Reported 2025-12: Runaway: A January 2021 survivor review reports two residents took the office master key, money and a program vehicle and ran away at night. (r/troubledteens wiki, page \"Academy at Sisters\" (as of 2025-12-18))",
+          "2010: Abuse: HEAL received two family reports alleging abuse and violations, one in 2008 and one in May 2010. (HEAL, staff list for The Academy at Sisters (archived 2012-04-26))"
+        ]
+      }
+    }
   }
 ]
