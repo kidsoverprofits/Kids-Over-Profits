@@ -4,6 +4,24 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-10 (plan 2.4, Provo Canyon 1985 finished)
+
+### 2.4 Decisions waiting
+
+- **Provo Canyon School: three more places still say Charter bought it in 1986** (2026-12-10). Charter Medical's fiscal
+  1994 10-K (https://www.sec.gov/Archives/edgar/data/19411/0000019411-94-000008.txt) lists the school under December 1985,
+  and /corporatization/ now says so. Still 1986: the school's About ("In 1986 the psychiatric hospital chain Charter
+  bought", cited to The Salt Lake Tribune, 2020), its past operators ("Charter Behavioral Health Systems (1986-2000)",
+  record 10371, which also dates the line on Charter's timeline) and `js/data/pages/psychiatric-hospitals.json`.
+  Ask: Change these to December 1985 too, citing the 10-K?
+  Why: Until then, KOP's pages give two dates for the same sale.
+  Time: 1 min
+  Left: Waiting on the owner's yes; Claude then makes the three edits.
+  Touched: 2026-12-10
+  Step: Say yes or no to December 1985 on the three places (you)
+  Done 2026-12-10 (owner: yes): the About (corrected on the server, 10-K added as its first source), past operators
+  (seeds/facility-records.json version 5) and the psychiatric hospitals page text (source 21; that page is a draft).
+
 ## Moved 2026-12-10 (plan 2.4, company histories fixes finished)
 
 ### 2.4 Decisions waiting

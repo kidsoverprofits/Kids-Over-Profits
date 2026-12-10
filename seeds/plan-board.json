@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10 20:47 UTC",
- "source": "71b0a74857511046b6bd50d6c8dfd891c1087759",
+ "built": "2026-12-10 21:02 UTC",
+ "source": "78ea1ad690ce4caeac4ecafc730b19f67166f3ec",
  "sections": [
   {
    "key": "2",
@@ -1701,39 +1701,6 @@
        "status": "",
        "touched": "",
        "hash": "43d2e9b964de"
-      }
-     ]
-    },
-    {
-     "key": "2.4",
-     "title": "Decisions waiting",
-     "intro": [],
-     "items": [
-      {
-       "id": "2.4:provo-canyon-school-three-more-places-still-say-charter-boug",
-       "lead": "Provo Canyon School: three more places still say Charter bought it in 1986",
-       "text": "**Provo Canyon School: three more places still say Charter bought it in 1986** (2026-12-10). Charter Medical's fiscal 1994 10-K (https://www.sec.gov/Archives/edgar/data/19411/0000019411-94-000008.txt) lists the school under December 1985, and /corporatization/ now says so. Still 1986: the school's About (\"In 1986 the psychiatric hospital chain Charter bought\", cited to The Salt Lake Tribune, 2020), its past operators (\"Charter Behavioral Health Systems (1986-2000)\", record 10371, which also dates the line on Charter's timeline) and `js/data/pages/psychiatric-hospitals.json`.",
-       "ask": "Change these to December 1985 too, citing the 10-K?",
-       "date": "2026-12-10",
-       "why": "Until then, KOP's pages give two dates for the same sale.",
-       "go": [],
-       "choices": [],
-       "time": "1 min",
-       "kind": "do",
-       "focus": false,
-       "steps": [
-        {
-         "id": "say-yes-or-no-to-december-1985-on-the-three-places",
-         "label": "Say yes or no to December 1985 on the three places (you)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        }
-       ],
-       "left": "Waiting on the owner's yes; Claude then makes the three edits.",
-       "status": "",
-       "touched": "2026-12-10",
-       "hash": "fc17cbd75b18"
       }
      ]
     },

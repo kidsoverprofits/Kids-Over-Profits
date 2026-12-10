@@ -16811,5 +16811,23 @@
         ]
       }
     }
+  },
+  {
+    "id": 10371,
+    "unique_name": "Provo Canyon School",
+    "version": 5,
+    "note": "Owner 2026-12-10: Charter bought the school in December 1985 (Charter Medical's fiscal 1994 Form 10-K), not 1986. Only pastOperators changes; the list is production's of 2026-12-10.",
+    "source": "Charter Medical Corporation, Form 10-K for fiscal 1994",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/19411/0000019411-94-000008.txt",
+    "facility": {
+      "pastOperators": [
+        "Robert H. Crist and Jack Williams (founders; Dennis Eugene Thorne co-owner 1978-1986)",
+        "Charter Behavioral Health Systems (1985-2000)",
+        "Charter Medical Corporation (parent company, later closed)",
+        "UHS, Inc. (UHS of Provo Canyon)",
+        "Universal Health Services",
+        "Universal Health Services (since 2000)"
+      ]
+    }
   }
 ]
