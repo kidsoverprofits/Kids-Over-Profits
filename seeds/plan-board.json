@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10 21:02 UTC",
- "source": "78ea1ad690ce4caeac4ecafc730b19f67166f3ec",
+ "built": "2026-12-10 21:04 UTC",
+ "source": "9ebfb6577408616ee45608ef492dd22eb42f4b4a",
  "sections": [
   {
    "key": "2",
@@ -1703,6 +1703,14 @@
        "hash": "43d2e9b964de"
       }
      ]
+    },
+    {
+     "key": "2.4",
+     "title": "Decisions waiting",
+     "intro": [
+      "Nothing waiting (2026-12-10)."
+     ],
+     "items": []
     },
     {
      "key": "2.5",
