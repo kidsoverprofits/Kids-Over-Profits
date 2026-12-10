@@ -4,6 +4,48 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-10 (plan 2.4, company histories fixes finished)
+
+### 2.4 Decisions waiting
+
+- **Company histories research: fixes waiting for one approval** (2026-12-04, research tasks section "Company
+  histories", answered in [fb6a7da4](https://github.com/kidsoverprofits/Kids-Over-Profits/commit/fb6a7da4960b89ee0b4a34722e2546e05fa9e09e)).
+  Each fix rests on the source quoted in its card's answer. Once approved, the session applies them (seeds or the
+  pencil), settles each card with the commit link, and imports the Wayback PDFs:
+    1. /corporatization/: "1986 – Charter ... purchases the original Provo campus" becomes December 1985 (Charter's
+       FY1994 10-K: "Charter Provo Canyon School ... 212 December 1985").
+    2. Red Rock Canyon School (10368): Sequel from August 16, 2016, not 1999; before that Red Rock Canyon School, LLC
+       (CARE). The 2003 and 2007 deaths stay out of Sequel's history (merger proxy).
+    3. Sequel's draft history: Pomegranate bought October 2016, not "By 2017" (merger proxy, PRWeb).
+    4. Oakley School (10349): Aspen as current operator has no source; InnerChange instead (partner from August
+       2013, on InnerChange's program list by February 2017).
+    5. InnerChange notes: Lake House "about 2014: bought" becomes August 2011 consulting agreement, December 18, 2014
+       joined (InnerChange 2011 post, PR Newswire 2014); Potomac Pathways was its own outpatient program, never
+       InnerChange's.
+    6. J Bar J: the 2021 lawsuit cites The Bulletin (2021-08-03) instead of the wiki; the Academy's start is 1994 on
+       J Bar J's own page (1995 in The Bulletin); its closing rests on J Bar J's about page dropping it between
+       November 2025 and March 2026.
+    7. Ramsay notes: the 2004 Palm Beach grand jury presentment (sexual assaults September 2001 and March 2002, broken
+       arms in 2002 and July 2003; "Premier Behavioral Solutions f/k/a Ramsay Youth Services").
+    8. The Approach (100684): Syracuse, UT; transitional residential, ages 15-19, 12 beds (Elevations' own page).
+    9. EOSIS notes: Solstice West's census was 22 on 2026-06-24 and 13 on 2026-07-07, not "22 to 3" (Utah checklists).
+    10. G4S history: the April 16, 2009 Sunshine Youth Services purchase; Cypress Creek run by Correctional Services
+        Corp. until mid-2003 and by G4S by 2007.
+    11. Brighter Path Courtland (13639), Pathway of Madison County (13678): Vivant divested its Alabama programs by
+        October 2023 (Senate Finance Committee report); don't name Vivant as current owner.
+  Ask: Apply these 11 fixes and import 12 Wayback PDFs (SSH)?
+  Why: Until then, KOP's company histories and program records keep wrong dates and owners.
+  Time: 10 min
+  Left: Waiting on the owner's yes. The PDFs are printed in the session's scratchpad; reprint them from the cards'
+  links if that folder is gone.
+  Touched: 2026-12-04
+  Step: Approve or strike fixes 1-11 and the PDF import (you)
+  Done 2026-12-10 (owner: "apply the 11 fixes and import the PDFs"),
+  [913da266](https://github.com/kidsoverprofits/Kids-Over-Profits/commit/913da266f359798749518ca09e4a20b543475ee1): fixes 1
+  and 3-10 applied, live and checked; 2 and 11 were already right on the records. Fix 4 differs: Aspen Education Group
+  did buy Oakley (its November 30, 2004 release), so it stays as a past operator. 12 PDFs imported (attachments
+  17890-17901). 15 research cards settled.
+
 ## Moved 2026-12-10 (plan 4.7 #22 finished)
 
 ### 4.7 Pages and templates
