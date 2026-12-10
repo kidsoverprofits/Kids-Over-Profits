@@ -165,6 +165,10 @@ $GLOBALS['kop_test_options']['kop_company_milestones_review'] = array(
     // Acadia bought CRC, Aspen's owner, in 2015 (approved on production): it vouches for Youth Care of Utah's move.
     'acadia-healthcare-2015-608e3f18' => array('decision' => 'approved'),
 );
+// How many program lists the page's section of that id holds (0 when it has no such section).
+$program_lists = static function ($html, $id) {
+    return preg_match('~<section class="kop-fp-section" id="' . $id . '"[^>]*>(.*?)</section>~s', $html, $m) ? substr_count($m[1], 'kop-fp-siblings') : 0;
+};
 foreach ($index['ids'] as $id => $e) {
     $data = kop_operator_page_data($id);
     $check("page data for {$e['slug']}", is_array($data));
@@ -252,8 +256,10 @@ foreach ($index['ids'] as $id => $e) {
     file_put_contents($out_dir . '/' . $e['slug'] . '.html', $html);
     $check("{$e['slug']} renders its name", strpos($html, esc_html($data['name'])) !== false);
     if (count($data['facilities']) > 0) {
-        $check("{$e['slug']} lists its programs", substr_count($html, 'kop-fp-siblings') === 1);
+        $check("{$e['slug']} lists its programs", $program_lists($html, 'programs') === 1);
     }
+    // Programs outside the industry have their own list, in the same style.
+    $check("{$e['slug']} lists related programs only when it has some", $program_lists($html, 'related') === (empty($data['related']) ? 0 : 1));
 }
 printf("  pages with programs: %d, news: %d, lawsuits: %d, deaths on record: %d, parents: %d, subsidiaries: %d, on the network map: %d\n",
     $with['facilities'], $with['news'], $with['lawsuits'], $with['memorials'], $with['parents'], $with['subsidiaries'], $with['network']);

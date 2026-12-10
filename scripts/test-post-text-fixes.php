@@ -37,6 +37,10 @@ foreach ($argv as $a) {
 }
 $entries = json_decode((string) file_get_contents(dirname(__DIR__) . '/seeds/text-fixes.json'), true);
 check(is_array($entries), 'seeds/text-fixes.json parses');
+// WordPress saves "--" inside a block comment's settings as \u002d\u002d (it would end the comment): the same text.
+$as_saved = static function ($s) {
+    return str_replace(array("\r\n", "\r", '\u002d'), array("\n", "\n", '-'), (string) $s);
+};
 $posts = array_values(array_filter((array) $entries, function ($e) { return !empty($e['post']); }));
 
 echo "Entries on the mirror's pages\n";
@@ -79,7 +83,7 @@ if (!is_readable($db)) {
                         check(true, $e['post'] . ': replaced by a later fix (' . mb_substr(strip_tags($pair[1]), 0, 50) . ')');
                         continue;
                     }
-                    check(strpos(str_replace(array("\r\n", "\r"), "\n", $content), str_replace(array("\r\n", "\r"), "\n", $want)) !== false,
+                    check(strpos($as_saved($content), $as_saved($want)) !== false,
                         $e['post'] . ': new text is on the page (' . mb_substr(strip_tags($pair[1]), 0, 50) . ')');
                 }
             }
