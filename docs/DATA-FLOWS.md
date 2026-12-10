@@ -52,7 +52,9 @@ Contents:
   glossary, page text, program-homes-convert and the page seeds in
   `inc/admin.php` (seed posts, text fixes, draft trackers, slug renames, trashed
   pages and template assignments, through `kop_seed_purge_post()`, since
-  2026-12-04) purge it. Every other writer relies on the LiteSpeed TTL.
+  2026-12-04) purge it. A page text file changed by a deploy purges its page on
+  the next request that reaches PHP (`kop_page_text_purge_deployed()`, option
+  `kop_page_text_files`, since 2026-12-10). Every other writer relies on the LiteSpeed TTL.
 - **Links between records are written when a record is saved,** never
   re-checked afterwards:
   - `kop_sync_lawsuit_facility_links`, `kop_sync_news_facility_links`

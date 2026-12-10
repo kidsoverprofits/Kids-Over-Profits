@@ -75,6 +75,64 @@ function kop_page_text_purge($slug) {
     do_action('litespeed_purge_url', home_url('/' . $slug . '/'));
 }
 
+/**
+ * Purge the pages whose text file a deploy changed. A deploy only copies
+ * files, and LiteSpeed keeps a page up to a week, so without this visitors
+ * go on getting the old words (2026-12-10: /faq/ kept a sentence the owner
+ * had asked about). Any request that reaches PHP does it, even while the
+ * page itself is served from the cache. File times and sizes are compared
+ * first; contents are read only when one moved, and only a page whose
+ * contents changed is purged (a deploy may touch every file). The first run
+ * purges them all. Returns the slugs purged.
+ */
+function kop_page_text_purge_deployed() {
+    $seen  = get_option('kop_page_text_files');
+    $seen  = is_array($seen) ? $seen : array();
+    $now   = array();
+    $purge = array();
+    foreach (kop_page_text_pages() as $slug => $page) {
+        $path = get_stylesheet_directory() . '/' . $page['file'];
+        $old  = isset($seen[$slug]) && is_array($seen[$slug]) ? $seen[$slug] : null;
+        $stat = is_readable($path) ? filemtime($path) . '-' . filesize($path) : '';
+        if ($old && $stat === $old['stat']) {
+            $now[$slug] = $old;
+            continue;
+        }
+        $text = $stat !== '' ? (string) file_get_contents($path) : '';
+        if (!is_array(json_decode($text, true))) {
+            // Missing, or caught halfway through the copy: look again next time.
+            if ($old) {
+                $now[$slug] = $old;
+            }
+            continue;
+        }
+        $now[$slug] = array('stat' => $stat, 'md5' => md5($text));
+        if (!$old || $old['md5'] !== $now[$slug]['md5']) {
+            $purge[] = $slug;
+        }
+    }
+    foreach ($purge as $slug) {
+        kop_page_text_purge($slug);
+    }
+    if ($now !== $seen) {
+        update_option('kop_page_text_files', $now, true);
+    }
+    return $purge;
+}
+
+/**
+ * The purge goes out as a response header, so it waits for a request that can
+ * still send one: not the command line, and not wp-cron.php, which closes its
+ * response before WordPress loads.
+ */
+function kop_maybe_purge_deployed_page_text() {
+    if (PHP_SAPI === 'cli' || (defined('DOING_CRON') && DOING_CRON) || headers_sent()) {
+        return;
+    }
+    kop_page_text_purge_deployed();
+}
+add_action('init', 'kop_maybe_purge_deployed_page_text', 20);
+
 /** Drop edits that now match the deployed JSON. Returns how many cleared. */
 function kop_page_text_clear_matching($slug) {
     $edits = kop_page_text_edits();

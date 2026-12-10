@@ -23,7 +23,7 @@ define('ABSPATH', dirname(__DIR__) . '/');
 $GLOBALS['kop_test_options'] = array();
 $GLOBALS['kop_test_posts'] = 1;
 
-function get_stylesheet_directory() { return dirname(__DIR__); }
+function get_stylesheet_directory() { return isset($GLOBALS['kop_test_theme']) ? $GLOBALS['kop_test_theme'] : dirname(__DIR__); }
 function get_stylesheet_directory_uri() { return 'https://kidsoverprofits.org/wp-content/themes/child'; }
 function home_url($p = '') { return 'https://kidsoverprofits.org' . $p; }
 function get_option($k, $d = false) { return array_key_exists($k, $GLOBALS['kop_test_options']) ? $GLOBALS['kop_test_options'][$k] : $d; }
@@ -46,7 +46,7 @@ function check_admin_referer() { return true; }
 function wp_get_current_user() { return new class { public $display_name = 'Tester'; public function exists() { return true; } }; }
 function get_page_by_path() { return null; }
 function clean_post_cache() {}
-function do_action() {}
+function do_action($hook = '', $arg = null) { if ($hook === 'litespeed_purge_url') { $GLOBALS['kop_test_purged'][] = $arg; } }
 
 function current_user_can() { return true; }
 function esc_attr($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
@@ -279,6 +279,41 @@ check(substr_count($screen, 'class="kop-pt-body"') === 9 && substr_count($screen
 check(strpos($screen, 'Edited by Tester') !== false && substr_count($screen, 'name="kop_pt_reset"') === 1, 'only the edited section offers "Put back the original"');
 check(strpos($screen, 'kop-ibs-page kop-pt-preview') !== false && strpos($screen, '<h2 id="kop-ibs-wrong-title">Tell us</h2>') !== false, 'previews use the page styles and show the edit');
 check(strpos($screen, 'The page itself has not been created yet.') !== false, 'says when the page does not exist');
+
+echo "Deployed text files\n";
+$theme = sys_get_temp_dir() . '/kop-page-text-' . getmypid();
+mkdir($theme . '/js/data/pages', 0777, true);
+foreach (kop_page_text_pages() as $p) {
+    copy(dirname(__DIR__) . '/' . $p['file'], $theme . '/' . $p['file']);
+}
+$GLOBALS['kop_test_theme'] = $theme;
+$deploy = function ($text = null) use ($theme) {   // one later request, after the FAQ file is rewritten
+    static $t = 2000000000;
+    $file = $theme . '/js/data/pages/faq.json';
+    if ($text !== null) {
+        file_put_contents($file, $text);
+        touch($file, ++$t);
+    }
+    clearstatcache();
+    $GLOBALS['kop_test_purged'] = array();
+    return kop_page_text_purge_deployed();
+};
+$faq_text = file_get_contents($theme . '/js/data/pages/faq.json');
+check(count($deploy()) === count(kop_page_text_pages()), 'the first run purges every page');
+check($deploy() === array() && $GLOBALS['kop_test_purged'] === array(), 'nothing changed, nothing purged');
+check($deploy($faq_text) === array(), 'a deploy that only touches a file purges nothing');
+$changed = str_replace('Some states', 'Several states', $faq_text);
+check($changed !== $faq_text && $deploy(substr($changed, 0, 500)) === array(), 'a half-copied file purges nothing yet');
+check($deploy($changed) === array('faq') && $GLOBALS['kop_test_purged'] === array('https://kidsoverprofits.org/faq/'), 'the finished file purges /faq/ and only that');
+check($deploy() === array(), 'and only once');
+update_option('kop_page_text_files', array_diff_key(get_option('kop_page_text_files'), array('state-legislation-utah' => 1)));
+$deploy();
+check($GLOBALS['kop_test_purged'] === array('https://kidsoverprofits.org/utah/'), "a state's intro purges the state page it shows on");
+unset($GLOBALS['kop_test_theme']);
+array_map('unlink', glob($theme . '/js/data/pages/*'));
+foreach (array('/js/data/pages', '/js/data', '/js', '') as $d) {
+    rmdir($theme . $d);
+}
 
 echo $failed ? "\n$failed failed\n" : "\nAll checks passed\n";
 exit($failed ? 1 : 0);

@@ -4,6 +4,19 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-10 (plan 4.7 #22 finished)
+
+### 4.7 Pages and templates
+
+22. **Purge the page when its Page Text file is deployed.** A push that changes `js/data/pages/<slug>.json` does not clear
+    LiteSpeed's copy, so visitors can get the old words for up to a week (max-age 604800). Seen 2026-12-10 on /faq/
+    (commit 9354ce50): signed-out requests got the old sentence until "Purge this page" was clicked. Only a save in the
+    editor calls `kop_page_text_purge()` (inc/page-text-editor.php). Fix: keep a hash of each file in an option and purge
+    the pages whose hash changed, from the same place the seed passes run (inc/admin.php). Until then, purge by hand.
+    Fixed 2026-12-10: `kop_page_text_purge_deployed()` (inc/page-text-editor.php, on `init`) compares each file with the
+    option `kop_page_text_files` and purges only the pages whose contents changed. It skips the command line and
+    wp-cron.php, whose responses cannot carry the purge header. Tests in `scripts/test-page-text.php`.
+
 ## Moved 2026-12-07 (plan 4.4 #26 finished)
 
 ### 4.4 Review inbox and admin screens
