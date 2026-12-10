@@ -1,6 +1,6 @@
 {
- "built": "2026-12-09 20:52 UTC",
- "source": "cc36b714a20fef4278c5a1497b3f77498f7fe9ad",
+ "built": "2026-12-10 20:23 UTC",
+ "source": "f1f138bbfb1d1b2babd1b7d3f6c55b90b33f6e35",
  "sections": [
   {
    "key": "2",
@@ -6846,6 +6846,24 @@
        "status": "",
        "touched": "2026-11-18",
        "hash": "d37facd4df80"
+      },
+      {
+       "id": "4.7:purge-the-page-when-its-page-text-file-is-deployed",
+       "lead": "Purge the page when its Page Text file is deployed",
+       "text": "**Purge the page when its Page Text file is deployed.** A push that changes `js/data/pages/<slug>.json` does not clear LiteSpeed's copy, so visitors can get the old words for up to a week (max-age 604800). Seen 2026-12-10 on /faq/ (commit 9354ce50): signed-out requests got the old sentence until \"Purge this page\" was clicked. Only a save in the editor calls `kop_page_text_purge()` (inc/page-text-editor.php). Fix: keep a hash of each file in an option and purge the pages whose hash changed, from the same place the seed passes run (inc/admin.php). Until then, purge by hand.",
+       "ask": "",
+       "date": "2026-12-10",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "61803e20f6d6"
       }
      ]
     },
