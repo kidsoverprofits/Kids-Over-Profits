@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10 20:25 UTC",
- "source": "cc36b714a20fef4278c5a1497b3f77498f7fe9ad",
+ "built": "2026-12-10 20:27 UTC",
+ "source": "018b9051b50141c5b2272dbb1617e4d39d327199",
  "sections": [
   {
    "key": "2",
@@ -357,24 +357,6 @@
        "status": "",
        "touched": "",
        "hash": "3bd559c25140"
-      },
-      {
-       "id": "2.1:the-site-slowed-for-about-13-minutes-after-a-record-seed",
-       "lead": "The site slowed for about 13 minutes after a record seed",
-       "text": "**The site slowed for about 13 minutes after a record seed** (2026-12-04, 23:03-23:16 UTC). Right after template 212 created one facility record (#100972), pages took 30-68 s, 17 \"max_user_connections\" errors were logged, and home-page requests ran up to 10 minutes; one running query read every facilities_v2 row (the name index build). It cleared on its own. No whole-cache purge was found in the pass. Next time a seed creates a record, watch the error log and response times for the first 15 minutes; if it repeats, find what rebuilds on every request after a new record (the alias index, the facility pages index, the site map) and build it once.",
-       "ask": "",
-       "date": "2026-12-04",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "f4138fb624f2"
       }
      ]
     },
@@ -1733,10 +1715,10 @@
        "text": "**Company histories research: fixes waiting for one approval** (2026-12-04, research tasks section \"Company histories\", answered in [fb6a7da4](https://github.com/kidsoverprofits/Kids-Over-Profits/commit/fb6a7da4960b89ee0b4a34722e2546e05fa9e09e)). Each fix rests on the source quoted in its card's answer. Once approved, the session applies them (seeds or the pencil), settles each card with the commit link, and imports the Wayback PDFs: 1. /corporatization/: \"1986 – Charter ... purchases the original Provo campus\" becomes December 1985 (Charter's FY1994 10-K: \"Charter Provo Canyon School ... 212 December 1985\"). 2. Red Rock Canyon School (10368): Sequel from August 16, 2016, not 1999; before that Red Rock Canyon School, LLC (CARE). The 2003 and 2007 deaths stay out of Sequel's history (merger proxy). 3. Sequel's draft history: Pomegranate bought October 2016, not \"By 2017\" (merger proxy, PRWeb). 4. Oakley School (10349): Aspen as current operator has no source; InnerChange instead (partner from August 2013, on InnerChange's program list by February 2017). 5. InnerChange notes: Lake House \"about 2014: bought\" becomes August 2011 consulting agreement, December 18, 2014 joined (InnerChange 2011 post, PR Newswire 2014); Potomac Pathways was its own outpatient program, never InnerChange's. 6. J Bar J: the 2021 lawsuit cites The Bulletin (2021-08-03) instead of the wiki; the Academy's start is 1994 on J Bar J's own page (1995 in The Bulletin); its closing rests on J Bar J's about page dropping it between November 2025 and March 2026. 7. Ramsay notes: the 2004 Palm Beach grand jury presentment (sexual assaults September 2001 and March 2002, broken arms in 2002 and July 2003; \"Premier Behavioral Solutions f/k/a Ramsay Youth Services\"). 8. The Approach (100684): Syracuse, UT; transitional residential, ages 15-19, 12 beds (Elevations' own page). 9. EOSIS notes: Solstice West's census was 22 on 2026-06-24 and 13 on 2026-07-07, not \"22 to 3\" (Utah checklists). 10. G4S history: the April 16, 2009 Sunshine Youth Services purchase; Cypress Creek run by Correctional Services Corp. until mid-2003 and by G4S by 2007. 11. Brighter Path Courtland (13639), Pathway of Madison County (13678): Vivant divested its Alabama programs by October 2023 (Senate Finance Committee report); don't name Vivant as current owner.",
        "ask": "Apply these 11 fixes and import 12 Wayback PDFs (SSH)?",
        "date": "2026-12-04",
-       "why": "",
+       "why": "Until then, KOP's company histories and program records keep wrong dates and owners.",
        "go": [],
        "choices": [],
-       "time": "",
+       "time": "10 min",
        "kind": "do",
        "focus": false,
        "steps": [
@@ -5780,9 +5762,9 @@
       {
        "id": "4.4:the-whole-site-returned-500s-for-a-few-minutes-on-2026-12-04",
        "lead": "The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC",
-       "text": "**The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC** (owner: \"review inbox suddenly won't load submissions\"). The homepage and the API returned an empty 500 or hung for 60 s, while wp-login.php and static files loaded. That was while five deploys landed in ten minutes (seed runs 209-213; 209 made seeds purge the LiteSpeed copy of every page they change, 6af7ba7b). By 23:12 everything answered and /admin-submissions/ loaded all queues (18 of 18 requests 200). One uncached request still took 6-16 s to start WordPress just after. Not settled: the cause. The server's error log for that window was not read (no SSH from this machine). The inbox's own requests are already limited to 3 at a time (`js/review-inbox.js`). a. Read the PHP error log and the LiteSpeed/cPanel resource usage (entry processes) for 23:00-23:15 UTC and say whether the seed runs, their purges or something else took the workers. Read 2026-12-05 over SSH (error log only, not the resource usage): `public_html/error_log` has \"DB Connection Failed: SQLSTATE[HY000] [1203] User kidsover_dani already has more than 'max_user_connections' active connections\" at 23:01:19, 23:03:05, 23:03:08, 23:03:18, 23:04:28, 23:04:56, 23:05:31, 23:05:38 (twice) and 23:05:40 UTC. The access log shows the owner's phone getting 500s from `api/manage-submissions.php` at 23:03-23:04 UTC; those were Approve clicks on news cards, and none saved (`wpdl_kop_review_log` has no entry for them). The same error is in the log on other days: 20 on Dec 4, 10 on Dec 2, 3 to 8 on most days since Nov 19. A session's `sync-prod-sqlite.py` run was refused by the same limit the same afternoon. Still not settled: what held the connections. b. Find what holds the database user's connections at those times (cPanel's MySQL connection limit for the account, long cron runs, the seed runs and their purges, scripts connecting over SSH) and say what to change.",
+       "text": "**The whole site returned 500s for a few minutes on 2026-12-04, about 23:05-23:10 UTC** (owner: \"review inbox suddenly won't load submissions\"). The homepage and the API returned an empty 500 or hung for 60 s, while wp-login.php and static files loaded. That was while five deploys landed in ten minutes (seed runs 209-213; 209 made seeds purge the LiteSpeed copy of every page they change, 6af7ba7b). By 23:12 everything answered and /admin-submissions/ loaded all queues (18 of 18 requests 200). One uncached request still took 6-16 s to start WordPress just after. Not settled: the cause. The server's error log for that window was not read (no SSH from this machine). The inbox's own requests are already limited to 3 at a time (`js/review-inbox.js`). a. Read the PHP error log and the LiteSpeed/cPanel resource usage (entry processes) for 23:00-23:15 UTC and say whether the seed runs, their purges or something else took the workers. Read 2026-12-05 over SSH (error log only, not the resource usage): `public_html/error_log` has \"DB Connection Failed: SQLSTATE[HY000] [1203] User kidsover_dani already has more than 'max_user_connections' active connections\" at 23:01:19, 23:03:05, 23:03:08, 23:03:18, 23:04:28, 23:04:56, 23:05:31, 23:05:38 (twice) and 23:05:40 UTC. The access log shows the owner's phone getting 500s from `api/manage-submissions.php` at 23:03-23:04 UTC; those were Approve clicks on news cards, and none saved (`wpdl_kop_review_log` has no entry for them). The same error is in the log on other days: 20 on Dec 4, 10 on Dec 2, 3 to 8 on most days since Nov 19. A session's `sync-prod-sqlite.py` run was refused by the same limit the same afternoon. Still not settled: what held the connections. b. Find what holds the database user's connections at those times (cPanel's MySQL connection limit for the account, long cron runs, the seed runs and their purges, scripts connecting over SSH) and say what to change. c. The same evening, after a record seed (moved from 2.1 #10, 2026-12-10): the site slowed for about 13 minutes (2026-12-04, 23:03-23:16 UTC). Right after template 212 created one facility record (#100972), pages took 30-68 s, 17 \"max_user_connections\" errors were logged, and home-page requests ran up to 10 minutes; one running query read every facilities_v2 row (the name index build). It cleared on its own. No whole-cache purge was found in the pass. Next time a seed creates a record, watch the error log and response times for the first 15 minutes; if it repeats, find what rebuilds on every request after a new record (the alias index, the facility pages index, the site map) and build it once.",
        "ask": "",
-       "date": "2026-12-05",
+       "date": "2026-12-10",
        "why": "",
        "go": [],
        "choices": [],
@@ -5793,7 +5775,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "1f99fafe2bdb"
+       "hash": "f422ec050ada"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
