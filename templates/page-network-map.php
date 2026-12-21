@@ -14,6 +14,7 @@
  * inc/network-map.php, so adding a chain to the board export adds a checkbox
  * here without anyone editing this file.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 get_header();
 

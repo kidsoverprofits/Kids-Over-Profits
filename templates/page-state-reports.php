@@ -4,6 +4,7 @@
  * Description: Template for state inspection reports (CT, AZ, TX, etc.)
  * Template Post Type: page
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 get_header();
 ?>

@@ -12,6 +12,7 @@
  * the site's own history pages and link to them.
  * Published (it started as a draft so the owner could read every answer first).
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

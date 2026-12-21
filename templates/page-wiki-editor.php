@@ -4,6 +4,7 @@
  *
  * Provides a custom form interface so editors can assemble wiki entries.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 get_header();
 ?>

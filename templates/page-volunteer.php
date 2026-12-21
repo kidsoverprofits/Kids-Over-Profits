@@ -10,6 +10,7 @@
  * readers with their survey (inc/sensitivity-survey.php); the skills we need. Each card's words are a block admins edit in place (kop_ie_html_start(),
  * inc/inline-edit.php). The opening line is kop_hub_config('volunteer') (inc/hub-shell.php).
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

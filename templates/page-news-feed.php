@@ -4,6 +4,7 @@
  *
  * Displays a feed of approved news submissions.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 // Enqueue styles
 function kop_enqueue_news_feed_styles() {

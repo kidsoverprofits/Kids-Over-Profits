@@ -12,6 +12,7 @@
  * search / newsletter / donation widgets are unaffected. The WP editor
  * content of the page is ignored once this template is assigned.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 function kop_enqueue_home_styles() {
     $css = get_stylesheet_directory() . '/css/home.css';

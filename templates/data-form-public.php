@@ -4,6 +4,7 @@
  * 
  * This file contains the form markup. It is loaded by page-data.php.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 require_once dirname(__DIR__) . '/inc/choice-lists.php';   // kop_df_render_checklist()
 get_header();

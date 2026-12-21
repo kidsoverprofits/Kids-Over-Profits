@@ -10,6 +10,7 @@
  * Nothing here reads or rewrites post_content, so switching a post to this
  * template (or back to Default) cannot lose anything the editor holds.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

@@ -12,6 +12,7 @@
  * page never lists a value the records would refuse. When a facility field
  * changes (docs/FACILITY-SCHEMA.md), update researcher-kit/templates/ too.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

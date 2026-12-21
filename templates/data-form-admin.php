@@ -4,6 +4,7 @@
  * 
  * This file contains the form markup. It is loaded by page-admin-data.php.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 // Writes are gated again in api/save-master.php; this keeps the form itself
 // (and its localized config) off the public site.

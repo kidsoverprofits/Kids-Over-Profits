@@ -3,6 +3,7 @@
  * Template Name: Privacy Policy
  * Template Post Type: page
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 // Its styles (css/kop-styles.css) were never enqueued, so the page
 // rendered unstyled, straight on the site's gradient.

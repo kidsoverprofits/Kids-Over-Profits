@@ -11,6 +11,7 @@
  * a finding is on this page only once an admin has read the report and
  * approved it. The page's editor content, if any, is printed above the list.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

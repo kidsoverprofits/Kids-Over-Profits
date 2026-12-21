@@ -4,6 +4,7 @@
  *
  * Admin interface for reviewing, approving, and managing wiki, news, and data form submissions
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 kop_require_page_capability('manage_options');
 

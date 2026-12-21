@@ -12,6 +12,7 @@
  * form, so it works with JavaScript off, and js/glossary.js makes both
  * filters instant and keeps the URL in step so a filtered view can be shared.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

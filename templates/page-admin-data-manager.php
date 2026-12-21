@@ -12,6 +12,7 @@
  * Backed by api/data-manager.php (+ save-master.php, facility-picker.php,
  * link-wiki-facility.php, facility-search.php). Admin-only.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 kop_require_page_capability('manage_options');
 

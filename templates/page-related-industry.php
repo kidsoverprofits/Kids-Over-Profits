@@ -20,6 +20,7 @@
  * Linked from the History hub only in its boxed section about institutional
  * abuse outside the troubled teen industry (kop_hub_config() 'outside').
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

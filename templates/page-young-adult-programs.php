@@ -12,6 +12,7 @@
  * paragraph below. Published (it started as a draft so the owner could read
  * it first).
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;

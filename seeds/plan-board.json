@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10 21:04 UTC",
- "source": "9ebfb6577408616ee45608ef492dd22eb42f4b4a",
+ "built": "2026-12-21 17:51 UTC",
+ "source": "e1e15c35daecffddd1d12a54709bfe6b17ddfca8",
  "sections": [
   {
    "key": "2",
@@ -357,6 +357,27 @@
        "status": "",
        "touched": "",
        "hash": "3bd559c25140"
+      },
+      {
+       "id": "2.1:filebird-cloud-fatal-about-23-a-day",
+       "lead": "FileBird Cloud fatal, about 23 a day",
+       "text": "**FileBird Cloud fatal, about 23 a day** (found 2026-12-21, server error log via the owner's Claude Code check): 159 fatals in 7 days at `filebird-cloud/Src/Cloud/GoogleDrive.php:201` (\"Cannot access offset of type string on string\"), the latest Dec 21 16:47 UTC. Inside the plugin, not KOP's code. Check WP Admin > Plugins for a FileBird Cloud update; if it is current, send FileBird the error line. Then check that the FileBird Drive folders still sync. Related: on Dec 15, 14 fatals came from theme `templates/` files requested straight from their URLs. 26 templates that had no `ABSPATH` check got `if (!defined('ABSPATH')) { exit; }` on 2026-12-21; four (`facility-page.php`, `page-article.php`, `page-hub.php`, `page-open-data.php`) are left without one, because theme tests include them without defining ABSPATH. A guard there needs those tests to define it first.",
+       "ask": "Is FileBird Cloud up to date in WP Admin > Plugins?",
+       "date": "2026-12-21",
+       "why": "The plugin's Drive code fails about 23 times a day, so FileBird's Drive folders may not be syncing.",
+       "go": [],
+       "choices": [
+        "Updated it",
+        "Already current"
+       ],
+       "time": "5 min",
+       "kind": "decide",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "85eaab277043"
       }
      ]
     },
@@ -704,6 +725,39 @@
        "status": "",
        "touched": "",
        "hash": "749cdedf4b74"
+      },
+      {
+       "id": "2.2:three-windows-tasks-missing-the-local-ai-worker-stopped",
+       "lead": "Three Windows tasks missing, the local AI worker stopped",
+       "text": "**Three Windows tasks missing, the local AI worker stopped** (found 2026-12-21, the owner's read-only Claude Code check). `KOP Fornits`, `KOP Podcast Transcribe` and `KOP Podcast Backup` are not registered on the owner's PC, so the hourly Fornits crawl and upload, the transcriber and the Drive backup of transcripts do not run there. `KOP local AI worker` was Ready, not running: its log ended Dec 21 10:44 with \"cloudflared gave no address in 60 s\", which used to end the worker. Fixed in kop-pipeline 2026-12-21: `scripts\\fornits-task.ps1` registers `KOP Fornits` (the action of `split\\finish-local.ps1` step 4, plus hourly and logon triggers), and `local-ai-worker.py` keeps answering the queue and tries a new tunnel every minute instead of exiting.",
+       "ask": "Register the three missing Windows tasks and restart the local AI worker",
+       "date": "2026-12-21",
+       "why": "Until then nothing on the PC crawls Fornits, transcribes podcasts or answers the site's local AI prompts.",
+       "go": [],
+       "choices": [],
+       "time": "5 min",
+       "kind": "do",
+       "focus": false,
+       "steps": [
+        {
+         "id": "run-scripts-fornits-task-ps1-scripts-podcast-run-t",
+         "label": "Run scripts\\fornits-task.ps1, scripts\\podcast-run-task.ps1 and scripts\\podcast-backup.ps1 -Register in kop-pipeline (you)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "pull-kop-pipeline-and-start-the-task-kop-local-ai",
+         "label": "Pull kop-pipeline and start the task KOP local AI worker; check its log shows a tunnel (you)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "aaf8c35e720e"
       }
      ]
     },
@@ -3841,9 +3895,9 @@
       {
        "id": "4.2:ca-scraper-broken-ccl-s-report-api-is-down",
        "lead": "CA scraper broken: CCL's report API is down",
-       "text": "**CA scraper broken: CCL's report API is down** (found 2026-11-01; the owner says it has been down since October, and the scraper last worked 2026-10-20). The CHHS open-data `ccl-facilities` CSVs are no stand-in: they hold only facility name, licensee, capacity and status, with no visits, citations or complaints, and date from May 2025. Our held CA reports may be the only public copy now. Every `www.ccld.dss.ca.gov/transparencyapi/api/*` call (FacilityReports, FacilityDetail, even Announcement) answers 503 from IIS (`Microsoft-HTTPAPI/2.0`), for every caller, not just us. `carefacilitysearch/FacDetail/<n>` still loads but shows blank fields, and CDSS still links to it. Probably coming: CDSS's new Salesforce portal (`fmsportal.dss.ca.gov/CCLDPublicPortal`, Release 1 since 2026-08-17) is supposed to carry \"all publicly available licensing inspection reports\" by summer 2027 (Release 2 is due Fall/Winter 2026); today it has only administrator certification and payments. The owner's call (2026-11-01): wait for the move, no email to CDSS. The scraper already fails fast (the last run took about 2 minutes). Archives don't fill the gap: the Wayback Machine holds ~10,400 CCL report pages (`FacilityReports?facNum=&inx=`, mostly 2025-26), but for only 16 of the scraper's 2,025 facilities; none of our 30,885 CA rows has a PDF (`archive_name`), since the backfill never ran. Done 2026-11-01: the CCL links are off while the site is down (`kop_ih_source_url()`, the CCL batch rows in `inc/rest-api.php`, the /facility/ inspections list in `inc/facility-pages.php`, `ca-reports.js` \"Source\", and `toCaFacilityDetailUrl()` in `js/country-page.js`), and /ca-reports/ shows a notice (`templates/page-state-reports.php`, `.state-reports-notice`; live, contrast and bare-text checks pass). Open: check the portal now and then (Release 2). When the reports appear there, write a new fetch layer: capture its guest `sfsites/aura` ApexAction calls with Playwright, call them with `requests`, and parse their format (PDF or JSON) into the same report dict, so `_build_api_report`, the categories and the site stay as they are. Match the new report ids to the rows we hold with `_report_match_key` / the fingerprints so 30,900 reports are not re-posted. Then put the links back, pointing at the portal, and take the notice down. The CA PDF backfill (2.2 item 2) is impossible until then. 2026-12-09: CCL's report API answered again. The owner's run read facilities 1-1176 of 2,025 from 12:17 to 12:49, then got 503s and dropped connections, stopped after 20 failures in a row at #1197, and posted 986 facilities and 14,117 reports. At about 13:10 the site was still dropping connections from this machine and from an outside fetcher. The /ca-reports/ notice is down (the owner's call: it said no new reports were being added). The CCL links stay off until `carefacilitysearch/FacDetail/<n>` loads with its fields filled. Open: confirm that, then restore the links from commit e3c6cfd6 (it lists the five places); re-run the CA scraper to finish facilities 1177-2025.",
+       "text": "**CA scraper broken: CCL's report API is down** (found 2026-11-01; the owner says it has been down since October, and the scraper last worked 2026-10-20). The CHHS open-data `ccl-facilities` CSVs are no stand-in: they hold only facility name, licensee, capacity and status, with no visits, citations or complaints, and date from May 2025. Our held CA reports may be the only public copy now. Every `www.ccld.dss.ca.gov/transparencyapi/api/*` call (FacilityReports, FacilityDetail, even Announcement) answers 503 from IIS (`Microsoft-HTTPAPI/2.0`), for every caller, not just us. `carefacilitysearch/FacDetail/<n>` still loads but shows blank fields, and CDSS still links to it. Probably coming: CDSS's new Salesforce portal (`fmsportal.dss.ca.gov/CCLDPublicPortal`, Release 1 since 2026-08-17) is supposed to carry \"all publicly available licensing inspection reports\" by summer 2027 (Release 2 is due Fall/Winter 2026); today it has only administrator certification and payments. The owner's call (2026-11-01): wait for the move, no email to CDSS. The scraper already fails fast (the last run took about 2 minutes). Archives don't fill the gap: the Wayback Machine holds ~10,400 CCL report pages (`FacilityReports?facNum=&inx=`, mostly 2025-26), but for only 16 of the scraper's 2,025 facilities; none of our 30,885 CA rows has a PDF (`archive_name`), since the backfill never ran. Done 2026-11-01: the CCL links are off while the site is down (`kop_ih_source_url()`, the CCL batch rows in `inc/rest-api.php`, the /facility/ inspections list in `inc/facility-pages.php`, `ca-reports.js` \"Source\", and `toCaFacilityDetailUrl()` in `js/country-page.js`), and /ca-reports/ shows a notice (`templates/page-state-reports.php`, `.state-reports-notice`; live, contrast and bare-text checks pass). Open: check the portal now and then (Release 2). When the reports appear there, write a new fetch layer: capture its guest `sfsites/aura` ApexAction calls with Playwright, call them with `requests`, and parse their format (PDF or JSON) into the same report dict, so `_build_api_report`, the categories and the site stay as they are. Match the new report ids to the rows we hold with `_report_match_key` / the fingerprints so 30,900 reports are not re-posted. Then put the links back, pointing at the portal, and take the notice down. The CA PDF backfill (2.2 item 2) is impossible until then. 2026-12-09: CCL's report API answered again. The owner's run read facilities 1-1176 of 2,025 from 12:17 to 12:49, then got 503s and dropped connections, stopped after 20 failures in a row at #1197, and posted 986 facilities and 14,117 reports. At about 13:10 the site was still dropping connections from this machine and from an outside fetcher. The /ca-reports/ notice is down (the owner's call: it said no new reports were being added). The CCL links stay off until `carefacilitysearch/FacDetail/<n>` loads with its fields filled. Open: confirm that, then restore the links from commit e3c6cfd6 (it lists the five places); re-run the CA scraper to finish facilities 1177-2025. 2026-12-21: the state file (saved Dec 15) has 1,778 of 2,025 facilities checked and 247 left, and no log of that run was found. `ca_scraper.py` now copies everything it prints to `scrapers/ca_scraper-<time>.log` (kop-pipeline `scrapers/run_log.py`), ending with the exit code, so the next run can be checked.",
        "ask": "California scraper: CCL answered again on 2026-12-09, then dropped",
-       "date": "2026-12-09",
+       "date": "2026-12-21",
        "why": "",
        "go": [],
        "choices": [],
@@ -3876,7 +3930,7 @@
        "left": "The state's site answered for half an hour on 2026-12-09 (986 facilities, 14,117 reports posted), then went down again. The /ca-reports/ notice is down; source links stay off until the site's facility pages load.",
        "status": "waiting",
        "touched": "2026-12-09",
-       "hash": "d6af4ccd4230"
+       "hash": "8b1d4e101797"
       },
       {
        "id": "4.2:mn-run-of-2026-11-01-hit-dhs-s-bot-check",
@@ -4123,20 +4177,35 @@
       {
        "id": "4.2:nv-facilities-listed-twice",
        "lead": "NV facilities listed twice",
-       "text": "**NV facilities listed twice** (found 2026-11-13 in the live `api/inspections-read.php?state=NV`): Sierra Sage Residential Treatment (the same five reports twice, e.g. report 44041 as rows 66057 and 122413), Sunarch Academy (17 + 17), Thrive Greenhouse LLC (0 + 0) and Momentum Centers (2 + 1). Fold each pair into one facility row, drop the duplicate reports, and find why the NV scraper made a second row.",
+       "text": "**NV facilities listed twice** (found 2026-11-13 in the live `api/inspections-read.php?state=NV`): Sierra Sage Residential Treatment (the same five reports twice, e.g. report 44041 as rows 66057 and 122413), Sunarch Academy (17 + 17), Thrive Greenhouse LLC (0 + 0) and Momentum Centers (2 + 1). Fold each pair into one facility row, drop the duplicate reports, and find why the NV scraper made a second row. - Cause (2026-12-21): `nv_scraper.py` sent ALiS's display licence number (`hfLicenseNumberToDisplay`, 11479-PRTF-2, then 11479-PRTF-3 after the renewal) as program_name, and the write API keys facilities on state + name + program_name; its state file keyed on the same number, so each renewal posted every report again on a new row. By Dec 21 seven facilities had two rows (Reno Behavioral, Sierra Sage, Sunarch, Momentum Centers 11571, Silver State, Seven Hills, Westcare). Thrive Greenhouse's two rows (12119, 12159) and Momentum Centers 12364 (7460 W Darby) are separate licences, not duplicates. - Fixed 2026-12-21: the scraper keys on the bare `hfLicenseNumber` and counts reports held under any of its old display numbers as seen (kop-pipeline `scrapers/test_nv_scraper.py`). `seeds/nv-inspection-cleanup.json` (built from the BigQuery copy, Dec 21) folds each older row's 55 reports into the current row, which holds all of them (the current copy stays: it carries the PDF archive_name; the older copy's findings and reviews move to it), deletes the 7 emptied rows and renames all 18 others to the bare number; `api/clean-nv-inspections.php` applies it, `scripts/test-nv-inspection-cleanup.php` tests it.",
        "ask": "",
-       "date": "2026-11-13",
+       "date": "2026-12-21",
        "why": "",
        "go": [],
        "choices": [],
        "time": "",
        "kind": "do",
        "focus": false,
-       "steps": [],
+       "steps": [
+        {
+         "id": "after-deploy-run-php-api-clean-nv-inspections-php",
+         "label": "After deploy, run php api/clean-nv-inspections.php on the server; the dry run should show moved 0, twins_folded 55, 7 removed, 18 renamed (you)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "run-php-api-clean-nv-inspections-php-apply-then-th",
+         "label": "Run php api/clean-nv-inspections.php apply, then the NV scraper; its first run posts every facility once with no new reports (you)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "a8713572e670"
+       "hash": "a38f56e33968"
       },
       {
        "id": "4.2:va-dbhds-the-provider-search-refuses-every-visitor",

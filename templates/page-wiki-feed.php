@@ -4,6 +4,7 @@
  *
  * Displays a feed of approved wiki/program submissions.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 // Enqueue styles and scripts
 function kop_enqueue_wiki_feed_assets() {

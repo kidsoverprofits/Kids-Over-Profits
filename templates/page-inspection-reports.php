@@ -14,6 +14,7 @@
  * the grid, so an introduction can be written in wp-admin without touching
  * this file.
  */
+if (!defined('ABSPATH')) { exit; } // A direct request to this file stops here instead of logging a PHP fatal.
 
 if (!defined('ABSPATH')) {
     exit;
