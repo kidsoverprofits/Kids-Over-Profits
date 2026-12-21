@@ -4,6 +4,31 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-21 (plan 2.2 item 8, Windows tasks settled)
+
+### 2.2 Scrapers and long runs on the owner's computer
+
+8. **Three Windows tasks missing, the local AI worker stopped** (found 2026-12-21, the owner's read-only Claude Code
+   check). `KOP Fornits`, `KOP Podcast Transcribe` and `KOP Podcast Backup` are not registered on the owner's PC, so the
+   hourly Fornits crawl and upload, the transcriber and the Drive backup of transcripts do not run there. `KOP local AI
+   worker` was Ready, not running: its log ended Dec 21 10:44 with "cloudflared gave no address in 60 s", which used to
+   end the worker. Fixed in kop-pipeline 2026-12-21: `scripts\fornits-task.ps1` registers `KOP Fornits` (the action of
+   `split\finish-local.ps1` step 4, plus hourly and logon triggers), and `local-ai-worker.py` keeps answering the queue
+   and tries a new tunnel every minute instead of exiting.
+   Ask: Register the three missing Windows tasks and restart the local AI worker
+   Why: Until then nothing on the PC crawls Fornits, transcribes podcasts or answers the site's local AI prompts.
+   Time: 5 min
+   Step: Run scripts\fornits-task.ps1, scripts\podcast-run-task.ps1 and scripts\podcast-backup.ps1 -Register in kop-pipeline (you)
+   Step: Pull kop-pipeline and start the task KOP local AI worker; check its log shows a tunnel (you)
+   Settled 2026-12-21: `KOP Fornits` was not missing: the owner had it disabled on 2026-10-20, to be turned on "only
+   with a new crawl" (docs/PLAN-ARCHIVE.md), and confirmed on 2026-12-21 that it stays off. Do not run
+   `scripts\fornits-task.ps1`: `tmp/fornits/` was wiped in October, so it would crawl the whole forum again (about
+   19 hours) and send every topic to the site a second time. The server already holds that crawl (7,540 topics).
+   `KOP Podcast Transcribe` (now on Python 3.12, kop-pipeline
+   [852cb26](https://github.com/kidsoverprofits/kop-pipeline/commit/852cb262a1d7bc1f9bfc9db6460c24f55d592145)) and
+   `KOP Podcast Backup` are registered, and `KOP local AI worker` is running; its task starts it again within 5
+   minutes if it stops. Nothing here is left for the owner.
+
 ## Moved 2026-12-10 (plan 2.4, Provo Canyon 1985 finished)
 
 ### 2.4 Decisions waiting
