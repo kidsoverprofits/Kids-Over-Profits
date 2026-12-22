@@ -1,6 +1,6 @@
 {
  "built": "2026-12-22 17:41 UTC",
- "source": "e1d8e934bb4ed2c1d3225d1b6ef561b562c09f3d",
+ "source": "538907e76d969d19bb7941a31a05ef2ffd36f04b",
  "sections": [
   {
    "key": "2",
@@ -3552,7 +3552,7 @@
       {
        "id": "3:serious-violations-scan-on-post",
        "lead": "Serious violations scan on post",
-       "text": "**Serious violations scan on post** (2026-12-22): the next scraper run's log prints \"serious violations scan read N new or changed reports\" per batch (or a scan error). The first nightly run after the deploy reads about 38,800 reports (the ~36,500 changed since their last scan, plus OR and HI) and should add about 210 pending cards and drop about 185 pending ones whose finding is gone from the report (mirror run): check `/home/kidsover/logs/inspection-highlights-scan.log` for the counts, then [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox) for the Oregon cards (label \"Substantiated abuse: ...\").",
+       "text": "**Serious violations scan on post** (2026-12-22): the next scraper run's log prints \"serious violations scan read N new or changed reports\" per batch (or a scan error). The catch-up already ran by hand on the server on 2026-12-22 (43,519 reports, 215 cards added, 206 pending withdrawn; backup `~/kop-backups/inspection-highlights-2026-12-22-before-rescan.json`). Still to look at: the 29 Oregon cards (label \"Substantiated abuse: ...\") at [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox).",
        "ask": "",
        "date": "2026-12-22",
        "why": "",
@@ -3565,7 +3565,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "f8a7fffca2b4"
+       "hash": "48c53e547427"
       }
      ]
     }
