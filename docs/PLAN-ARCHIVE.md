@@ -4,6 +4,29 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-22 (plan 4.2, NV facilities listed twice)
+
+### 4.2 Inspection reports
+
+- **NV facilities listed twice** (found 2026-11-13 in the live `api/inspections-read.php?state=NV`): Sierra Sage
+  Residential Treatment (the same five reports twice, e.g. report 44041 as rows 66057 and 122413), Sunarch Academy
+  (17 + 17), Thrive Greenhouse LLC (0 + 0) and Momentum Centers (2 + 1). Fold each pair into one facility row, drop
+  the duplicate reports, and find why the NV scraper made a second row.
+  - Cause (2026-12-21): `nv_scraper.py` sent ALiS's display licence number (`hfLicenseNumberToDisplay`, 11479-PRTF-2,
+    then 11479-PRTF-3 after the renewal) as program_name, and the write API keys facilities on state + name +
+    program_name; its state file keyed on the same number, so each renewal posted every report again on a new row.
+    By Dec 21 seven facilities had two rows (Reno Behavioral, Sierra Sage, Sunarch, Momentum Centers 11571, Silver
+    State, Seven Hills, Westcare). Thrive Greenhouse's two rows (12119, 12159) and Momentum Centers 12364 (7460 W
+    Darby) are separate licences, not duplicates.
+  - Fixed 2026-12-21: the scraper keys on the bare `hfLicenseNumber` and counts reports held under any of its old
+    display numbers as seen (kop-pipeline `scrapers/test_nv_scraper.py`). `seeds/nv-inspection-cleanup.json` (built
+    from the BigQuery copy, Dec 21) folds each older row's 55 reports into the current row, which holds all of them
+    (the current copy stays: it carries the PDF archive_name; the older copy's findings and reviews move to it), deletes the 7 emptied rows and renames all 18 others to the bare number;
+    `api/clean-nv-inspections.php` applies it, `scripts/test-nv-inspection-cleanup.php` tests it.
+  Step: After deploy, run php api/clean-nv-inspections.php on the server; the dry run should show moved 0, twins_folded 55, 7 removed, 18 renamed (you)
+  Step: Run php api/clean-nv-inspections.php apply, then the NV scraper; its first run posts every facility once with no new reports (you)
+  Settled 2026-12-22: `api/clean-nv-inspections.php apply` ran on 2026-12-21 at 13:53 server time (backup `~/kop-backups/nv-inspection-cleanup-20261221-195345.json`: 25 facilities, 55 reports). The NV scraper ran at 2026-12-21 15:33 and updated 17 facilities under their bare licence numbers, with no new rows; its only new reports were 3 for Child Haven (823: 10/23, 11/17 and 12/01/2026). The live NV data has 18 facilities, 197 reports, no suffixed licence numbers and no report held twice; Sunarch Academy is one row (11479, 17 reports). Courage Worldwide (12121) was not updated by that run; that follow-up stays in plan 4.2.
+
 ## Moved 2026-12-21 (plan 2.2 item 8, Windows tasks settled)
 
 ### 2.2 Scrapers and long runs on the owner's computer

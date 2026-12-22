@@ -1,6 +1,6 @@
 {
- "built": "2026-12-21 20:44 UTC",
- "source": "3d90af2790e17ca0d93095b604a6e43fd6c62dff",
+ "built": "2026-12-22 15:35 UTC",
+ "source": "04affd07bffddcadd7cb0ad0867ebfa0122710c3",
  "sections": [
   {
    "key": "2",
@@ -4142,37 +4142,22 @@
        "hash": "35ad9d9a574d"
       },
       {
-       "id": "4.2:nv-facilities-listed-twice",
-       "lead": "NV facilities listed twice",
-       "text": "**NV facilities listed twice** (found 2026-11-13 in the live `api/inspections-read.php?state=NV`): Sierra Sage Residential Treatment (the same five reports twice, e.g. report 44041 as rows 66057 and 122413), Sunarch Academy (17 + 17), Thrive Greenhouse LLC (0 + 0) and Momentum Centers (2 + 1). Fold each pair into one facility row, drop the duplicate reports, and find why the NV scraper made a second row. - Cause (2026-12-21): `nv_scraper.py` sent ALiS's display licence number (`hfLicenseNumberToDisplay`, 11479-PRTF-2, then 11479-PRTF-3 after the renewal) as program_name, and the write API keys facilities on state + name + program_name; its state file keyed on the same number, so each renewal posted every report again on a new row. By Dec 21 seven facilities had two rows (Reno Behavioral, Sierra Sage, Sunarch, Momentum Centers 11571, Silver State, Seven Hills, Westcare). Thrive Greenhouse's two rows (12119, 12159) and Momentum Centers 12364 (7460 W Darby) are separate licences, not duplicates. - Fixed 2026-12-21: the scraper keys on the bare `hfLicenseNumber` and counts reports held under any of its old display numbers as seen (kop-pipeline `scrapers/test_nv_scraper.py`). `seeds/nv-inspection-cleanup.json` (built from the BigQuery copy, Dec 21) folds each older row's 55 reports into the current row, which holds all of them (the current copy stays: it carries the PDF archive_name; the older copy's findings and reviews move to it), deletes the 7 emptied rows and renames all 18 others to the bare number; `api/clean-nv-inspections.php` applies it, `scripts/test-nv-inspection-cleanup.php` tests it.",
+       "id": "4.2:nv-courage-worldwide-inc-not-updated-by-the-dec-21-scraper-r",
+       "lead": "NV: Courage Worldwide, INC. not updated by the Dec 21 scraper run",
+       "text": "**NV: Courage Worldwide, INC. not updated by the Dec 21 scraper run** (found 2026-12-22). The run at 2026-12-21 15:33 updated 17 of NV's 18 facilities; Courage Worldwide (12121, licence active to 04/02/2027, 1 report) still carries its 2026-11-01 scrape. The run kept no log. Open: run `nv_scraper.py --dry-run` and see whether the ALiS search still returns it.",
        "ask": "",
-       "date": "2026-12-21",
+       "date": "2026-12-22",
        "why": "",
        "go": [],
        "choices": [],
        "time": "",
        "kind": "do",
        "focus": false,
-       "steps": [
-        {
-         "id": "after-deploy-run-php-api-clean-nv-inspections-php",
-         "label": "After deploy, run php api/clean-nv-inspections.php on the server; the dry run should show moved 0, twins_folded 55, 7 removed, 18 renamed (you)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "run-php-api-clean-nv-inspections-php-apply-then-th",
-         "label": "Run php api/clean-nv-inspections.php apply, then the NV scraper; its first run posts every facility once with no new reports (you)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        }
-       ],
+       "steps": [],
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "a38f56e33968"
+       "hash": "441bca7d1f26"
       },
       {
        "id": "4.2:va-dbhds-the-provider-search-refuses-every-visitor",
