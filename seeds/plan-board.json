@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 16:21 UTC",
- "source": "de3fadbc6e4b1bbe4910b22c3a570548a71c3d11",
+ "built": "2026-12-22 17:41 UTC",
+ "source": "e1d8e934bb4ed2c1d3225d1b6ef561b562c09f3d",
  "sections": [
   {
    "key": "2",
@@ -1583,10 +1583,10 @@
       {
        "id": "2.3:pending-public-facility-edits-owner-s-review-in-the-claude-d",
        "lead": "Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)",
-       "text": "**Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)**. Done 2026-12-22: approved #54, #55, #59, #63, #64, #66, #69, #70, #72, #79, #80, #81 with the owner's fixes (testimony moved, sourced, dated; published except #63 and #70, the owner's call); rejected #60, #62, #73, #84; WAFF note on 100076; stored addresses (location.raw) put back to the record's own on 13678, 12602, 10265, 13408, cleared on 100422; 13408 got ZIP 50046, former location 804 Kellogg Ave, Ames, and the IPR and Psychology Today links. No update emails went out: the nine whose senders asked to hear back wait in Review inbox > Update emails not sent (4.4 #26). Left pending by the owner: #67, #82, #83. Approving #63 also kept the sender's spelling \"Scissor Tail Pointe\" as an other name on 13593.",
-       "ask": "Merge 10401 Bryce Canyon Academy and 10409 Cedar Breaks Academy (same 580 N Main, Parowan; Woodbury Reports Feb 2009 says Cedar Breaks served girls 12-17 and closed January 2009)?",
+       "text": "**Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)**. Done 2026-12-22: approved #54, #55, #59, #63, #64, #66, #69, #70, #72, #79, #80, #81 with the owner's fixes (testimony moved, sourced, dated; published except #63 and #70, the owner's call); rejected #60, #62, #73, #84; WAFF note on 100076; stored addresses (location.raw) put back to the record's own on 13678, 12602, 10265, 13408, cleared on 100422; 13408 got ZIP 50046, former location 804 Kellogg Ave, Ames, and the IPR and Psychology Today links. No update emails went out: the nine whose senders asked to hear back wait in Review inbox > Update emails not sent (4.4 #26). Left pending by the owner: #67, #82, #83. Approving #63 also kept the sender's spelling \"Scissor Tail Pointe\" as an other name on 13593. 10401 Bryce Canyon Academy and 10409 Cedar Breaks Academy (580 N Main, Parowan) are two programs, not one: Cedar Breaks was a girls' program 2005-2009 (Woodbury Reports, June 2009) and Lost and Found Youth Academy moved there in November 2009 and became Bryce Canyon (HEAL staff list, archived 2025-07-19). Owner 2026-12-22: tied as separate programs on one campus (Merge Duplicates), and \"Cedar Breaks Academy\" taken off 10401's other names (it had come in with #81). Cedar Breaks' cached page lags (plan 4.7 #22).",
+       "ask": "Send or mark done each of the nine in Review inbox > Update emails not sent, when ready",
        "date": "2026-12-22",
-       "why": "Two records for one address.",
+       "why": "Nine people asked to hear back; nothing has been sent.",
        "go": [
         {
          "label": "Admin Submissions",
@@ -1594,22 +1594,14 @@
         }
        ],
        "choices": [],
-       "time": "1 min",
+       "time": "1 min each",
        "kind": "do",
        "focus": false,
-       "steps": [
-        {
-         "id": "owner-in-update-emails-not-sent-send-or-mark-done",
-         "label": "Owner: in Update emails not sent, send or mark done each of the nine when ready.",
-         "url": "",
-         "note": "",
-         "answer": ""
-        }
-       ],
+       "steps": [],
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "646003747925"
+       "hash": "5a2d7a9df699"
       }
      ]
     },
@@ -6748,6 +6740,39 @@
        "status": "",
        "touched": "2026-11-18",
        "hash": "d37facd4df80"
+      },
+      {
+       "id": "4.7:a-campus-link-does-not-refresh-the-cached-facility-pages",
+       "lead": "A campus link does not refresh the cached facility pages",
+       "text": "**A campus link does not refresh the cached facility pages** (2026-12-22, found tying Bryce Canyon Academy 10401 and Cedar Breaks Academy 10409 as separate programs on one campus). `kop_campus_tie()` (`inc/campus-programs.php`, called from Merge Duplicates and Program Homes) changes the page fingerprint but purges no LiteSpeed copy, so a page already cached keeps showing no \"Shares a campus with\" line. Bryce Canyon's page was refreshed by a record save after the tie; https://kidsoverprofits.org/facility/cedar-breaks-academy-ut/ still served the old copy (with `?v=...` the line shows). An unchanged save does not purge either. Fix: purge both records' pages (kop_seed_purge_post() or the facility page purge the record save uses) in kop_campus_tie(), kop_campus_tie_school() and kop_campus_undo(); check DATA-FLOWS.md \"Homes, campuses\" and say so there.",
+       "ask": "Nothing",
+       "date": "2026-12-22",
+       "why": "A campus link made on the admin screens does not show on a cached page until something else purges it.",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [
+        {
+         "id": "purge-both-pages-on-tie-school-tie-and-undo-test-w",
+         "label": "Purge both pages on tie, school tie and undo; test with scripts/test-campus-programs.php",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "after-deploy-check-the-cedar-breaks-page-logged-ou",
+         "label": "After deploy, check the Cedar Breaks page logged out shows \"Shares a campus with Bryce Canyon Academy\"",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
+       "left": "",
+       "status": "",
+       "touched": "2026-12-22",
+       "hash": "1cbf77511fa9"
       }
      ]
     },
