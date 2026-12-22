@@ -107,6 +107,7 @@ $reportStmt = $pdo->prepare("
          raw_content, content_length, is_structured, summary, categories_json)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON DUPLICATE KEY UPDATE
+        id = LAST_INSERT_ID(id),
         report_date = VALUES(report_date),
         report_url = VALUES(report_url),
         raw_content = VALUES(raw_content),
@@ -123,6 +124,41 @@ $lookupStmt = $pdo->prepare("
 
 $facilitiesSaved = 0;
 $reportsSaved = 0;
+$reportRowIds = [];
+
+/**
+ * Run the serious violations scanner (inc/inspection-highlights.php) over the
+ * reports this post wrote, once they are saved. It reads only the rows that
+ * are new or changed since their last scan, queues what it finds as pending
+ * in Review inbox > Serious violations and publishes nothing. It stops after
+ * about 15 seconds so the scraper's request does not time out; rows it did
+ * not reach stay unscanned and the nightly cron (api/scan-inspection-highlights.php)
+ * reads them. A scanner error is reported in the answer and logged, never
+ * failing a post whose reports are already saved.
+ */
+function kop_inspections_write_scan(PDO $pdo, $state, array $reportRowIds) {
+    $out = ['scanned' => 0, 'added' => 0, 'refreshed' => 0, 'dropped' => 0, 'left_for_nightly_run' => 0];
+    if (!$reportRowIds) return $out;
+    try {
+        require_once dirname(__DIR__) . '/inc/inspection-highlights.php';
+        if (!in_array($state, kop_ih_supported_states(), true)) {
+            $out['note'] = "The scanner has no reader for $state reports.";
+            return $out;
+        }
+        @set_time_limit(120);
+        $started = microtime(true);
+        do {
+            $r = kop_ih_scan($pdo, 500, true, [$state], false, $reportRowIds);
+            foreach (['scanned', 'added', 'refreshed', 'dropped'] as $k) $out[$k] += $r[$k];
+            $out['left_for_nightly_run'] = $r['remaining'];
+        } while ($r['scanned'] > 0 && $r['remaining'] > 0 && microtime(true) - $started < 15);
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log('inspections-write serious violations scan: ' . $e->getMessage());
+        $out['error'] = $e->getMessage();
+    }
+    return $out;
+}
 
 try {
     $pdo->beginTransaction();
@@ -177,6 +213,9 @@ try {
                 json_encode($categories, JSON_UNESCAPED_UNICODE),
             ]);
             $reportsSaved++;
+            // The row's id, inserted or already there (id = LAST_INSERT_ID(id) above).
+            $reportRowId = (int) $pdo->lastInsertId();
+            if ($reportRowId > 0) $reportRowIds[] = $reportRowId;
         }
     }
 
@@ -187,6 +226,7 @@ try {
         'state' => $state,
         'facilities_saved' => $facilitiesSaved,
         'reports_saved' => $reportsSaved,
+        'serious_violations' => kop_inspections_write_scan($pdo, $state, $reportRowIds),
     ]);
 
 } catch (Exception $e) {

@@ -849,7 +849,7 @@ $d['form'] = 'table';
 check(kop_ih_extract('PA', array('categories_json' => json_encode($d))) === array(), 'PA: a table-form scan is left out');
 unset($d['form'], $d['counts_as_violation']);
 check(kop_ih_extract('PA', array('categories_json' => json_encode($d))) === array(), 'PA: a document the page does not count is left out');
-check(!in_array('NV', kop_ih_supported_states(), true) && !in_array('OR', kop_ih_supported_states(), true) && count(kop_ih_supported_states()) === 25, 'states: 25 supported, Nevada and Oregon left out');
+check(!in_array('NV', kop_ih_supported_states(), true) && in_array('OR', kop_ih_supported_states(), true) && in_array('HI', kop_ih_supported_states(), true) && count(kop_ih_supported_states()) === 27, 'states: 27 supported, Nevada (no finding text) left out');
 
 // Montana (js/data/mt_reports.json, copied in by api/lib-mt-reports.php): findings passages, never the plan.
 $mt = static function (array $survey) { return array('report_date' => '09/14/2018', 'raw_content' => '', 'categories_json' => json_encode($survey)); };
@@ -872,7 +872,7 @@ require_once dirname(__DIR__) . '/api/lib-mt-reports.php';
 $mtdb = new PDO('sqlite::memory:');
 $mtdb->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $mtdb->exec('CREATE TABLE inspection_facilities (id INTEGER PRIMARY KEY, state TEXT, facility_name TEXT, full_address TEXT, phone TEXT, program_category TEXT, program_name TEXT, executive_director TEXT, scraped_timestamp TEXT)');
-$mtdb->exec('CREATE TABLE inspection_reports (id INTEGER PRIMARY KEY, facility_id INT, report_id TEXT, report_date TEXT, report_url TEXT, raw_content TEXT, content_length INT, is_structured INT, summary TEXT, categories_json TEXT)');
+$mtdb->exec('CREATE TABLE inspection_reports (id INTEGER PRIMARY KEY, facility_id INT, report_id TEXT, report_date TEXT, report_url TEXT, raw_content TEXT, content_length INT, is_structured INT, summary TEXT, categories_json TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)');
 $dry = kop_mt_reports_import($mtdb, false);
 check($dry['added'] > 250 && (int) $mtdb->query('SELECT COUNT(*) FROM inspection_reports')->fetchColumn() === 0, 'MT import: a dry run counts and writes nothing');
 $first = kop_mt_reports_import($mtdb, true);
@@ -887,7 +887,7 @@ check(kop_ih_scanner_version('TX') === kop_ih_scanner_version() + ((kop_ih_state
 $vdb = new PDO('sqlite::memory:');
 $vdb->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $vdb->exec('CREATE TABLE inspection_facilities (id INTEGER PRIMARY KEY, state TEXT, facility_name TEXT)');
-$vdb->exec('CREATE TABLE inspection_reports (id INTEGER PRIMARY KEY, facility_id INT, report_id TEXT, report_date TEXT, categories_json TEXT, raw_content TEXT)');
+$vdb->exec('CREATE TABLE inspection_reports (id INTEGER PRIMARY KEY, facility_id INT, report_id TEXT, report_date TEXT, categories_json TEXT, raw_content TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)');
 $vdb->exec("INSERT INTO inspection_facilities VALUES (1, 'TX', 'A'), (2, 'PA', 'B')");
 $vrow = $vdb->prepare('INSERT INTO inspection_reports (facility_id, report_id, report_date, categories_json, raw_content) VALUES (?, ?, ?, ?, ?)');
 $vrow->execute(array(1, 't1', '2024-01-01', json_encode(array('Standard Risk Level' => 'High', 'Deficiency Narrative' => 'Staff punched a resident in the face.')), ''));
@@ -900,6 +900,36 @@ $vdb->exec('UPDATE inspection_highlight_scans SET scanner_version = scanner_vers
 $bumped = kop_ih_scan($vdb, 100, true, array('TX', 'PA'));
 check($bumped['scanned'] === 1 && $bumped['remaining'] === 0, 'versions: only the report of the state whose rules moved is read again');
 check((int) $vdb->query('SELECT scanner_version FROM inspection_highlight_scans WHERE report_id = 2')->fetchColumn() === kop_ih_scanner_version('PA'), 'versions: it is marked with its state\'s version');
+
+// A report the scraper posted again with changed text (updated_at after its last scan) is read again, once.
+$vdb->exec("UPDATE inspection_highlight_scans SET scanned_at = '2000-01-01 00:00:00' WHERE report_id = 1");
+$changed = kop_ih_scan($vdb, 100, true, array('TX', 'PA'));
+$after = kop_ih_scan($vdb, 100, true, array('TX', 'PA'));
+check($changed['scanned'] === 1 && $after['scanned'] === 0, 'changed: a report changed after its scan is read again, and then not again');
+// The same finding with its report's text changed elsewhere (new hash) is not queued again beside the reviewed one.
+$vdb->exec("UPDATE inspection_highlights SET status = 'rejected' WHERE report_id = 1");
+$vrow->execute(array(1, 't2', '2024-01-01', json_encode(array('Standard Risk Level' => 'High', 'Deficiency Narrative' => 'Staff punched a resident in the face!')), ''));
+$re = kop_ih_scan($vdb, 100, true, array('TX'), false, array(3));
+check($re['scanned'] === 1 && $re['added'] === 0 && $re['duplicate'] === 1, 'changed: a finding a person already rejected on that day is not queued again; added ' . $re['added']);
+// $report_ids: only the rows a post wrote are read.
+$vrow->execute(array(2, 'p2', '2024-02-01', json_encode(array('counts_as_violation' => true, 'citations' => array(array('regulation' => '3800.32', 'violation' => 'Staff person B kicked child #2 in the leg.')))), ''));
+$only = kop_ih_scan($vdb, 100, true, array('TX', 'PA'), false, array(4));
+check($only['scanned'] === 1 && $only['added'] === 1 && $only['remaining'] === 0, 'report ids: a post\'s own rows are read and the rest left for the nightly run');
+
+// Oregon (or_scraper.py): only the substantiated abuse reports are read.
+$or = static function (array $cats) { return array('report_date' => '2024-07-01', 'raw_content' => '', 'categories_json' => json_encode($cats)); };
+$c = kop_ih_candidates('OR', $or(array('kind' => 'abuse_substantiated', 'finding' => 'Substantiated', 'abuse_types' => array('Sexual Abuse'),
+    'narrative' => 'One allegation of Sexual Abuse was substantiated on a staff after that staff kissed and fondled a youth in care.')));
+check(count($c) === 1 && $c[0]['category'] === 'sexual_abuse' && $c[0]['state_label'] === 'Substantiated abuse: Sexual Abuse' && $c[0]['kind'] === 'complaint', 'OR: a substantiated abuse report is queued with its abuse type');
+check(kop_ih_extract('OR', $or(array('kind' => 'restraint_report', 'restraints' => 4, 'restraint_injuries' => 1))) === array(), 'OR: the quarterly restraint counts give nothing');
+check(kop_ih_extract('OR', $or(array('report_type' => 'Unannounced', 'findings' => array(array('rule' => '419-400-0180', 'excerpt' => 'Restraint shall not be used to cause injury. All files reviewed did not include debriefing notes.'))))) === array(), 'OR: a licensing review\'s spliced rule and comment columns give nothing');
+// Hawaii (hi_scraper.py): the surveyor's finding, not the rule or the facility's plan.
+$hi = static function (array $cats) { return array('report_date' => '2024-07-25', 'raw_content' => '', 'categories_json' => json_encode($cats)); };
+$f = kop_ih_extract('HI', $hi(array('kind' => 'deficiencies', 'inspection_type' => 'Annual', 'deficiencies' => array(
+    array('rule' => 'HAR §11-98-10', 'heading' => 'Minimum standards', 'rule_text' => 'Each facility shall develop written policies.', 'finding' => 'Staff struck a resident with a closed fist during a meal.', 'correction' => 'Staff member was terminated and all staff retrained.', 'future_plan' => ''),
+))));
+check(count($f) === 1 && strpos($f[0]['text'], 'Staff struck') === 0 && $f[0]['state_label'] === 'Deficiency cited, annual inspection' && $f[0]['standard'] === 'HAR §11-98-10 Minimum standards', 'HI: the finding is read with its rule');
+check(kop_ih_extract('HI', $hi(array('kind' => 'no_deficiencies', 'deficiencies' => array()))) === array(), 'HI: a report with no deficiencies gives nothing');
 
 // Washington (wa_scraper.py): findings read column by column; older rows without them give nothing.
 $wa = static function (array $cats) { return array('report_date' => '2023-09-20', 'raw_content' => 'spliced columns', 'categories_json' => json_encode($cats)); };

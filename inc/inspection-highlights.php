@@ -745,15 +745,16 @@ if (!function_exists('kop_ih_scanner_version')) {
      * which its scraper fills column by column since 2026-10-05 (before, the
      * rule, the finding and the facility's plan came out interleaved line by
      * line, so older rows give nothing until rescraped). Nevada stores no
-     * finding text. Oregon's
-     * site visit findings are almost all the rule's own wording run together
-     * with what the licensor saw (a dry run on 2026-09-28 queued 90, nearly
-     * every one a quoted rule), so it is left out. Montana's surveys reach
+     * finding text, so it has none. Oregon's site visit findings are almost
+     * all the rule's own wording run together with what the licensor saw (a
+     * dry run on 2026-09-28 queued 90, nearly every one a quoted rule), so
+     * only its substantiated abuse reports are read (kop_ih_extract_or, since
+     * 2026-12-22). Hawaii's statements of deficiencies since 2026-12-22 too. Montana's surveys reach
      * inspection_reports through api/lib-mt-reports.php, not a scraper.
      */
     function kop_ih_supported_states() {
         return array('TX', 'CA', 'UT', 'AZ', 'CT', 'NC', 'GA', 'MN', 'AR', 'FL', 'OK',
-            'PA', 'MI', 'MT', 'NH', 'WY', 'ID', 'ME', 'OH', 'WV', 'IA', 'MD', 'SD', 'VA', 'WA');
+            'PA', 'MI', 'MT', 'NH', 'WY', 'ID', 'ME', 'OH', 'WV', 'IA', 'MD', 'SD', 'VA', 'WA', 'OR', 'HI');
     }
 
     /**
@@ -806,6 +807,8 @@ if (!function_exists('kop_ih_scanner_version')) {
             case 'PA': return kop_ih_extract_pa($data);
             case 'MT': return kop_ih_extract_mt($data);
             case 'WA': return kop_ih_extract_wa($data);
+            case 'OR': return kop_ih_extract_or($data);
+            case 'HI': return kop_ih_extract_hi($data);
         }
         return array();
     }
@@ -1815,6 +1818,57 @@ if (!function_exists('kop_ih_scanner_version')) {
     }
 
     /**
+     * Oregon (or_scraper.py): three kinds of row. A substantiated abuse report
+     * (categories.kind abuse_substantiated, from ODHS's quarterly legislative
+     * reports) is an investigation ODHS substantiated; its "Nature of abuse"
+     * (narrative) is the finding. The quarterly restraint and seclusion counts
+     * (restraint_report) hold numbers only. A licensing review's findings are
+     * read from a two-column PDF, so each excerpt runs the rule's own wording
+     * into the coordinator's comments line by line ("restraint", "abuse" and
+     * "injury" are in the rules themselves) and cannot be read as a finding;
+     * those are left out.
+     */
+    function kop_ih_extract_or(array $data) {
+        if (($data['kind'] ?? '') !== 'abuse_substantiated') return array();
+        if (strcasecmp(trim((string) ($data['finding'] ?? '')), 'Substantiated') !== 0) return array();
+        $text = kop_ih_clean_text($data['narrative'] ?? '');
+        if (mb_strlen($text) < 30) return array();
+        $types = array_values(array_filter(array_map('trim', (array) ($data['abuse_types'] ?? array()))));
+        if (!$types && trim((string) ($data['abuse_type'] ?? '')) !== '') $types = array(trim((string) $data['abuse_type']));
+        return array(array(
+            'text' => $text, 'standard' => '',
+            'state_label' => 'Substantiated abuse' . ($types ? ': ' . implode(', ', $types) : ''),
+            'factor' => 1.0, 'corrected_on_site' => null, 'kind' => 'complaint',
+        ));
+    }
+
+    /**
+     * Hawaii (hi_scraper.py): one row per statement of deficiencies the
+     * Office of Health Care Assurance posts. categories.deficiencies lists the
+     * rules not met, each with the surveyor's finding; rule_text is the rule's
+     * wording and correction / future_plan are the facility's answer, so only
+     * the finding is read.
+     */
+    function kop_ih_extract_hi(array $data) {
+        $type = strtolower(trim((string) ($data['inspection_type'] ?? '')));
+        $complaint = (bool) preg_match('/complaint|investigat|incident/', $type);
+        $label = 'Deficiency cited' . ($type !== '' ? ', ' . $type . ($complaint ? '' : ' inspection') : '');
+        $out = array();
+        foreach ((array) ($data['deficiencies'] ?? array()) as $d) {
+            if (!is_array($d)) continue;
+            $text = kop_ih_clean_text($d['finding'] ?? '');
+            if (mb_strlen($text) < 30) continue;
+            $rule = trim((string) ($d['rule'] ?? '') . ' ' . (string) ($d['heading'] ?? ''));
+            $out[] = array(
+                'text' => $text, 'standard' => kop_ih_short_standard($rule),
+                'state_label' => $label, 'factor' => kop_ih_citation_factor($complaint),
+                'corrected_on_site' => null, 'kind' => $complaint ? 'complaint' : 'citation',
+            );
+        }
+        return $out;
+    }
+
+    /**
      * Texas: every row is one citation, with HHSC's own risk level. A
      * citation is a deficiency the inspector found, so it is substantiated
      * by nature; there is no complaint outcome to read.
@@ -2386,11 +2440,17 @@ if (!function_exists('kop_ih_scanner_version')) {
         return array_values(array_unique($ids));
     }
 
-    /** Whether an approved finding of this facility (under any of its records) on this day already holds the excerpt. */
+    /**
+     * Whether a reviewed finding of this facility (under any of its records) on
+     * this day already holds the excerpt: an approved one, which may have other
+     * findings folded in, or a rejected one. A report the scraper posts again
+     * with its text changed elsewhere gives the same finding a new hash; it is
+     * not queued a second time.
+     */
     function kop_ih_same_day_covers(PDO $pdo, $facility_id, $date, $excerpt) {
         if ($date === null || $date === '') return false;
         $twins = kop_ih_facility_twins($pdo, $facility_id);
-        $stmt = $pdo->prepare("SELECT excerpt FROM inspection_highlights WHERE facility_id IN (" . implode(',', $twins) . ") AND finding_date = ? AND status = 'approved'");
+        $stmt = $pdo->prepare("SELECT excerpt FROM inspection_highlights WHERE facility_id IN (" . implode(',', $twins) . ") AND finding_date = ? AND status IN ('approved', 'rejected')");
         $stmt->execute(array($date));
         foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $existing) {
             if (kop_ih_excerpt_covered($existing, $excerpt)) return true;
@@ -2516,23 +2576,31 @@ if (!function_exists('kop_ih_scanner_version')) {
     }
 
     /**
-     * Scan up to $limit reports not yet seen at this scanner version.
-     * With $apply false nothing is written and the candidates are returned
-     * for a dry run; $rescan_all (dry runs) looks at every report, scanned
-     * or not. Returns scanned, remaining, the store counts, and
-     * (dry run only) the candidates.
+     * Scan up to $limit reports that need it. A report needs a scan when it
+     * was never scanned with its state's rules version, or when it changed
+     * after its last scan (inspection_reports.updated_at, which MySQL moves
+     * only when a value really changes: a scraper posting the same report
+     * again leaves it alone). With $apply false nothing is written and the
+     * candidates are returned for a dry run; $rescan_all (dry runs) looks at
+     * every report, scanned or not. $report_ids narrows the scan to those
+     * inspection_reports.id (the rows a post just wrote, api/inspections-write.php);
+     * a row among them already scanned as it stands is skipped. Returns
+     * scanned, remaining, the store counts, and (dry run only) the candidates.
      */
-    function kop_ih_scan(PDO $pdo, $limit = 2000, $apply = false, array $states = array(), $rescan_all = false) {
+    function kop_ih_scan(PDO $pdo, $limit = 2000, $apply = false, array $states = array(), $rescan_all = false, array $report_ids = array()) {
         $states = $states ? array_values(array_intersect(array_map('strtoupper', $states), kop_ih_supported_states())) : kop_ih_supported_states();
         $result = array('scanned' => 0, 'remaining' => 0, 'added' => 0, 'refreshed' => 0, 'kept' => 0, 'dropped' => 0, 'duplicate' => 0, 'relabelled' => 0, 'candidates' => array());
         $seen = array();
         if (!$states) return $result;
+        $report_ids = array_values(array_unique(array_filter(array_map('intval', $report_ids))));
         if ($apply) kop_ih_ensure_tables($pdo);
 
         $in = implode(',', array_fill(0, count($states), '?'));
         $has_scans = !$rescan_all && ($apply || kop_ih_table_exists($pdo, 'inspection_highlight_scans'));
-        $join = $has_scans ? 'LEFT JOIN inspection_highlight_scans s ON s.report_id = r.id AND s.scanner_version = ' . kop_ih_scanner_version_sql($states) : '';
+        $join = $has_scans ? 'LEFT JOIN inspection_highlight_scans s ON s.report_id = r.id AND s.scanner_version = ' . kop_ih_scanner_version_sql($states)
+            . ' AND (r.updated_at IS NULL OR s.scanned_at >= r.updated_at)' : '';
         $where = "f.state IN ($in)" . ($has_scans ? ' AND s.report_id IS NULL' : '');
+        if ($report_ids) $where .= ' AND r.id IN (' . implode(',', $report_ids) . ')';
 
         $count = $pdo->prepare("SELECT COUNT(*) FROM inspection_reports r JOIN inspection_facilities f ON f.id = r.facility_id $join WHERE $where");
         $count->execute($states);
@@ -2546,10 +2614,11 @@ if (!function_exists('kop_ih_scanner_version')) {
 
         $mark = null;
         if ($apply) {
+            // scanned_at is set on every scan, also when the version stays the same, so a changed report is not read again until it changes again.
             $mark = $pdo->prepare(kop_ih_is_sqlite($pdo)
-                ? 'INSERT OR REPLACE INTO inspection_highlight_scans (report_id, scanner_version) VALUES (?, ?)'
+                ? 'INSERT OR REPLACE INTO inspection_highlight_scans (report_id, scanner_version, scanned_at) VALUES (?, ?, CURRENT_TIMESTAMP)'
                 : 'INSERT INTO inspection_highlight_scans (report_id, scanner_version) VALUES (?, ?)
-                   ON DUPLICATE KEY UPDATE scanner_version = VALUES(scanner_version)');
+                   ON DUPLICATE KEY UPDATE scanner_version = VALUES(scanner_version), scanned_at = CURRENT_TIMESTAMP');
             $pdo->beginTransaction();
         }
         foreach ($rows as $row) {

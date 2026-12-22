@@ -68,6 +68,12 @@ php scripts/test-inspection-links.php --file=<scraper --out json> [--state=PA]  
 # counts each report once into inspection_report_counts (bump kop_irl_version() after changing a rule); records and companies
 # take inspection rows by the facility pages' name rule + Inspection Links. Pending findings are admin-only, never public
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-inspection-rollup.php [--list]   # rules, full count on an in-memory copy, page parity, the screen
+# Serious violations scanner (inc/inspection-highlights.php; rules and cron in docs/state-inspection-reports/README.md
+# "Severe Findings"): runs on every post to api/inspections-write.php over the rows that post wrote (about 15 s at most,
+# answer key serious_violations), and nightly over every report not yet scanned with its state's rules or changed since
+# its last scan (updated_at after scanned_at). Nothing is published; cards wait at Review inbox > Serious violations
+php -d extension=mbstring -d extension=pdo_sqlite -d memory_limit=3G scripts/test-inspection-highlights.php   # rules, adapters, rescans, then a dry run of the mirror
+php api/scan-inspection-highlights.php [apply] [--states=OR,HI]   # on the server (ea-php82); the browser form is a dry run unless ?apply=1
 # Plain-language summaries for hard-to-read serious findings (inc/highlight-summaries.php): kop_hs_reasons() picks approved findings with
 # codes, numbered people, stitched fragments, run-on sentences or legal citations (about 10%); an hourly job asks the AI (alternating Groq/Gemini)
 # for 1-3 plain sentences from the state's text only; drafts wait at KOP Tools > Review inbox > Plain summaries (edit, approve, reject, write
