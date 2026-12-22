@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 16:17 UTC",
- "source": "f3ee29ad5d4e2dbaeb13776e4c2e5956b1eab88b",
+ "built": "2026-12-22 16:21 UTC",
+ "source": "de3fadbc6e4b1bbe4910b22c3a570548a71c3d11",
  "sections": [
   {
    "key": "2",
@@ -1583,87 +1583,24 @@
       {
        "id": "2.3:pending-public-facility-edits-owner-s-review-in-the-claude-d",
        "lead": "Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)",
-       "text": "**Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)**. Done 2026-12-22: approved #54, #64, #72, #81 with the owner's fixes (testimony moved, sourced, dated and published); rejected #62, #73, #84; WAFF note on 100076. **Held: the nine whose submitters asked to hear back (#55, #59, #60, #63, #66, #69, #70, #79, #80)**, because approving or rejecting sends them the automatic form letter, which the owner does not want sent as it is (4.4 #26). 4.4 #26 is built (the update email is off unless switched on, and decided items with it off wait in the queue \"Update emails not sent\"), so once it is deployed these can be done with the owner's fixes below and no email goes out. Left pending by the owner: #67, #82, #83.",
-       "ask": "Nothing; a session applies the held nine after the 4.4 #26 deploy is checked",
+       "text": "**Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)**. Done 2026-12-22: approved #54, #55, #59, #63, #64, #66, #69, #70, #72, #79, #80, #81 with the owner's fixes (testimony moved, sourced, dated; published except #63 and #70, the owner's call); rejected #60, #62, #73, #84; WAFF note on 100076; stored addresses (location.raw) put back to the record's own on 13678, 12602, 10265, 13408, cleared on 100422; 13408 got ZIP 50046, former location 804 Kellogg Ave, Ames, and the IPR and Psychology Today links. No update emails went out: the nine whose senders asked to hear back wait in Review inbox > Update emails not sent (4.4 #26). Left pending by the owner: #67, #82, #83. Approving #63 also kept the sender's spelling \"Scissor Tail Pointe\" as an other name on 13593.",
+       "ask": "Merge 10401 Bryce Canyon Academy and 10409 Cedar Breaks Academy (same 580 N Main, Parowan; Woodbury Reports Feb 2009 says Cedar Breaks served girls 12-17 and closed January 2009)?",
        "date": "2026-12-22",
-       "why": "The fixes are decided; only the email is in the way.",
+       "why": "Two records for one address.",
        "go": [
         {
-         "label": "Review inbox",
-         "url": "https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox"
+         "label": "Admin Submissions",
+         "url": "https://kidsoverprofits.org/admin-submissions/"
         }
        ],
        "choices": [],
-       "time": "none for the owner How: card Edit/Move/Remove (POST `api/manage-submissions.php` 'edit_suggestion'), then Approve/Reject. Move to Survivor testimony sets only the text: set source and date with an 'item' edit, then tick publish after approval with the inline editor (`facility:<id>:testimony`). A removed street comes back from the typed address (location.raw, not editable on the card): set street and city to the record's own, then fix raw after approval (`facility:<id>:raw`). Testimony source: \"Submitted by a survivor / a parent / a family member (submission #N)\", date = the row's created_at date.",
+       "time": "1 min",
        "kind": "do",
        "focus": false,
        "steps": [
         {
-         "id": "55-jackson-feild-homes-12876-testimony-only-family",
-         "label": "55 Jackson-Feild Homes (12876): testimony only (family member, 2026-10-18, publish): \"There is no clinical staff on weekends. Family cannot visit their loved ones because only hourly staff is employed on weekends. Child over medicated and cannot stay awake to call family at 7 pm.\"",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "59-interactive-youth-transport-keep-website-ceo-bo",
-         "label": "59 Interactive Youth Transport: keep website, CEO Bobby Tredinnick, licensing \"State of Utah\"; empty service areas, vehicles, pickup methods, restraint practices, affiliations, known facilities, lawsuits; note = the owner's CEO-claims note (Dec 22 message)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "60-youth-care-of-utah-reject-replaced-by-83",
-         "label": "60 Youth Care of Utah: reject (replaced by #83)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "63-scissor-tail-pointe-rename-the-entry-to-scissor",
-         "label": "63 Scissor Tail Pointe: rename the entry to \"Scissor Tail Point\" so it merges into 13593; keep deaths yes, referrer \"Oklahoma Office of Juvenile Affairs\"; drop privately owned and location text; testimony from the field note (parent, 2026-11-05, publish false)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "66-los-pinos-100422-other-name-los-pinos-forestry",
-         "label": "66 Los Pinos (100422): other name Los Pinos Forestry Camp, gender Male; drop owner, street, city, years/status text, status notes, type, capacity, staff, \"Ages: Ukn\" note; testimony (survivor, 2026-11-09, publish): \"A lot of sexual abuse by counselors in that facility.\"",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "69-peniel-12602-type-boarding-school-gender-co-ed",
-         "label": "69 Peniel (12602): type Boarding school, gender Co-ed, other name Peniel Christian Boarding School; drop street, ages, operator, gender note; testimony (survivor, 2026-11-11, publish): \"We were beaten, raped, shunned, yelled at, told we were sinners and horrors.\"",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "70-heritage-school-10265-staff-ron-whitney-former",
-         "label": "70 Heritage School (10265): staff Ron Whitney, former leader (left 1993; Woodbury Reports Dec 1993); drop operator, street, years, notes; testimony = \"I was there for 1977 school year.\" + \"Violently beaten and abused by Whitney.\" (survivor, 2026-11-16, publish false)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "79-pathway-of-madison-county-13678-testimony-only",
-         "label": "79 Pathway of Madison County (13678): testimony only (survivor, 2026-12-06 by created_at; the Dec 21 doc says 12-07; publish)",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "80-yss-ember-recovery-13408-the-owner-s-address-op",
-         "label": "80 YSS Ember Recovery (13408): the owner's address/operator/staff/type/ages/websites/note list; after approval add 804 Kellogg Ave, Ames as a former location and the IPR + Psychology Today links. Check gender first: Psychology Today calls the program \"gender-specific\" (sexes kept apart), against \"Co-ed\"",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "ask-the-owner-whether-to-merge-10401-bryce-canyon",
-         "label": "Ask the owner whether to merge 10401 Bryce Canyon Academy and 10409 Cedar Breaks Academy (same 580 N Main, Parowan)",
+         "id": "owner-in-update-emails-not-sent-send-or-mark-done",
+         "label": "Owner: in Update emails not sent, send or mark done each of the nine when ready.",
          "url": "",
          "note": "",
          "answer": ""
@@ -1672,7 +1609,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "7f1ef8bc3b6b"
+       "hash": "646003747925"
       }
      ]
     },
