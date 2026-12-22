@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 15:35 UTC",
- "source": "04affd07bffddcadd7cb0ad0867ebfa0122710c3",
+ "built": "2026-12-22 15:53 UTC",
+ "source": "666be01ddc7d51c14f47d451924e64a30de52cbe",
  "sections": [
   {
    "key": "2",
@@ -4144,7 +4144,7 @@
       {
        "id": "4.2:nv-courage-worldwide-inc-not-updated-by-the-dec-21-scraper-r",
        "lead": "NV: Courage Worldwide, INC. not updated by the Dec 21 scraper run",
-       "text": "**NV: Courage Worldwide, INC. not updated by the Dec 21 scraper run** (found 2026-12-22). The run at 2026-12-21 15:33 updated 17 of NV's 18 facilities; Courage Worldwide (12121, licence active to 04/02/2027, 1 report) still carries its 2026-11-01 scrape. The run kept no log. Open: run `nv_scraper.py --dry-run` and see whether the ALiS search still returns it.",
+       "text": "**NV: Courage Worldwide, INC. not updated by the Dec 21 scraper run** (found 2026-12-22). The run at 2026-12-21 15:33 updated 17 of NV's 18 facilities; Courage Worldwide (12121, licence active to 04/02/2027, 1 report) still carries its 2026-11-01 scrape. The run kept no log. - Checked 2026-12-22 (`nv_scraper.py --dry-run`, PDFs sent to a scratch folder; nothing posted, state file unchanged): ALiS no longer lists 12121. The PRTF search returns 15 facilities without it, and the ADA (27 rows) and RCF (3 rows) searches do not have it either, so the minor-serving filter is not what drops it. The dry run found 16 facilities and 0 new reports. KOP's facility record is Courage House Nevada (100884), marked Closed from the operator's site; its licensing line says the PRTF licence was \"not verified on state lookup\", though ALiS listed it as 12121-PRTF-0 on 2026-11-01. The inspection row stays as it is (Active) until the research task \"When did Courage House Nevada's state PRTF licence (12121) end?\" is settled.",
        "ask": "",
        "date": "2026-12-22",
        "why": "",
@@ -4157,7 +4157,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "441bca7d1f26"
+       "hash": "c963ff69c39f"
       },
       {
        "id": "4.2:va-dbhds-the-provider-search-refuses-every-visitor",

@@ -39003,7 +39003,35 @@
      "kind": "news"
     }
    ]
+  },
+  {
+   "key": "wrong-years-eras-or-places-on-a:when-did-courage-house-nevada-s-state-prtf-licen",
+   "section": "Wrong years, eras or places on a record",
+   "title": "When did Courage House Nevada's state PRTF licence (12121) end?",
+   "text": "Nevada's licence search (ALiS) listed Courage Worldwide, INC. as a psychiatric residential treatment facility, licence 12121-PRTF-0, active to 04/02/2027, on 2026-11-01. By 2026-12-21 the state's PRTF search no longer lists it. KOP's record says the home closed, from the operator's own site (board authorized orderly closure). Find the date the licence ended and whether the state record gives a reason (closed, surrendered, revoked), and the closing date for the record.",
+   "context": "",
+   "records": [
+    100884
+   ],
+   "found": "found 2026-12-22, NV scraper check session",
+   "directions": [
+    {
+     "label": "KOP NV inspections (live)",
+     "url": "https://kidsoverprofits.org/wp-content/themes/child/api/inspections-read.php?state=NV",
+     "kind": "note"
+    },
+    {
+     "label": "Our Town Reno, 2026-08-31: former board member and Courage Worldwide",
+     "url": "https://www.ourtownreno.com/our-stories-1/2026/8/31/former-board-member-richard-jay-courage-worldwide-fail-to-respond-amid-mounting-concerns-from-former-staff-and-parent",
+     "kind": "note"
+    },
+    {
+     "label": "Courage Worldwide: United States locations (operator's site)",
+     "url": "https://www.courageworldwide.org/united-states-locations",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-10 20:46"
+ "built": "2026-12-22 15:52"
 }
