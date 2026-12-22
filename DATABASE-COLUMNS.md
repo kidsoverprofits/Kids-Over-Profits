@@ -342,7 +342,7 @@ Since the 2026-09-18 write switch every reader and writer uses these tables; `fa
 | `{prefix}kop_staff_notes` | Private notes on a facility record: facility_id, note, source, created_by, created_at, deleted_at (soft delete for Undo); never read by anything public | `inc/staff-notes.php` |
 | `{prefix}kop_volunteers` / `{prefix}kop_volunteer_recs` | Volunteer reviewers (hash of their link's token only) and their approve/reject/not sure recommendations | `inc/review-volunteers.php` |
 | `{prefix}kop_auto_connect` | Exact-name connections made without a click, so an undone one is never redone | `inc/auto-connect.php` |
-| `{prefix}kop_submission_followups` | "Email me when this has been reviewed" requests (address blanked once sent) | `inc/submission-followup.php` |
+| `{prefix}kop_submission_followups` | "Email me when this has been reviewed" requests (address blanked once sent or stopped; `send_ok` = the owner's switch, 0 by default, nothing mailed until 1) | `inc/submission-followup.php` |
 | `{prefix}kop_woodbury_mentions` / `{prefix}kop_woodbury_facts` | Woodbury Reports pages and facts waiting to be filed | `inc/woodbury-mentions.php`, `inc/woodbury-facts.php` |
 | `{prefix}kop_fornits_topics` / `{prefix}kop_fornits_items` | Fornits forum threads and what the AI read from them | `inc/fornits.php` |
 | `{prefix}kop_gdoc_links` | Drive Docs links (Google Docs export, HEAL, wiki, SCIAD NET, data audit sources) | `inc/drive-docs.php` |

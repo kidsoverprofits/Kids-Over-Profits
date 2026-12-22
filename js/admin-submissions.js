@@ -3,6 +3,59 @@
  * Handles wiki and data submission review, approval, and management
  */
 
+/**
+ * The owner's "Send the update email" switch for a submitter who asked to hear
+ * back (inc/submission-followup.php kop_followup_set_send(); owner 2026-12-22).
+ * Off by default: no email goes out unless it is ticked. Used here and on the
+ * Review inbox cards (js/review-inbox.js).
+ *
+ * @param {{kind: string, id: number, send: boolean}} f
+ * @param {string} url   REST kop/v1/followup-send
+ * @param {string} nonce wp_rest nonce
+ */
+window.kopFollowupSwitch = function (f, url, nonce) {
+    const label = document.createElement('label');
+    label.className = 'kop-followup-switch';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = !!f.send;
+    const text = document.createElement('span');
+    const status = document.createElement('span');
+    status.className = 'kop-followup-switch__status';
+    status.setAttribute('role', 'status');
+    const say = () => {
+        text.textContent = box.checked
+            ? 'Send the update email: on (it goes out about 10 minutes after the decision, or after switching on if already decided; untick before then to stop it)'
+            : 'Send the update email: off (no email will be sent)';
+    };
+    say();
+    if (!url) box.disabled = true;
+    box.addEventListener('change', async () => {
+        const want = box.checked;
+        box.disabled = true;
+        status.textContent = 'Saving...';
+        try {
+            const res = await fetch(url, {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce || '' },
+                body: JSON.stringify({ kind: f.kind, id: f.id, send: want })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) throw new Error(data.error || data.message || `Request failed (${res.status})`);
+            f.send = want;
+            status.textContent = 'Saved.';
+        } catch (e) {
+            box.checked = !want;
+            status.textContent = 'Not saved: ' + e.message;
+        }
+        box.disabled = false;
+        say();
+    });
+    label.addEventListener('click', (e) => e.stopPropagation());
+    label.append(box, ' ', text, ' ', status);
+    return label;
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const adminPage = document.querySelector('.admin-submissions-page');
     if (!adminPage) return;
@@ -1078,6 +1131,7 @@ document.addEventListener('DOMContentLoaded', () => {
             strong.textContent = 'Asked to hear back when reviewed:';
             note.append(strong, ' ', mail(f.email));
             if (f.contact) note.append(' (also gave ', mail(f.contact), ')');
+            if (f.kind && f.id) note.append(' ', window.kopFollowupSwitch(f, config.followupApi, config.restNonce));
         } else {
             note.append('Submitter\'s email: ', mail(f.contact), ' (no follow-up requested)');
         }

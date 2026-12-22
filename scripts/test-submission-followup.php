@@ -7,8 +7,9 @@
  * Runs against in-memory SQLite stand-ins for the records tables and the
  * WordPress table, with wp_mail captured: sign-up and receipt, a decision that
  * must stand before mail goes out, Undo inside the window, a move to another
- * queue, a deleted item, the daily cap, and that no mail carries the
- * submitter's own text. Nothing is sent.
+ * queue, a deleted item, the daily cap, that no mail carries the submitter's
+ * own text, and the owner's switch (off by default: nothing goes out until it
+ * is turned on). Nothing is sent.
  */
 
 define('ABSPATH', __DIR__ . '/');
@@ -16,7 +17,7 @@ define('HOUR_IN_SECONDS', 3600);
 define('DAY_IN_SECONDS', 86400);
 define('ARRAY_A', 'ARRAY_A');
 
-$GLOBALS['kop_test_options'] = array('kop_followup_db' => '1');
+$GLOBALS['kop_test_options'] = array('kop_followup_db' => '2');
 $GLOBALS['kop_test_mail'] = array();
 
 function get_option($k, $d = false) { return array_key_exists($k, $GLOBALS['kop_test_options']) ? $GLOBALS['kop_test_options'][$k] : $d; }
@@ -104,7 +105,7 @@ $GLOBALS['wpdb'] = $wpdb;
 $wpdb->db->exec("CREATE TABLE wp_kop_glossary_feedback (id INTEGER PRIMARY KEY, term TEXT, status TEXT)");
 $wpdb->db->exec("CREATE TABLE wp_kop_submission_followups (
     id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, item_id INTEGER, email TEXT DEFAULT '', token TEXT,
-    state TEXT DEFAULT 'waiting', moved INTEGER DEFAULT 0, outcome TEXT NULL, decided_seen_at TEXT NULL,
+    state TEXT DEFAULT 'waiting', moved INTEGER DEFAULT 0, send_ok INTEGER DEFAULT 0, outcome TEXT NULL, decided_seen_at TEXT NULL,
     created_at TEXT, sent_at TEXT NULL)");
 
 require_once __DIR__ . '/../inc/submission-followup.php';
@@ -159,14 +160,15 @@ check('not an admin: nothing shown', kop_followup_admin_info('news', array(21 =>
     && kop_followup_waiting_emails('news', array(21)) === array());
 $GLOBALS['kop_test_admin'] = true;
 $info = kop_followup_admin_info('news', array(21 => '', 22 => 'Jo Smith jo@example.org', 99 => 'Anonymous', 98 => 'pat@example.org'));
-check('asked: marked with the address it gave', $info[21] === array('asked' => true, 'email' => 'a@example.org', 'contact' => ''));
-check('asked, and typed another address as their name: both shown', $info[22] === array('asked' => true, 'email' => 'b@example.org', 'contact' => 'jo@example.org'));
+check('asked: marked with the address it gave, switch off', $info[21] === array('asked' => true, 'email' => 'a@example.org', 'contact' => '', 'send' => false, 'kind' => 'news', 'id' => 21));
+check('asked, and typed another address as their name: both shown', $info[22]['email'] === 'b@example.org' && $info[22]['contact'] === 'jo@example.org');
 check('no follow-up and no email: left out', !isset($info[99]));
 check('no follow-up but an email typed: contact only', $info[98] === array('asked' => false, 'email' => '', 'contact' => 'pat@example.org'));
 $info = kop_followup_admin_info('wiki', array(51 => 'B@example.org'));
 check('the same address twice is shown once', $info[51]['contact'] === '' && $info[51]['asked']);
 $d = kop_followup_admin_details($info[51]);
 check('card detail: a private mailto line', count($d) === 1 && $d[0]['url'] === 'mailto:b@example.org' && $d[0]['private'] === true);
+check('card detail carries the switch, off', $d[0]['followup'] === array('kind' => 'wiki', 'id' => 51, 'send' => false));
 $d = kop_followup_admin_details(array('asked' => false, 'email' => '', 'contact' => 'pat@example.org'));
 check('card detail without a request says No, then the email', count($d) === 2 && $d[0]['value'] === 'No' && $d[1]['url'] === 'mailto:pat@example.org');
 check('nothing to show: no lines', kop_followup_admin_details(null) === array());
@@ -183,6 +185,22 @@ $c = kop_followup_run($t);
 check('first sight of a decision only notes it', !mails() && $c['noted'] === 5);
 $c = kop_followup_run($t + 300);
 check('still inside the Undo window: nothing sent', !mails() && $c['sent'] === 0);
+
+echo "Switch off (the default)\n";
+$c = kop_followup_run($t + KOP_FOLLOWUP_SETTLE + 1);
+check('decided and settled, switch off: nothing sent', !mails() && $c['sent'] === 0 && $c['held'] === 5);
+check('switched off: the address is kept, still waiting', row('news', 21)->state === 'waiting' && row('news', 21)->email === 'a@example.org');
+check('unknown item: switch refused', !kop_followup_set_send('news', 999, true) && !kop_followup_set_send('nope', 21, true));
+foreach (array(array('suggested_edit', 11), array('news', 21), array('lawsuit', 31), array('legislation', 41), array('glossary', 61)) as $s) {
+    check("switch on {$s[0]} #{$s[1]}", kop_followup_set_send($s[0], $s[1], true));
+}
+check('switching on starts the wait again', row('news', 21)->decided_seen_at === null && (int) row('news', 21)->send_ok === 1);
+kop_followup_set_send('glossary', 61, false);
+check('switched back off', (int) row('glossary', 61)->send_ok === 0);
+kop_followup_set_send('glossary', 61, true);
+$t = $t + KOP_FOLLOWUP_SETTLE + 2;
+$c = kop_followup_run($t);
+check('switched on: the decision is noted again, nothing sent yet', !mails() && $c['noted'] === 5);
 
 echo "Undo inside the window\n";
 $records->exec("UPDATE legislation SET publication_status = 'pending' WHERE id = 41");
@@ -206,6 +224,7 @@ check('second run sends nothing more', kop_followup_run($t + 2000)['sent'] === 0
 
 echo "Moved to another queue\n";
 kop_followup_mark_moved(kop_followup_kind_for_native('news'), 22);
+kop_followup_set_send('news', 22, true);
 $records->exec("UPDATE news_submissions SET status = 'rejected' WHERE id = 22");
 kop_followup_run($t + 3000);
 kop_followup_run($t + 3000 + KOP_FOLLOWUP_SETTLE + 1);

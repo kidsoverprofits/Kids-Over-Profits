@@ -1839,6 +1839,38 @@ button.btn-refile-undo, button.btn-refile-undo:hover, button.btn-refile-undo:foc
     text-decoration: underline;
 }
 
+/* The owner's "Send the update email" switch, off by default (js/admin-submissions.js kopFollowupSwitch()):
+   on the follow-up note above and in Review inbox card details. Wraps at phone width (the app's web view). */
+.kop-followup-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 6px 0 0;
+    color: var(--kop-midnight, #000435);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.kop-followup-switch input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.kop-followup-switch span {
+    flex: 1 1 12em;
+    min-width: 0;
+}
+
+.kop-followup-switch .kop-followup-switch__status {
+    flex: 0 1 auto;
+    font-weight: 400;
+}
+
 /* Data suggestions: what changed, not the whole record (js/admin-submissions.js renderChanges()). */
 .sugg-changes {
     display: flex;

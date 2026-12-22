@@ -177,6 +177,9 @@ function kop_enqueue_admin_submissions() {
                 'apiBase' => get_stylesheet_directory_uri() . '/api',
                 'manageApi' => get_stylesheet_directory_uri() . '/api/manage-submissions.php',
                 'scanApi' => get_stylesheet_directory_uri() . '/api/scan-submission-urls.php',
+                // "Send the update email" switch on follow-up notes (inc/submission-followup.php kop_followup_set_send()).
+                'followupApi' => esc_url_raw(rest_url('kop/v1/followup-send')),
+                'restNonce' => wp_create_nonce('wp_rest'),
                 // Admin data form; ?submission=<id> opens a data submission in it.
                 'dataFormUrl' => function_exists('kop_find_template_page_url') ? kop_find_template_page_url('page-admin-data.php') : '',
                 'reviewer' => $reviewer

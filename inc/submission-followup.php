@@ -27,13 +27,20 @@
  * cards and their "View details" (api/manage-submissions.php 'followup'), the
  * Review inbox's cards of those types and of glossary notes (card details).
  * Admins only; volunteers' cards drop those lines.
+ *
+ * Nothing goes out unless the owner says so (owner 2026-12-22): each follow-up
+ * has a "Send the update email" switch on those cards, off by default
+ * (send_ok = 0). Switched off, the decision is still noted but no mail is
+ * sent and the address stays, so the switch can be turned on later. Turning it
+ * on starts the KOP_FOLLOWUP_SETTLE wait again (kop_followup_set_send(),
+ * REST POST kop/v1/followup-send). The receipt at sign-up is not affected.
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-const KOP_FOLLOWUP_DB_VERSION = '1';
+const KOP_FOLLOWUP_DB_VERSION = '2';   // 2: send_ok (the owner's switch, off by default)
 const KOP_FOLLOWUP_CRON_HOOK  = 'kop_followup_send';
 /** Seconds a decision must stand before the update goes out (room for Undo). */
 const KOP_FOLLOWUP_SETTLE     = 600;
@@ -62,6 +69,7 @@ function kop_followup_ensure_table() {
         token CHAR(32) NOT NULL,
         state VARCHAR(12) NOT NULL DEFAULT 'waiting',
         moved TINYINT(1) NOT NULL DEFAULT 0,
+        send_ok TINYINT(1) NOT NULL DEFAULT 0,
         outcome VARCHAR(12) NULL,
         decided_seen_at DATETIME NULL,
         created_at DATETIME NOT NULL,
@@ -73,6 +81,12 @@ function kop_followup_ensure_table() {
     ) {$charset};");
     update_option('kop_followup_db', KOP_FOLLOWUP_DB_VERSION);
 }
+// A new schema version (the send_ok column) is added on the next page load, not only at the next sign-up.
+add_action('init', function () {
+    if (get_option('kop_followup_db') !== false && get_option('kop_followup_db') !== KOP_FOLLOWUP_DB_VERSION) {
+        kop_followup_ensure_table();
+    }
+});
 
 /**
  * The kinds of submission: where each one's status lives and what its
@@ -221,6 +235,11 @@ function kop_followup_mark_moved($kind, $item_id) {
  * so it is gone from here too. Admins only, whatever screen calls it.
  */
 function kop_followup_waiting_emails($kind, array $ids) {
+    return array_map(function ($w) { return $w['email']; }, kop_followup_waiting_rows($kind, $ids));
+}
+
+/** The same with the owner's switch: [item_id => ['email' => ..., 'send' => bool]]. Admins only. */
+function kop_followup_waiting_rows($kind, array $ids) {
     if (!function_exists('current_user_can') || !current_user_can('manage_options')) {
         return array();
     }
@@ -233,16 +252,54 @@ function kop_followup_waiting_emails($kind, array $ids) {
     }
     global $wpdb;
     $rows = $wpdb->get_results($wpdb->prepare(
-        'SELECT item_id, email FROM ' . kop_followup_table() . " WHERE kind = %s AND state = 'waiting' AND email <> '' AND item_id IN ("
+        'SELECT item_id, email, send_ok FROM ' . kop_followup_table() . " WHERE kind = %s AND state = 'waiting' AND email <> '' AND item_id IN ("
             . implode(',', $ids) . ') ORDER BY id',
         $kind
     ), ARRAY_A);
     $out = array();
     foreach ((array) $rows as $r) {
-        $out[(int) $r['item_id']] = (string) $r['email'];
+        $out[(int) $r['item_id']] = array('email' => (string) $r['email'], 'send' => (bool) (int) $r['send_ok']);
     }
     return $out;
 }
+
+/**
+ * The owner's switch: send this item's update email or not (off by default).
+ * Turning it on starts the wait again, so a mail goes out KOP_FOLLOWUP_SETTLE
+ * after the switch (once the item is decided) and can still be switched off
+ * before then. Returns false when nothing is waiting for that item.
+ */
+function kop_followup_set_send($kind, $item_id, $on) {
+    $kinds = kop_followup_kinds();
+    if (!isset($kinds[$kind]) || (int) $item_id <= 0 || get_option('kop_followup_db') !== KOP_FOLLOWUP_DB_VERSION) {
+        return false;
+    }
+    global $wpdb;
+    $n = $wpdb->update(kop_followup_table(), array('send_ok' => $on ? 1 : 0, 'decided_seen_at' => null, 'outcome' => null),
+        array('kind' => $kind, 'item_id' => (int) $item_id, 'state' => 'waiting'));
+    if (!$n) {
+        return false;
+    }
+    if ($on) {
+        kop_followup_schedule();
+    }
+    return true;
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('kop/v1', '/followup-send', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback'            => function ($req) {
+            $kind = (string) $req->get_param('kind');
+            $on = filter_var($req->get_param('send'), FILTER_VALIDATE_BOOLEAN);
+            if (!kop_followup_set_send($kind, (int) $req->get_param('id'), $on)) {
+                return new WP_REST_Response(array('success' => false, 'error' => 'No update email is waiting for this item.'), 404);
+            }
+            return array('success' => true, 'send' => $on);
+        },
+    ));
+});
 
 /** An email address inside what a submitter typed as their name or contact ('' when there is none). */
 function kop_followup_contact_from($text) {
@@ -264,14 +321,14 @@ function kop_followup_admin_info($kind, array $items) {
         return array();
     }
     try {
-        $asked = kop_followup_waiting_emails($kind, array_keys($items));
+        $asked = kop_followup_waiting_rows($kind, array_keys($items));
     } catch (Throwable $e) {
         $asked = array();
     }
     $out = array();
     foreach ($items as $id => $by) {
         $id = (int) $id;
-        $email = isset($asked[$id]) ? $asked[$id] : '';
+        $email = isset($asked[$id]) ? $asked[$id]['email'] : '';
         $contact = kop_followup_contact_from($by);
         if ($contact !== '' && strcasecmp($contact, $email) === 0) {
             $contact = '';
@@ -280,6 +337,12 @@ function kop_followup_admin_info($kind, array $items) {
             continue;
         }
         $out[$id] = array('asked' => $email !== '', 'email' => $email, 'contact' => $contact);
+        if ($email !== '') {
+            // The owner's switch (kop_followup_set_send()); the cards draw it.
+            $out[$id]['send'] = $asked[$id]['send'];
+            $out[$id]['kind'] = $kind;
+            $out[$id]['id'] = $id;
+        }
     }
     return $out;
 }
@@ -291,7 +354,8 @@ function kop_followup_admin_details($info) {
     }
     $d = array();
     if (!empty($info['asked'])) {
-        $d[] = array('label' => 'Submitter asked to hear back', 'value' => $info['email'], 'url' => 'mailto:' . $info['email'], 'private' => true);
+        $d[] = array('label' => 'Submitter asked to hear back', 'value' => $info['email'], 'url' => 'mailto:' . $info['email'], 'private' => true,
+            'followup' => array('kind' => $info['kind'], 'id' => (int) $info['id'], 'send' => !empty($info['send'])));
     } else {
         $d[] = array('label' => 'Submitter asked to hear back', 'value' => 'No', 'private' => true);
     }
@@ -404,7 +468,7 @@ function kop_followup_read_items($kind, array $ids) {
  */
 function kop_followup_run($now = null) {
     $now = $now === null ? time() : (int) $now;
-    $counts = array('sent' => 0, 'noted' => 0, 'reopened' => 0, 'gone' => 0, 'waiting' => 0);
+    $counts = array('sent' => 0, 'noted' => 0, 'reopened' => 0, 'gone' => 0, 'waiting' => 0, 'held' => 0);
     if (get_option('kop_followup_db') !== KOP_FOLLOWUP_DB_VERSION) {
         return $counts;
     }
@@ -463,6 +527,11 @@ function kop_followup_run($now = null) {
                 $counts['waiting']++;
                 continue;
             }
+            // The owner has not switched this one on: no mail, the address stays for now.
+            if (empty($f->send_ok)) {
+                $counts['held']++;
+                continue;
+            }
             list($subject, $body) = kop_followup_compose($kind, (int) $f->item_id, $outcome, $outcome === 'added' ? $item[1] : '', $f->token);
             $sent = function_exists('wp_mail') && is_email($f->email) ? (bool) @wp_mail($f->email, $subject, $body) : false;
             if (!$sent) {
@@ -484,7 +553,7 @@ add_filter('cron_schedules', function ($schedules) {
     return $schedules;
 });
 
-/** Start the cron while anything is waiting; it stops itself when nothing is. */
+/** Start the cron while anything switched on is waiting; it stops itself when nothing is. */
 function kop_followup_schedule() {
     if (!wp_next_scheduled(KOP_FOLLOWUP_CRON_HOOK)) {
         wp_schedule_event(time() + 300, 'kop_ten_minutes', KOP_FOLLOWUP_CRON_HOOK);
@@ -495,7 +564,7 @@ add_action(KOP_FOLLOWUP_CRON_HOOK, function () {
     kop_followup_run();
     global $wpdb;
     if (get_option('kop_followup_db') === KOP_FOLLOWUP_DB_VERSION
-        && !(int) $wpdb->get_var('SELECT COUNT(*) FROM ' . kop_followup_table() . " WHERE state = 'waiting'")) {
+        && !(int) $wpdb->get_var('SELECT COUNT(*) FROM ' . kop_followup_table() . " WHERE state = 'waiting' AND send_ok = 1")) {
         wp_clear_scheduled_hook(KOP_FOLLOWUP_CRON_HOOK);
     }
 });

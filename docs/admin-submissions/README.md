@@ -157,7 +157,7 @@ Each public insert path calls `kop_notify_admins()` (`inc/submission-notify.php`
 - `document` -> Anonymous documents, `status_update` -> Bill and lawsuit updates, `closure_report` -> Closure reports, `new_facility` -> Facilities from news, `website` -> Websites sent in
 - `news_auto` (articles posted by nightly discovery) is queued and sent as a daily digest; change the digested types with the `KOP_SUBMISSION_DIGEST_TYPES` constant.
 
-Bug reports also have their own mailer to the reporter (`inc/bug-report-notify.php`). Readers who ticked "Email me when this has been reviewed" on a public form are mailed once the decision has stood ten minutes (`inc/submission-followup.php`).
+Bug reports also have their own mailer to the reporter (`inc/bug-report-notify.php`). Readers who ticked "Email me when this has been reviewed" on a public form get one update email only if an admin turns on "Send the update email" on the card (off by default); it goes out ten minutes after the decision or the switch (`inc/submission-followup.php`). Decided items whose email is still off wait in the Review inbox queue **Update emails not sent**: *Send the update email* switches it on (Undo in Recently done stops it within the ten minutes); *Done, no email* deletes the address without sending, for when you wrote to them yourself or decided not to (no Undo).
 
 ## Other admin screens
 

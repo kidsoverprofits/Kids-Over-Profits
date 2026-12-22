@@ -1134,5 +1134,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_localize_script('kop-review-inbox', 'kopReviewInbox', array(
         'rest'  => esc_url_raw(rest_url('kop/v1/review-inbox/')),
         'nonce' => wp_create_nonce('wp_rest'),
+        // "Send the update email" switch on cards whose submitter asked to hear back (inc/submission-followup.php).
+        'followupApi' => esc_url_raw(rest_url('kop/v1/followup-send')),
     ));
 }, 20);

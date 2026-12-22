@@ -7,7 +7,7 @@
  * it (held for the write-up through kop_wbf_apply(), in Recently done) and
  * its Undo, Dismiss and Ask again, the deck, and the optional email: a
  * reader's set of answers, its status following their questions, and the one
- * email inc/submission-followup.php sends. scripts/test-questions.php
+ * email inc/submission-followup.php sends once the owner switches it on. scripts/test-questions.php
  * checks the questions and the agreement rule on every record.
  */
 
@@ -35,7 +35,8 @@ if (!function_exists('sanitize_key')) {
     $pdo->exec("CREATE TABLE IF NOT EXISTS wpdl_kop_question_batches (id INTEGER PRIMARY KEY AUTOINCREMENT, who TEXT NOT NULL DEFAULT '',
         status TEXT NOT NULL DEFAULT 'pending', title TEXT NOT NULL DEFAULT '', created_at TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS wpdl_kop_submission_followups (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, item_id INTEGER NOT NULL,
-        email TEXT NOT NULL DEFAULT '', token TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'waiting', moved INTEGER NOT NULL DEFAULT 0, outcome TEXT NULL,
+        email TEXT NOT NULL DEFAULT '', token TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'waiting', moved INTEGER NOT NULL DEFAULT 0,
+        send_ok INTEGER NOT NULL DEFAULT 0, outcome TEXT NULL,
         decided_seen_at TEXT NULL, created_at TEXT NOT NULL, sent_at TEXT NULL)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS wpdl_kop_question_state (qkey TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT '', ask TEXT, answer TEXT,
         done TEXT, reviewed_by TEXT, reviewed_at TEXT)");
@@ -139,6 +140,12 @@ function kop_rinbox_test_questions(array $src, array $item, callable $check) {
     call_user_func($src['act'], $key, 'dismiss', array());
     $check('questions: Dismiss closes it and the page stops asking', kop_q_state($key)['status'] === 'dismissed' && kop_q_get($key) === null);
     $check('questions: a dismissed question makes the emailed set declined', $bstatus() === 'declined');
+    // Nothing goes out while the owner's switch is off (the default).
+    kop_followup_run();
+    kop_followup_run(time() + KOP_FOLLOWUP_SETTLE + 60);
+    $fu = $GLOBALS['wpdb']->get_row("SELECT * FROM wpdl_kop_submission_followups WHERE kind = 'questions' AND item_id = $batch", ARRAY_A);
+    $check('questions: switch off: no email, the address kept', $fu && $fu['state'] === 'waiting' && $fu['email'] === 'reader@example.com', json_encode($fu));
+    kop_followup_set_send('questions', $batch, true);
     kop_followup_run();
     kop_followup_run(time() + KOP_FOLLOWUP_SETTLE + 60);
     $fu = $GLOBALS['wpdb']->get_row("SELECT * FROM wpdl_kop_submission_followups WHERE kind = 'questions' AND item_id = $batch", ARRAY_A);

@@ -291,6 +291,11 @@ python scripts/test-volunteer-review-ui.py [--shots tmp/volunteer-review-ui]   #
 # reviewed" with the address as a mailto link (or the submitter's email typed as their name, "no follow-up requested");
 # manage-submissions.php adds 'followup' to list and get rows; Review inbox cards of the native types and glossary notes carry
 # 'private' details lines, which volunteers' cards and the Send to Claude payload drop. A sent or stopped follow-up has no address left.
+# Nothing is mailed unless the owner switches it on (owner 2026-12-22): send_ok on each follow-up, off by default, drawn as a
+# "Send the update email" checkbox on those cards (window.kopFollowupSwitch() in js/admin-submissions.js -> REST POST
+# kop/v1/followup-send -> kop_followup_set_send(), which restarts the 10-minute wait). Decided items still switched off wait in the
+# Review inbox queue "Update emails not sent" (inc/review-inbox/followups.php, admins only): Send (Undo in Recently done) or
+# Done, no email (deletes the address, no Undo). The receipt at sign-up still goes out.
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-submission-followup.php
 # Data audit (docs/PLAN.md 3.13): flag data outside sources should check (renamed programs ending with their earlier name, status vs
 # years, operators after a sale, one person under two spellings, memorials) -> tmp/data-audit/; research agents per tmp/data-audit/INSTRUCTIONS.md;
