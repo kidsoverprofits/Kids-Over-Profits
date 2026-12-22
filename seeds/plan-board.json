@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 15:53 UTC",
- "source": "666be01ddc7d51c14f47d451924e64a30de52cbe",
+ "built": "2026-12-22 16:06 UTC",
+ "source": "04afbaa5c6c4007fed80fc26be8dc9771f4006db",
  "sections": [
   {
    "key": "2",
@@ -1581,12 +1581,12 @@
        "hash": "22b21cafeb1f"
       },
       {
-       "id": "2.3:pending-public-facility-edits-17-checked-2026-11-19",
-       "lead": "Pending public facility edits (17, checked 2026-11-19)",
-       "text": "**Pending public facility edits (17, checked 2026-11-19)**: every pending `suggested_edits` row was checked for the record it belongs to, names and parent company; the sources are in item 4.3 #33 and the research tasks under \"Pending public edits review\". Approving normalizes states, years, ages, wording and links; these are the judgment calls on top. Survivor notes stay word for word; a staff entry keeps the name only, the accusation stays in the quoted note.",
-       "ask": "Approve, change or reject each of the 17 pending public edits",
-       "date": "2026-11-19",
-       "why": "Two are wrongly filed as new facilities and several would write wrong data if approved as sent.",
+       "id": "2.3:pending-public-facility-edits-owner-s-review-in-the-claude-d",
+       "lead": "Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)",
+       "text": "**Pending public facility edits (owner's review in the Claude Doc \"Pending facility edits, Dec 21\", https://claude.ai/artifact/7Qm85UYJoVN4CBvSYg3K3r, and the owner's fix list of 2026-12-22)**. Done 2026-12-22: approved #54, #64, #72, #81 with the owner's fixes (testimony moved, sourced, dated and published); rejected #62, #73, #84; WAFF note on 100076. **Held: the nine whose submitters asked to hear back (#55, #59, #60, #63, #66, #69, #70, #79, #80)**, because approving or rejecting sends them the automatic form letter, which the owner does not want sent as it is (4.4 #26). 4.4 #26 is built (the update email is off unless switched on, and decided items with it off wait in the queue \"Update emails not sent\"), so once it is deployed these can be done with the owner's fixes below and no email goes out. Left pending by the owner: #67, #82, #83.",
+       "ask": "Nothing; a session applies the held nine after the 4.4 #26 deploy is checked",
+       "date": "2026-12-22",
+       "why": "The fixes are decided; only the email is in the way.",
        "go": [
         {
          "label": "Review inbox",
@@ -1594,125 +1594,76 @@
         }
        ],
        "choices": [],
-       "time": "2-3 min each",
+       "time": "none for the owner How: card Edit/Move/Remove (POST `api/manage-submissions.php` 'edit_suggestion'), then Approve/Reject. Move to Survivor testimony sets only the text: set source and date with an 'item' edit, then tick publish after approval with the inline editor (`facility:<id>:testimony`). A removed street comes back from the typed address (location.raw, not editable on the card): set street and city to the record's own, then fix raw after approval (`facility:<id>:raw`). Testimony source: \"Submitted by a survivor / a parent / a family member (submission #N)\", date = the row's created_at date.",
        "kind": "do",
        "focus": false,
        "steps": [
         {
-         "id": "54-cottonwood-youth-academy-keep-the-note-record-m",
-         "label": "54 Cottonwood Youth Academy: keep the note (record merge in 4.3 #33)",
+         "id": "55-jackson-feild-homes-12876-testimony-only-family",
+         "label": "55 Jackson-Feild Homes (12876): testimony only (family member, 2026-10-18, publish): \"There is no clinical staff on weekends. Family cannot visit their loved ones because only hourly staff is employed on weekends. Child over medicated and cannot stay awake to call family at 7 pm.\"",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "55-jackson-feild-homes-keep-the-note-name-right-in",
-         "label": "55 Jackson-Feild Homes: keep the note; name right, independent nonprofit",
+         "id": "59-interactive-youth-transport-keep-website-ceo-bo",
+         "label": "59 Interactive Youth Transport: keep website, CEO Bobby Tredinnick, licensing \"State of Utah\"; empty service areas, vehicles, pickup methods, restraint practices, affiliations, known facilities, lawsuits; note = the owner's CEO-claims note (Dec 22 message)",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "56-linden-oaks-drop-the-operated-the-arabella-hous",
-         "label": "56 Linden Oaks: drop the \"Operated the Arabella House\" other name; hold the three group-therapy notes (57); add the Navarete appeal",
+         "id": "60-youth-care-of-utah-reject-replaced-by-83",
+         "label": "60 Youth Care of Utah: reject (replaced by #83)",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "57-linden-oaks-a-request-nothing-to-approve-act-on",
-         "label": "57 Linden Oaks: a request, nothing to approve; act on it through 56",
+         "id": "63-scissor-tail-pointe-rename-the-entry-to-scissor",
+         "label": "63 Scissor Tail Pointe: rename the entry to \"Scissor Tail Point\" so it merges into 13593; keep deaths yes, referrer \"Oklahoma Office of Juvenile Affairs\"; drop privately owned and location text; testimony from the field note (parent, 2026-11-05, publish false)",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "58-linden-oaks-don-t-take-not-a-charter-program-as",
-         "label": "58 Linden Oaks: don't take \"not a Charter program\" as operator; Charter was past operator 1994-1999",
+         "id": "66-los-pinos-100422-other-name-los-pinos-forestry",
+         "label": "66 Los Pinos (100422): other name Los Pinos Forestry Camp, gender Male; drop owner, street, city, years/status text, status notes, type, capacity, staff, \"Ages: Ukn\" note; testimony (survivor, 2026-11-09, publish): \"A lot of sexual abuse by counselors in that facility.\"",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "59-interactive-youth-transport-legal-name-interact",
-         "label": "59 Interactive Youth Transport: legal name Interactive Health, LLC; CEO Bobby Tredinnick; the rest is the CEO's own statement",
+         "id": "69-peniel-12602-type-boarding-school-gender-co-ed",
+         "label": "69 Peniel (12602): type Boarding school, gender Co-ed, other name Peniel Christian Boarding School; drop street, ages, operator, gender note; testimony (survivor, 2026-11-11, publish): \"We were beaten, raped, shunned, yelled at, told we were sinners and horrors.\"",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "60-youth-care-of-utah-capacity-64-not-16-drop-the",
-         "label": "60 Youth Care of Utah: capacity 64, not 16; drop the migration note",
+         "id": "70-heritage-school-10265-staff-ron-whitney-former",
+         "label": "70 Heritage School (10265): staff Ron Whitney, former leader (left 1993; Woodbury Reports Dec 1993); drop operator, street, years, notes; testimony = \"I was there for 1977 school year.\" + \"Violently beaten and abused by Whitney.\" (survivor, 2026-11-16, publish false)",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "62-chrysalis-closed-end-2026-11-15-trego-s-mountai",
-         "label": "62 Chrysalis: Closed, end 2026-11-15 (Trego's Mountain Ear 2026-10-08); redo the dismissed closure report",
+         "id": "79-pathway-of-madison-county-13678-testimony-only",
+         "label": "79 Pathway of Madison County (13678): testimony only (survivor, 2026-12-06 by created_at; the Dec 21 doc says 12-07; publish)",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "63-scissor-tail-pointe-attach-to-13593-scissor-tai",
-         "label": "63 Scissor Tail Pointe: attach to 13593 Scissor Tail Point, not a new facility; hold the operator",
+         "id": "80-yss-ember-recovery-13408-the-owner-s-address-op",
+         "label": "80 YSS Ember Recovery (13408): the owner's address/operator/staff/type/ages/websites/note list; after approval add 804 Kellogg Ave, Ames as a former location and the IPR + Psychology Today links. Check gender first: Psychology Today calls the program \"gender-specific\" (sexes kept apart), against \"Co-ed\"",
          "url": "",
          "note": "",
          "answer": ""
         },
         {
-         "id": "64-star-academy-closed-april-2016-start-1966-co-ed",
-         "label": "64 STAR Academy: Closed April 2016, start 1966, co-ed, keep Brady Dr; reject the type, \"Demolished\" and the referrer line",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "66-los-pinos-closed-2009-06-30-ortega-highway-lake",
-         "label": "66 Los Pinos: Closed 2009-06-30, Ortega Highway, Lake Elsinore; reject the location, years, capacity 3 and type text",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "67-indiana-united-methodist-children-s-home-add-51",
-         "label": "67 Indiana United Methodist Children's Home: add 515 W Camp St; reject the misspelled current name and type text",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "69-peniel-christian-school-gender-co-ed-hold-the-o",
-         "label": "69 Peniel Christian School: gender Co-ed; hold the operator names and 650 California St",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "70-the-heritage-school-ron-whitney-owner-and-headm",
-         "label": "70 The Heritage School: Ron Whitney owner and headmaster in 1977, boys only; hold \"Howard\" and 152 St Johns Dr",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "71-the-lord-s-ranch-accept-trinity-behavioral-heal",
-         "label": "71 The Lord's Ranch: accept Trinity Behavioral Health and closed 2016; add Ted Suhl as owner",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "72-afic-operator-alexander-m-panio-jr-no-dr-years",
-         "label": "72 AFIC: operator Alexander M. Panio Jr. (no \"Dr.\"), years 1983-2013; reject \"AFIC\" as current name",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
-         "id": "73-gordonstoun-accept-as-new-scotland-operator-gor",
-         "label": "73 Gordonstoun: accept as new; Scotland; operator Gordonstoun Schools Ltd (SC037867)",
+         "id": "ask-the-owner-whether-to-merge-10401-bryce-canyon",
+         "label": "Ask the owner whether to merge 10401 Bryce Canyon Academy and 10409 Cedar Breaks Academy (same 580 N Main, Parowan)",
          "url": "",
          "note": "",
          "answer": ""
@@ -1721,7 +1672,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "43d2e9b964de"
+       "hash": "7f1ef8bc3b6b"
       }
      ]
     },
@@ -5772,6 +5723,24 @@
        "status": "",
        "touched": "",
        "hash": "f422ec050ada"
+      },
+      {
+       "id": "4.4:follow-up-emails-the-owner-decides-what-goes-out",
+       "lead": "Follow-up emails: the owner decides what goes out",
+       "text": "**Follow-up emails: the owner decides what goes out** (owner, 2026-12-22, on the pending facility edits: \"i don't like that. i don't like that at all.\"). Approving or rejecting any submission whose sender asked to hear back sends a fixed form letter 10 minutes later (`kop_followup_run()` / `kop_followup_compose()` in `inc/submission-followup.php`). The approved letter says the submission \"has been reviewed and added to\" the site and thanks them, even when what was added is a survivor's account kept private, or a parent's account of their son's death (#63). There is no admin way to stop one email: the only stop is the link inside the email. Nine data suggestions are held for this (2.3 #19). Options the owner picked from (2026-12-22): a \"Don't send the update\" control for admins on the card; no \"added\" wording for testimony that stays private; hold every email for the owner's OK instead of sending on a timer; a gentler letter the owner approves. Ask the owner which of these to build before writing code; whatever is built covers every kind in `kop_followup_kinds()`, the Review inbox cards and Submissions Review, and the app's admin mode (the app follows the website). **Built 2026-12-22** (owner: \"build a toggle that is switched off by default\", and decided items not sent go to their own queue): `send_ok` switch per follow-up, off by default; \"Send the update email\" checkbox on Review inbox and Submissions Review cards; queue \"Update emails not sent\" (`inc/review-inbox/followups.php`). The app reaches both through the Review inbox web view. Still open: - Step (owner): the receipt mailed at sign-up and the public form still promise \"We will email this address once, when it has been reviewed\" (`kop_followup_send_receipt()`, `kop_followup_fields()`); say whether to reword them. - Step: after deploy, open Review inbox on the site and on a phone-width window; check a held data card (#80) shows the switch unticked and nothing has been mailed for the nine held rows.",
+       "ask": "",
+       "date": "2026-12-22",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "86fda70b7686"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
