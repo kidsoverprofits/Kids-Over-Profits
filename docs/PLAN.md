@@ -88,9 +88,13 @@ Finished (folded); a left-off note on every item; steps the owner ticks, rewords
 typed note per step; an item whose last step is ticked moves to Finished by itself; "Start an item" at the bottom.
 The tracker's two AI features go through the owner's own claude.ai account, not an API call (owner 2026-11-30: Groq and
 Gemini are too often out of tokens, and an API key bills per use): "Too big? Break it down with Claude" on the next
-step and "Talk to Claude about this" on the card open a new chat at `https://claude.ai/new` and copy a message with the
-item, its left-off note and its steps to the clipboard for the owner to paste (`kop_pb_breakdown_prompt()`,
-`kop_pb_chat_prompt()`; claude.ai drops a message given in the address, `?q=`, tried 2026-11-30). Claude answers with
+step and "Talk to Claude about this" on the card copy a message with the item, its left-off note and its steps to the
+clipboard and show it in a modal on the board, whose "Open Claude beside the board" opens `https://claude.ai/new` in a
+window on the right of the screen for the owner to paste into (`kop_pb_breakdown_prompt()`, `kop_pb_chat_prompt()`,
+`showChat()` in `js/plan-board.js`; since 2026-12-22, owner: a bare new tab hid the paste instruction). claude.ai drops a
+message given in the address (`?q=`, tried 2026-11-30) and cannot sit in the modal itself (it sends
+`X-Frame-Options: SAMEORIGIN`, checked 2026-12-22). In the app's admin web view (`admin-tool.tsx`, `setSupportMultipleWindows={false}`) a claude.ai address is handed to
+the in-app browser by `onShouldStartLoadWithRequest`; not yet tried on a phone. Claude answers with
 steps one per line; "Paste the smaller steps" puts them in the step's place (`stepsplit`), and a list pasted into the
 add-step box becomes that many steps (`kop_pb_pasted_steps()`). Both save as the usual `steps` row.
 Each of those is one more answer row, shown at once and folded in by a pass like the others. A pass (when the owner asks, or at the start of any plan work):

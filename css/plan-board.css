@@ -165,3 +165,22 @@ textarea.kop-pb-step-box:hover, textarea.kop-pb-step-box:focus { border-color: #
 .kop-pb-newitem { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #dcdcde; }
 .kop-pb-newitem[hidden] { display: none; }
 .kop-pb-pick textarea, .kop-pb-field textarea, .kop-pb-stepnote textarea, textarea.kop-pb-step-box, .kop-pb-addstep input[type="text"] { font-family: inherit; }
+
+/* The Claude modal (js/plan-board.js, showChat()): the copied message, the steps, "Open Claude beside the board". */
+dialog.kop-pb-chat:not([open]) { display: none; }
+dialog.kop-pb-chat { box-sizing: border-box; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); overflow: auto;
+  margin: auto; padding: 18px 20px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; color: #000435;
+  box-shadow: 0 10px 40px rgba(0, 4, 53, .25); }
+dialog.kop-pb-chat::backdrop { background: rgba(0, 4, 53, .45); }
+.kop-pb-chat .kop-pb-chat-title { margin: 0 0 6px; font-size: 1.2em; color: #000435; }
+.kop-pb-chat .kop-pb-chat-say { margin: 0 0 8px; font-weight: 600; color: #2f6b2a; }
+.kop-pb-chat .kop-pb-chat-say.is-bad { color: #b32d2e; }
+.kop-pb-chat .kop-pb-chat-steps { margin: 0 0 12px 1.4em; padding: 0; color: #000435; }
+.kop-pb-chat .kop-pb-chat-steps li { margin: 0 0 4px; }
+.kop-pb-chat .kop-pb-chat-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--kop-text-muted, #4A5568); margin: 0 0 4px; }
+.kop-pb-chat textarea.kop-pb-chat-text { box-sizing: border-box; width: 100%; max-width: 100%; font-family: inherit; font-size: 13px;
+  color: #1d2327; background: #f6f7f7; border: 1px solid #c3c4c7; resize: vertical; }
+.kop-pb-chat .kop-pb-chat-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.kop-pb-chat .kop-pb-chat-blocked { margin: 10px 0 0; color: #b32d2e; }
+.kop-pb-chat .kop-pb-chat-blocked[hidden] { display: none; }
+.kop-pb-chat .kop-pb-chat-blocked a, .kop-pb-chat .kop-pb-chat-blocked a:focus { color: #000080; }

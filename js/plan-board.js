@@ -297,6 +297,80 @@
         var head = card.querySelector('.kop-pb-head'); if (head) head.focus({ preventScroll: true });
     }
 
+    /*
+     * The Claude modal. claude.ai cannot be shown inside this page (it sends X-Frame-Options: SAMEORIGIN, checked
+     * 2026-12-22) and drops a message given in its address (tried 2026-11-30), so a Claude button copies its message,
+     * shows it here with what to do, and "Open Claude beside the board" opens claude.ai/new in a window on the right of
+     * the screen. In the app's admin web view the window opens in the in-app browser instead.
+     */
+    var CLAUDE_URL = 'https://claude.ai/new';
+    var chatBox = null;
+    function chatModal() {
+        if (chatBox) return chatBox;
+        chatBox = document.createElement('dialog');
+        chatBox.className = 'kop-pb-chat';
+        chatBox.setAttribute('aria-labelledby', 'kop-pb-chat-title');
+        chatBox.innerHTML = '<h2 id="kop-pb-chat-title" class="kop-pb-chat-title"></h2>'
+            + '<p class="kop-pb-chat-say" role="status"></p>'
+            + '<ol class="kop-pb-chat-steps"><li>Press <strong>Open Claude beside the board</strong>.</li>'
+            + '<li>In the Claude window, click the message box and press <strong>Ctrl+V</strong> (Cmd+V on a Mac).</li>'
+            + '<li>Send it. Claude starts with the item and its steps.</li></ol>'
+            + '<label class="kop-pb-chat-label" for="kop-pb-chat-text">The message that was copied</label>'
+            + '<textarea id="kop-pb-chat-text" class="kop-pb-chat-text" readonly rows="8"></textarea>'
+            + '<div class="kop-pb-chat-bar">'
+            + '<button type="button" class="button kop-ak-btn kop-ak-btn--primary kop-pb-chat-open">Open Claude beside the board</button>'
+            + '<button type="button" class="button kop-ak-btn kop-ak-btn--quiet kop-pb-chat-copy">Copy again</button>'
+            + '<button type="button" class="button kop-ak-btn kop-ak-btn--quiet kop-pb-chat-close">Close</button></div>'
+            + '<p class="kop-pb-chat-blocked" hidden>The browser blocked the window. Allow pop-ups for this site, or '
+            + '<a href="' + CLAUDE_URL + '" target="_blank" rel="noopener">open Claude in a new tab</a>.</p>';
+        root.appendChild(chatBox);
+        chatBox.querySelector('.kop-pb-chat-close').addEventListener('click', function () { chatBox.close(); });
+        chatBox.querySelector('.kop-pb-chat-copy').addEventListener('click', function () { copyChat(); });
+        chatBox.querySelector('.kop-pb-chat-open').addEventListener('click', openClaude);
+        // A click on the dimmed page around the box closes it.
+        chatBox.addEventListener('click', function (e) { if (e.target === chatBox) chatBox.close(); });
+        return chatBox;
+    }
+    function chatSay(text, bad) {
+        var p = chatBox.querySelector('.kop-pb-chat-say');
+        p.textContent = text;
+        p.classList.toggle('is-bad', !!bad);
+    }
+    function copyChat() {
+        var text = chatBox.querySelector('.kop-pb-chat-text');
+        var fallback = function () {
+            text.focus(); text.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            chatSay(ok ? 'Copied. It is on your clipboard.' : 'Could not copy it. The text below is selected: press Ctrl+C (Cmd+C on a Mac).', !ok);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text.value).then(function () { chatSay('Copied. It is on your clipboard.'); }, fallback);
+        } else fallback();
+    }
+    function openClaude() {
+        var s = window.screen || {}, aw = s.availWidth || 1280, ah = s.availHeight || 800;
+        var w = Math.max(420, Math.min(640, Math.round(aw * 0.4)));
+        var left = (s.availLeft || 0) + aw - w, top = s.availTop || 0;
+        var win = window.open(CLAUDE_URL, 'kop-pb-claude', 'popup=yes,width=' + w + ',height=' + ah + ',left=' + left + ',top=' + top);
+        var blocked = chatBox.querySelector('.kop-pb-chat-blocked');
+        blocked.hidden = !!win;
+        if (win) {
+            try { win.focus(); } catch (e) {}
+            chatSay('Claude is open' + (aw >= 900 ? ' on the right' : '') + '. Click its message box, press Ctrl+V (Cmd+V on a Mac), then send.');
+        }
+    }
+    function showChat(link) {
+        var box = chatModal();
+        box.querySelector('.kop-pb-chat-title').textContent = (link.textContent || '').replace(/\s*\u2197\s*$/, '').trim();
+        box.querySelector('.kop-pb-chat-text').value = link.dataset.prompt || '';
+        box.querySelector('.kop-pb-chat-blocked').hidden = true;
+        chatSay('Copying...');
+        if (typeof box.showModal === 'function') box.showModal(); else box.setAttribute('open', '');
+        copyChat();
+        box.querySelector('.kop-pb-chat-open').focus();
+    }
+
     function addItem() {
         var box = root.querySelector('.kop-pb-new-name'), scope = root.querySelector('.kop-pb-newitem');
         var name = box ? box.value.trim() : '';
@@ -317,13 +391,13 @@
         if (e.target.closest('.kop-pb-dismiss')) { notice(''); return; }
         if (e.target.closest('.kop-pb-toggle-done')) { state.showDone = !state.showDone; filter(); return; }
         if (e.target.closest('.kop-pb-new-add')) { addItem(); return; }
-        // A Claude chat link: the item's prompt goes to the clipboard while the link opens a new chat.
+        // A Claude chat link: the modal copies the item's message and opens Claude beside the board (showChat()).
+        // The link's own address stays, so a middle-click or a page without this script still opens a chat.
         var chat = e.target.closest('a.kop-pb-claude');
         if (chat) {
-            var where = chat.closest('.kop-pb-card');
-            var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(chat.dataset.prompt || '') : Promise.reject();
-            copied.then(function () { if (where) say(where, 'Copied. In the new Claude chat press Ctrl+V (Cmd+V on a Mac), then send.'); },
-                function () { if (where) say(where, 'Could not copy the item. Open "Notes for Claude" and copy it from there.', true); });
+            if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            showChat(chat);
             return;
         }
         var head = e.target.closest('.kop-pb-head');
