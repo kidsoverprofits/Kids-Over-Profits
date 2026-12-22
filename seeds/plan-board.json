@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 16:06 UTC",
- "source": "04afbaa5c6c4007fed80fc26be8dc9771f4006db",
+ "built": "2026-12-22 16:12 UTC",
+ "source": "16b6085616828216ae7a92bf610f21458992463c",
  "sections": [
   {
    "key": "2",
@@ -3619,6 +3619,24 @@
        "status": "",
        "touched": "",
        "hash": "b4002fc67911"
+      },
+      {
+       "id": "3:serious-violations-scan-on-post",
+       "lead": "Serious violations scan on post",
+       "text": "**Serious violations scan on post** (2026-12-22): the next scraper run's log prints \"serious violations scan read N new or changed reports\" per batch (or a scan error). The first nightly run after the deploy reads about 38,800 reports (the ~36,500 changed since their last scan, plus OR and HI) and should add about 210 pending cards and drop about 185 pending ones whose finding is gone from the report (mirror run): check `/home/kidsover/logs/inspection-highlights-scan.log` for the counts, then [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox) for the Oregon cards (label \"Substantiated abuse: ...\").",
+       "ask": "",
+       "date": "2026-12-22",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "check",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "f8a7fffca2b4"
       }
      ]
     }
@@ -3759,9 +3777,9 @@
       {
        "id": "4.2:serious-findings-scan-coverage",
        "lead": "Serious-findings scan coverage",
-       "text": "**Serious-findings scan coverage**: confirm MI and PA have their extractor rules (plan steps 10 and 11); WA, OR and NV are out for now. Oregon extension (abuse cases, restraint reports) per `plans/oregon.md`.",
+       "text": "**Serious-findings scan coverage** (2026-12-22): MI, PA and WA have adapters; OR's substantiated abuse reports and HI's deficiencies are read now (29 OR cards queued on the mirror, none from HI's 14 deficiencies: fire drills and expired medicine). Still out: OR site visits (rule text spliced into the comments; would need `or_scraper.py` to read the findings column by column, as `wa_scraper.py` does), OR's quarterly restraint counts (numbers only), NV (no finding text: `nv_scraper.py` posts the inspection list, not the documents), CO (no rows).",
        "ask": "",
-       "date": "",
+       "date": "2026-12-22",
        "why": "",
        "go": [],
        "choices": [],
@@ -3772,7 +3790,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "406c02a9b72c"
+       "hash": "1164315d994e"
       },
       {
        "id": "4.2:inspection-rankings",
