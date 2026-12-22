@@ -328,8 +328,7 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
    as a "Did you mean" button that finds it. Watch the popup's speed on a misspelled search the first time after a deploy
    (the name index is built once a day) and whether near misses look unrelated; report them with the popup's flag.
 53. **Serious violations scan on post** (2026-12-22): the next scraper run's log prints "serious violations scan read N new or
-   changed reports" per batch (or a scan error). The first nightly run after the deploy reads about 38,800 reports (the
-   ~36,500 changed since their last scan, plus OR and HI) and should add about 210 pending cards and drop about 185 pending
-   ones whose finding is gone from the report (mirror run): check `/home/kidsover/logs/inspection-highlights-scan.log`
-   for the counts, then [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox)
-   for the Oregon cards (label "Substantiated abuse: ...").
+   changed reports" per batch (or a scan error). The catch-up already ran by hand on the server on 2026-12-22 (43,519
+   reports, 215 cards added, 206 pending withdrawn; backup `~/kop-backups/inspection-highlights-2026-12-22-before-rescan.json`).
+   Still to look at: the 29 Oregon cards (label "Substantiated abuse: ...") at
+   [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox).
