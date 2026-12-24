@@ -1,6 +1,6 @@
 {
- "built": "2026-12-24 15:38 UTC",
- "source": "6fd97986e4aa1659714369c3523be895769a4640",
+ "built": "2026-12-24 15:39 UTC",
+ "source": "ee3c714afd92097c7f5c843ce055b3e9991e5204",
  "sections": [
   {
    "key": "2",
@@ -3848,7 +3848,7 @@
        ],
        "left": "The Nov 1 run saved bot-check pages over held reports. The scraper was fixed and the data file restored to the Oct 18 copy. The rerun was never done (plan 4.2 item 8). The PDF backfill is a step on the card \"Backfills\" (2.2).",
        "status": "",
-       "touched": "2026-11-03",
+       "touched": "2026-12-24",
        "hash": "7aba8458b79a"
       },
       {
