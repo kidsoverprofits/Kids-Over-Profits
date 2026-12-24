@@ -1,6 +1,6 @@
 {
- "built": "2026-12-24 15:46 UTC",
- "source": "1c2cf0d6f607362a575581543fe48f34319c7563",
+ "built": "2026-12-24 15:49 UTC",
+ "source": "a01520463aea76e7523e3d04599496ea48da383d",
  "sections": [
   {
    "key": "2",
@@ -3800,9 +3800,9 @@
       {
        "id": "4.2:mn-run-of-2026-11-01-hit-dhs-s-bot-check",
        "lead": "MN run of 2026-11-01 hit DHS's bot check",
-       "text": "**MN run of 2026-11-01 hit DHS's bot check** (found 2026-11-03). `mn_scraper.py` fixed 2026-11-03 (kop-pipeline, tests `scrapers/test_mn_scraper.py`): a run now starts from kop-data's `mn_reports.json`, not from `mn_progress.json` alone (the 11-01 progress file had been renumbered in page order and lacked 22 held reports, which is how 225 became 204); a bot check or Chrome 503/403 page is a failed fetch; held reports keep their id and text; held bot pages are fetched again; block-page reports are never posted; the file is not written if it would hold fewer reports; 5 blocked fetches in a row stop the run. kop-data's file was restored to the 2026-10-18 copy. The committed copy itself held 13 bot pages and 3 Chrome error pages: 11 of the 13 are repaired from good text the 11-01 run got, the other 2 (MN-831080-015, and any the rerun still cannot reach) are fetched again; MN-1086169-003/4/5 (`LLO_HCT`, `LLO_style1`, `LLO_style2`: page tokens, not documents) are dropped. Dry run on the real files: 222 held + 2 new = 224. Still open: - Owner: rerun MN with Chrome closed, then commit kop-data with the `git add` / `git commit` lines the run prints (it prints a warning in their place if anything is off). - The 11-01 run already posted to production: the 11-03 mirror has 230 MN reports, 9 of them bot pages, and ids numbered the progress file's way (MN-1106748-001 = LLO_473258 instead of LLO_464296). The rerun's post puts the held ids back; check after it that `inspection_reports` has no MN `raw_content LIKE 'Verifying your browser%'` rows, and delete the MN-1086169-003/4/5 rows and any MN ids the post no longer sends (the write API never deletes). - The PDFs printed from bot pages in `My Drive/KOP Inspection Reports/mn_pdfs` are moved aside on the first run as `<name>.blockpage`; the owner can delete those.",
-       "ask": "Minnesota scraper rerun",
-       "date": "2026-11-03",
+       "text": "**MN run of 2026-11-01 hit DHS's bot check** (found 2026-11-03). `mn_scraper.py` fixed 2026-11-03 (kop-pipeline, tests `scrapers/test_mn_scraper.py`): a run now starts from kop-data's `mn_reports.json`, not from `mn_progress.json` alone (the 11-01 progress file had been renumbered in page order and lacked 22 held reports, which is how 225 became 204); a bot check or Chrome 503/403 page is a failed fetch; held reports keep their id and text; held bot pages are fetched again; block-page reports are never posted; the file is not written if it would hold fewer reports; 5 blocked fetches in a row stop the run. kop-data's file was restored to the 2026-10-18 copy. The committed copy itself held 13 bot pages and 3 Chrome error pages: 11 of the 13 are repaired from good text the 11-01 run got, the other 2 (MN-831080-015, and any the rerun still cannot reach) are fetched again; MN-1086169-003/4/5 (`LLO_HCT`, `LLO_style1`, `LLO_style2`: page tokens, not documents) are dropped. Dry run on the real files: 222 held + 2 new = 224. Still open: - Owner: rerun MN with Chrome closed, then commit kop-data with the `git add` / `git commit` lines the run prints (it prints a warning in their place if anything is off). - The 11-01 run already posted to production: the 11-03 mirror has 230 MN reports, 9 of them bot pages, and ids numbered the progress file's way (MN-1106748-001 = LLO_473258 instead of LLO_464296). The rerun's post puts the held ids back; check after it that `inspection_reports` has no MN `raw_content LIKE 'Verifying your browser%'` rows, and delete the MN-1086169-003/4/5 rows and any MN ids the post no longer sends (the write API never deletes). - The PDFs printed from bot pages in `My Drive/KOP Inspection Reports/mn_pdfs` are moved aside on the first run as `<name>.blockpage`; the owner can delete those. 2026-12-24 (BigQuery copy, synced Dec 24): a run added 5 MN reports on 2026-12-21 (238 now), but MN-831080-015 still holds the bot-check page and MN-1086169-003/4/5 are still there, and kop-data's `mn_reports.json` has no commit since 2026-10-20. Open: check that run's output for the git lines or the warning it printed. 2026-12-24, at the owner's yes: `seeds/mn-inspection-cleanup.json` + `api/clean-mn-inspections.php` delete those four rows (each only while it still holds the error page; backup in ~/kop-backups/), tested by `scripts/test-mn-inspection-cleanup.php`. A later run that reads LLO_473662 posts MN-831080-015 again with its text.",
+       "ask": "Minnesota: run the cleanup of four error-page rows",
+       "date": "2026-12-24",
        "why": "",
        "go": [],
        "choices": [],
@@ -3810,6 +3810,13 @@
        "kind": "do",
        "focus": false,
        "steps": [
+        {
+         "id": "after-deploy-run-php-api-clean-mn-inspections-php",
+         "label": "After deploy, run php api/clean-mn-inspections.php on the server; the dry run should list 4 rows to delete, then run it with apply (you)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
         {
          "id": "close-chrome-and-run-py-3-scrapers-mn-scraper-py-i",
          "label": "Close Chrome and run py -3 scrapers/mn_scraper.py in kop-pipeline (you)",
@@ -3832,13 +3839,6 @@
          "answer": ""
         },
         {
-         "id": "delete-the-mn-1086169-003-4-5-rows-and-any-mn-ids",
-         "label": "Delete the MN-1086169-003/4/5 rows and any MN ids the post no longer sends",
-         "url": "",
-         "note": "",
-         "answer": ""
-        },
-        {
          "id": "delete-the-blockpage-pdfs-in-the-drive-mn-pdfs-fol",
          "label": "Delete the .blockpage PDFs in the Drive mn_pdfs folder (you)",
          "url": "",
@@ -3846,10 +3846,10 @@
          "answer": ""
         }
        ],
-       "left": "The Nov 1 run saved bot-check pages over held reports. The scraper was fixed and the data file restored to the Oct 18 copy. The rerun was never done (plan 4.2 item 8). The PDF backfill is a step on the card \"Backfills\" (2.2).",
+       "left": "The Dec 21 rerun added 5 reports, but four rows still hold error pages. A cleanup that deletes them is ready to run on the server. The PDF backfill is a step on the card \"Backfills\" (2.2).",
        "status": "",
        "touched": "2026-12-24",
-       "hash": "7aba8458b79a"
+       "hash": "c1b3968afebb"
       },
       {
        "id": "4.2:scrapers-finish-by-naming-what-they-changed",

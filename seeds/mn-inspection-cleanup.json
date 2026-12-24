@@ -1,0 +1,10 @@
+{
+ "about": "Minnesota report rows that hold a page DHS or Chrome served in place of a document (docs/plan/4.2-inspection-reports.md item 8). MN-831080-015 (Nexus Gerard Family Healing, LLO_473662) holds DHS's bot-check page from the 2026-10-18 run, and the 2026-12-21 rerun did not replace it. MN-1086169-003/004/005 (180 Degrees Inc Hope House) are page tokens the old scraper took for documents (LLO_HCT, LLO_style1, LLO_style2) and hold Chrome's 503 and 403 pages; the fixed scraper never sends them again, and the write API never deletes. None has a finding. Built 2026-12-24 from the BigQuery copy of production (synced Dec 24); applied by api/clean-mn-inspections.php, which deletes a row only while it is still one of these error pages. A later MN run that reads LLO_473662 posts MN-831080-015 again with its real text.",
+ "state": "MN",
+ "drop": [
+  {"id": 79785, "facility_id": 1002, "report_id": "MN-831080-015", "facility_name": "Nexus Gerard Family Healing", "why": "DHS bot-check page (94 characters)"},
+  {"id": 120264, "facility_id": 948, "report_id": "MN-1086169-003", "facility_name": "180 Degrees Inc Hope House", "why": "page token LLO_HCT: Chrome's HTTP 503 page"},
+  {"id": 120265, "facility_id": 948, "report_id": "MN-1086169-004", "facility_name": "180 Degrees Inc Hope House", "why": "page token LLO_style1: Chrome's HTTP 403 page"},
+  {"id": 120266, "facility_id": 948, "report_id": "MN-1086169-005", "facility_name": "180 Degrees Inc Hope House", "why": "page token LLO_style2: Chrome's HTTP 403 page"}
+ ]
+}
