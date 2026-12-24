@@ -54,6 +54,10 @@ $check('a job answered twice is refused', !kop_lai_answer($key, '{"a":2}'));
 $check('nothing waiting now', count(kop_lai_jobs('waiting')) === 0);
 $st = kop_lai_status();
 $check('status: off, 0 waiting, 1 answered', !$st['live'] && $st['waiting'] === 0 && $st['answered'] === 1);
+$check('status: the unused answer is listed with its age', count($st['unused']) === 1 && count($st['unused'][0]['ages']) === 1);
+$st = kop_lai_status(time() + 2 * 86400);
+$check('status: its age counts from the answer', $st['unused'][0]['ages'][0] >= 2 * 86400 && $st['unused'][0]['ages'][0] < 2 * 86400 + 60);
+$check('ages read short', kop_lai_age(30) === '1 min' && kop_lai_age(2400) === '40 min' && kop_lai_age(5 * 3600) === '5 h' && kop_lai_age(3 * 86400) === '3 d');
 $check('the next fallback hands out the saved answer', kop_lai_fallback('{"q":1}', array(), array('x')) === '{"a":1}');
 $check('...and only once', kop_lai_take_answer($key) === null);
 

@@ -27,7 +27,8 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-fornits.php   # e
 # Cloudflare quick tunnel while it checks in (every 60 s, fresh 180 s); else the prompt is saved in uploads/kop-local-ai/jobs/
 # (300 max, 7 days), the call still fails with the old errors (so "rate limit" deferrals work), and once the worker answers,
 # the next identical prompt (news: same link) gets the saved answer without calling anyone. Usage rows say provider 'local'.
-# The AI Usage status line says whether it is on and how many wait. Opt out per call with 'noLocal', site-wide KOP_LOCAL_AI=off.
+# The AI Usage status line says whether it is on and how many wait, and lists each job's answers not used yet with how
+# long ago each was answered (kop_lai_status() 'unused'): one days old is never asked for again, the prompt changed. Opt out per call with 'noLocal', site-wide KOP_LOCAL_AI=off.
 (kop-pipeline) python scripts/local-ai-worker.py              # runs at login (Task Scheduler "KOP local AI worker", log
 #   %LOCALAPPDATA%\kop-local-ai-worker.log); by hand: live + queue until Ctrl+C; own Ollama on the Intel graphics (:11436)
 (kop-pipeline) python scripts/local-ai-worker.py --once       # answer what waits, then stop; --no-tunnel = queue only

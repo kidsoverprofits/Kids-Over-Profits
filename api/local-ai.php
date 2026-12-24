@@ -215,15 +215,37 @@ if (!function_exists('kop_lai_dir')) {
         return kop_lai_write($path, $job);
     }
 
-    /** ['live' => bool, 'seen' => int, 'model' => string, 'waiting' => n, 'answered' => n] for the AI Usage screen. */
-    function kop_lai_status(): array {
+    /**
+     * ['live' => bool, 'seen' => int, 'model' => string, 'waiting' => n, 'answered' => n, 'unused' => [...]] for the
+     * AI Usage screen. 'unused' lists the answers nothing has taken yet by job name, oldest answer first:
+     * ['job' => name, 'ages' => [seconds since answered, oldest first]]. An answer that sits for days means its job
+     * asks with a different prompt (or key) each run, so it is never found (docs/plan/3-checks-after-deploy.md).
+     */
+    function kop_lai_status(?int $now = null): array {
+        $now = $now ?? time();
         $e = kop_lai_endpoint_info();
-        $s = array('live' => kop_lai_endpoint() !== null, 'seen' => (int) ($e['seen'] ?? 0), 'model' => (string) ($e['model'] ?? ''),
-            'waiting' => 0, 'answered' => 0);
+        $s = array('live' => kop_lai_endpoint($now) !== null, 'seen' => (int) ($e['seen'] ?? 0), 'model' => (string) ($e['model'] ?? ''),
+            'waiting' => 0, 'answered' => 0, 'unused' => array());
+        $by_job = array();
         foreach (kop_lai_jobs() as $j) {
-            if (($j['status'] ?? '') === 'waiting') $s['waiting']++; else $s['answered']++;
+            if (($j['status'] ?? '') === 'waiting') { $s['waiting']++; continue; }
+            $s['answered']++;
+            $name = trim((string) ($j['job'] ?? '')) !== '' ? (string) $j['job'] : 'unnamed job';
+            $by_job[$name][] = max(0, $now - (int) ($j['answered'] ?? $j['created'] ?? $now));
         }
+        foreach ($by_job as $name => $ages) {
+            rsort($ages);
+            $s['unused'][] = array('job' => $name, 'ages' => $ages);
+        }
+        usort($s['unused'], function ($a, $b) { return $b['ages'][0] <=> $a['ages'][0]; });
         return $s;
+    }
+
+    /** A short age: "40 min", "5 h", "3 d". */
+    function kop_lai_age(int $seconds): string {
+        if ($seconds < 3600) return max(1, (int) round($seconds / 60)) . ' min';
+        if ($seconds < 86400) return (int) round($seconds / 3600) . ' h';
+        return (int) round($seconds / 86400) . ' d';
     }
 
     // ---- the fallback every alternating caller uses -------------------------------------------

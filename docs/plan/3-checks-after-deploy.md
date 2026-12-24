@@ -310,8 +310,9 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   next run's `kop news facts:` line in public_html/error_log shows `found` or `none` 1, and news_fact_scans has a row
   for news_id 11750. If the same article is held hour after hour while the worker is on, look again.
 
-- **Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, list uploads/kop-local-ai/jobs by
-  job and status over SSH. Answered jobs should be few and recent: an answer more than a day old that nothing has
+- **Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the
+  [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's
+  unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has
   taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few
   this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.
 

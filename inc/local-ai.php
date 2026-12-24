@@ -72,5 +72,15 @@ function kop_lai_status_html() {
         $line .= 'off' . ($seen ? ' (last seen ' . esc_html($seen) . ')' : ' (never connected)');
     }
     $line .= '; ' . (int) $s['waiting'] . ' waiting for it, ' . (int) $s['answered'] . ' answered and not used yet';
+    if ($s['unused']) {
+        // Each job's unused answers with how long ago each was answered, oldest first: an answer days old is one
+        // its job will never ask for again (the prompt changed), so it waits for the week's cleanup.
+        $parts = array();
+        foreach ($s['unused'] as $u) {
+            $parts[] = esc_html($u['job']) . ' (' . count($u['ages']) . ': answered '
+                . esc_html(implode(', ', array_map('kop_lai_age', $u['ages']))) . ' ago)';
+        }
+        $line .= ': ' . implode('; ', $parts);
+    }
     return $line;
 }
