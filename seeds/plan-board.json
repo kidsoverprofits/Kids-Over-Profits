@@ -1,6 +1,6 @@
 {
- "built": "2026-12-24 15:49 UTC",
- "source": "a01520463aea76e7523e3d04599496ea48da383d",
+ "built": "2026-12-24 16:29 UTC",
+ "source": "1f2eab452a07109acb6e7f86dfff3982249be0c6",
  "sections": [
   {
    "key": "2",
@@ -3498,7 +3498,7 @@
       {
        "id": "3:local-ai-jobs-dropped-once-the-cloud-answers",
        "lead": "Local AI jobs dropped once the cloud answers",
-       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now. **Seen 2026-12-24 (b4651c32):** 9 of the 10 were 2 to 6 days old, so never taken: Closure scan 5 (6, 6, 6, 5, 3 d), Facilities from News 3 (6, 3, 2 d), Fact fold 1 (6 d); only Bill and lawsuit updates (1 h) was recent. Closure scan still leaves answers despite its own key: find what changes in its key or prompt between runs (or why the job is not asked again), and the same for Facilities from News.",
+       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now. **Seen 2026-12-24 (b4651c32):** 9 of the 10 were 2 to 6 days old, so never taken: Closure scan 5 (6, 6, 6, 5, 3 d), Facilities from News 3 (6, 3, 2 d), Fact fold 1 (6 d); only Bill and lawsuit updates (1 h) was recent. Closure scan still leaves answers despite its own key: find what changes in its key or prompt between runs (or why the job is not asked again), and the same for Facilities from News. **Cause found 2026-12-24 (Closure scan):** the scan reaches a new article about 20 minutes after discovery adds it (07:50 or 19:50-20:00 UTC), before the hourly enrich re-reads it at :25 (`_kop_ai_backfilled_at`). When both clouds are held by the daily budget (the 07:50 runs fall ten minutes before midnight Pacific), the job is saved under closure:<id>:<hash>. The enrich then changes the title, fills the summary or turns type \"general\" into its own type, so the hash and key change; the next scan uses the new key and the saved answer is never asked for (none of the 5 keys matches any article's current or recorded hash). Seen on 11904, 11905, 11948, 11958-11963: each scan was recorded only at the first :00 after its enrich. **Fixed 2026-12-24:** a submitted article waits for the enrich, up to 12 hours (`kop_closure_waits_for_enrich()`). Check a week on: no new Closure scan answer older than a day on the AI Usage line, and news_closure_scans rows for new articles dated after their `_kop_ai_backfilled_at`. Facilities from News (3 stuck) not checked yet.",
        "ask": "",
        "date": "2026-12-24",
        "why": "",
@@ -3511,7 +3511,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "3d4aac4a716a"
+       "hash": "4cbff7af3495"
       },
       {
        "id": "3:search-word-by-word",
