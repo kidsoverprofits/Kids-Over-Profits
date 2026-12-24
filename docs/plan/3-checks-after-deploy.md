@@ -319,6 +319,16 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   Facilities from News 3 (6, 3, 2 d), Fact fold 1 (6 d); only Bill and lawsuit updates (1 h) was recent. Closure scan
   still leaves answers despite its own key: find what changes in its key or prompt between runs (or why the job is
   not asked again), and the same for Facilities from News.
+  **Cause found 2026-12-24 (Closure scan):** the scan reaches a new article about 20 minutes after discovery adds it
+  (07:50 or 19:50-20:00 UTC), before the hourly enrich re-reads it at :25 (`_kop_ai_backfilled_at`). When both clouds
+  are held by the daily budget (the 07:50 runs fall ten minutes before midnight Pacific), the job is saved under
+  closure:<id>:<hash>. The enrich then changes the title, fills the summary or turns type "general" into its own
+  type, so the hash and key change; the next scan uses the new key and the saved answer is never asked for (none of
+  the 5 keys matches any article's current or recorded hash). Seen on 11904, 11905, 11948, 11958-11963: each scan
+  was recorded only at the first :00 after its enrich. **Fixed 2026-12-24:** a submitted article waits for the enrich,
+  up to 12 hours (`kop_closure_waits_for_enrich()`). Check a week on: no new Closure scan answer older than a day on
+  the AI Usage line, and news_closure_scans rows for new articles dated after their `_kop_ai_backfilled_at`.
+  Facilities from News (3 stuck) not checked yet.
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;

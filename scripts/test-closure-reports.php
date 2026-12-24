@@ -102,6 +102,21 @@ $prompt = kop_closure_build_prompt(array('article_title' => 'T', 'publication_na
 $check('prompt lists the linked facilities with ids', strpos($prompt, "11 | Alpha Academy | X, UT | Open") !== false);
 $check('prompt carries the article text and the leave-out rules', strpos($prompt, 'body text') !== false && strpos($prompt, 'Leave out') !== false);
 
+// A new article waits for the hourly enrich, whose headline, summary or type would change its hash (and the local
+// AI job's key) after the scan read it (2026-12-24).
+$now = strtotime('2026-12-20 20:00:00 UTC');
+$fresh_row = array('status' => 'submitted', 'created_at' => '2026-12-20 19:31:52', 'article_title' => 'A title',
+    'article_url' => 'https://example.org/a', 'article_type' => 'general', 'summary' => '', 'json_data' => '{}');
+$check('a submitted article the enrich has not read waits', kop_closure_waits_for_enrich($fresh_row, $now));
+$check('...not once the enrich has read it', !kop_closure_waits_for_enrich(array_merge($fresh_row, array('json_data' => '{"_kop_ai_backfilled_at":"2026-12-20T20:25:23+00:00"}')), $now));
+$check('...not past twelve hours, when its read may have failed for good', !kop_closure_waits_for_enrich($fresh_row, $now + 13 * 3600));
+$check('...and never once reviewed', !kop_closure_waits_for_enrich(array_merge($fresh_row, array('status' => 'approved')), $now));
+// kop_closure_articles_to_scan() asks MySQL's SHOW TABLES, so on the mirror only its columns are checked.
+$cols = array_column($pdo->query('PRAGMA table_info(news_submissions)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+$missing = array_diff(array('created_at', 'author', 'article_location', 'tags', 'facilities_mentioned', 'staff_mentioned',
+    'survivors_mentioned', 'content_warnings', 'json_data', 'status'), $cols);
+$check('news_submissions has every column the scan list now reads', !$missing, implode(', ', $missing));
+
 // ---------------------------------------------------------------------------
 echo "-- Matching the article's name to a facility --\n";
 require_once dirname(__DIR__) . '/api/facility-aliases.php';

@@ -18,6 +18,9 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-record-enrich.php
 # /facility/ page and the network map (kop_network_map_status_overrides) follow at once
 php scripts/test-closure-reports.php              # offline, against tmp/prod.sqlite, no Groq calls
 php api/scan-closure-reports.php --type=closure   # on the server (ea-php82): dry run; "apply" stores reports
+# A new (submitted) article waits for the hourly enrich before the scan reads it, up to 12 hours
+# (kop_closure_waits_for_enrich(), 2026-12-24): the enrich's headline, summary or type change the scan's hash, so a
+# scan before it was wasted and its local AI job, keyed closure:<id>:<hash>, was never asked for. By id, no wait.
 # Where a report goes (kop_closure_settle_report(), 2026-10-20): a name that names no program ("youth facility", "Missouri
 # boarding school", "treatment center in Raeford"; kop_closure_is_vague_name()) is 'vague'; else the exact name, else the
 # looser match (kop_closure_name_candidates(): same distinctive words, record's extra words = the report's place, a shared

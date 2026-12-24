@@ -492,10 +492,33 @@ function kop_closure_news_hash(array $news) {
     )));
 }
 
+/** How long a new article waits for the hourly enrich before the scan reads it anyway (its read can fail for good). */
+if (!defined('KOP_CLOSURE_ENRICH_WAIT')) define('KOP_CLOSURE_ENRICH_WAIT', 12 * 3600);
+
+/**
+ * Should the scan leave this row for a later run? A submitted article the hourly enrich has not read yet
+ * (api/lib-record-enrich.php) is about to get its own headline, summary or type, which changes its hash: the
+ * scan of the version before was wasted, and a job saved for the local AI under that hash was never asked for
+ * again (five Closure scan answers left this way, 2026-12-12 to 12-20, docs/plan/3-checks-after-deploy.md).
+ * It waits while the article is under KOP_CLOSURE_ENRICH_WAIT old; created_at is UTC.
+ */
+function kop_closure_waits_for_enrich(array $row, $now = null) {
+    if (($row['status'] ?? '') !== 'submitted') return false;
+    if (!function_exists('kop_enrich_news_needs_backfill') && defined('ABSPATH') && function_exists('get_stylesheet_directory')) {
+        $lib = get_stylesheet_directory() . '/api/lib-record-enrich.php';
+        if (is_file($lib)) require_once $lib;
+    }
+    if (!function_exists('kop_enrich_news_needs_backfill')) return false;
+    if (kop_enrich_news_was_backfilled($row['json_data'] ?? '') || !kop_enrich_news_needs_backfill($row)) return false;
+    $added = strtotime((string) ($row['created_at'] ?? '') . ' UTC');
+    return $added !== false && ($now ?? time()) - $added < KOP_CLOSURE_ENRICH_WAIT;
+}
+
 /**
  * Articles not yet scanned in their current form. Rejected, deleted and
  * promotional rows are never scanned. A row that failed is retried on later
- * runs, three times at most.
+ * runs, three times at most. A new article waits for the hourly enrich
+ * (kop_closure_waits_for_enrich()), unless it was asked for by id.
  */
 function kop_closure_articles_to_scan(PDO $pdo, $limit, array $only_ids = array()) {
     $where = "n.status NOT IN ('rejected','deleted','promotional')";
@@ -508,8 +531,11 @@ function kop_closure_articles_to_scan(PDO $pdo, $limit, array $only_ids = array(
     $scans = $pdo->query("SHOW TABLES LIKE 'news_closure_scans'")->fetchColumn()
         ? 's.content_hash, s.outcome, s.attempts FROM news_submissions n LEFT JOIN news_closure_scans s ON s.news_id = n.id'
         : 'NULL AS content_hash, NULL AS outcome, 0 AS attempts FROM news_submissions n';
+    // The enrich's own fields too (kop_enrich_news_needs_backfill()), for the wait below.
     $stmt = $pdo->prepare("SELECT n.id, n.article_title, n.publication_name, n.publication_date, n.article_url,
-                                  n.article_type, n.summary, n.status, n.json_data, {$scans}
+                                  n.article_type, n.summary, n.status, n.json_data, n.created_at, n.author,
+                                  n.article_location, n.tags, n.facilities_mentioned, n.staff_mentioned,
+                                  n.survivors_mentioned, n.content_warnings, {$scans}
                             WHERE {$where}
                          ORDER BY n.id DESC");
     $stmt->execute($params);
@@ -518,6 +544,9 @@ function kop_closure_articles_to_scan(PDO $pdo, $limit, array $only_ids = array(
         $hash = kop_closure_news_hash($row);
         $fresh = $row['content_hash'] === $hash;
         if (!$only_ids && $fresh && ($row['outcome'] !== 'error' || (int) $row['attempts'] >= 3)) {
+            continue;
+        }
+        if (!$only_ids && kop_closure_waits_for_enrich($row)) {
             continue;
         }
         $row['hash'] = $hash;
