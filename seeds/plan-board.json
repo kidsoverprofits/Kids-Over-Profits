@@ -1,6 +1,6 @@
 {
- "built": "2026-12-24 15:39 UTC",
- "source": "ee3c714afd92097c7f5c843ce055b3e9991e5204",
+ "built": "2026-12-24 15:46 UTC",
+ "source": "1c2cf0d6f607362a575581543fe48f34319c7563",
  "sections": [
   {
    "key": "2",
@@ -3498,7 +3498,7 @@
       {
        "id": "3:local-ai-jobs-dropped-once-the-cloud-answers",
        "lead": "Local AI jobs dropped once the cloud answers",
-       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.",
+       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now. **Seen 2026-12-24 (b4651c32):** 9 of the 10 were 2 to 6 days old, so never taken: Closure scan 5 (6, 6, 6, 5, 3 d), Facilities from News 3 (6, 3, 2 d), Fact fold 1 (6 d); only Bill and lawsuit updates (1 h) was recent. Closure scan still leaves answers despite its own key: find what changes in its key or prompt between runs (or why the job is not asked again), and the same for Facilities from News.",
        "ask": "",
        "date": "2026-12-24",
        "why": "",
@@ -3511,7 +3511,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "f7b876d54a59"
+       "hash": "3d4aac4a716a"
       },
       {
        "id": "3:search-word-by-word",
