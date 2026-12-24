@@ -1,6 +1,6 @@
 {
- "built": "2026-12-22 17:41 UTC",
- "source": "538907e76d969d19bb7941a31a05ef2ffd36f04b",
+ "built": "2026-12-24 15:38 UTC",
+ "source": "6fd97986e4aa1659714369c3523be895769a4640",
  "sections": [
   {
    "key": "2",
@@ -3498,9 +3498,9 @@
       {
        "id": "3:local-ai-jobs-dropped-once-the-cloud-answers",
        "lead": "Local AI jobs dropped once the cloud answers",
-       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, list uploads/kop-local-ai/jobs by job and status over SSH. Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.",
+       "text": "**Local AI jobs dropped once the cloud answers** (2026-11-30): a few days on, read the [AI Usage](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-ai-usage) status line, which lists each job's unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.",
        "ask": "",
-       "date": "2026-11-30",
+       "date": "2026-12-24",
        "why": "",
        "go": [],
        "choices": [],
@@ -3511,7 +3511,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "313dfa2d35bb"
+       "hash": "f7b876d54a59"
       },
       {
        "id": "3:search-word-by-word",
