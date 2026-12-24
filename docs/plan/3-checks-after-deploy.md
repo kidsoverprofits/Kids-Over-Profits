@@ -315,6 +315,10 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   unused answers and their ages since 2026-12-24 (it showed 10 unused that day; no SSH needed). Answered jobs should be few and recent: an answer more than a day old that nothing has
   taken means its job still names it differently each run (the enrich, fact fold and closure scan each left a few
   this way before, unexplained). Closure scan jobs are named closure:<id>:<hash> now.
+  **Seen 2026-12-24 (b4651c32):** 9 of the 10 were 2 to 6 days old, so never taken: Closure scan 5 (6, 6, 6, 5, 3 d),
+  Facilities from News 3 (6, 3, 2 d), Fact fold 1 (6 d); only Bill and lawsuit updates (1 h) was recent. Closure scan
+  still leaves answers despite its own key: find what changes in its key or prompt between runs (or why the job is
+  not asked again), and the same for Facilities from News.
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;
