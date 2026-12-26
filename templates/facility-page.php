@@ -1211,56 +1211,83 @@ get_header();
                     <?php
                     $kop_fp_finding_total = 0;
                     $kop_fp_reports_with = 0;
+                    $kop_fp_has_links = false;   // Utah's checklist PDFs: the list opens on them too
                     foreach ($insp['reports'] as $r) {
                         $n = count($r['findings'] ?? array());
                         $kop_fp_finding_total += $n;
                         if ($n) $kop_fp_reports_with++;
+                        if (!empty($r['links'])) $kop_fp_has_links = true;
                     }
                     ?>
-                    <details class="kop-fp-more"<?php echo $kop_fp_finding_total ? ' open' : ''; ?>>
-                        <summary><?php echo count($insp['reports']) < $insp['total'] ? 'The newest ' . count($insp['reports']) . ' reports' : 'Every report'; ?>, by date<?php
+                    <?php
+                    // Every report is listed: the newest with their findings, the older ones of a very long list in a closed fold.
+                    $kop_fp_newest = array_slice($insp['reports'], 0, KOP_FACILITY_PAGES_FINDINGS_MAX);
+                    $kop_fp_older = array_slice($insp['reports'], KOP_FACILITY_PAGES_FINDINGS_MAX);
+                    $kop_fp_report_li = static function (array $r) {
+                        ?>
+                        <li>
+                            <span class="kop-fp-report-date"><?php echo esc_html($r['date_label'] !== '' ? $r['date_label'] : 'Undated'); ?></span>
+                            <?php if ($r['summary'] !== '') : ?>
+                                <span class="kop-fp-report-summary"><?php echo esc_html($r['summary']); ?><?php if (!empty($r['clean'])) : ?> <span class="kop-fp-report-clean">No findings recorded</span><?php endif; ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($r['links'])) : ?>
+                                <span class="kop-fp-report-links">
+                                    <?php foreach ($r['links'] as $kop_fp_link) : ?>
+                                        <a class="kop-fp-report-link" href="<?php echo esc_url($kop_fp_link['url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($kop_fp_link['label']); ?></a>
+                                    <?php endforeach; ?>
+                                </span>
+                            <?php elseif ($r['url'] !== '' && preg_match('#^https?://#i', $r['url'])) : ?>
+                                <a class="kop-fp-report-link" href="<?php echo esc_url($r['url']); ?>" target="_blank" rel="noopener">Open report</a>
+                            <?php endif; ?>
+                            <?php if (!empty($r['findings'])) : ?>
+                                <details class="kop-fp-findings">
+                                    <summary><?php echo count($r['findings']) === 1 ? '1 finding' : count($r['findings']) . ' findings'; ?></summary>
+                                    <ul>
+                                        <?php foreach ($r['findings'] as $f) : ?>
+                                            <li>
+                                                <?php if ($f['standard'] !== '' || $f['label'] !== '') : ?>
+                                                    <p class="kop-fp-finding-rule">
+                                                        <?php if ($f['label'] !== '') : ?><strong><?php echo esc_html($f['label']); ?></strong><?php endif; ?>
+                                                        <?php if ($f['standard'] !== '') : ?><span><?php echo esc_html(($f['label'] !== '' ? ': ' : '') . $f['standard']); ?></span><?php endif; ?>
+                                                    </p>
+                                                <?php endif; ?>
+                                                <p class="kop-fp-finding-text"><?php echo nl2br(esc_html($f['text'])); ?></p>
+                                                <?php if (!empty($f['facts'])) : ?>
+                                                    <p class="kop-fp-finding-facts"><?php echo esc_html(implode(' · ', $f['facts'])); ?></p>
+                                                <?php endif; ?>
+                                                <?php if (!empty($f['correction'])) : ?>
+                                                    <p class="kop-fp-finding-facts"><strong>Correction:</strong> <?php echo esc_html($f['correction']); ?></p>
+                                                <?php endif; ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </details>
+                            <?php endif; ?>
+                        </li>
+                        <?php
+                    };
+                    ?>
+                    <details class="kop-fp-more"<?php echo $kop_fp_finding_total || $kop_fp_has_links ? ' open' : ''; ?>>
+                        <summary><?php echo $kop_fp_older ? 'The newest ' . count($kop_fp_newest) . ' reports' : 'Every report'; ?>, by date<?php
                             echo $kop_fp_finding_total
                                 ? ': ' . (int) $kop_fp_finding_total . ' ' . ($kop_fp_finding_total === 1 ? 'finding' : 'findings') . ' in ' . (int) $kop_fp_reports_with . ' ' . ($kop_fp_reports_with === 1 ? 'report' : 'reports')
                                 : '';
                         ?></summary>
                         <ol class="kop-fp-reports">
-                            <?php foreach ($insp['reports'] as $r) : ?>
-                                <li>
-                                    <span class="kop-fp-report-date"><?php echo esc_html($r['date_label'] !== '' ? $r['date_label'] : 'Undated'); ?></span>
-                                    <?php if ($r['summary'] !== '') : ?>
-                                        <span class="kop-fp-report-summary"><?php echo esc_html($r['summary']); ?></span>
-                                    <?php endif; ?>
-                                    <?php if (!empty($r['links'])) : ?>
-                                        <span class="kop-fp-report-links">
-                                            <?php foreach ($r['links'] as $kop_fp_link) : ?>
-                                                <a class="kop-fp-report-link" href="<?php echo esc_url($kop_fp_link['url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($kop_fp_link['label']); ?></a>
-                                            <?php endforeach; ?>
-                                        </span>
-                                    <?php elseif ($r['url'] !== '' && preg_match('#^https?://#i', $r['url'])) : ?>
-                                        <a class="kop-fp-report-link" href="<?php echo esc_url($r['url']); ?>" target="_blank" rel="noopener">Open report</a>
-                                    <?php endif; ?>
-                                    <?php if (!empty($r['findings'])) : ?>
-                                        <details class="kop-fp-findings">
-                                            <summary><?php echo count($r['findings']) === 1 ? '1 finding' : count($r['findings']) . ' findings'; ?></summary>
-                                            <ul>
-                                                <?php foreach ($r['findings'] as $f) : ?>
-                                                    <li>
-                                                        <?php if ($f['standard'] !== '' || $f['label'] !== '') : ?>
-                                                            <p class="kop-fp-finding-rule">
-                                                                <?php if ($f['label'] !== '') : ?><strong><?php echo esc_html($f['label']); ?></strong><?php endif; ?>
-                                                                <?php if ($f['standard'] !== '') : ?><span><?php echo esc_html(($f['label'] !== '' ? ': ' : '') . $f['standard']); ?></span><?php endif; ?>
-                                                            </p>
-                                                        <?php endif; ?>
-                                                        <p class="kop-fp-finding-text"><?php echo nl2br(esc_html($f['text'])); ?></p>
-                                                    </li>
-                                                <?php endforeach; ?>
-                                            </ul>
-                                        </details>
-                                    <?php endif; ?>
-                                </li>
-                            <?php endforeach; ?>
+                            <?php foreach ($kop_fp_newest as $r) $kop_fp_report_li($r); ?>
                         </ol>
                     </details>
+                    <?php if ($kop_fp_older) : ?>
+                        <details class="kop-fp-more">
+                            <summary>The <?php echo number_format(count($kop_fp_older)); ?> older <?php echo count($kop_fp_older) === 1 ? 'report' : 'reports'; ?>, by date</summary>
+                            <?php if (!array_filter(array_column($kop_fp_older, 'findings'))) : ?>
+                            <p class="kop-fp-count">What these reports found is not printed here<?php echo $insp['page_url'] !== '' ? ': <a href="' . esc_url($insp['page_url']) . '">search the state\'s inspection reports</a> to read them' : ''; ?>.</p>
+                            <?php endif; ?>
+                            <ol class="kop-fp-reports">
+                                <?php foreach ($kop_fp_older as $r) $kop_fp_report_li($r); ?>
+                            </ol>
+                        </details>
+                    <?php endif; ?>
                 <?php elseif ($insp['page_url'] !== '') : ?>
                     <p class="kop-fp-count">A licensing record is on file. <a href="<?php echo esc_url($insp['page_url']); ?>">Search the state's inspection reports</a>.</p>
                 <?php endif; ?>

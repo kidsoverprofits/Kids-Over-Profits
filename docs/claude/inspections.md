@@ -101,5 +101,8 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-state-lists.php  
 php api/sync-inspection-archive.php apply --limit=2000 --minutes=25
 # Utah rows have no report_url: a facility page links each checklist its raw_content names ("Checklist 797279: ..."), the Drive copy first,
 # else the state's download (kop_ih_ut_checklist_links()); investigations have no checklist, so no link. The app opens the first
-php -d extension=pdo_sqlite -d extension=mbstring scripts/test-ut-checklist-links.php   # no, one, two checklists, the page, the one-time purge; no mirror needed
+# Facility pages list every report (2026-12-26): findings are read for the newest 100 (KOP_FACILITY_PAGES_FINDINGS_MAX), older ones sit in a closed
+# fold with date, kind and link. Utah's findings print whole, with severity, fine, correction and appeal from categories_json "Findings"
+# (kop_facility_pages_ut_findings()). A deploy that changes every page raises the round of kop_facility_pages_purge_deployed()
+php -d extension=pdo_sqlite -d extension=mbstring scripts/test-facility-inspection-list.php   # checklists, Utah findings, long lists, the purge; no mirror needed
 ```

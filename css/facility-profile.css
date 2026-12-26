@@ -719,6 +719,27 @@
     overflow-wrap: anywhere;
 }
 
+/* What the state decided about a finding: severity, fine, correction (Utah). */
+.kop-fp-finding-facts {
+    margin: 0.35rem 0 0;
+    font-size: 0.88rem;
+    color: var(--kop-text-muted, #4A5568);
+    overflow-wrap: anywhere;
+}
+
+.kop-fp-finding-facts strong {
+    color: var(--kop-midnight-blue, #000435);
+}
+
+.kop-fp-report-clean {
+    font-size: 0.88rem;
+    color: var(--kop-text-muted, #4A5568);
+}
+
+.kop-fp-report-clean::before {
+    content: "\00b7  ";
+}
+
 .kop-fp-records {
     margin: 0;
     padding: 0;

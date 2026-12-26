@@ -454,7 +454,7 @@ if (!function_exists('kop_facility_pages_fingerprint')) {
         }
         // New records held until their write-up is approved (inc/record-writeups.php).
         $parts[] = 'unlisted:' . (function_exists('kop_wu_unlisted_key') ? kop_wu_unlisted_key() : '-');
-        $parts[] = 'v:10';  // 8-9: own_folder for names shared across states; 10: Utah checklist links (the app's ETag reads this)
+        $parts[] = 'v:11';  // 8-9: own_folder for names shared across states; 10-11: Utah checklist links, every report listed (the app's ETag reads this)
         return md5(implode(';', $parts));
     }
 }
@@ -4985,6 +4985,7 @@ if (!function_exists('kop_facility_pages_inspections')) {
                 if (stripos($url, 'ccld.dss.ca.gov') !== false) $url = '';
                 $reports[] = array(
                     'id'         => (int) $r['id'],
+                    'facility_id' => (int) $r['facility_id'],
                     'ts'         => kop_facility_pages_parse_date($r['report_date']),
                     'date'       => trim((string) $r['report_date']),
                     'date_label' => kop_facility_pages_date_label($r['report_date']),
@@ -4998,7 +4999,7 @@ if (!function_exists('kop_facility_pages_inspections')) {
                 if ($a['ts'] !== $b['ts']) return $b['ts'] <=> $a['ts'];
                 return $b['id'] <=> $a['id'];
             });
-            $reports = array_slice($reports, 0, 25);
+            // Every report is listed (owner, 2026-12-26); before that only the newest 25 were.
             $reports = kop_facility_pages_report_findings($reports, $matched);
         }
 
@@ -5013,6 +5014,11 @@ if (!function_exists('kop_facility_pages_inspections')) {
     }
 }
 
+if (!defined('KOP_FACILITY_PAGES_FINDINGS_MAX')) {
+    /** The newest reports whose findings are printed; the page folds the older ones. */
+    define('KOP_FACILITY_PAGES_FINDINGS_MAX', 100);
+}
+
 if (!function_exists('kop_facility_pages_report_findings')) {
     /**
      * What each listed report found, in the state's own words: the
@@ -5024,79 +5030,162 @@ if (!function_exists('kop_facility_pages_report_findings')) {
      * standard, label}] to each report; reports from other states get none
      * and keep their "Open report" link. A Utah report has no address of its
      * own, so it also gets 'links' [{label, url}] to the checklist PDFs its
-     * text names, and the first of them as its 'url' (what the app opens).
+     * text names, and the first of them as its 'url' (what the app opens);
+     * its findings are kop_facility_pages_ut_findings(), whole, and 'clean'
+     * says the state recorded none.
+     *
+     * Findings are read for the newest KOP_FACILITY_PAGES_FINDINGS_MAX reports
+     * only (an Arkansas hospital has 850, 6 MB of text); older ones keep their
+     * date, kind and link. The text is read 50 reports at a time.
      */
     function kop_facility_pages_report_findings(array $reports, array $matched) {
         global $wpdb;
         if (!$reports || !function_exists('kop_ih_extract') || !function_exists('kop_ih_supported_states')) return $reports;
-        $ids = array_map(function ($r) { return (int) $r['id']; }, $reports);
-        $placeholders = implode(',', array_fill(0, count($ids), '%d'));
-        $suppress = $wpdb->suppress_errors(true);
-        $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT id, facility_id, report_id, report_date, categories_json, raw_content FROM inspection_reports WHERE id IN ($placeholders)",
-            $ids
-        ), ARRAY_A);
-        $wpdb->suppress_errors($suppress);
-        $by_id = array();
-        foreach ((array) $rows as $row) $by_id[(int) $row['id']] = $row;
         $supported = kop_ih_supported_states();
-        foreach ($reports as &$report) {
-            $report['findings'] = array();
-            $row = $by_id[$report['id']] ?? null;
-            if (!$row) continue;
-            $state = strtoupper(trim((string) ($matched[(int) $row['facility_id']]['state'] ?? '')));
-            if ($state === 'UT' && $report['url'] === '' && function_exists('kop_ih_ut_checklist_links')) {
-                $links = kop_ih_ut_checklist_links($row['raw_content']);
-                if ($links) {
-                    $report['links'] = $links;
-                    $report['url'] = $links[0]['url'];
+        $read = array();   // position in $reports => report row id
+        foreach ($reports as $i => $r) {
+            $reports[$i]['findings'] = array();
+            $state = strtoupper(trim((string) ($matched[$r['facility_id']]['state'] ?? '')));
+            // Utah's links are in the text too, so its reports are all read.
+            if ($state === 'UT' || ($i < KOP_FACILITY_PAGES_FINDINGS_MAX && in_array($state, $supported, true))) $read[$i] = (int) $r['id'];
+        }
+        foreach (array_chunk($read, 50, true) as $chunk) {
+            $placeholders = implode(',', array_fill(0, count($chunk), '%d'));
+            $suppress = $wpdb->suppress_errors(true);
+            $rows = $wpdb->get_results($wpdb->prepare(
+                "SELECT id, facility_id, report_id, report_date, categories_json, raw_content FROM inspection_reports WHERE id IN ($placeholders)",
+                array_values($chunk)
+            ), ARRAY_A);
+            $wpdb->suppress_errors($suppress);
+            $by_id = array();
+            foreach ((array) $rows as $row) $by_id[(int) $row['id']] = $row;
+            foreach ($chunk as $i => $id) {
+                if (!isset($by_id[$id])) continue;
+                $state = strtoupper(trim((string) ($matched[$reports[$i]['facility_id']]['state'] ?? '')));
+                if ($state === 'UT') {
+                    $reports[$i] = kop_facility_pages_ut_report($reports[$i], $by_id[$id]);
+                } else {
+                    $reports[$i]['findings'] = kop_facility_pages_findings_of($state, $by_id[$id]);
                 }
-            }
-            if (!in_array($state, $supported, true)) continue;
-            $seen = array();
-            foreach ((array) kop_ih_extract($state, $row) as $f) {
-                $text = trim(strip_tags(preg_replace('#<br\s*/?>#i', "\n", (string) ($f['text'] ?? ''))));
-                if ($text === '') continue;
-                $key = md5(mb_strtolower(preg_replace('/\s+/u', ' ', $text)));
-                if (isset($seen[$key])) continue; // scrapers sometimes store one finding twice
-                $seen[$key] = true;
-                if (mb_strlen($text) > 1500) {
-                    $cut = mb_substr($text, 0, 1500);
-                    $space = mb_strrpos($cut, ' ');
-                    $text = rtrim($space > 1200 ? mb_substr($cut, 0, $space) : $cut, ' ,;:') . ' ...';
-                }
-                $report['findings'][] = array(
-                    'text'     => $text,
-                    'standard' => trim((string) ($f['standard'] ?? '')),
-                    'label'    => trim((string) ($f['state_label'] ?? '')),
-                );
             }
         }
-        unset($report);
         return $reports;
     }
 }
 
-if (!function_exists('kop_facility_pages_purge_ut_checklists')) {
+if (!function_exists('kop_facility_pages_findings_of')) {
+    /** One report's findings as the serious-findings scanner reads them, each cut at about 1,500 characters. */
+    function kop_facility_pages_findings_of($state, array $row) {
+        $out = array();
+        $seen = array();
+        foreach ((array) kop_ih_extract($state, $row) as $f) {
+            $text = trim(strip_tags(preg_replace('#<br\s*/?>#i', "\n", (string) ($f['text'] ?? ''))));
+            if ($text === '') continue;
+            $key = md5(mb_strtolower(preg_replace('/\s+/u', ' ', $text)));
+            if (isset($seen[$key])) continue; // scrapers sometimes store one finding twice
+            $seen[$key] = true;
+            if (mb_strlen($text) > 1500) {
+                $cut = mb_substr($text, 0, 1500);
+                $space = mb_strrpos($cut, ' ');
+                $text = rtrim($space > 1200 ? mb_substr($cut, 0, $space) : $cut, ' ,;:') . ' ...';
+            }
+            $out[] = array(
+                'text'     => $text,
+                'standard' => trim((string) ($f['standard'] ?? '')),
+                'label'    => trim((string) ($f['state_label'] ?? '')),
+            );
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('kop_facility_pages_ut_report')) {
+    /** A Utah report with its checklist links, its findings and whether the state recorded none. */
+    function kop_facility_pages_ut_report(array $report, array $row) {
+        if ($report['url'] === '' && function_exists('kop_ih_ut_checklist_links')) {
+            $links = kop_ih_ut_checklist_links($row['raw_content']);
+            if ($links) {
+                $report['links'] = $links;
+                $report['url'] = $links[0]['url'];
+            }
+        }
+        $data = json_decode((string) $row['categories_json'], true);
+        $data = is_array($data) ? $data : array();
+        $report['findings'] = kop_facility_pages_ut_findings((string) $row['raw_content'], $data);
+        $report['clean'] = !$report['findings'] && (string) ($data['Findings Count'] ?? '') === '0';
+        return $report;
+    }
+}
+
+if (!function_exists('kop_facility_pages_ut_findings')) {
     /**
-     * Once after the checklist links above shipped (2026-12-26): purge the
-     * copies LiteSpeed keeps (up to a week) of Utah's facility pages, 50 a
-     * request, so the links show without waiting. The option holds the last
-     * facility id done, then 'done'.
+     * Every finding of a Utah report, in the state's full words: one line per
+     * rule cited, "R380-80-5(10): Title \u2014 Statement", with any further lines
+     * of the statement under it. A line may cite the Utah Code instead of a
+     * rule ("26B-2-123(1)(a)-(b): Use of a cruel ... practice on a child"),
+     * which kop_ih_extract_ut() reads as part of the finding before it.
+     *
+     * categories_json "Findings" lists the same rules in the same order, with
+     * what the state decided: 'facts' is its severity level, the fine
+     * (cmp_amount; warn_cmp_amount is what a warning would carry, not a fine),
+     * a repeat citation and an appeal; 'correction' is what was done about it
+     * and whether the state checked. Left out where the two lists differ.
      */
-    function kop_facility_pages_purge_ut_checklists() {
+    function kop_facility_pages_ut_findings($raw, array $data) {
+        $out = array();
+        $type = trim((string) ($data['Inspection Type'] ?? ''));
+        $label = 'Out of compliance' . ($type !== '' ? ', ' . strtolower($type) : '');
+        foreach (preg_split('/\r?\n/', (string) $raw) as $line) {
+            $line = trim(preg_replace('#<br\s*/?>#i', ' ', $line));
+            if ($line === '' || preg_match('/^Checklist\s+\d+:/', $line)) continue;
+            if (preg_match('/^([A-Z0-9][\w.()\-]*\d[\w.()\-]*):\s+(.*?)\s+\x{2014}\s+(.*)$/u', $line, $m)) {
+                $out[] = array('text' => kop_ih_clean_text($m[3]), 'standard' => kop_ih_clean_text($m[1] . ' ' . $m[2]), 'label' => $label, 'rule' => $m[1]);
+            } elseif ($out) {
+                $out[count($out) - 1]['text'] .= "\n" . kop_ih_clean_text($line);
+            }
+        }
+        $verdicts = array_values(array_filter((array) ($data['Findings'] ?? array()), 'is_array'));
+        $same = $out && array_column($out, 'rule') === array_map(function ($v) { return trim((string) ($v['rule'] ?? '')); }, $verdicts);
+        foreach ($out as $i => $f) {
+            unset($out[$i]['rule']);
+            if (!$same) continue;
+            $v = $verdicts[$i];
+            $facts = array();
+            if (trim((string) ($v['level'] ?? '')) !== '') $facts[] = 'Severity: ' . trim((string) $v['level']);
+            if ((float) ($v['cmp_amount'] ?? 0) > 0) $facts[] = 'Fine: $' . number_format((float) $v['cmp_amount']);
+            if (stripos((string) ($v['category'] ?? ''), 'REPEAT') === 0) $facts[] = 'Repeat citation';
+            if (!empty($v['under_appeal'])) $facts[] = 'Under appeal';
+            $out[$i]['facts'] = $facts;
+            $done = kop_ih_clean_text((string) ($v['correction_action'] ?? ''));
+            $check = kop_ih_clean_text((string) ($v['correction_verification'] ?? ''));
+            $on = trim((string) ($v['correction_date'] ?? ''));
+            if ($check !== '' && $on !== '') $check .= ', ' . kop_facility_pages_date_label($on);
+            $out[$i]['correction'] = trim($done . ($done !== '' && $check !== '' ? ' (' . $check . ')' : ($done === '' ? $check : '')));
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('kop_facility_pages_purge_deployed')) {
+    /**
+     * Once after a deploy that changed what every facility page shows: purge
+     * the copies LiteSpeed keeps (up to a week), 50 pages a request, so the
+     * site is not redrawn all at once as litespeed_purge_all would. The option
+     * holds "<round>:<last facility id done>", then "<round>:done". Raise the
+     * round to run it again. Round 2 (2026-12-26): every report listed, Utah's
+     * findings whole.
+     */
+    function kop_facility_pages_purge_deployed($round = 2) {
         global $wpdb;
-        $at = get_option('kop_fp_ut_checklists_purged', '0');
-        if ($at === 'done') return array();
-        $ids = array_map('intval', (array) $wpdb->get_col($wpdb->prepare(
-            "SELECT id FROM facilities_v2 WHERE state = 'UT' AND id > %d ORDER BY id LIMIT 50", (int) $at
-        )));
+        $at = (string) get_option('kop_fp_deploy_purge', '');
+        if ($at === $round . ':done') return array();
+        $last = strpos($at, $round . ':') === 0 ? (int) substr($at, strlen($round . ':')) : 0;
+        $ids = array_map('intval', (array) $wpdb->get_col($wpdb->prepare('SELECT id FROM facilities_v2 WHERE id > %d ORDER BY id LIMIT 50', $last)));
         if (!$ids && $wpdb->last_error !== '') return array();   // try again on the next request
-        update_option('kop_fp_ut_checklists_purged', count($ids) < 50 ? 'done' : (string) end($ids), true);
+        update_option('kop_fp_deploy_purge', $round . ':' . (count($ids) < 50 ? 'done' : end($ids)), true);
         $urls = array();
-        foreach ($ids as $id) {
-            $url = (string) kop_facility_page_url_quick($id);
-            if ($url === '') continue;
+        foreach (array_intersect_key(kop_facility_pages_index()['ids'], array_flip($ids)) as $id => $entry) {
+            $url = kop_facility_pages_url_for_slug($entry['slug']);
             do_action('litespeed_purge_url', $url);
             $urls[] = $url;
         }
@@ -5105,8 +5194,7 @@ if (!function_exists('kop_facility_pages_purge_ut_checklists')) {
     // The purge goes out as a response header: not from the command line or cron (inc/page-text-editor.php).
     add_action('init', function () {
         if (PHP_SAPI === 'cli' || (defined('DOING_CRON') && DOING_CRON) || headers_sent() || !has_action('litespeed_purge_url')) return;
-        if (!function_exists('kop_ih_ut_checklist_links')) return;   // a deploy still copying files
-        kop_facility_pages_purge_ut_checklists();
+        kop_facility_pages_purge_deployed();
     }, 40);
 }
 

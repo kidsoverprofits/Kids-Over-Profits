@@ -45,7 +45,7 @@ if (!defined('KOP_MOBILE_API_VERSION')) {
 }
 // Inspection reports listed on a facility payload; the rest are a link to the page.
 if (!defined('KOP_MOBILE_API_MAX_REPORTS')) {
-    define('KOP_MOBILE_API_MAX_REPORTS', 20);
+    define('KOP_MOBILE_API_MAX_REPORTS', 100);   // the reports the website prints with their findings
 }
 
 add_action('rest_api_init', function () {
@@ -152,6 +152,15 @@ if (!function_exists('kop_mobile_facility_payload')) {
         $insp =isset($page['inspections']) && is_array($page['inspections']) ? $page['inspections'] : null;
         if ($insp) {
             $reports = array_values((array) ($insp['reports'] ?? array()));
+            // The app prints a finding's text alone, so what the state decided (Utah) goes at its end.
+            foreach ($reports as $i => $r) {
+                foreach ((array) ($r['findings'] ?? array()) as $j => $f) {
+                    $more = array();
+                    if (!empty($f['facts'])) $more[] = implode(' · ', $f['facts']);
+                    if (!empty($f['correction'])) $more[] = 'Correction: ' . $f['correction'];
+                    if ($more) $reports[$i]['findings'][$j]['text'] = rtrim((string) $f['text']) . "\n\n" . implode("\n", $more);
+                }
+            }
             $out['inspections'] = array(
                 'summary'    => $insp['summary'] ?? null,
                 'total'      => isset($insp['total']) ? (int) $insp['total'] : count($reports),

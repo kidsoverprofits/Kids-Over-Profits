@@ -1,12 +1,13 @@
 <?php
 /**
- * Offline checks of the checklist PDF links on Utah facility pages
- * (kop_ih_ut_checklist_links() in inc/inspection-highlights.php, the 'links'
- * kop_facility_pages_report_findings() adds, the list in
- * templates/facility-page.php) and of the one-time cache purge that brings
- * them to cached pages. Runs on a small made-up database, no mirror needed.
+ * Offline checks of the inspection list on facility pages: Utah's checklist
+ * PDF links (kop_ih_ut_checklist_links() in inc/inspection-highlights.php),
+ * Utah's findings whole with what the state decided
+ * (kop_facility_pages_ut_findings()), every report listed with the older ones
+ * of a very long list folded (templates/facility-page.php), and the purge that
+ * brings the change to cached pages. Runs on a small made-up database, no mirror needed.
  *
- *   php -d extension=pdo_sqlite -d extension=mbstring scripts/test-ut-checklist-links.php [--out=page.html]
+ *   php -d extension=pdo_sqlite -d extension=mbstring scripts/test-facility-inspection-list.php [--out=page.html]
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -48,7 +49,7 @@ for ($i = 3; $i <= 120; $i++) $fac->execute(array($i, 'UT', 'Example Program ' .
 $rep = $db->prepare('INSERT INTO inspection_reports (id, facility_id, report_id, report_date, report_url, raw_content, summary, categories_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
 $rows = array(
     // No checklist: an investigation.
-    array(11, 1, '2026-03-03', '03/03/2026', '', '', 'Investigation Inspection', '{}'),
+    array(11, 1, '2026-03-03', '03/03/2026', '', '', 'Investigation Inspection', '{"Inspection Type":"Investigation Inspection","Findings Count":"0"}'),
     // One, archived in Drive.
     array(12, 1, '2026-01-15', '01/15/2026', '', 'Checklist 838102: Census: 13; Capacity: 16; Contact: A; Licensor: B', 'Unannounced, Annual Inspection', '{}'),
     // One, after a finding, not archived: the state's download.
@@ -62,11 +63,28 @@ $rows = array(
     array(21, 2, '2026-01-01', '01/01/2026', '', 'Checklist 838102: Census: 13', 'Ohio', '{}'),
 );
 foreach ($rows as $r) $rep->execute($r);
+// An investigation: a rule, a repeated-rule finding with lines under it, and a finding under the Utah Code.
+$long = 'The provider was out of compliance ' . str_repeat('by leaving a client unsupervised ', 90) . 'LAST WORDS.';
+$rep->execute(array(17, 1, '2026-06-19', '06/19/2026', '',
+    "R380-80-5(10): Services and supervision to meet each clients needs \u{2014} $long <br/>\n"
+    . "26B-2-123(1)(a)-(b): Use of a cruel, severe, unusual, or unnecessary practice on a child \u{2014} Staff induced physical pain. <br/><br/>\n"
+    . "R380-80-6(1)(a)-(i): Client rights \u{2014} Two things were found:\n1. A slur.\n2. A threat.",
+    'Complaint, Investigation Inspection (3 findings)', json_encode(array('Inspection Type' => 'Complaint, Investigation Inspection', 'Findings Count' => '3', 'Findings' => array(
+        array('rule' => 'R380-80-5(10)', 'category' => 'CITED', 'level' => 'Extreme', 'cmp_amount' => 4000, 'warn_cmp_amount' => 500, 'correction_action' => 'Staff ratio met.', 'correction_date' => '2026-07-27', 'correction_verification' => 'Correction Verified', 'under_appeal' => true),
+        array('rule' => '26B-2-123(1)(a)-(b)', 'category' => 'REPEAT_CITED', 'level' => 'High', 'cmp_amount' => 0, 'warn_cmp_amount' => 200, 'correction_action' => '', 'correction_date' => '', 'correction_verification' => 'Follow-up required to verify compliance/maintenance', 'under_appeal' => false),
+        array('rule' => 'R380-80-6(1)(a)-(i)', 'category' => 'CITED', 'level' => 'Low', 'cmp_amount' => null, 'warn_cmp_amount' => 100, 'correction_action' => 'Retrained.', 'correction_date' => '', 'correction_verification' => '', 'under_appeal' => false),
+    )))));
+// A long list in another state: 130 reports, each with a finding the scanner reads.
+$fac->execute(array(900, 'TX', 'Example Long Hospital'));
+for ($i = 1; $i <= 130; $i++) {
+    $rep->execute(array(1000 + $i, 900, 'TX' . $i, date('m/d/Y', strtotime('2026-06-01 -' . $i . ' days')), '', 'Checklist 838102: Census: 1', 'Visit ' . $i, '{}'));
+}
 $v2 = $db->prepare('INSERT INTO facilities_v2 (id, unique_name, name, state, country, json_data, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
 for ($i = 1; $i <= 120; $i++) {
     $name = $i === 1 ? 'Example Ridge Academy' : 'Example Program ' . $i;
     $v2->execute(array($i, $name, $name, $i === 120 ? 'OH' : 'UT', 'United States', json_encode(array('schemaVersion' => 2, 'identification' => array('name' => $name), 'location' => array('state' => 'UT', 'country' => 'United States'))), '2026-12-01 00:00:00'));
 }
+$v2->execute(array(900, 'Example Long Hospital', 'Example Long Hospital', 'TX', 'United States', json_encode(array('schemaVersion' => 2, 'identification' => array('name' => 'Example Long Hospital'), 'location' => array('state' => 'TX', 'country' => 'United States'))), '2026-12-01 00:00:00'));
 $db = null;
 
 require __DIR__ . '/kop-test-harness.php';
@@ -95,9 +113,22 @@ $check('a checklist named mid-sentence is not a link', $by[16]['url'] === '');
 $oh = kop_facility_pages_inspections($key, 'OH', 'Ohio');
 $check('another state\'s report gets no Utah link', $oh['reports'][0]['url'] === '' && !isset($oh['reports'][0]['links']));
 
+// ---- Utah's findings, whole ---------------------------------------------------
+$f = $by[17]['findings'];
+$check('three findings, the Utah Code one on its own', array_column($f, 'standard') === array(
+    'R380-80-5(10) Services and supervision to meet each clients needs',
+    '26B-2-123(1)(a)-(b) Use of a cruel, severe, unusual, or unnecessary practice on a child',
+    'R380-80-6(1)(a)-(i) Client rights'), json_encode(array_column($f, 'standard'), JSON_UNESCAPED_SLASHES));
+$check('nothing cut, no markup', $f[0]['text'] === trim($long) && $f[1]['text'] === 'Staff induced physical pain.' && $f[2]['text'] === "Two things were found:\n1. A slur.\n2. A threat.");
+$check('severity, fine, repeat, appeal', $f[0]['facts'] === array('Severity: Extreme', 'Fine: $4,000', 'Under appeal') && $f[1]['facts'] === array('Severity: High', 'Repeat citation') && $f[2]['facts'] === array('Severity: Low'));
+$check('correction', $f[0]['correction'] === 'Staff ratio met. (Correction Verified, Jul 27, 2026)' && $f[1]['correction'] === 'Follow-up required to verify compliance/maintenance' && $f[2]['correction'] === 'Retrained.');
+$other = kop_facility_pages_ut_findings("R1-2-3(4): Title \u{2014} Text", array('Findings' => array(array('rule' => 'R9-9-9', 'level' => 'High'))));
+$check('verdicts of other rules are not attached', count($other) === 1 && !isset($other[0]['facts']));
+$check('no findings is said only where the state counted none', !empty($by[11]['clean']) && empty($by[17]['clean']) && empty($by[12]['clean']));
+
 // ---- The page ---------------------------------------------------------------
 $page = kop_facility_page_data(1);
-$check('the page has the inspections', is_array($page['inspections'] ?? null) && (int) $page['inspections']['total'] === 6);
+$check('the page has the inspections', is_array($page['inspections'] ?? null) && (int) $page['inspections']['total'] === 7);
 $GLOBALS['kop_test_query_vars'] = array('kop_facility' => $page['slug'] ?? '');
 $GLOBALS['kop_facility_page'] = $page;
 ob_start();
@@ -109,11 +140,25 @@ $check('the page prints four checklist links', substr_count($list, '>Checklist')
 $check('...and "Open report" for the row with its own address', substr_count($list, '>Open report<') === 1);
 $check('...to the Drive copy and to the state', strpos($list, 'href="https://drive.google.com/file/d/DRIVE-A/view"') !== false && strpos($list, 'href="' . $state_copy(976851) . '"') !== false);
 
+$check('the investigation prints whole', strpos($list, 'LAST WORDS.') !== false && strpos($list, 'Complaint, Investigation Inspection (3 findings)') !== false && strpos($list, 'Severity: Extreme') !== false && strpos($list, 'Fine: $4,000') !== false);
+$check('one without findings says so', strpos($list, 'No findings recorded') !== false);
+
+$page = kop_facility_page_data(900);
+$check('every report of a long list is there', count($page['inspections']['reports']) === 130);
+$GLOBALS['kop_facility_page'] = $page;
+ob_start();
+include dirname(__DIR__) . '/templates/facility-page.php';
+$html = ob_get_clean();
+$check('...the newest 100 in the list, 30 in a fold', strpos($html, 'The newest 100 reports') !== false && strpos($html, 'The 30 older reports') !== false
+    && substr_count($html, '<span class="kop-fp-report-date">') === 130);
+$check('...and no Utah link on Texas rows', strpos($html, 'Checklist (PDF)') === false);
+
 // ---- The one-time purge -------------------------------------------------------
 $GLOBALS['kop_test_wpdb_writes'] = true;
 $purged = array();
-for ($i = 0; $i < 6; $i++) $purged[] = count(kop_facility_pages_purge_ut_checklists());
-$check('the purge covers Utah\'s records in batches, once', get_option('kop_fp_ut_checklists_purged') === 'done' && max($purged) <= 50 && array_sum($purged) >= 100 && array_sum(array_slice($purged, 3)) === 0, implode(', ', $purged));
+for ($i = 0; $i < 6; $i++) $purged[] = count(kop_facility_pages_purge_deployed(2));
+$check('the purge covers every page in batches, once', get_option('kop_fp_deploy_purge') === '2:done' && max($purged) <= 50 && array_sum($purged) >= 100 && array_sum(array_slice($purged, 3)) === 0, implode(', ', $purged));
+$check('a later round runs again', count(kop_facility_pages_purge_deployed(3)) > 0);
 
 echo $failures ? "\n$failures failed\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);
