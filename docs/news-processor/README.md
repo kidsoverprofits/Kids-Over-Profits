@@ -83,6 +83,7 @@ The form captures:
 - `api/news-tags.php` is the canonical tag vocabulary. Synonyms collapse to one label on save and on display (for example, "youth detention" becomes "Juvenile Justice"), and generic tags (Abuse, Lawsuit, Youth and similar) are kept in the database but hidden from the feed.
 - The AI prompt is given the same vocabulary through `kop_news_tag_prompt_vocabulary()`, and the form also drops generic tags client-side.
 - Celebrity and Viral are aside tags (`kop_news_is_aside()`): the prompt tells the AI when to add each, and facility and company pages list those articles after the rest in their own collapsed "articles about celebrities and viral stories" list. Admins add or remove them like any other tag.
+- Criminal cases against program staff: Arrest (staff arrested, charged or indicted), Trial (plea, trial, verdict, sentence, dismissal) and Staff Misconduct. `inc/news-justice-tags.php` added them once to the articles on file on 2026-12-26; what each article gained is in the option `kop_news_justice_tags_last_run`.
 - To merge a new variant, add it to `kop_news_tag_synonyms()`; to rewrite stored tags, run `api/normalize-news-tags.php` as an admin. Offline checks: `php scripts/test-news-tags.php`.
 
 ### Local Draft Persistence

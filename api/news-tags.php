@@ -85,7 +85,7 @@ if (!function_exists('kop_news_tag_synonyms')) {
             'Celebrity' => ['celebrities', 'celebrity news', 'celebrity story', 'public figure', 'hollywood', 'pop culture'],
             'Viral' => ['viral video', 'viral post', 'viral story', 'tiktok', 'youtuber', 'influencer'],
             'Private Schools' => ['private school'],
-            'Staff Misconduct' => ['therapist misconduct', 'employee misconduct'],
+            'Staff Misconduct' => ['therapist misconduct', 'employee misconduct', 'staff miscounting'],
             'Safety Violations' => ['safety concerns', 'safety violation'],
             'Adoption' => ['adoption trauma', 'adoptee', 'adoptees'],
             'Immigration' => ['immigrant children', 'unaccompanied minors'],
