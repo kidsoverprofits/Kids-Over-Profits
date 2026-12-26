@@ -2720,6 +2720,44 @@ if (!function_exists('kop_ih_scanner_version')) {
     }
 
     /**
+     * A state's index of report PDFs archived in Drive, {file key: Drive URL},
+     * as api/sync-inspection-archive.php writes it nightly. Empty when the
+     * state has none.
+     */
+    function kop_ih_archive_index($state) {
+        static $indexes = array();
+        $state = preg_replace('/[^a-z]/', '', strtolower((string) $state));
+        if ($state === '' || !function_exists('wp_upload_dir')) return array();
+        if (!isset($indexes[$state])) {
+            $uploads = wp_upload_dir(null, false);
+            $file = $uploads['basedir'] . '/inspection-reports/' . $state . '/index.json';
+            $data = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+            $indexes[$state] = is_array($data['files'] ?? null) ? $data['files'] : array();
+        }
+        return $indexes[$state];
+    }
+
+    /**
+     * The inspection checklists a Utah report's text names ("Checklist 797279:
+     * Census: 16; ..."), as [{label, url}] in the order listed: the Drive copy
+     * when the archive index has it, else the state's own download, as
+     * kop_state_ut_inspection_details() does. Utah rows have no report_url; a
+     * visit without a checklist (most investigations) gives an empty list.
+     */
+    function kop_ih_ut_checklist_links($raw_content) {
+        if (!preg_match_all('/^[ \t]*Checklist\s+(\d+):/m', (string) $raw_content, $m)) return array();
+        $ids = array_values(array_unique($m[1]));
+        $index = kop_ih_archive_index('UT');
+        $links = array();
+        foreach ($ids as $i => $id) {
+            $url = trim((string) ($index['checklist_' . $id] ?? ''));
+            if (!preg_match('#^https://#', $url)) $url = 'https://cclapi.dlbc.utah.gov/api/public/checklist/' . $id . '?dl=1';
+            $links[] = array('label' => count($ids) > 1 ? 'Checklist ' . ($i + 1) . ' (PDF)' : 'Checklist (PDF)', 'url' => $url);
+        }
+        return $links;
+    }
+
+    /**
      * The Drive copy of an inspection report (inspection_reports.id), by the
      * archive_name(s) its scraper stored, looked up in the state's index that
      * api/sync-inspection-archive.php writes (the key rule matches
@@ -2727,16 +2765,9 @@ if (!function_exists('kop_ih_scanner_version')) {
      * Empty when the report or the index has none.
      */
     function kop_ih_archived_copy_url($state, $report_row_id) {
-        static $indexes = array();
-        if ($report_row_id <= 0 || !function_exists('wp_upload_dir')) return '';
-        $state = strtolower($state);
-        if (!isset($indexes[$state])) {
-            $uploads = wp_upload_dir(null, false);
-            $file = $uploads['basedir'] . '/inspection-reports/' . $state . '/index.json';
-            $data = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
-            $indexes[$state] = is_array($data['files'] ?? null) ? $data['files'] : array();
-        }
-        if (!$indexes[$state]) return '';
+        if ($report_row_id <= 0) return '';
+        $index = kop_ih_archive_index($state);
+        if (!$index) return '';
         $pdo = function_exists('kop_seed_pdo') ? kop_seed_pdo() : null;
         if (!$pdo) return '';
         try {
@@ -2774,7 +2805,7 @@ if (!function_exists('kop_ih_scanner_version')) {
             $key = substr($key, strrpos('/' . $key, '/'));
             $key = strtolower(preg_replace('/[^A-Za-z0-9._-]/', '_', rawurldecode($key)));
             if ($key === '') continue;
-            $href = (string) ($indexes[$state][$key] ?? '');
+            $href = (string) ($index[$key] ?? '');
             if (preg_match('#^https://#', $href)) return $href;
         }
         return '';

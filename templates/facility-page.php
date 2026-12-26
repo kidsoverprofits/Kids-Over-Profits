@@ -1230,7 +1230,13 @@ get_header();
                                     <?php if ($r['summary'] !== '') : ?>
                                         <span class="kop-fp-report-summary"><?php echo esc_html($r['summary']); ?></span>
                                     <?php endif; ?>
-                                    <?php if ($r['url'] !== '' && preg_match('#^https?://#i', $r['url'])) : ?>
+                                    <?php if (!empty($r['links'])) : ?>
+                                        <span class="kop-fp-report-links">
+                                            <?php foreach ($r['links'] as $kop_fp_link) : ?>
+                                                <a class="kop-fp-report-link" href="<?php echo esc_url($kop_fp_link['url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($kop_fp_link['label']); ?></a>
+                                            <?php endforeach; ?>
+                                        </span>
+                                    <?php elseif ($r['url'] !== '' && preg_match('#^https?://#i', $r['url'])) : ?>
                                         <a class="kop-fp-report-link" href="<?php echo esc_url($r['url']); ?>" target="_blank" rel="noopener">Open report</a>
                                     <?php endif; ?>
                                     <?php if (!empty($r['findings'])) : ?>

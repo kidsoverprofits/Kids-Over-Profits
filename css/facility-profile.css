@@ -657,6 +657,13 @@
     overflow-wrap: anywhere;
 }
 
+/* A Utah inspection can have more than one checklist. */
+.kop-fp-report-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
 .kop-fp-report-link {
     font-weight: 600;
     color: var(--kop-teal-ink, #24757F);

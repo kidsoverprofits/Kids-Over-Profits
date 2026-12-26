@@ -99,4 +99,7 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-state-lists.php  
 # Scraper report PDFs stay in link-shared Drive folders; the sync writes only wp-content/uploads/inspection-reports/<st>/index.json of Drive links,
 # linked as "Archived copy" on the state report pages (server CLI + nightly cron; no apply = dry run)
 php api/sync-inspection-archive.php apply --limit=2000 --minutes=25
+# Utah rows have no report_url: a facility page links each checklist its raw_content names ("Checklist 797279: ..."), the Drive copy first,
+# else the state's download (kop_ih_ut_checklist_links()); investigations have no checklist, so no link. The app opens the first
+php -d extension=pdo_sqlite -d extension=mbstring scripts/test-ut-checklist-links.php   # no, one, two checklists, the page, the one-time purge; no mirror needed
 ```

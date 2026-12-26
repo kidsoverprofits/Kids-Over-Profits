@@ -454,7 +454,7 @@ if (!function_exists('kop_facility_pages_fingerprint')) {
         }
         // New records held until their write-up is approved (inc/record-writeups.php).
         $parts[] = 'unlisted:' . (function_exists('kop_wu_unlisted_key') ? kop_wu_unlisted_key() : '-');
-        $parts[] = 'v:9';   // 8-9: own_folder for names shared across states
+        $parts[] = 'v:10';  // 8-9: own_folder for names shared across states; 10: Utah checklist links (the app's ETag reads this)
         return md5(implode(';', $parts));
     }
 }
@@ -5022,7 +5022,9 @@ if (!function_exists('kop_facility_pages_report_findings')) {
      * finding is listed, not only the serious ones an admin approved; those
      * still lead the page under "Serious findings". Adds 'findings' [{text,
      * standard, label}] to each report; reports from other states get none
-     * and keep their "Open report" link.
+     * and keep their "Open report" link. A Utah report has no address of its
+     * own, so it also gets 'links' [{label, url}] to the checklist PDFs its
+     * text names, and the first of them as its 'url' (what the app opens).
      */
     function kop_facility_pages_report_findings(array $reports, array $matched) {
         global $wpdb;
@@ -5043,6 +5045,13 @@ if (!function_exists('kop_facility_pages_report_findings')) {
             $row = $by_id[$report['id']] ?? null;
             if (!$row) continue;
             $state = strtoupper(trim((string) ($matched[(int) $row['facility_id']]['state'] ?? '')));
+            if ($state === 'UT' && $report['url'] === '' && function_exists('kop_ih_ut_checklist_links')) {
+                $links = kop_ih_ut_checklist_links($row['raw_content']);
+                if ($links) {
+                    $report['links'] = $links;
+                    $report['url'] = $links[0]['url'];
+                }
+            }
             if (!in_array($state, $supported, true)) continue;
             $seen = array();
             foreach ((array) kop_ih_extract($state, $row) as $f) {
@@ -5066,6 +5075,39 @@ if (!function_exists('kop_facility_pages_report_findings')) {
         unset($report);
         return $reports;
     }
+}
+
+if (!function_exists('kop_facility_pages_purge_ut_checklists')) {
+    /**
+     * Once after the checklist links above shipped (2026-12-26): purge the
+     * copies LiteSpeed keeps (up to a week) of Utah's facility pages, 50 a
+     * request, so the links show without waiting. The option holds the last
+     * facility id done, then 'done'.
+     */
+    function kop_facility_pages_purge_ut_checklists() {
+        global $wpdb;
+        $at = get_option('kop_fp_ut_checklists_purged', '0');
+        if ($at === 'done') return array();
+        $ids = array_map('intval', (array) $wpdb->get_col($wpdb->prepare(
+            "SELECT id FROM facilities_v2 WHERE state = 'UT' AND id > %d ORDER BY id LIMIT 50", (int) $at
+        )));
+        if (!$ids && $wpdb->last_error !== '') return array();   // try again on the next request
+        update_option('kop_fp_ut_checklists_purged', count($ids) < 50 ? 'done' : (string) end($ids), true);
+        $urls = array();
+        foreach ($ids as $id) {
+            $url = (string) kop_facility_page_url_quick($id);
+            if ($url === '') continue;
+            do_action('litespeed_purge_url', $url);
+            $urls[] = $url;
+        }
+        return $urls;
+    }
+    // The purge goes out as a response header: not from the command line or cron (inc/page-text-editor.php).
+    add_action('init', function () {
+        if (PHP_SAPI === 'cli' || (defined('DOING_CRON') && DOING_CRON) || headers_sent() || !has_action('litespeed_purge_url')) return;
+        if (!function_exists('kop_ih_ut_checklist_links')) return;   // a deploy still copying files
+        kop_facility_pages_purge_ut_checklists();
+    }, 40);
 }
 
 if (!function_exists('kop_facility_pages_violations')) {
