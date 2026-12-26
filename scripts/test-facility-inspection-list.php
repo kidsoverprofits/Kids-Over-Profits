@@ -44,6 +44,7 @@ $db->exec("CREATE TABLE inspection_reports (id INTEGER PRIMARY KEY, facility_id 
     content_length INTEGER, summary TEXT, categories_json TEXT)");
 $fac = $db->prepare('INSERT INTO inspection_facilities (id, state, facility_name) VALUES (?, ?, ?)');
 $fac->execute(array(1, 'UT', 'Example Ridge Academy'));
+$db->exec("UPDATE inspection_facilities SET program_name = '90001' WHERE id = 1");   // the state's facility ID
 $fac->execute(array(2, 'OH', 'Example Ridge Academy'));
 for ($i = 3; $i <= 120; $i++) $fac->execute(array($i, 'UT', 'Example Program ' . $i));   // each record needs one to have a page
 $rep = $db->prepare('INSERT INTO inspection_reports (id, facility_id, report_id, report_date, report_url, raw_content, summary, categories_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
@@ -89,6 +90,7 @@ $db = null;
 
 require __DIR__ . '/kop-test-harness.php';
 require_once dirname(__DIR__) . '/inc/citations.php';
+require_once dirname(__DIR__) . '/inc/ut-investigation-pdfs.php';
 
 $failures = 0;
 $check = function ($label, $ok, $detail = '') use (&$failures) {
@@ -101,7 +103,7 @@ $state_copy = function ($id) { return 'https://cclapi.dlbc.utah.gov/api/public/c
 $key = array(kop_facility_pages_name_key('Example Ridge Academy'));
 $ut = kop_facility_pages_inspections($key, 'UT', 'Utah');
 $by = array_column($ut['reports'], null, 'id');
-$check('no checklist: no link', $by[11]['url'] === '' && !isset($by[11]['links']));
+$check('an investigation without a checklist: KOP\'s own PDF', $by[11]['links'] === array(array('label' => 'KOP-made copy (PDF)', 'url' => 'https://example.test/utah-investigation/90001-2026-03-03/')));
 $check('one checklist: the Drive copy', $by[12]['links'] === array(array('label' => 'Checklist (PDF)', 'url' => 'https://drive.google.com/file/d/DRIVE-B/view')) && $by[12]['url'] === $by[12]['links'][0]['url']);
 $check('one checklist not archived: the state\'s download', array_column($by[13]['links'], 'url') === array($state_copy(655391)));
 $check('two checklists: both, numbered, each once', $by[14]['links'] === array(
@@ -136,7 +138,7 @@ include dirname(__DIR__) . '/templates/facility-page.php';
 $html = ob_get_clean();
 if (!empty($args['out'])) file_put_contents($args['out'], $html);
 $list = preg_match('#<ol class="kop-fp-reports">.*?</ol>#s', $html, $m) ? $m[0] : '';
-$check('the page prints four checklist links', substr_count($list, '>Checklist') === 4 && substr_count($list, 'class="kop-fp-report-links"') === 3);
+$check('the page prints four checklist links', substr_count($list, '>Checklist') === 4 && substr_count($list, '>KOP-made copy (PDF)') === 2);
 $check('...and "Open report" for the row with its own address', substr_count($list, '>Open report<') === 1);
 $check('...to the Drive copy and to the state', strpos($list, 'href="https://drive.google.com/file/d/DRIVE-A/view"') !== false && strpos($list, 'href="' . $state_copy(976851) . '"') !== false);
 

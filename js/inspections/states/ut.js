@@ -126,6 +126,15 @@
         };
     }
 
+    /**
+     * KOP's own PDF of an investigation, which the state publishes only as
+     * data (inc/ut-investigation-pdfs.php makes it from the database, so only
+     * the database's investigations have one).
+     */
+    function kopCopyUrl(id, insp) {
+        return /^\d+$/.test(id) && insp.date && /investigation/i.test(insp.types) ? '/utah-investigation/' + id + '-' + insp.date + '/' : '';
+    }
+
     /** Share of the smaller finding list's rules that the other list also cites. */
     function ruleOverlap(a, b) {
         var rulesA = {};
@@ -197,11 +206,12 @@
                         }
                     }
                     if (idx === -1) {
-                        merged.push({ sig: sig, date: insp.date, types: insp.types, findings: insp.findings, checklists: [] });
+                        merged.push({ sig: sig, date: insp.date, types: insp.types, findings: insp.findings, checklists: [], kopCopy: '' });
                         idx = merged.length - 1;
                     }
                     used[idx] = true;
                     var target = merged[idx];
+                    if (!target.kopCopy) target.kopCopy = insp.kopCopy || '';
                     if (insp.findings.length > target.findings.length) {
                         target.findings = insp.findings;
                         target.sig = sig;
@@ -281,7 +291,11 @@
                         capacity: safeString(info.bed_capacity),
                         conditional: safeString(info.action) === 'Conditional' ? true : ''
                     },
-                    inspections: (raw.reports || []).map(readApiReport)
+                    inspections: (raw.reports || []).map(function (report) {
+                        var insp = readApiReport(report);
+                        insp.kopCopy = kopCopyUrl(safeString(info.program_name), insp);
+                        return insp;
+                    })
                 };
             })
         };
@@ -376,6 +390,7 @@
                 var archived = ctx.archiveLink('checklist_' + c.id, label + ' (archived copy)');
                 if (archived) links.push(archived);
             });
+            if (report.kopCopy) links.push({ href: report.kopCopy, text: 'KOP-made copy (PDF)' });
 
             return {
                 date: ctx.formatDate(parseDate(report.date).getTime()) || report.date,

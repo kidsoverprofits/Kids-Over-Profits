@@ -154,6 +154,9 @@ if (!function_exists('kop_mobile_facility_payload')) {
             $reports = array_values((array) ($insp['reports'] ?? array()));
             // The app prints a finding's text alone, so what the state decided (Utah) goes at its end.
             foreach ($reports as $i => $r) {
+                // The app's link says "Read the report", which KOP's own PDF of a Utah investigation is not: it stays
+                // in `links`, with its label, until the app prints those.
+                if (strpos((string) ($r['url'] ?? ''), '/utah-investigation/') !== false) $reports[$i]['url'] = '';
                 foreach ((array) ($r['findings'] ?? array()) as $j => $f) {
                     $more = array();
                     if (!empty($f['facts'])) $more[] = implode(' · ', $f['facts']);

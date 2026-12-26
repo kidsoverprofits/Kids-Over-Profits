@@ -100,9 +100,16 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-state-lists.php  
 # linked as "Archived copy" on the state report pages (server CLI + nightly cron; no apply = dry run)
 php api/sync-inspection-archive.php apply --limit=2000 --minutes=25
 # Utah rows have no report_url: a facility page links each checklist its raw_content names ("Checklist 797279: ..."), the Drive copy first,
-# else the state's download (kop_ih_ut_checklist_links()); investigations have no checklist, so no link. The app opens the first
+# else the state's download (kop_ih_ut_checklist_links()); an investigation has no state document, so it links KOP's own PDF (below). The app opens the first
 # Facility pages list every report (2026-12-26): findings are read for the newest 100 (KOP_FACILITY_PAGES_FINDINGS_MAX), older ones sit in a closed
 # fold with date, kind and link. Utah's findings print whole, with severity, fine, correction and appeal from categories_json "Findings"
 # (kop_facility_pages_ut_findings()). A deploy that changes every page raises the round of kop_facility_pages_purge_deployed()
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-facility-inspection-list.php   # checklists, Utah findings, long lists, the purge; no mirror needed
+# KOP-made PDFs of Utah investigations (inc/ut-investigation-pdfs.php, written with inc/text-pdf.php): /utah-investigation/<state ID>-<YYYY-MM-DD>/
+# is drawn from the inspection_reports row when opened, so a new investigation has one as soon as the scraper posts it, and nobody uploads anything.
+# Every page says "Made by Kids Over Profits from Utah Office of Licensing data. Not a State of Utah document."; no seal or logo, ever, and link text
+# says KOP made it. The nightly cron kop_utinv_save_nightly keeps copies in wp-content/uploads/inspection-reports/ut/investigations/; when a record
+# changes, the older copy stays as <name>.until-<YYYYMMDD>.pdf. Last run's counts: option kop_utinv_saved. The state gives no licence number, only its
+# facility ID (inspection_facilities.program_name). --rows=<json export> --out=<dir> writes real ones to look at
+php -d extension=pdo_sqlite -d extension=mbstring scripts/test-ut-investigation-pdfs.php [--rows=FILE --out=DIR]
 ```
