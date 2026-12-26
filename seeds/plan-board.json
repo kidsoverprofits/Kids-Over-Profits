@@ -1,6 +1,6 @@
 {
- "built": "2026-12-24 16:29 UTC",
- "source": "1f2eab452a07109acb6e7f86dfff3982249be0c6",
+ "built": "2026-12-26 01:47 UTC",
+ "source": "06ed48a6b988939e39ebb240ba217714386c6337",
  "sections": [
   {
    "key": "2",
@@ -3688,9 +3688,9 @@
       {
        "id": "4.2:va-vdss-pdfs",
        "lead": "VA VDSS PDFs",
-       "text": "**VA VDSS PDFs**: `va_scraper.py` saves each VDSS inspection page into `va_pdfs/` with its `archive_name`. **Utah cards**: rows carry no checklist id, so \"Archived copy\" finds none.",
+       "text": "**VA VDSS PDFs**: `va_scraper.py` saves each VDSS inspection page into `va_pdfs/` with its `archive_name`. **Utah cards**: rows carry no checklist id, so \"Archived copy\" finds none. Facility pages link Utah's checklists since 2026-12-26 (`kop_ih_ut_checklist_links()` reads the id from the report text). Open: the app opens only the first checklist (20 of 3,390 Utah inspections have two; the payload's `reports[].links` holds both, `InspectionsSection.tsx` reads `url`). **Other states with no link on facility pages** (nightly copy, 2026-12-26): every row's `report_url` is blank for CA, TX, NC, FL, CT, GA, AZ, MT, NV and WA, and for 534 of OR's 2,250. Most (not MT) name a file in `categories_json`, so `kop_ih_archived_copy_url()` may find the Drive copy; check which states' folders are indexed before wiring it into `kop_facility_pages_report_findings()`.",
        "ask": "",
-       "date": "",
+       "date": "2026-12-26",
        "why": "",
        "go": [],
        "choices": [],
@@ -3701,7 +3701,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "54c07f094354"
+       "hash": "ee2053d4c252"
       },
       {
        "id": "4.2:serious-findings-scan-coverage",
