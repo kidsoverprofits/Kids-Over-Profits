@@ -29,7 +29,7 @@ if (!defined('ABSPATH')) {
 require_once __DIR__ . '/text-pdf.php';
 
 if (!defined('KOP_UTINV_REWRITE_VERSION')) {
-    define('KOP_UTINV_REWRITE_VERSION', '1');
+    define('KOP_UTINV_REWRITE_VERSION', '2');
 }
 
 function kop_utinv_base() {
@@ -40,10 +40,13 @@ function kop_utinv_is($summary) {
     return (bool) preg_match('/investigation/i', (string) $summary);
 }
 
-/** The PDF's address, or '' for a row that is no investigation or lacks the state's ID or a date. */
+/**
+ * The PDF's address, or '' for a row that is no investigation or lacks the state's ID or a date. A report_id is
+ * the inspection's date, with -2, -3 ... for more than one on a day (docs/plan/4.2, item 3).
+ */
 function kop_utinv_url($state_id, $report_id, $summary) {
     $state_id = trim((string) $state_id);
-    if (!kop_utinv_is($summary) || !ctype_digit($state_id) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $report_id)) return '';
+    if (!kop_utinv_is($summary) || !ctype_digit($state_id) || !preg_match('/^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/', (string) $report_id)) return '';
     return home_url('/' . kop_utinv_base() . '/' . $state_id . '-' . $report_id . '/');
 }
 
@@ -77,7 +80,7 @@ function kop_utinv_better(array $a, array $b) {
 }
 
 function kop_utinv_long_date($value) {
-    $ts = strtotime((string) $value);
+    $ts = strtotime(substr((string) $value, 0, 10));
     return $ts ? date('F j, Y', $ts) : trim((string) $value);
 }
 
@@ -147,7 +150,7 @@ function kop_utinv_pdf(array $row) {
 // ---- The address --------------------------------------------------------------
 
 add_action('init', function () {
-    add_rewrite_rule('^' . kop_utinv_base() . '/([0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2})/?$', 'index.php?kop_utinv=$matches[1]', 'top');
+    add_rewrite_rule('^' . kop_utinv_base() . '/([0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[0-9]{1,2})?)/?$', 'index.php?kop_utinv=$matches[1]', 'top');
     if (get_option('kop_utinv_rewrite') !== KOP_UTINV_REWRITE_VERSION) {
         flush_rewrite_rules(false);
         update_option('kop_utinv_rewrite', KOP_UTINV_REWRITE_VERSION);
@@ -161,7 +164,7 @@ add_filter('query_vars', function ($vars) {
 
 add_action('parse_request', function ($wp) {
     $ref = (string) ($wp->query_vars['kop_utinv'] ?? '');
-    if ($ref === '' || !preg_match('/^(\d+)-(\d{4}-\d{2}-\d{2})$/', $ref, $m)) return;
+    if ($ref === '' || !preg_match('/^(\d+)-(\d{4}-\d{2}-\d{2}(?:-\d{1,2})?)$/', $ref, $m)) return;
     do_action('litespeed_control_set_nocache', 'kop utah investigation pdf');
     $row = kop_utinv_row($m[1], $m[2]);
     if (!$row) {

@@ -131,8 +131,8 @@
      * data (inc/ut-investigation-pdfs.php makes it from the database, so only
      * the database's investigations have one).
      */
-    function kopCopyUrl(id, insp) {
-        return /^\d+$/.test(id) && insp.date && /investigation/i.test(insp.types) ? '/utah-investigation/' + id + '-' + insp.date + '/' : '';
+    function kopCopyUrl(id, reportId, insp) {
+        return /^\d+$/.test(id) && /^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/.test(reportId) && /investigation/i.test(insp.types) ? '/utah-investigation/' + id + '-' + reportId + '/' : '';
     }
 
     /** Share of the smaller finding list's rules that the other list also cites. */
@@ -293,7 +293,7 @@
                     },
                     inspections: (raw.reports || []).map(function (report) {
                         var insp = readApiReport(report);
-                        insp.kopCopy = kopCopyUrl(safeString(info.program_name), insp);
+                        insp.kopCopy = kopCopyUrl(safeString(info.program_name), safeString(report.report_id), insp);
                         return insp;
                     })
                 };

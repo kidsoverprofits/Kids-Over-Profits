@@ -67,6 +67,7 @@ $read = function ($pdf) {
 };
 
 $check('address of an investigation', kop_utinv_url('90001', '2026-06-19', 'Complaint, Investigation Inspection') === 'https://example.test/utah-investigation/90001-2026-06-19/');
+$check('a second investigation on one day', kop_utinv_url('90001', '2026-06-19-2', 'Investigation Inspection') === 'https://example.test/utah-investigation/90001-2026-06-19-2/' && kop_utinv_long_date('2026-06-19-2') === 'June 19, 2026');
 $check('no address for a routine visit, no ID or no date', kop_utinv_url('90001', '2026-06-19', '2nd Unannounced') === '' && kop_utinv_url('', '2026-06-19', 'Investigation') === '' && kop_utinv_url('90001', 'x', 'Investigation') === '');
 $row = kop_utinv_row('90001', '2026-06-19');
 $check('a program here under two names: the copy with the findings', (int) $row['id'] === 10);

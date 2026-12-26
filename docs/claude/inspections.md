@@ -109,7 +109,7 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-facility-inspecti
 # is drawn from the inspection_reports row when opened, so a new investigation has one as soon as the scraper posts it, and nobody uploads anything.
 # Every page says "Made by Kids Over Profits from Utah Office of Licensing data. Not a State of Utah document."; no seal or logo, ever, and link text
 # says KOP made it. The nightly cron kop_utinv_save_nightly keeps copies in wp-content/uploads/inspection-reports/ut/investigations/; when a record
-# changes, the older copy stays as <name>.until-<YYYYMMDD>.pdf. Last run's counts: option kop_utinv_saved. The state gives no licence number, only its
-# facility ID (inspection_facilities.program_name). --rows=<json export> --out=<dir> writes real ones to look at
+# changes, the older copy stays as <name>.until-<YYYYMMDD>.pdf. Last run's counts: option kop_utinv_saved. KOP's Utah rows hold the state's
+# facility ID (inspection_facilities.program_name) and no separate licence number. --rows=<json export> --out=<dir> writes real ones to look at
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-ut-investigation-pdfs.php [--rows=FILE --out=DIR]
 ```
