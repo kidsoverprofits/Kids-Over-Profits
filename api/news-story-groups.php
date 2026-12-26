@@ -75,6 +75,38 @@ if (!function_exists('kop_news_normalize_title')) {
         return $shared / min(count($a), count($b));
     }
 
+    /**
+     * Words most articles here share (flipped). Sharing only these says two articles
+     * are about the same kind of thing, not the same story.
+     */
+    function kop_news_common_tokens(): array {
+        static $common = null;
+        if ($common === null) {
+            $common = array_flip([
+                'teen', 'teens', 'teenager', 'teenagers', 'youth', 'youths', 'juvenile', 'juveniles', 'child', 'children',
+                'kids', 'minor', 'minors', 'boy', 'boys', 'girl', 'girls', 'student', 'students', 'resident', 'residents',
+                'survivor', 'survivors', 'victim', 'victims', 'family', 'families', 'parents', 'mother', 'mom', 'man', 'woman',
+                'year', 'years', 'old', 'olds', 'troubled', 'industry',
+                'detention', 'center', 'centers', 'centre', 'facility', 'facilities', 'school', 'schools', 'academy', 'boarding',
+                'treatment', 'residential', 'program', 'programs', 'home', 'homes', 'group', 'ranch', 'camp', 'prison', 'jail',
+                'behavioral', 'health', 'mental', 'wilderness', 'therapy', 'therapeutic', 'reform', 'christian', 'challenge',
+                'staff', 'staffer', 'staffers', 'employee', 'employees', 'worker', 'workers', 'counselor', 'teacher', 'officer',
+                'guard', 'owner', 'director', 'state', 'county', 'police', 'officials', 'court', 'judge', 'federal',
+                'abuse', 'abused', 'abusing', 'abusive', 'sexual', 'sexually', 'sex', 'assault', 'assaulted', 'assaulting',
+                'alleged', 'allegedly', 'alleges', 'allege', 'alleging', 'allegations', 'claims', 'claim', 'accused', 'accuses',
+                'arrested', 'arrest', 'charged', 'charges', 'charge', 'case', 'cases', 'crime', 'crimes', 'trial', 'sentenced',
+                'lawsuit', 'lawsuits', 'suit', 'sue', 'sues', 'sued', 'filed', 'files', 'settlement', 'death', 'dies', 'died', 'dead',
+                'investigation', 'investigated', 'investigating', 'close', 'closes', 'closed', 'closing', 'closure', 'shut',
+            ]);
+        }
+        return $common;
+    }
+
+    /** Shared title words that are not common ones (kop_news_common_tokens()). */
+    function kop_news_shared_telling(array $a, array $b): int {
+        return count(array_diff_key(array_intersect_key($a, $b), kop_news_common_tokens()));
+    }
+
     /** Normalized facility-name keys from a facilities_mentioned value. */
     function kop_news_facility_keys($facilitiesMentioned): array {
         $out = [];
@@ -109,40 +141,47 @@ if (!function_exists('kop_news_normalize_title')) {
             'tokenSets'  => $tokenSets,
             'date'       => $date,
             'facilities' => kop_news_facility_keys($row['facilities_mentioned'] ?? '[]'),
+            'titles'     => array_flip(array_filter([
+                kop_news_normalize_title($row['article_title'] ?? ''),
+                kop_news_normalize_title($row['alternate_title'] ?? ''),
+            ])),
         ];
     }
 
     /**
      * Are two profiles the same story (as told by different articles)?
      *
-     * Requires publication dates within 14 days when both are known, then
-     * either strong title agreement (>= 60% of the shorter title's significant
-     * tokens shared, with at least 3 tokens on each side) or a shared facility
-     * plus moderate title agreement. Alternate titles participate: the best
-     * pairwise score across (title|alt) x (title|alt) counts.
+     * Publication dates within 14 days, then one of:
+     *   - the same title (4+ significant words);
+     *   - strong title agreement: >= 60% of the shorter title's significant words
+     *     shared, at least two of them telling (not in kop_news_common_tokens());
+     *   - a shared facility, >= 30% agreement once the facility's own name is
+     *     left out, and two shared words left, one of them telling.
+     * An article with no date matches only on the same title: with nothing to
+     * place it in time, it used to tie together stories years apart.
+     * Alternate titles take part: any (title|alt) x (title|alt) pair may match.
      */
     function kop_news_same_story(array $pa, array $pb): bool {
-        if ($pa['date'] !== null && $pb['date'] !== null
-            && abs($pa['date'] - $pb['date']) > 14 * 86400) {
+        $dated = $pa['date'] !== null && $pb['date'] !== null;
+        if ($dated && abs($pa['date'] - $pb['date']) > 14 * 86400) {
+            return false;
+        }
+        foreach (array_keys(array_intersect_key($pa['titles'], $pb['titles'])) as $title) {
+            if (count(kop_news_title_tokens((string) $title)) >= 4) {
+                return true;
+            }
+        }
+        if (!$dated) {
             return false;
         }
 
-        $best = 0.0;
-        $bestShared = 0;
-        $bestMinCount = 0;
         foreach ($pa['tokenSets'] as $ta) {
             foreach ($pb['tokenSets'] as $tb) {
-                $overlap = kop_news_token_overlap($ta, $tb);
-                if ($overlap > $best) {
-                    $best = $overlap;
-                    $bestShared = count(array_intersect_key($ta, $tb));
-                    $bestMinCount = min(count($ta), count($tb));
+                if (min(count($ta), count($tb)) >= 3 && kop_news_token_overlap($ta, $tb) >= 0.6
+                    && kop_news_shared_telling($ta, $tb) >= 2) {
+                    return true;
                 }
             }
-        }
-
-        if ($best >= 0.6 && $bestMinCount >= 3) {
-            return true;
         }
 
         $sharedFacilities = array_intersect_key($pa['facilities'], $pb['facilities']);
@@ -155,22 +194,27 @@ if (!function_exists('kop_news_normalize_title')) {
         // facility share those words). Score only the remaining tokens.
         $facilityTokens = [];
         foreach (array_keys($sharedFacilities) as $name) {
-            $facilityTokens += kop_news_title_tokens($name);
+            $facilityTokens += kop_news_title_tokens((string) $name);
         }
-        $best = 0.0;
-        $bestShared = 0;
         foreach ($pa['tokenSets'] as $ta) {
             $ta = array_diff_key($ta, $facilityTokens);
             foreach ($pb['tokenSets'] as $tb) {
                 $tb = array_diff_key($tb, $facilityTokens);
-                $overlap = kop_news_token_overlap($ta, $tb);
-                if ($overlap > $best) {
-                    $best = $overlap;
-                    $bestShared = count(array_intersect_key($ta, $tb));
+                if (kop_news_token_overlap($ta, $tb) >= 0.3 && count(array_intersect_key($ta, $tb)) >= 2
+                    && kop_news_shared_telling($ta, $tb) >= 1) {
+                    return true;
                 }
             }
         }
-        return $best >= 0.3 && $bestShared >= 2;
+        return false;
+    }
+
+    /**
+     * How many of a group's articles a newcomer (or another group) must match to
+     * join it: half. One look-alike pair no longer merges two whole stories.
+     */
+    function kop_news_story_joins(int $matches, int $pairs): bool {
+        return $pairs > 0 && $matches * 2 >= $pairs;
     }
 
     /**
@@ -288,24 +332,24 @@ if (!function_exists('kop_news_normalize_title')) {
             }
             $profile = kop_news_story_profile($row);
 
-            // Candidates: live rows near this one's publication date. Undated
-            // rows on either side fall back to comparing recent rows only.
-            $sql = "SELECT id, article_title, alternate_title, publication_name,
-                           publication_date, facilities_mentioned, story_group_id
-                    FROM news_submissions
-                    WHERE id != ? AND status NOT IN ('rejected', 'deleted')$auto";
+            // Candidates: live rows near this one's publication date, plus every
+            // member of their groups (a group is joined on half its articles).
+            $cols = "id, article_title, alternate_title, publication_name,
+                           publication_date, facilities_mentioned, story_group_id";
+            $live = "id != ? AND status NOT IN ('rejected', 'deleted')$auto";
+            $sql = "SELECT $cols FROM news_submissions WHERE $live";
             $params = [$id];
             if ($profile['date'] !== null) {
                 $sql .= " AND (publication_date IS NULL OR publication_date BETWEEN ? AND ?)";
                 $params[] = date('Y-m-d', $profile['date'] - 14 * 86400);
                 $params[] = date('Y-m-d', $profile['date'] + 14 * 86400);
             }
-            $sql .= " ORDER BY id DESC LIMIT 400";
+            $sql .= " ORDER BY id DESC LIMIT 1500";
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
 
-            $matchedGids = [];      // effective gids of matched rows
-            $ungroupedIds = [];     // matched rows with no group yet
+            $matchedGids = [];      // group id => true, for groups holding a match
+            $loose = [];            // matched rows with no group yet
             foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $cand) {
                 if (!kop_news_same_story($profile, kop_news_story_profile($cand))) {
                     continue;
@@ -313,35 +357,42 @@ if (!function_exists('kop_news_normalize_title')) {
                 if (!empty($cand['story_group_id'])) {
                     $matchedGids[(int) $cand['story_group_id']] = true;
                 } else {
-                    $ungroupedIds[] = (int) $cand['id'];
-                    $matchedGids[(int) $cand['id']] = true;
+                    $loose[] = (int) $cand['id'];
                 }
             }
 
-            if (empty($matchedGids)) {
+            // The group it matches best, if it matches at least half of it.
+            $gid = null;
+            $best = 0;
+            $members = $pdo->prepare("SELECT $cols FROM news_submissions WHERE $live AND story_group_id = ?");
+            foreach (array_keys($matchedGids) as $g) {
+                $members->execute([$id, $g]);
+                $rows = $members->fetchAll(PDO::FETCH_ASSOC);
+                $hits = 0;
+                foreach ($rows as $m) {
+                    if (kop_news_same_story($profile, kop_news_story_profile($m))) $hits++;
+                }
+                if ($hits > $best && kop_news_story_joins($hits, count($rows))) {
+                    $best = $hits;
+                    $gid = $g;
+                }
+            }
+
+            $set = $pdo->prepare("UPDATE news_submissions SET story_group_id = ? WHERE id = ?");
+            if ($gid === null && $loose) {
+                // A new story: this article and the one nearest it by id.
+                rsort($loose);
+                $gid = min($id, $loose[0]);
+                $set->execute([$gid, $loose[0]]);
+            }
+            if ($gid === null) {
                 // No coverage found. Clear a stale group from a prior edit.
                 if (!empty($row['story_group_id'])) {
-                    $pdo->prepare("UPDATE news_submissions SET story_group_id = NULL WHERE id = ?")
-                        ->execute([$id]);
+                    $set->execute([null, $id]);
                 }
                 return null;
             }
-
-            $gids = array_keys($matchedGids);
-            $gid = min($gids);
-
-            // Merge every matched group (and each matched ungrouped row —
-            // including anchors, whose id IS their gid) onto the smallest gid.
-            $ph = implode(',', array_fill(0, count($gids), '?'));
-            $pdo->prepare("UPDATE news_submissions SET story_group_id = ? WHERE story_group_id IN ($ph)$auto")
-                ->execute(array_merge([$gid], $gids));
-            if (!empty($ungroupedIds)) {
-                $ph = implode(',', array_fill(0, count($ungroupedIds), '?'));
-                $pdo->prepare("UPDATE news_submissions SET story_group_id = ? WHERE id IN ($ph)")
-                    ->execute(array_merge([$gid], $ungroupedIds));
-            }
-            $pdo->prepare("UPDATE news_submissions SET story_group_id = ? WHERE id = ?")
-                ->execute([$gid, $id]);
+            $set->execute([$gid, $id]);
             return $gid;
         } catch (PDOException $e) {
             // Grouping is an enhancement; never let it fail a save (e.g. the
@@ -371,10 +422,7 @@ if (!function_exists('kop_news_normalize_title')) {
             $profiles[(int) $row['id']] = kop_news_story_profile($row);
         }
 
-        // Union-find over pairwise same-story matches. The date-window check
-        // inside kop_news_same_story keeps false positives down; the sort by
-        // date below keeps the pairwise loop from comparing across the whole
-        // archive when dates are present.
+        // Pairwise matches, in date order so the loop can stop at the 14-day window.
         $ids = array_keys($profiles);
         usort($ids, static function ($a, $b) use ($profiles) {
             $da = $profiles[$a]['date'];
@@ -384,43 +432,75 @@ if (!function_exists('kop_news_normalize_title')) {
             if ($db === null) { return -1; }
             return $da <=> $db;
         });
-
-        $parent = [];
-        $find = function ($x) use (&$parent, &$find) {
-            while (($parent[$x] ?? $x) !== $x) {
-                $parent[$x] = $parent[$parent[$x]] ?? $parent[$x];
-                $x = $parent[$x];
-            }
-            return $x;
-        };
-        $union = function ($a, $b) use (&$parent, $find) {
-            $ra = $find($a);
-            $rb = $find($b);
-            if ($ra !== $rb) {
-                $parent[max($ra, $rb)] = min($ra, $rb);
-            }
-        };
-
+        $undated = array_values(array_filter($ids, static function ($id) use ($profiles) { return $profiles[$id]['date'] === null; }));
+        $links = [];    // id => [id => true]
+        $pairs = [];    // [title agreement, a, b]
         $n = count($ids);
         for ($i = 0; $i < $n; $i++) {
             $pi = $profiles[$ids[$i]];
+            $later = [];
             for ($j = $i + 1; $j < $n; $j++) {
-                $pj = $profiles[$ids[$j]];
-                // Sorted by date: once past the window, no later dated row matches.
-                if ($pi['date'] !== null && $pj['date'] !== null
-                    && $pj['date'] - $pi['date'] > 14 * 86400) {
+                $dj = $profiles[$ids[$j]]['date'];
+                if ($pi['date'] !== null && ($dj === null || $dj - $pi['date'] > 14 * 86400)) {
                     break;
                 }
-                if (kop_news_same_story($pi, $pj)) {
-                    $union($ids[$i], $ids[$j]);
+                $later[] = $ids[$j];
+            }
+            if ($pi['date'] !== null) {
+                $later = array_merge($later, $undated);
+            }
+            foreach ($later as $other) {
+                if (!kop_news_same_story($pi, $profiles[$other])) {
+                    continue;
                 }
+                $links[$ids[$i]][$other] = $links[$other][$ids[$i]] = true;
+                $score = 0.0;
+                foreach ($pi['tokenSets'] as $ta) {
+                    foreach ($profiles[$other]['tokenSets'] as $tb) {
+                        $score = max($score, kop_news_token_overlap($ta, $tb));
+                    }
+                }
+                $pairs[] = [$score, $ids[$i], $other];
             }
         }
 
-        // Members per component root (root = min id in the group).
-        $components = [];
+        // Closest pairs first; two groups merge only when at least half of the
+        // pairs across them match, so a chain of look-alikes can't run on.
+        usort($pairs, static function ($x, $y) {
+            return [$y[0], $x[1], $x[2]] <=> [$x[0], $y[1], $y[2]];
+        });
+        $clusterOf = [];
+        $clusters = [];
         foreach ($ids as $id) {
-            $components[$find($id)][] = $id;
+            $clusterOf[$id] = $id;
+            $clusters[$id] = [$id];
+        }
+        foreach ($pairs as [, $a, $b]) {
+            $ca = $clusterOf[$a];
+            $cb = $clusterOf[$b];
+            if ($ca === $cb) {
+                continue;
+            }
+            $hits = 0;
+            foreach ($clusters[$ca] as $x) {
+                foreach ($clusters[$cb] as $y) {
+                    if (isset($links[$x][$y])) $hits++;
+                }
+            }
+            if (!kop_news_story_joins($hits, count($clusters[$ca]) * count($clusters[$cb]))) {
+                continue;
+            }
+            foreach ($clusters[$cb] as $y) {
+                $clusterOf[$y] = $ca;
+            }
+            $clusters[$ca] = array_merge($clusters[$ca], $clusters[$cb]);
+            unset($clusters[$cb]);
+        }
+
+        // Members per group, keyed by the lowest id in it.
+        $components = [];
+        foreach ($clusters as $members) {
+            $components[min($members)] = $members;
         }
 
         $pdo->exec("UPDATE news_submissions SET story_group_id = NULL WHERE 1 = 1$auto");

@@ -42,6 +42,13 @@ $state = kop_story_cov_state($pdo, array(1, 2, 3, 4, 5, 6, 7));
 $check('automatic grouping: 1-4 one story', $state[1][0] === 1 && $state[2][0] === 1 && $state[3][0] === 1 && $state[4][0] === 1, json_encode($state));
 $check('automatic grouping: 5-6 one story, 7 alone', $state[5][0] === 5 && $state[6][0] === 5 && $state[7][0] === null);
 
+// What must not be grouped: undated look-alikes, and stories sharing only common words.
+$prof = function ($title, $date, $fac = '[]') { return kop_news_story_profile(array('article_title' => $title, 'publication_date' => $date, 'facilities_mentioned' => $fac)); };
+$check('undated articles sharing a program name are not one story', !kop_news_same_story($prof('Council regroups for Teen Challenge decision', null), $prof('Feedback on Teen Challenge', null)));
+$check('an undated copy of the same title still is', kop_news_same_story($prof('Pine Hollow Ranch closed by state over unlicensed staff', null), $prof('Pine Hollow Ranch closed by state over unlicensed staff', '2024-05-11')));
+$check('common words alone are not one story', !kop_news_same_story($prof('Juvenile Detention Center Abuse Lawsuit Settlements', '2026-11-06'), $prof('Employee at juvenile detention center charged with sexual abuse', '2026-11-12')));
+$check('one look-alike does not merge two groups', !kop_news_story_joins(1, 6) && kop_news_story_joins(3, 6));
+
 // Take 4 off story 1.
 $r = kop_story_cov_apply($pdo, 1, array(2, 3), array());
 $s = kop_story_cov_state($pdo, array(1, 2, 3, 4));

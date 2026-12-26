@@ -397,5 +397,8 @@ require_once get_stylesheet_directory() . '/inc/news-justice-tags.php';
 // "Staff Arrest" articles that report no staff arrest get the right type once
 require_once get_stylesheet_directory() . '/inc/news-type-fixes.php';
 
+// Story groups ("Also covered by") re-clustered once when the matching rules change
+require_once get_stylesheet_directory() . '/inc/news-regroup.php';
+
 // Articles that name a program only in passing: news_facility_links.passing, listed apart on the pages
 require_once get_stylesheet_directory() . '/inc/news-passing.php';
