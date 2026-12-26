@@ -20,6 +20,8 @@ global $wpdb; // Use global WPDB or the custom connection if preferred, but exis
 require_once get_stylesheet_directory() . '/api/config.php';
 require_once get_stylesheet_directory() . '/api/news-mentions.php';
 require_once get_stylesheet_directory() . '/api/lib-news-archive.php';
+// Synonyms, casing and the generic-tag exclusions, and the filters' index of the whole feed.
+require_once get_stylesheet_directory() . '/api/news-tags.php';
 
 // Pagination settings
 $per_page = 50;
@@ -35,6 +37,12 @@ $current_arc = null;
 
 // One article (?item=<id>): where each retired WordPress news post redirects (seeds/post-redirects.json).
 $item_id = isset($_GET['item']) ? absint($_GET['item']) : 0;
+
+// Filters (?news_type=arrest, ?news_tag=Trial; WordPress owns ?tag=): they search the whole feed, not the page on screen.
+$filter_type = isset($_GET['news_type']) && is_string($_GET['news_type']) ? sanitize_key(wp_unslash($_GET['news_type'])) : '';
+$filter_tag = isset($_GET['news_tag']) && is_string($_GET['news_tag']) ? kop_news_tag_canonical(sanitize_text_field(wp_unslash($_GET['news_tag']))) : '';
+$is_filtered = $filter_type !== '' || $filter_tag !== '';
+$filter_index = array('ids' => array(), 'tags' => array(), 'types' => array(), 'facilities' => array());
 
 // Fetch approved submissions
 $status_filter = ['approved', 'published'];
@@ -69,6 +77,16 @@ try {
         if ($current_arc) {
             $where .= " AND story_arc_id = ?";
             $params[] = (int) $current_arc['id'];
+        }
+    }
+
+    // The filter buttons and their counts come from every article in this view.
+    if (!$item_id) {
+        $index_stmt = $pdo->prepare("SELECT id, article_type, article_location, tags, facilities_mentioned FROM news_submissions WHERE $where");
+        $index_stmt->execute($params);
+        $filter_index = kop_news_filter_index($index_stmt->fetchAll(PDO::FETCH_ASSOC), $filter_type, $filter_tag);
+        if ($is_filtered) {
+            $where .= $filter_index['ids'] ? ' AND id IN (' . implode(',', $filter_index['ids']) . ')' : ' AND 1 = 0';
         }
     }
 
@@ -172,7 +190,7 @@ try {
         // Latest development per featured arc (front page only). One headline
         // keeps the section short so the feed starts near the top of the
         // screen; "Full story" lists the rest.
-        $show_ongoing = !$current_arc && !$item_id && $story_slug === '' && !$archive_month && $current_page === 1;
+        $show_ongoing = !$is_filtered && !$current_arc && !$item_id && $story_slug === '' && !$archive_month && $current_page === 1;
         if ($ongoing_arcs && $show_ongoing) {
             $dev_stmt = $pdo->prepare(
                 "SELECT article_title, alternate_title, publication_name, publication_date, article_url, archive_url
@@ -236,6 +254,8 @@ try {
         if (!empty($archive_months) && !$current_arc && !$item_id): ?>
         <div class="news-archive-picker">
             <form method="get" action="">
+                <?php if ($filter_type !== ''): ?><input type="hidden" name="news_type" value="<?php echo esc_attr($filter_type); ?>"><?php endif; ?>
+                <?php if ($filter_tag !== ''): ?><input type="hidden" name="news_tag" value="<?php echo esc_attr($filter_tag); ?>"><?php endif; ?>
                 <label for="archive-select">Browse by month:</label>
                 <select name="archive" id="archive-select" onchange="this.form.submit()">
                     <option value="">All Dates</option>
@@ -267,7 +287,7 @@ try {
 
     <?php
     // The top story (inc/news-top-story.php), first on the unfiltered first page; the list below leaves it out there.
-    $is_front_view = !$current_arc && !$item_id && $story_slug === '' && !$archive_month && $current_page === 1;
+    $is_front_view = !$is_filtered && !$current_arc && !$item_id && $story_slug === '' && !$archive_month && $current_page === 1;
     $top_story_id = $is_front_view && function_exists('kop_top_story_id') ? kop_top_story_id() : 0;
     if ($top_story_id) {
         echo kop_top_story_html();
@@ -325,56 +345,32 @@ try {
 
     <?php if (empty($submissions)): ?>
         <div class="news-empty">
-            <p>No news articles found at this time.</p>
+            <?php if ($is_filtered): ?>
+                <p>No articles match this filter. <a href="<?php echo esc_url(strtok($_SERVER['REQUEST_URI'], '?')); ?>">Show all news</a></p>
+            <?php else: ?>
+                <p>No news articles found at this time.</p>
+            <?php endif; ?>
         </div>
     <?php else: ?>
         <?php
-        // Synonyms, casing and the generic-tag exclusions live in api/news-tags.php.
-        require_once get_stylesheet_directory() . '/api/news-tags.php';
-
-        // Collect all unique tags for the filter (including auto-generated tags)
-        $allTags = [];
-        $allTypes = [];
-        foreach ($submissions as $item) {
-            // Manual tags
-            $itemTags = json_decode($item['tags'] ?? '[]', true) ?: [];
-
-            // Auto-generate tags from location
-            if (!empty($item['article_location'])) {
-                $locationParts = array_map('trim', explode(',', $item['article_location']));
-                if (count($locationParts) >= 2) {
-                    $itemTags[] = end($locationParts);
-                } elseif (count($locationParts) === 1) {
-                    $itemTags[] = $locationParts[0];
-                }
-            }
-
-            // Auto-generate tags from facilities
-            $itemFacilities = kop_facility_mention_names($item['facilities_mentioned'] ?? '[]');
-            $itemTags = array_merge($itemTags, $itemFacilities);
-
-            // Canonicalize, drop generic tags, and count each tag once per article.
-            $itemDisplayTags = array_unique(array_filter(array_map('kop_news_tag_display', $itemTags)));
-            foreach ($itemDisplayTags as $normalizedTag) {
-                $allTags[$normalizedTag] = ($allTags[$normalizedTag] ?? 0) + 1;
-            }
-
-            if (!empty($item['article_type'])) {
-                $allTypes[$item['article_type']] = ($allTypes[$item['article_type']] ?? 0) + 1;
-            }
-        }
+        // Tags and types across the whole view (kop_news_filter_index()). Names on a single
+        // article stay off the buttons; the tag on that article's card still filters by it.
+        $allTypes = $filter_index['types'];
+        $allTags = array_filter($filter_index['tags'], static function ($count, $tag) use ($filter_tag, $filter_index) {
+            return $count > 1 || (string) $tag === $filter_tag || count($filter_index['tags']) <= 60;
+        }, ARRAY_FILTER_USE_BOTH);
         arsort($allTags); // Sort by frequency
         ksort($allTypes);
         ?>
 
-        <div class="news-filters"<?php echo $item_id ? ' hidden style="display:none"' : ''; ?> data-kop-bug-feature="news-feed/filters" data-kop-bug-label="News Filters">
+        <div id="news-filters" class="news-filters"<?php echo $item_id ? ' hidden style="display:none"' : ''; ?> data-kop-bug-feature="news-feed/filters" data-kop-bug-label="News Filters">
             <?php echo $archive_picker_html; ?>
             <div class="filter-group">
                 <label class="filter-label">Filter by Type:</label>
                 <div class="filter-buttons" id="type-filters">
-                    <button class="filter-btn active" data-filter-type="all">All</button>
+                    <button class="filter-btn<?php echo $filter_type === '' ? ' active' : ''; ?>" data-filter-type="all">All</button>
                     <?php foreach ($allTypes as $type => $count): ?>
-                        <button class="filter-btn" data-filter-type="<?php echo esc_attr($type); ?>">
+                        <button class="filter-btn<?php echo $filter_type === (string) $type ? ' active' : ''; ?>" data-filter-type="<?php echo esc_attr($type); ?>">
                             <?php echo esc_html(function_exists('kop_news_article_type_label') ? kop_news_article_type_label($type) : ucfirst($type)); ?> (<?php echo $count; ?>)
                         </button>
                     <?php endforeach; ?>
@@ -405,11 +401,7 @@ try {
                 $countryTags = kop_news_tag_countries();
 
                 // Get all facilities from all submissions for comparison
-                $allFacilities = [];
-                foreach ($submissions as $item) {
-                    $itemFacilities = kop_facility_mention_names($item['facilities_mentioned'] ?? '[]');
-                    $allFacilities = array_merge($allFacilities, $itemFacilities);
-                }
+                $allFacilities = $filter_index['facilities'];
 
                 // Initialize Parent Orgs
                 $parentOrgs = [];
@@ -502,7 +494,7 @@ try {
                 </div>
                 <div id="tag-filters" style="display: none;">
                     <div class="filter-buttons" style="margin-bottom: 0.5rem;">
-                        <button class="filter-btn active" data-filter-tag="all">All Tags</button>
+                        <button class="filter-btn<?php echo $filter_tag === '' ? ' active' : ''; ?>" data-filter-tag="all">All Tags</button>
                     </div>
                     
                     <?php if (!empty($stateTags)): ?>
@@ -514,7 +506,7 @@ try {
                         <div class="filter-category-content" data-category-content="states" style="display: none;">
                             <div class="filter-buttons">
                                 <?php foreach ($stateTags as $tag => $count): ?>
-                                    <button class="filter-btn" data-filter-tag="<?php echo esc_attr($tag); ?>">
+                                    <button class="filter-btn<?php echo $filter_tag === (string) $tag ? ' active' : ''; ?>" data-filter-tag="<?php echo esc_attr($tag); ?>">
                                         <?php echo esc_html($tag); ?> (<?php echo $count; ?>)
                                     </button>
                                 <?php endforeach; ?>
@@ -532,7 +524,7 @@ try {
                         <div class="filter-category-content" data-category-content="orgs" style="display: none;">
                             <div class="filter-buttons">
                                 <?php foreach ($orgTags as $tag => $count): ?>
-                                    <button class="filter-btn" data-filter-tag="<?php echo esc_attr($tag); ?>">
+                                    <button class="filter-btn<?php echo $filter_tag === (string) $tag ? ' active' : ''; ?>" data-filter-tag="<?php echo esc_attr($tag); ?>">
                                         <?php echo esc_html($tag); ?> (<?php echo $count; ?>)
                                     </button>
                                 <?php endforeach; ?>
@@ -550,7 +542,7 @@ try {
                         <div class="filter-category-content" data-category-content="facilities" style="display: none;">
                             <div class="filter-buttons">
                                 <?php foreach ($facilityTags as $tag => $count): ?>
-                                    <button class="filter-btn" data-filter-tag="<?php echo esc_attr($tag); ?>">
+                                    <button class="filter-btn<?php echo $filter_tag === (string) $tag ? ' active' : ''; ?>" data-filter-tag="<?php echo esc_attr($tag); ?>">
                                         <?php echo esc_html($tag); ?> (<?php echo $count; ?>)
                                     </button>
                                 <?php endforeach; ?>
@@ -568,7 +560,7 @@ try {
                         <div class="filter-category-content" data-category-content="topics" style="display: none;">
                             <div class="filter-buttons">
                                 <?php foreach ($otherTags as $tag => $count): ?>
-                                    <button class="filter-btn" data-filter-tag="<?php echo esc_attr($tag); ?>">
+                                    <button class="filter-btn<?php echo $filter_tag === (string) $tag ? ' active' : ''; ?>" data-filter-tag="<?php echo esc_attr($tag); ?>">
                                         <?php echo esc_html($tag); ?> (<?php echo $count; ?>)
                                     </button>
                                 <?php endforeach; ?>
@@ -580,7 +572,14 @@ try {
             </div>
             <?php endif; ?>
 
-            <div class="filter-status" id="filter-status"></div>
+            <div class="filter-status" id="filter-status"><?php
+                if ($is_filtered) {
+                    $filter_names = array();
+                    if ($filter_type !== '') $filter_names[] = function_exists('kop_news_article_type_label') ? kop_news_article_type_label($filter_type) : ucfirst($filter_type);
+                    if ($filter_tag !== '') $filter_names[] = $filter_tag;
+                    echo esc_html(number_format($total_items) . ' article' . ($total_items === 1 ? '' : 's') . ': ' . implode(' + ', $filter_names));
+                }
+            ?></div>
         </div>
 
         <?php $mention_links = kop_news_mention_links($pdo, $submissions); // names under each card, linked to their record pages ?>
@@ -591,32 +590,9 @@ try {
                 $facilities = kop_facility_mention_names($item['facilities_mentioned'] ?? '[]');
                 $staff = json_decode($item['staff_mentioned'], true) ?: [];
                 $warnings = json_decode($item['content_warnings'], true) ?: [];
-                $tags = json_decode($item['tags'] ?? '[]', true) ?: [];
+                // Its own tags plus its state and facilities, canonical, generic ones dropped.
+                $tags = kop_news_item_display_tags($item);
 
-                // Auto-generate tags from other fields
-                $autoTags = [];
-
-                // Extract state from location (e.g., "Salt Lake City, Utah" -> "Utah")
-                if (!empty($item['article_location'])) {
-                    $locationParts = array_map('trim', explode(',', $item['article_location']));
-                    if (count($locationParts) >= 2) {
-                        $autoTags[] = end($locationParts); // Last part is usually state/country
-                    } elseif (count($locationParts) === 1) {
-                        $autoTags[] = $locationParts[0];
-                    }
-                }
-
-                // Add facilities as tags
-                foreach ($facilities as $facility) {
-                    $autoTags[] = $facility;
-                }
-
-                // Merge auto-tags with manual tags, canonicalize synonyms, drop
-                // generic tags, then dedupe (synonyms collapse to one label).
-                $tags = array_values(array_unique(array_filter(
-                    array_map('kop_news_tag_display', array_merge($tags, $autoTags))
-                )));
-                
                 // Format Date
                 $pubDate = $item['publication_date'] ? date('M j, Y', strtotime($item['publication_date'])) : 'Unknown Date';
                 
@@ -808,6 +784,8 @@ try {
             $base_params = [];
             if ($archive_month) $base_params['archive'] = $archive_month;
             if ($current_arc) $base_params['story'] = $current_arc['slug'];
+            if ($filter_type !== '') $base_params['news_type'] = $filter_type;
+            if ($filter_tag !== '') $base_params['news_tag'] = $filter_tag;
 
             function kop_pagination_url($page, $base_params) {
                 $params = $base_params;
@@ -898,84 +876,41 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    const cards = document.querySelectorAll('.news-card');
+    // Filters reload the feed (?news_type=, ?news_tag=) so they cover every page of it.
     const typeFilters = document.getElementById('type-filters');
     const tagFilters = document.getElementById('tag-filters');
-    const filterStatus = document.getElementById('filter-status');
 
-    let activeType = 'all';
-    let activeTag = 'all';
-
-    function filterCards() {
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const cardType = card.dataset.type || '';
-            const cardTags = card.dataset.tags ? card.dataset.tags.split('|') : [];
-
-            const typeMatch = activeType === 'all' || cardType === activeType;
-            const tagMatch = activeTag === 'all' || cardTags.includes(activeTag);
-
-            if (typeMatch && tagMatch) {
-                card.style.display = '';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
-
-        // Update status
-        if (activeType === 'all' && activeTag === 'all') {
-            filterStatus.textContent = '';
+    function applyFilter(name, value) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('pg');
+        url.searchParams.delete('item');
+        if (!value || value === 'all') {
+            url.searchParams.delete(name);
         } else {
-            filterStatus.textContent = `Showing ${visibleCount} of ${cards.length} articles`;
+            url.searchParams.set(name, value);
         }
+        url.hash = url.searchParams.has('news_type') || url.searchParams.has('news_tag') ? 'news-filters' : '';
+        window.location.href = url.toString();
     }
 
-    // Type filter clicks
     if (typeFilters) {
         typeFilters.addEventListener('click', function(e) {
-            if (e.target.classList.contains('filter-btn')) {
-                typeFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                activeType = e.target.dataset.filterType;
-                filterCards();
-            }
+            const btn = e.target.closest('.filter-btn');
+            if (btn) applyFilter('news_type', btn.dataset.filterType);
         });
     }
 
-    // Tag filter clicks
     if (tagFilters) {
         tagFilters.addEventListener('click', function(e) {
-            if (e.target.classList.contains('filter-btn')) {
-                tagFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                activeTag = e.target.dataset.filterTag;
-                filterCards();
-            }
+            const btn = e.target.closest('.filter-btn');
+            if (btn) applyFilter('news_tag', btn.dataset.filterTag);
         });
     }
 
     // Clickable tags on cards
     document.querySelectorAll('.news-tag').forEach(tag => {
         tag.addEventListener('click', function() {
-            const tagValue = this.dataset.tag;
-            if (tagFilters) {
-                // If tags are hidden, show them when a tag is clicked
-                if (tagFilterButtons.style.display === 'none') {
-                    tagFilterToggle.click();
-                }
-
-                const tagBtn = tagFilters.querySelector(`[data-filter-tag="${tagValue}"]`);
-                if (tagBtn) {
-                    tagFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-                    tagBtn.classList.add('active');
-                    activeTag = tagValue;
-                    filterCards();
-                    // Scroll to top of filters
-                    document.querySelector('.news-filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
+            applyFilter('news_tag', this.dataset.tag);
         });
     });
 });

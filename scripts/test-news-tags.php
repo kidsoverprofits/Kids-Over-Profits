@@ -72,5 +72,20 @@ foreach (array_unique(array_values(kop_news_tag_synonyms())) as $label) {
 }
 check('canonical labels are fixed points', $drift, []);
 
+// The feed's filters cover every row, not one page.
+$rows = [
+    ['id' => 1, 'article_type' => 'arrest', 'article_location' => 'Provo, Utah', 'tags' => '["arrested","Abuse"]'],
+    ['id' => 2, 'article_type' => 'lawsuit', 'article_location' => '', 'tags' => '["Arrest","Trial"]'],
+    ['id' => 3, 'article_type' => 'arrest', 'article_location' => null, 'tags' => null],
+];
+check('card tags: canonical, state added, generic dropped', kop_news_item_display_tags($rows[0]), ['Arrest', 'Utah']);
+$ix = kop_news_filter_index($rows, '', 'arrest');
+check('tag filter finds every article, any case', $ix['ids'], [1, 2]);
+check('type counts follow the tag', $ix['types'], ['arrest' => 1, 'lawsuit' => 1]);
+$ix = kop_news_filter_index($rows, 'arrest', 'Arrest');
+check('type and tag together', $ix['ids'], [1]);
+check('tag counts follow the type', $ix['tags'], ['Arrest' => 1, 'Utah' => 1]);
+check('no filter keeps all', kop_news_filter_index($rows)['ids'], [1, 2, 3]);
+
 echo $failures ? "\n$failures failure(s)\n" : "\nall passed\n";
 exit($failures ? 1 : 0);

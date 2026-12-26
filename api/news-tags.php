@@ -343,3 +343,77 @@ if (!function_exists('kop_news_is_aside')) {
         return false;
     }
 }
+
+if (!function_exists('kop_news_item_display_tags')) {
+    /**
+     * The tags a news card shows: the article's own, its state or country (the last
+     * part of article_location) and the facilities it names, canonical, generic ones
+     * dropped, each once.
+     */
+    function kop_news_item_display_tags(array $item): array {
+        static $seen = [];
+        $tags = json_decode((string) ($item['tags'] ?? ''), true);
+        $tags = is_array($tags) ? $tags : [];
+        if (!empty($item['article_location'])) {
+            $parts = array_map('trim', explode(',', (string) $item['article_location']));
+            $tags[] = end($parts);
+        }
+        if (function_exists('kop_facility_mention_names')) {
+            $tags = array_merge($tags, kop_facility_mention_names($item['facilities_mentioned'] ?? '[]'));
+        }
+        $out = [];
+        foreach ($tags as $tag) {
+            if (!is_scalar($tag)) {
+                continue;
+            }
+            $key = (string) $tag;
+            if (!array_key_exists($key, $seen)) {
+                $seen[$key] = kop_news_tag_display($key);
+            }
+            if ($seen[$key] !== null) {
+                $out[$seen[$key]] = true;
+            }
+        }
+        return array_map('strval', array_keys($out));
+    }
+}
+
+if (!function_exists('kop_news_filter_index')) {
+    /**
+     * The news feed's filters over every article in a view (not one page of it).
+     *
+     * @param array  $rows id, article_type, article_location, tags, facilities_mentioned
+     * @param string $type article_type picked, or ''
+     * @param string $tag  tag picked (any case), or ''
+     * @return array ids: articles matching both; tags: tag => count among the picked type;
+     *               types: type => count among the picked tag; facilities: names mentioned
+     */
+    function kop_news_filter_index(array $rows, string $type = '', string $tag = ''): array {
+        $out = ['ids' => [], 'tags' => [], 'types' => [], 'facilities' => []];
+        $want = strtolower($tag);
+        foreach ($rows as $row) {
+            $row_type = (string) ($row['article_type'] ?? '');
+            $row_tags = kop_news_item_display_tags($row);
+            $type_ok = $type === '' || $row_type === $type;
+            $tag_ok = $want === '' || in_array($want, array_map('strtolower', $row_tags), true);
+            if ($type_ok && $tag_ok) {
+                $out['ids'][] = (int) $row['id'];
+            }
+            if ($type_ok) {
+                foreach ($row_tags as $t) {
+                    $out['tags'][$t] = ($out['tags'][$t] ?? 0) + 1;
+                }
+            }
+            if ($tag_ok && $row_type !== '') {
+                $out['types'][$row_type] = ($out['types'][$row_type] ?? 0) + 1;
+            }
+            if (function_exists('kop_facility_mention_names')) {
+                foreach (kop_facility_mention_names($row['facilities_mentioned'] ?? '[]') as $name) {
+                    $out['facilities'][$name] = $name;
+                }
+            }
+        }
+        $out['facilities'] = array_values($out['facilities']);
+        return $out;
+    }
+}
