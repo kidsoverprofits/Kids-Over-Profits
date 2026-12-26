@@ -394,5 +394,8 @@ require_once get_stylesheet_directory() . '/inc/news-aside-tags.php';
 // Articles about criminal cases against program staff get Arrest / Trial / Staff Misconduct once
 require_once get_stylesheet_directory() . '/inc/news-justice-tags.php';
 
+// "Staff Arrest" articles that report no staff arrest get the right type once
+require_once get_stylesheet_directory() . '/inc/news-type-fixes.php';
+
 // Articles that name a program only in passing: news_facility_links.passing, listed apart on the pages
 require_once get_stylesheet_directory() . '/inc/news-passing.php';
