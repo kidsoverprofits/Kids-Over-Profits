@@ -39258,7 +39258,35 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "lawsuit-details-to-find:how-did-the-p-o-d-s-p-and-s-t-lawsuits-over-hawt",
+   "section": "Lawsuit details to find",
+   "title": "How did the P.O., D.S.P. and S.T. lawsuits over Hawthorne Cedar Knolls end, and does S.T. name the school?",
+   "text": "KOP holds each from one ruling: P.O. (Westchester 57585/2020, Oct 10 2023), D.S.P. (Westchester 61082/2021, Apr 12 2024) and S.T. (New York County 950202/2019, Sept 21 2022). None gives the outcome or the filing date. The S.T. decision says only 'defendants' boarding school', 1980 to 1982; check the complaint for the school's name.",
+   "context": "",
+   "records": [
+    12059
+   ],
+   "found": "found 2026-12-26, Hawthorne Cedar Knolls session 2026-12-26",
+   "directions": [
+    {
+     "label": "S.T. decision",
+     "url": "https://www.nycourts.gov/reporter/pdfs/2022/2022_33248.pdf",
+     "kind": "note"
+    },
+    {
+     "label": "D.S.P. decision",
+     "url": "https://caselaw.findlaw.com/court/ny-supreme-court/116059878.html",
+     "kind": "note"
+    },
+    {
+     "label": "P.O. decision",
+     "url": "https://www.nycourts.gov/reporter//pdfs/2023/2023_33514.pdf",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-27 00:43"
+ "built": "2026-12-27 01:24"
 }

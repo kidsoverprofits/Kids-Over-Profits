@@ -16866,5 +16866,101 @@
         "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)"
       ]
     }
+  },
+  {
+    "id": 12059,
+    "unique_name": "Hawthorne Cedar Knolls RTC",
+    "version": 1,
+    "note": "Owner 2026-12-26: the record had only a name, an address and Closed. Filled in from the sources each note cites.",
+    "source": "Jewish Women's Archive; New York State Senate; U.S. Attorney's Office, SDNY; The Jewish Board",
+    "source_url": "https://jewishboard.org/lindaavenuefaq/",
+    "facility": {
+      "identification": {
+        "name": "Hawthorne Cedar Knolls RTC",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Hawthorne Cedar Knolls Residential Treatment Center",
+          "Hawthorne Cedar Knolls"
+        ],
+        "pastNames": [
+          "Hawthorne School",
+          "Cedar Knolls School for Girls"
+        ],
+        "knownReferrers": []
+      },
+      "operatingPeriod": {
+        "startYear": 1906,
+        "endYear": 2018,
+        "status": "Closed",
+        "yearsOfOperation": "",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "Co-ed",
+        "capacity": 78,
+        "currentCensus": null,
+        "ageRange": {
+          "min": null,
+          "max": null
+        }
+      },
+      "resourceLinks": [
+        {
+          "url": "https://www.nysenate.gov/newsroom/press-releases/2017/terrence-murphy/senator-murphy-applauds-implementation-ocfs-corrective",
+          "label": "State Senator Terrence Murphy (2017-05-16): OCFS closes intake and orders a corrective action plan",
+          "kind": "government",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.justice.gov/usao-sdny/pr/us-attorney-announces-charges-against-19-defendants-sex-trafficking-minor-girls-and",
+          "label": "U.S. Attorney, SDNY (2018-12-13): 19 charged with sex trafficking girls in the child welfare system",
+          "kind": "government",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/",
+          "label": "The Examiner News (2018-02-01): Hawthorne Cedar Knolls to close",
+          "kind": "news",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.nbcnewyork.com/news/local/residents-complain-hawthorne-cedar-knolls-residential-treatment-center-westchester/715300/",
+          "label": "NBC New York (2016-05-23): Residents Complain About Trouble at Local Youth Center",
+          "kind": "news",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://westchester.news12.com/officials-vulnerable-teens-from-cedar-knolls-were-victims-in-sex-trafficking-ring-39645375",
+          "label": "News 12 Westchester (2018-12-14): teens from Cedar Knolls were trafficking victims",
+          "kind": "news",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://jwa.org/encyclopedia/article/cedar-knolls-school-for-girls",
+          "label": "Jewish Women's Archive: history of the Cedar Knolls School for Girls",
+          "kind": "other",
+          "source": "Court, state and press check, Dec 2026"
+        },
+        {
+          "url": "https://jewishboard.org/lindaavenuefaq/",
+          "label": "The Jewish Board: Linda Avenue redevelopment FAQ",
+          "kind": "other",
+          "source": "Court, state and press check, Dec 2026"
+        }
+      ],
+      "notes": [
+        "The Hawthorne School, a Jewish reformatory for boys, opened in Hawthorne in May 1906. (Jewish Women's Archive, Reena Sigman Friedman, \"Cedar Knolls School for Girls\": https://jwa.org/encyclopedia/article/cedar-knolls-school-for-girls)",
+        "In August 1917 the Cedar Knolls School for Girls moved into its own building on the Hawthorne campus. The two were later combined, and by the late 1980s the school was coeducational, with about 170 residents aged eight to twenty-two. (Jewish Women's Archive, Reena Sigman Friedman, \"Cedar Knolls School for Girls\": https://jwa.org/encyclopedia/article/cedar-knolls-school-for-girls)",
+        "In May 2016 police arrested three girls accused of trying to set a counselor on fire, about 12 hours after dozens of students at the neighboring Cedar Knolls School rioted. The town supervisor said police calls averaged three to 10 a day between two local youth facilities. (NBC New York, \"Residents Complain About Trouble at Local Youth Center\", 2016-05-23: https://www.nbcnewyork.com/news/local/residents-complain-hawthorne-cedar-knolls-residential-treatment-center-westchester/715300/)",
+        "In May 2017 the state Office of Children and Family Services closed intake, citing a \"historical pattern of youth leaving the campus without authorization.\" It ordered a corrective action plan and told the facility to report critical incidents within 24 hours. (New York State Senator Terrence Murphy, press release, 2017-05-16: https://www.nysenate.gov/newsroom/press-releases/2017/terrence-murphy/senator-murphy-applauds-implementation-ocfs-corrective)",
+        "In early 2018 the Jewish Board announced it would close the facility within six to nine months. It had room for 78 youths, and 54 were living there. (The Examiner News, \"Hawthorne Cedar Knolls Residence to Close Later This Year\", 2018-02-01: https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/)",
+        "The Jewish Board says it closed the residential program in 2018. The school on the campus is still open and is run separately, by the Hawthorne Cedar Knolls Union Free School District. (The Jewish Board, Linda Avenue redevelopment FAQ: https://jewishboard.org/lindaavenuefaq/)",
+        "In December 2018 federal prosecutors charged 19 people with sex trafficking at least 15 girls in the child welfare system between 2010 and 2018. At least nine of the girls had lived at a Westchester County residential treatment facility the prosecutors did not name. (U.S. Attorney's Office, Southern District of New York, press release, 2018-12-13: https://www.justice.gov/usao-sdny/pr/us-attorney-announces-charges-against-19-defendants-sex-trafficking-minor-girls-and)",
+        "In December 2018 News 12 reported that officials said nine of the trafficking victims came from Hawthorne Cedar Knolls. (News 12 Westchester, 2018-12-14: https://westchester.news12.com/officials-vulnerable-teens-from-cedar-knolls-were-victims-in-sex-trafficking-ring-39645375)"
+      ]
+    }
   }
 ]

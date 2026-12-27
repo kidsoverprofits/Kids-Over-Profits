@@ -1,0 +1,84 @@
+[
+ {
+  "type": "article",
+  "url": "https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/",
+  "title": "New York Let Residences for Kids With Serious Mental Health Problems Vanish. Desperate Families Call the Cops Instead.",
+  "site_name": "THE CITY",
+  "published": "2022-06-08",
+  "facility": [
+   "Linden Hill Residential Treatment Facility",
+   "Goldsmith Center for Adolescent Treatment"
+  ],
+  "notes": "Says the Jewish Board closed its three residential treatment facilities in 2021. Read only as a search excerpt: the site blocks automated reading.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ },
+ {
+  "type": "article",
+  "url": "https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/",
+  "title": "Hawthorne Cedar Knolls Residence to Close Later This Year",
+  "site_name": "The Examiner News",
+  "author": "Neal Rentz",
+  "published": "2018-02-01",
+  "facility": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "notes": "The Jewish Board and Sen. Terrence Murphy announce the closure; capacity 78, 54 living there.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ },
+ {
+  "type": "article",
+  "url": "https://www.nbcnewyork.com/news/local/residents-complain-hawthorne-cedar-knolls-residential-treatment-center-westchester/715300/",
+  "title": "Residents Complain About Trouble at Local Youth Center",
+  "site_name": "NBC New York",
+  "author": "Lori Bordonaro",
+  "published": "2016-05-23",
+  "facility": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "notes": "Held as news #8493, status deleted (SCIAD import). Three girls arrested, riot at the campus school, police call volume.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ },
+ {
+  "type": "article",
+  "url": "https://dailyvoice.com/new-york/yorktown/7-lawsuits-filed-over-alleged-sexual-abuse-at-former-westchester-youth-treatment-centers/",
+  "title": "7 Lawsuits Filed Over Alleged Sexual Abuse At Former Westchester Youth Treatment Centers",
+  "site_name": "Daily Voice",
+  "published": "2025-03-27",
+  "facility": [
+   "Hawthorne Cedar Knolls RTC",
+   "Linden Hill Residential Treatment Facility"
+  ],
+  "notes": "The seven March 26, 2025 suits, with one complaint's allegations.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ },
+ {
+  "type": "article",
+  "url": "https://westchester.news12.com/officials-vulnerable-teens-from-cedar-knolls-were-victims-in-sex-trafficking-ring-39645375",
+  "title": "Officials: Vulnerable teens from Cedar Knolls were victims in sex-trafficking ring",
+  "site_name": "News 12 Westchester",
+  "published": "2018-12-14",
+  "facility": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "notes": "Names Hawthorne Cedar Knolls as the home of nine victims. Check the headline: taken from the page address.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ },
+ {
+  "type": "article",
+  "url": "https://www.justice.gov/usao-sdny/pr/us-attorney-announces-charges-against-19-defendants-sex-trafficking-minor-girls-and",
+  "title": "U.S. Attorney Announces Charges Against 19 Defendants For The Sex Trafficking Of Minor Girls And Young Women In New York State's Child Welfare System",
+  "site_name": "U.S. Attorney's Office, SDNY",
+  "published": "2018-12-13",
+  "facility": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "notes": "Does not name the facility ('Facility-1', Westchester County).",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ }
+]

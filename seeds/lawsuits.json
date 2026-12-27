@@ -2987,6 +2987,148 @@
         }
       ],
       "news_ids": []
+    },
+    {
+      "case_name": "P.O. v. Jewish Board of Family and Children's Services, Inc.",
+      "case_number": "57585/2020",
+      "court": "Supreme Court of the State of New York, Westchester County",
+      "jurisdiction": "New York",
+      "filing_date": "",
+      "status": "ruling",
+      "plaintiffs": [
+        "P.O."
+      ],
+      "defendants": [
+        "Jewish Board of Family and Children's Services, Inc.",
+        "Board of Trustees of the Jewish Board of Family and Children's Services, Inc.",
+        "Hawthorne Cedar Knolls Union Free School District",
+        "Board of Education of the Hawthorne Cedar Knolls Union Free School District"
+      ],
+      "facilities_mentioned": [
+        {
+          "name": "Hawthorne Cedar Knolls RTC",
+          "facility_id": 12059
+        }
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [],
+      "claims": [
+        "Negligence",
+        "Negligent supervision and retention"
+      ],
+      "outcome": "On October 10, 2023 the court denied the Jewish Board's motion for summary judgment and dismissed the complaint against the school district. 2023 NY Slip Op 33514(U). The final outcome is not in the decision.",
+      "settlement_amount": "",
+      "summary": "A former resident of Hawthorne Cedar Knolls alleges that a duty officer in his cottage sexually abused him from 1982 or 1983 through 1985, when he was about 12 to 15, and threatened that he would never go home if he reported it. In October 2023 the court let the negligence claims against the Jewish Board go forward. It found that the Board's own personnel file showed it had been told of the sexual abuse of another resident before this plaintiff's abuse ended. The court dismissed the case against the school district, which had no role in running the facility or supervising the employee. The court said it was making no findings of fact.",
+      "source_urls": [
+        "https://www.nycourts.gov/reporter//pdfs/2023/2023_33514.pdf"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "sexual abuse",
+        "closed facility"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12059,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "D.S.P. v. Westchester County",
+      "case_number": "61082/2021",
+      "court": "Supreme Court of the State of New York, Westchester County",
+      "jurisdiction": "New York",
+      "filing_date": "",
+      "status": "ruling",
+      "plaintiffs": [
+        "D.S.P."
+      ],
+      "defendants": [
+        "Westchester County",
+        "Jewish Board for Family & Children's Services (f/k/a Jewish Board of Guardians, Hawthorne Cedar Knolls Residential Treatment Center)",
+        "Does 1-10"
+      ],
+      "facilities_mentioned": [
+        {
+          "name": "Hawthorne Cedar Knolls RTC",
+          "facility_id": 12059
+        }
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [],
+      "claims": [
+        "Negligent supervision",
+        "Negligent placement",
+        "Negligent selection, retention and supervision"
+      ],
+      "outcome": "On April 12, 2024 the court denied the Jewish Board's motion for summary judgment. It struck the demand for punitive damages against Westchester County and otherwise let the case against the county go on. 2024 NY Slip Op 24118. The final outcome is not in the decision.",
+      "settlement_amount": "",
+      "summary": "A man placed at Hawthorne Cedar Knolls by Westchester County around 1977, at age 14, sued under New York's Child Victims Act. He alleges sexual abuse by other residents, a maintenance worker, a janitor and a night counselor, who he says took him to the counselor's Greenwich Village apartment for a weekend and abused him there. The counselor was fired soon after the boy returned. In April 2024 the court ruled that a trial must decide whether the Jewish Board should have known of the danger, and rejected the county's claims of immunity.",
+      "source_urls": [
+        "https://caselaw.findlaw.com/court/ny-supreme-court/116059878.html",
+        "https://law.justia.com/cases/new-york/other-courts/2024/2024-ny-slip-op-24118.html"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "sexual abuse",
+        "closed facility"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12059,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "S.T. v. Jewish Board of Family and Children's Services, Inc.",
+      "case_number": "950202/2019",
+      "court": "Supreme Court of the State of New York, New York County",
+      "jurisdiction": "New York",
+      "filing_date": "",
+      "status": "ruling",
+      "plaintiffs": [
+        "S.T."
+      ],
+      "defendants": [
+        "Jewish Board of Family and Children's Services, Inc.",
+        "The Cedar Knolls Foundation, Inc.",
+        "Hawthorne Cedar Knolls Union Free School District",
+        "Nelson \"Doe\""
+      ],
+      "facilities_mentioned": [],
+      "staff_mentioned": [],
+      "organizations_mentioned": [
+        "The Cedar Knolls Foundation, Inc."
+      ],
+      "claims": [
+        "Negligent retention, supervision or training",
+        "Respondeat superior (dismissed)"
+      ],
+      "outcome": "On September 21, 2022 the court let the negligent retention, supervision and training claims go forward against the Jewish Board, dismissed the respondeat superior claim, dismissed The Cedar Knolls Foundation, and allowed the plaintiff to add the school district as a defendant. 2022 NY Slip Op 33248(U). The final outcome is not in the decision.",
+      "settlement_amount": "",
+      "summary": "A former student alleges that an employee, sued as Nelson \"Doe,\" sexually abused the plaintiff at the defendants' boarding school from 1980 to 1982. The decision does not name the school. It is filed with Hawthorne Cedar Knolls because the defendants are the Jewish Board, The Cedar Knolls Foundation and the Hawthorne Cedar Knolls Union Free School District. In September 2022 the court dismissed the foundation, which did not exist until 2007, and the claim that the Jewish Board was automatically liable for the employee's acts. It let the claim that the Board negligently kept, supervised or trained him continue.",
+      "source_urls": [
+        "https://www.nycourts.gov/reporter/pdfs/2022/2022_33248.pdf"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "sexual abuse",
+        "closed facility"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12059,
+          "link_type": "related"
+        }
+      ],
+      "news_ids": []
     }
   ],
   "updates": [
