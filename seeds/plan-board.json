@@ -1,6 +1,6 @@
 {
- "built": "2026-12-26 02:08 UTC",
- "source": "d07013ca6f471b59ad81d0b4a01a3d1c1e3554ea",
+ "built": "2026-12-27 01:25 UTC",
+ "source": "bb28e711dd010b9b6e2c11531f78f3cf651e4026",
  "sections": [
   {
    "key": "2",
@@ -6336,6 +6336,24 @@
        "status": "",
        "touched": "",
        "hash": "4e439be28faa"
+      },
+      {
+       "id": "4.6:hawthorne-ny-sources-to-send-2026-12-26",
+       "lead": "Hawthorne, NY sources to send (2026-12-26)",
+       "text": "**Hawthorne, NY sources to send (2026-12-26)**: six articles on Hawthorne Cedar Knolls, Linden Hill and the Goldsmith Center, listed in `docs/research-sources/2026-12-26-hawthorne-jewish-board.not-sent.json` (that session had no research key). Send with `(kop-pipeline) python scripts/send-sources.py <file>`. Check the News 12 headline first.",
+       "ask": "",
+       "date": "2026-12-26",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "7157b79b95a9"
       }
      ]
     },
