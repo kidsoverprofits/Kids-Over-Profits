@@ -16829,5 +16829,42 @@
         "Universal Health Services (since 2000)"
       ]
     }
+  },
+  {
+    "id": 100991,
+    "unique_name": "Linden Hill Residential Treatment Facility",
+    "version": 1,
+    "note": "The notes' citations name their sources, so the page shows them as references (2026-12-26). Same facts as seeds/new-facilities.json.",
+    "source": "New York OMH, Project Review for CPAR #83, 2021-09-22",
+    "source_url": "https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf",
+    "facility": {
+      "notes": [
+        "It was a 64-bed facility for boys and girls ages 12 to 21 with severe psychiatric conditions. (Catholic Charities of New York, reposting the Daily Voice, \"Make Meals For Those In Need In Mount Pleasant To Honor MLK Day\": https://catholiccharitiesny.org/news/make-meals-those-need-mount-pleasant-honor-mlk-day-daily-voice-mount-pleasant)",
+        "On November 11, 2015, the Jewish Board formally renamed Linden Hill the Mann Center, after Anthony E. Mann and his wife Sally. (Daily Voice, \"Jewish Board of Family Services Dedicates New Treatment Center In Hawthorne\", 2015-11-18: https://dailyvoice.com/new-york/mountpleasant/neighbors/jewish-board-of-family-services-dedicates-new-treatment-center-in-hawthorne/602851/)",
+        "The Jewish Board cut it from 64 beds in 2018 to 30 in 2020. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)",
+        "The Jewish Board closed all three of its residential treatment facilities in 2021, two in Hawthorne and one in the Bronx. Every resident had already been discharged when it presented the closure plan to the state's Behavioral Health Services Advisory Council that September. (THE CITY and ProPublica, \"New York Let Residences for Kids With Serious Mental Health Problems Vanish\", 2022-06-08: https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/)",
+        "In September 2021 the council voted unanimously in favor of the closures. (Behavioral Health Services Advisory Council, Minutes, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf)",
+        "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)",
+        "Seven lawsuits filed March 26, 2025 allege childhood sexual abuse at Linden Hill and Hawthorne Cedar Knolls. (Levy Konigsberg, press release, 2025-03-26: https://www.prnewswire.com/news-releases/levy-konigsberg-attorneys-anna-kull-and-shaunna-lazzaro-file-7-lawsuits-alleging-sexual-abuse-at-hawthorne-cedar-knolls-and-linden-hill-residential-treatment-centers-in-westchester-county-302412268.html)"
+      ]
+    }
+  },
+  {
+    "id": 100992,
+    "unique_name": "Goldsmith Center for Adolescent Treatment",
+    "version": 1,
+    "note": "The notes' citations name their sources, so the page shows them as references (2026-12-26). Same facts as seeds/new-facilities.json.",
+    "source": "New York OMH, Project Review for CPAR #83, 2021-09-22",
+    "source_url": "https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf",
+    "facility": {
+      "notes": [
+        "A 2017 New York City directory lists it as a 50-bed facility for adolescent boys only. (New York City Family Resource Directory, 2017: https://www.ftnys.org/wp-content/uploads/2017/10/NYC-Family-Resource-Directory-updated.pdf)",
+        "In early 2018, when the Jewish Board announced that nearby Hawthorne Cedar Knolls would close, it said the Goldsmith Center would stay open. (The Examiner News, \"Hawthorne Cedar Knolls Residence to Close Later This Year\", 2018-02-01: https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/)",
+        "The Jewish Board cut it from 50 beds in 2019 to 31 in 2020. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)",
+        "The Jewish Board closed all three of its residential treatment facilities in 2021, two in Hawthorne and one in the Bronx. Every resident had already been discharged when it presented the closure plan to the state's Behavioral Health Services Advisory Council that September. (THE CITY and ProPublica, \"New York Let Residences for Kids With Serious Mental Health Problems Vanish\", 2022-06-08: https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/)",
+        "In September 2021 the council voted unanimously in favor of the closures. (Behavioral Health Services Advisory Council, Minutes, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf)",
+        "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)"
+      ]
+    }
   }
 ]
