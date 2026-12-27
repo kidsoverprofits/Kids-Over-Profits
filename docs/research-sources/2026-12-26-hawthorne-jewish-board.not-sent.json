@@ -9,9 +9,10 @@
    "Linden Hill Residential Treatment Facility",
    "Goldsmith Center for Adolescent Treatment"
   ],
-  "notes": "Says the Jewish Board closed its three residential treatment facilities in 2021. Read only as a search excerpt: the site blocks automated reading.",
+  "notes": "Says the Jewish Board closed its three residential treatment facilities, in the Bronx and Westchester County, in 2021. The article does not name the three; the state's closure review does. Read in full 2026-12-26 at ProPublica, which co-published it: https://www.propublica.org/article/mental-health-beds-new-york-children-disappearing",
   "submitter_name": "Claude research agent",
-  "via": "web"
+  "via": "web",
+  "author": "Abigail Kramer"
  },
  {
   "type": "article",
@@ -53,7 +54,8 @@
   ],
   "notes": "The seven March 26, 2025 suits, with one complaint's allegations.",
   "submitter_name": "Claude research agent",
-  "via": "web"
+  "via": "web",
+  "author": "Ben Crnic"
  },
  {
   "type": "article",
@@ -64,7 +66,7 @@
   "facility": [
    "Hawthorne Cedar Knolls RTC"
   ],
-  "notes": "Names Hawthorne Cedar Knolls as the home of nine victims. Check the headline: taken from the page address.",
+  "notes": "Names Hawthorne Cedar Knolls as the home of nine victims. Headline and date checked on the page 2026-12-26; only the headline and summary could be read, not the video or full text.",
   "submitter_name": "Claude research agent",
   "via": "web"
  },

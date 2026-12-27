@@ -1,6 +1,6 @@
 {
   "_about": "One-time corrections to existing lawsuit rows, applied by inc/lawsuit-updates.php when 'version' changes. Each row matches id AND its current case_name; only the listed fields change, add_source_urls is merged into source_urls, move_facility_links moves the case's link from one record to another, and the note is appended to reviewer_notes once (not again when the file is run under a later version). New cases in seeds/lawsuits.json are inserted in the same pass. An update may name its case by 'match': {docket, name_contains} (or {name_contains, filing_date} for a row with no docket number) instead of id + case_name (only a lone match counts; the replaced values go into the note). 'unpublish_duplicates' takes second copies of one case off the site without deleting them: each entry names the row to keep and the rows to drop by id AND case_name; the kept row gets their sources, documents, facility mentions, empty fields and link rows, and each dropped row is set to rejected with a note (kop_apply_lawsuit_unpublish_dupes(); runs before the updates). 'merge_duplicates' joins second copies of one case (same docket, filing date and court), keeping the row with the full docket number: kop_apply_lawsuit_merges().",
-  "version": "2026-12-26a",
+  "version": "2026-12-26b",
   "updates": [
     {
       "match": {
@@ -8,17 +8,22 @@
         "filing_date": "2025-03-26"
       },
       "set": {
-        "facilities_mentioned": [
-          {
-            "name": "Hawthorne Cedar Knolls RTC",
-            "facility_id": 12059
-          },
-          {
-            "name": "Linden Hill Residential Treatment Facility"
-          }
-        ]
+        "summary": "Seven former residents of the Hawthorne Cedar Knolls and Linden Hill residential treatment centers in Hawthorne, New York, filed seven separate lawsuits on March 26, 2025, recorded here together. They allege they were sexually abused as children while living there, and that the abuse was systemic and enabled by staff over a period of years. One complaint alleges that a resident became pregnant by a staff member, that a paternity test confirmed it, and that after Linden Hill fired him he was hired at another facility run by the same school district and the Jewish Board, where he allegedly abused at least one more girl. The plaintiffs, female and male, were minors at the time. One says a staff member, named in her suit only as \"John Doe,\" raped her about 15 times in the year she lived there, when she was about 15. Another says a male roommate raped him when he was 15, and some of the suits say staff failed to protect residents from each other. The defendants are the school district and the Jewish Board, which ran both centers. Coverage does not give the case numbers, and for most of the claims it does not say which center they concern. A court records site lists one suit filed that day by the same law firm against the same defendants and a John Doe: T.T. v. Hawthorne Cedar Knolls Union Free School District, index no. 59855/2025."
       },
-      "note": "Linked by name to Linden Hill Residential Treatment Facility, added in the same deploy (seeds/new-facilities.json)."
+      "add_source_urls": [
+        "https://patch.com/new-york/pleasantville/7-lawsuits-claim-sex-abuse-shuttered-facilities-youth"
+      ],
+      "note": "Claims from Patch's report of the seven complaints added (2025-03-31). Case numbers of the other six suits still not found (docs/plan/4.6 #24)."
+    },
+    {
+      "match": {
+        "docket": "61082/2021",
+        "name_contains": "D.S.P. Westchester"
+      },
+      "add_source_urls": [
+        "https://www.nycourts.gov/reporter/3dseries/2024/2024_24118.htm"
+      ],
+      "note": "The court's own copy of the April 12, 2024 decision added as a source."
     }
   ],
   "merge_duplicates": [],

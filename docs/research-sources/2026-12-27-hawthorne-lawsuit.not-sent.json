@@ -1,0 +1,45 @@
+[
+ {
+  "type": "lawsuit",
+  "full": true,
+  "url": "https://www.nycourts.gov/reporter/pdfs/2022/2022_34628.pdf",
+  "title": "S.A. v. Jewish Board of Family and Children's Services, Inc.",
+  "case_name": "S.A. v. Jewish Board of Family and Children's Services, Inc.",
+  "case_number": "56668/2020",
+  "court": "Supreme Court of the State of New York, Westchester County",
+  "jurisdiction": "New York",
+  "status": "ruling",
+  "plaintiffs": [
+   "S.A."
+  ],
+  "defendants": [
+   "Jewish Board of Family and Children's Services, Inc.",
+   "Board of Trustees of the Jewish Board of Family and Children's Services, Inc.",
+   "Hawthorne Cedar Knolls Union Free School District",
+   "Board of Education of the Hawthorne Cedar Knolls Union Free School District"
+  ],
+  "facilities_mentioned": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "facility": [
+   "Hawthorne Cedar Knolls RTC"
+  ],
+  "claims": [
+   "Negligence",
+   "Negligent supervision and retention"
+  ],
+  "outcome": "On September 26, 2022 the court dismissed the complaint against the school district. 2022 NY Slip Op 34628(U). The decision does not say what became of the claims against the Jewish Board.",
+  "summary": "A former resident of Hawthorne Cedar Knolls alleges that a cook at the facility sexually abused him three times in 1978 and 1979, when he was about 14 to 15, and that he told a night counselor about the first time and nothing was done. In September 2022 the court dismissed the case against the school district, which taught in a separate building and had no role in running the facility. An earlier decision, on May 19, 2021, had dismissed every claim except negligence and negligent supervision and retention.",
+  "source_urls": [
+   "https://www.nycourts.gov/reporter/pdfs/2022/2022_34628.pdf"
+  ],
+  "tags": [
+   "New York",
+   "sexual abuse",
+   "closed facility"
+  ],
+  "notes": "A fourth decided suit over Hawthorne Cedar Knolls that KOP does not hold. No filing date in the decision. The decision names the accused employee; left out here.",
+  "submitter_name": "Claude research agent",
+  "via": "web"
+ }
+]
