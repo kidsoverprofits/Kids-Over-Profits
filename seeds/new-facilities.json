@@ -12780,5 +12780,177 @@
         "Added 2026-12-04 at the owner's request, after its 2017 closure had been filed on Okaloosa Youth Academy (#11120) (seeds/new-facilities.json)."
       ]
     }
+  },
+  {
+    "location_id": 14,
+    "location_name": "NEW YORK",
+    "provenance_source": "Survivor comment, checked against New York OMH records and press by KOP, Dec 2026",
+    "facility": {
+      "identification": {
+        "name": "Linden Hill Residential Treatment Facility",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Linden Hill Residential Treatment Center",
+          "Linden Hill",
+          "Sally & Anthony Mann Center",
+          "The Mann Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Hawthorne",
+        "state": "NY",
+        "zip": "10532",
+        "country": "United States"
+      },
+      "address": {
+        "street": "500 Linda Avenue",
+        "city": "Hawthorne",
+        "state": "NY",
+        "zip": "10532"
+      },
+      "location": "Hawthorne, NY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": 2021,
+        "status": "Closed",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "Co-ed",
+        "capacity": 30,
+        "ageRange": {
+          "min": 12,
+          "max": 21
+        }
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf",
+          "label": "New York OMH project review, CPAR #83 (2021-09-22): closure of the Sally & Anthony Mann Center, 500 Linda Avenue",
+          "kind": "government",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf",
+          "label": "Behavioral Health Services Advisory Council minutes (2021-09-22): vote on the closure",
+          "kind": "government",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/",
+          "label": "THE CITY and ProPublica (2022-06-08): New York Let Residences for Kids With Serious Mental Health Problems Vanish",
+          "kind": "news",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://dailyvoice.com/new-york/mountpleasant/neighbors/jewish-board-of-family-services-dedicates-new-treatment-center-in-hawthorne/602851/",
+          "label": "Daily Voice (2015-11-18): Linden Hill renamed the Mann Center",
+          "kind": "news",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20539921",
+          "label": "PubMed: journal author's affiliation, Linden Hill Residential Treatment Facility, 500 Linda Avenue",
+          "kind": "other",
+          "source": "New York OMH and press check, Dec 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A residential treatment facility at 500 Linda Avenue run by the Jewish Board of Family and Children's Services ([source](https://pubmed.ncbi.nlm.nih.gov/20539921)). It was formally renamed the Mann Center, after Anthony E. Mann and his wife Sally, on November 11, 2015 ([source](https://dailyvoice.com/new-york/mountpleasant/neighbors/jewish-board-of-family-services-dedicates-new-treatment-center-in-hawthorne/602851/)).",
+        "It held 64 boys and girls ages 12 to 21 with severe psychiatric conditions ([source](https://catholiccharitiesny.org/news/make-meals-those-need-mount-pleasant-honor-mlk-day-daily-voice-mount-pleasant)). The Jewish Board cut it from 64 beds in 2018 to 30 in 2020 ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)).",
+        "The Jewish Board closed its three residential treatment facilities in 2021: this one, its other Hawthorne facility and the Henry Ittleson Center in the Bronx. All of the residents had already been discharged when it presented the closure plan to the state's Behavioral Health Services Advisory Council in September 2021 ([source](https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/)). The council voted unanimously in favor ([source](https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf)). The application's proposed effective date was September 30, 2021 ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)).",
+        "The state's review of the closure cites, for the three facilities together, falling census, staffing problems, repair costs and deficits, and also a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)).",
+        "Seven lawsuits filed March 26, 2025 allege childhood sexual abuse at Linden Hill and Hawthorne Cedar Knolls ([source](https://www.prnewswire.com/news-releases/levy-konigsberg-attorneys-anna-kull-and-shaunna-lazzaro-file-7-lawsuits-alleging-sexual-abuse-at-hawthorne-cedar-knolls-and-linden-hill-residential-treatment-centers-in-westchester-county-302412268.html))."
+      ]
+    }
+  },
+  {
+    "location_id": 14,
+    "location_name": "NEW YORK",
+    "provenance_source": "Survivor comment, checked against New York OMH records and press by KOP, Dec 2026",
+    "facility": {
+      "identification": {
+        "name": "Goldsmith Center for Adolescent Treatment",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Jerome M. Goldsmith Center",
+          "Goldsmith RTF",
+          "Goldsmith Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Hawthorne",
+        "state": "NY",
+        "zip": "10532",
+        "country": "United States"
+      },
+      "address": {
+        "street": "228 Linda Avenue",
+        "city": "Hawthorne",
+        "state": "NY",
+        "zip": "10532"
+      },
+      "location": "Hawthorne, NY",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": 2021,
+        "status": "Closed",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "Boys",
+        "capacity": 31,
+        "ageRange": {
+          "min": 12,
+          "max": 21
+        }
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf",
+          "label": "New York OMH project review, CPAR #83 (2021-09-22): closure of the Goldsmith Center, 228 Linda Avenue",
+          "kind": "government",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf",
+          "label": "Behavioral Health Services Advisory Council minutes (2021-09-22): vote on the closure",
+          "kind": "government",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/",
+          "label": "THE CITY and ProPublica (2022-06-08): New York Let Residences for Kids With Serious Mental Health Problems Vanish",
+          "kind": "news",
+          "source": "New York OMH and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/",
+          "label": "The Examiner News (2018-02-01): Hawthorne Cedar Knolls to close, Goldsmith and Mann Centers to stay open",
+          "kind": "news",
+          "source": "New York OMH and press check, Dec 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "A residential treatment facility at 228 Linda Avenue run by the Jewish Board of Family and Children's Services, for ages 12 to 21. It was cut from 50 beds in 2019 to 31 in 2020 ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)). A New York City family resource directory lists it as for adolescent boys only ([source](https://www.ftnys.org/wp-content/uploads/2017/10/NYC-Family-Resource-Directory-updated.pdf)).",
+        "It stayed open when the Jewish Board announced in early 2018 that Hawthorne Cedar Knolls, also on Linda Avenue, would close ([source](https://www.theexaminernews.com/hawthorne-cedar-knolls-residence-to-close-later-this-year/)).",
+        "The Jewish Board closed its three residential treatment facilities in 2021: this one, its other Hawthorne facility and the Henry Ittleson Center in the Bronx. All of the residents had already been discharged when it presented the closure plan to the state's Behavioral Health Services Advisory Council in September 2021 ([source](https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/)). The council voted unanimously in favor ([source](https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf)). The application's proposed effective date was September 30, 2021 ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)).",
+        "The state's review of the closure cites, for the three facilities together, falling census, staffing problems, repair costs and deficits, and also a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse ([source](https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf))."
+      ]
+    }
   }
 ]

@@ -1,102 +1,24 @@
 {
   "_about": "One-time corrections to existing lawsuit rows, applied by inc/lawsuit-updates.php when 'version' changes. Each row matches id AND its current case_name; only the listed fields change, add_source_urls is merged into source_urls, move_facility_links moves the case's link from one record to another, and the note is appended to reviewer_notes once (not again when the file is run under a later version). New cases in seeds/lawsuits.json are inserted in the same pass. An update may name its case by 'match': {docket, name_contains} (or {name_contains, filing_date} for a row with no docket number) instead of id + case_name (only a lone match counts; the replaced values go into the note). 'unpublish_duplicates' takes second copies of one case off the site without deleting them: each entry names the row to keep and the rows to drop by id AND case_name; the kept row gets their sources, documents, facility mentions, empty fields and link rows, and each dropped row is set to rejected with a note (kop_apply_lawsuit_unpublish_dupes(); runs before the updates). 'merge_duplicates' joins second copies of one case (same docket, filing date and court), keeping the row with the full docket number: kop_apply_lawsuit_merges().",
-  "version": "2026-11-28b",
+  "version": "2026-12-26a",
   "updates": [
     {
-      "id": 335,
-      "case_name": "Four former students sue Diamond Ranch Academy (Courthouse News, Dec 2014)",
-      "move_facility_links": [
-        {
-          "from": 10545,
-          "to": 10425
-        }
-      ],
+      "match": {
+        "name_contains": "Seven former residents Hawthorne Cedar Knolls",
+        "filing_date": "2025-03-26"
+      },
       "set": {
         "facilities_mentioned": [
           {
-            "name": "Diamond Ranch Academy",
-            "facility_id": 10425
-          }
-        ]
-      },
-      "note": "Diamond Ranch Academy is its own record again (10425), not Three Points Center (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
-    },
-    {
-      "id": 336,
-      "case_name": "Diamond Ranch Academy, Inc. v. Filer, 117 F. Supp. 3d 1313 (D. Utah 2015)",
-      "move_facility_links": [
-        {
-          "from": 10545,
-          "to": 10425
-        }
-      ],
-      "set": {
-        "facilities_mentioned": [
+            "name": "Hawthorne Cedar Knolls RTC",
+            "facility_id": 12059
+          },
           {
-            "name": "Diamond Ranch Academy",
-            "facility_id": 10425
+            "name": "Linden Hill Residential Treatment Facility"
           }
         ]
       },
-      "note": "Diamond Ranch Academy is its own record again (10425), not Three Points Center (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
-    },
-    {
-      "id": 337,
-      "case_name": "Goodridge prelitigation panel opinion (2023)",
-      "move_facility_links": [
-        {
-          "from": 10545,
-          "to": 10425
-        }
-      ],
-      "set": {
-        "facilities_mentioned": [
-          {
-            "name": "Diamond Ranch Academy",
-            "facility_id": 10425
-          }
-        ]
-      },
-      "note": "Diamond Ranch Academy is its own record again (10425), not Three Points Center (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
-    },
-    {
-      "id": 40,
-      "case_name": "Shayrena Penn v. Diamond Ranch Academy, Inc.",
-      "set": {
-        "facilities_mentioned": [
-          {
-            "name": "Diamond Ranch Academy (Hurricane, Utah)",
-            "facility_id": 10425
-          }
-        ]
-      },
-      "note": "Mention re-pointed to Diamond Ranch Academy (10425) after the merge undo (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
-    },
-    {
-      "id": 41,
-      "case_name": "Dean Jeffries L. Goodridge, individually and as Personal Representative of the Estate of Taylor Goodridge v. Diamond Ranch Academy, Inc.",
-      "set": {
-        "facilities_mentioned": [
-          {
-            "name": "Diamond Ranch Academy (Hurricane, Utah)",
-            "facility_id": 10425
-          }
-        ]
-      },
-      "note": "Mention re-pointed to Diamond Ranch Academy (10425) after the merge undo (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
-    },
-    {
-      "id": 84,
-      "case_name": "docketalarm.com: Goodridge et al v. Diamond Ranch Academy et al",
-      "set": {
-        "facilities_mentioned": [
-          {
-            "name": "Diamond Ranch Academy",
-            "facility_id": 10425
-          }
-        ]
-      },
-      "note": "Mention re-pointed to Diamond Ranch Academy (10425) after the merge undo (owner 2026-11-28; merges 20261013182752-10496-10425 and 20261013182807-10545-10496 undone)."
+      "note": "Linked by name to Linden Hill Residential Treatment Facility, added in the same deploy (seeds/new-facilities.json)."
     }
   ],
   "merge_duplicates": [],

@@ -2933,6 +2933,60 @@
         11646,
         11721
       ]
+    },
+    {
+      "case_name": "Seven former residents v. Hawthorne Cedar Knolls Union Free School District and Jewish Board of Family and Children's Services (2025)",
+      "case_number": "",
+      "court": "Supreme Court of the State of New York, Westchester County",
+      "jurisdiction": "New York",
+      "filing_date": "2025-03-26",
+      "status": "filed",
+      "plaintiffs": [
+        "Seven former residents (names withheld in coverage)"
+      ],
+      "defendants": [
+        "Hawthorne Cedar Knolls Union Free School District",
+        "Jewish Board of Family and Children's Services, Inc."
+      ],
+      "facilities_mentioned": [
+        {
+          "name": "Hawthorne Cedar Knolls RTC",
+          "facility_id": 12059
+        },
+        {
+          "name": "Linden Hill Residential Treatment Facility"
+        }
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [
+        "Levy Konigsberg LLP"
+      ],
+      "claims": [
+        "Childhood sexual abuse",
+        "Abuse enabled by staff"
+      ],
+      "outcome": "",
+      "settlement_amount": "",
+      "summary": "Seven former residents of the Hawthorne Cedar Knolls and Linden Hill residential treatment centers in Hawthorne, New York, filed seven separate lawsuits on March 26, 2025, recorded here together. They allege they were sexually abused as children while living there, and that the abuse was systemic and enabled by staff over a period of years. One complaint alleges that a resident became pregnant by a staff member, that a paternity test confirmed it, and that after Linden Hill fired him he was hired at another facility run by the same school district and the Jewish Board, where he allegedly abused at least one more girl. The defendants are the school district and the Jewish Board, which ran both centers. Coverage does not give the case numbers. A court records site lists one suit filed that day by the same law firm against the same defendants and a John Doe: T.T. v. Hawthorne Cedar Knolls Union Free School District, index no. 59855/2025.",
+      "source_urls": [
+        "https://www.prnewswire.com/news-releases/levy-konigsberg-attorneys-anna-kull-and-shaunna-lazzaro-file-7-lawsuits-alleging-sexual-abuse-at-hawthorne-cedar-knolls-and-linden-hill-residential-treatment-centers-in-westchester-county-302412268.html",
+        "https://dailyvoice.com/new-york/yorktown/7-lawsuits-filed-over-alleged-sexual-abuse-at-former-westchester-youth-treatment-centers/",
+        "https://westchester.news12.com/former-residents-allege-abuse-at-closed-hawthorne-cedar-knolls-treatment-centers",
+        "https://trellis.law/case/36119/59855-2025/t-t-v-hawthorne-cedar-knolls-union-free-school-district-jewish-board-family-children-s-services-inc-john-doe"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "sexual abuse",
+        "closed facility"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12059,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
     }
   ],
   "updates": [
