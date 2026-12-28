@@ -1,6 +1,6 @@
 {
- "built": "2026-12-28 19:55 UTC",
- "source": "0f2e6f7855e29e12d822ebe0112e89e0dd8a4ceb",
+ "built": "2026-12-28 20:00 UTC",
+ "source": "e55712dc9f815c62d0c56d7308dcd1b6b6c9c311",
  "sections": [
   {
    "key": "2",
@@ -1610,24 +1610,6 @@
      "title": "Decisions waiting",
      "intro": [],
      "items": [
-      {
-       "id": "2.4:maryland-s-two-state-schools-on-md-reports",
-       "lead": "Maryland's two state schools on /md-reports/",
-       "text": "**Maryland's two state schools on /md-reports/** (2026-12-28, bug report 9): the Maryland School for the Blind (12232, 11 reports) and School for the Deaf (12233, 8 reports) are there because `md_scraper.py` takes every provider with a residential child care folder. Keep, label as state residential schools, or take off the page (hide the rows and leave the two out of the scraper, or they come back). Suggested: take them off.",
-       "ask": "",
-       "date": "2026-12-28",
-       "why": "",
-       "go": [],
-       "choices": [],
-       "time": "",
-       "kind": "do",
-       "focus": false,
-       "steps": [],
-       "left": "",
-       "status": "",
-       "touched": "",
-       "hash": "ae0f994f5f07"
-      },
       {
        "id": "2.4:28-utah-congregate-care-licences-not-tracked",
        "lead": "28 Utah congregate care licences not tracked",
