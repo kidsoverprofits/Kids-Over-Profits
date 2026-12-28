@@ -143,10 +143,12 @@ add_action('init', function () {
 
 /**
  * Same for one state report page: its cached copy keeps the old address of js/inspections/states/<st>.js, so a change
- * there only shows once the page is cleared. Bump the version and name the page (1: the Maryland school labels).
+ * there only shows once the page is cleared. Bump the version and name the page (2: the Maryland school labels).
+ * The purge goes out as a response header: never from the command line or cron, which would use it up unseen.
  */
-if (!defined('KOP_REPORT_PAGE_PURGE')) define('KOP_REPORT_PAGE_PURGE', '1:md-reports');
+if (!defined('KOP_REPORT_PAGE_PURGE')) define('KOP_REPORT_PAGE_PURGE', '2:md-reports');
 add_action('init', function () {
+    if (PHP_SAPI === 'cli' || (defined('DOING_CRON') && DOING_CRON) || headers_sent() || !has_action('litespeed_purge_url')) return;
     if (get_option('kop_report_page_purge') === KOP_REPORT_PAGE_PURGE) return;
     update_option('kop_report_page_purge', KOP_REPORT_PAGE_PURGE, false);
     list(, $slug) = explode(':', KOP_REPORT_PAGE_PURGE, 2);
