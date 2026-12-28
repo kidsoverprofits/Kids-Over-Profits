@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "_note": "Trade organizations added to tradeorgs_master once per version (inc/tradeorgs.php kop_tradeorgs_apply_seed()). Only records not on file are added; an existing record is never changed by \"records\". Facts from the reputation series (seeds/reputation/) and the documents it cites. Member programs are not typed here: the page lists every program whose record names the organization. fills (version 3, 2026-11-19, research tasks of the tti-research run, owner's yes): sourced facts for records already on file, applied by kop_tradeorgs_apply_fills() with the marketers' rules: empty fields are filled, notes go ahead of the notes there, lists gain items, activities only get ticked; nothing is removed except exact sentences in dropNotes and exact list items in dropItems / replaceItems. OBH Council's founding and IRS name, NATSAP's 2006 NAPHS approach (receptive, not a formed alliance), NIPSA, SBSA and YATA active.",
   "records": [
     {
@@ -512,12 +512,16 @@
       },
       "tradeOrg": {
         "keyPersonnel": [
-          "Rosemary Tippett (director of public relations, 2006; arranged the NAPHS meeting)"
+          "Rosemary Tippett (director of public relations, 2006; arranged the NAPHS meeting)",
+          "Megan Stokes (executive director, 2020)",
+          "Derek Daley (board president, 2026)",
+          "Alec Stone (executive director, 2024)"
         ],
         "sourceUrls": [
           "https://kidsoverprofits.org/wp-content/uploads/1Q06News-Web-natsap.pdf",
           "https://www.apa.org/monitor/dec05/ppup",
-          "https://prnewswire.com/news-releases/naphs-becomes-national-association-for-behavioral-healthcare-300615811.html"
+          "https://prnewswire.com/news-releases/naphs-becomes-national-association-for-behavioral-healthcare-300615811.html",
+          "https://web.archive.org/web/20240224202437/https://natsap.org/blogpost/2098693/497908/NATSAP-Statement-on-Trails-Carolina"
         ]
       }
     },
