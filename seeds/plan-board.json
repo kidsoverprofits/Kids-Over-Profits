@@ -1,6 +1,6 @@
 {
- "built": "2026-12-28 16:54 UTC",
- "source": "1d9a5c3f25fc7b389c5d16bf73c3007e20486972",
+ "built": "2026-12-28 19:50 UTC",
+ "source": "00180d79d7e0176345dee1239701dcc5b77b5f42",
  "sections": [
   {
    "key": "2",
@@ -171,10 +171,10 @@
       {
        "id": "2.1:deploys-now-and-then-meet-the-host-s-bot-check",
        "lead": "Deploys now and then meet the host's bot check",
-       "text": "**Deploys now and then meet the host's bot check** (found 2026-11-01). 2 of the last 30 deploy.yml runs failed at \"Pull latest commit on server\": cPanel's API on port 2083 answered the GitHub runner with the \"One moment, please...\" challenge page instead of JSON (runs 41338180817, 41338193179). The next push or a rerun deploys it. To stop it, allow the GitHub Actions runners past the challenge for port 2083 (NixiHost support or the firewall/Imunify whitelist), or leave it and rerun when a deploy fails. Owner, Plan Board 2026-11-10: \"how do i ask nixihost?\" NixiHost takes requests as support tickets from its client area (where the hosting is paid). Ticket to paste, subject then text: Subject: \"cPanel API on port 2083 sometimes answers GitHub Actions with your bot check\". Text: \"Our site kidsoverprofits.org (cPanel user kidsover, server dfw-s07) deploys from GitHub Actions by calling the cPanel UAPI VersionControl/update on port 2083 with an API token. About 1 call in 15 gets the 'One moment, please...' challenge page instead of JSON, so that deploy fails. Could you let API-token requests to port 2083 past the challenge for this account, or allow GitHub Actions' runner addresses (the 'actions' list at https://api.github.com/meta)? Thank you.\"",
+       "text": "**Deploys now and then meet the host's bot check** (found 2026-11-01). 2 of the last 30 deploy.yml runs failed at \"Pull latest commit on server\": cPanel's API on port 2083 answered the GitHub runner with the \"One moment, please...\" challenge page instead of JSON (runs 41338180817, 41338193179). The next push or a rerun deploys it. To stop it, allow the GitHub Actions runners past the challenge for port 2083 (NixiHost support or the firewall/Imunify whitelist), or leave it and rerun when a deploy fails. Owner, Plan Board 2026-11-10: \"how do i ask nixihost?\" NixiHost takes requests as support tickets from its client area (where the hosting is paid). Ticket to paste, subject then text: Subject: \"cPanel API on port 2083 sometimes answers GitHub Actions with your bot check\". Text: \"Our site kidsoverprofits.org (cPanel user kidsover, server dfw-s07) deploys from GitHub Actions by calling the cPanel UAPI VersionControl/update on port 2083 with an API token. About 1 call in 15 gets the 'One moment, please...' challenge page instead of JSON, so that deploy fails. Could you let API-token requests to port 2083 past the challenge for this account, or allow GitHub Actions' runner addresses (the 'actions' list at https://api.github.com/meta)? Thank you.\" Checked 2026-12-28: from Dec 21 to 26 the check stopped 7 deploy attempts (theme runs 50862674824 twice, 51105968180, 51879583221, 51881671501, 52037778899; kop-data run 51084154596). Later deploys carried every change. A blocked runner gets the page on every call, so the old 20-second retries helped in none of the last 100 runs of either repo. Theme run 51097661862 was something else: deployment 3460 was queued and never reported an end in 10 minutes; a rerun finished in 17 seconds. `deploy.yml` in both repos now runs the deploy again by itself after 2, 5 and 10 minutes when that happens (`deploy-try.yml`). The ticket is still the real fix. After deploy: at the next blocked deploy, check that try2 ran and ended the run green.",
        "ask": "Send NixiHost a support ticket about the deploy bot check (the text is ready in the notes)",
-       "date": "2026-11-10",
-       "why": "About 1 deploy in 15 fails at their bot check, and a failed deploy means a change silently doesn't go live.",
+       "date": "2026-12-28",
+       "why": "Their bot check still blocks some deploys. They now try again by themselves, but a long block can still hold a change back.",
        "go": [],
        "choices": [],
        "time": "5 min",
@@ -203,10 +203,10 @@
          "answer": ""
         }
        ],
-       "left": "About 1 deploy in 15 fails because NixiHost's bot check answers GitHub with a 'One moment' page. The ticket text is written in plan 2.1 item 5.",
+       "left": "NixiHost's bot check still blocks some deploys, and they retry by themselves for about 17 minutes. The ticket text is written in plan 2.1 item 5.",
        "status": "",
-       "touched": "2026-11-01",
-       "hash": "37a8015cbd0c"
+       "touched": "2026-12-28",
+       "hash": "e5f794fbb20c"
       },
       {
        "id": "2.1:anonymous-portal-old-private-key-lost",

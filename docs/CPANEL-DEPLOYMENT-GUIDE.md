@@ -37,7 +37,7 @@ never deletes on its own). Only the scripts the server runs are copied from
 ### 4. Two repositories deploy into the theme folder
 Since 2026-10-13 the datasets under `js/data/` are the `kop-data` repository.
 It has its own `.cpanel.yml` (copies everything into the theme's `js/data/`)
-and its own copy of `deploy.yml`, run from a second cPanel repository:
+and its own copies of `deploy.yml` and `deploy-try.yml` (keep both repos' the same), run from a second cPanel repository:
 
 1. cPanel > Git Version Control > Create: clone URL
    `https://github.com/kidsoverprofits/kop-data.git`, path

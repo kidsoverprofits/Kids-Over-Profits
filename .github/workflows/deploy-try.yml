@@ -1,0 +1,114 @@
+name: One deploy try
+
+# One try of deploy.yml. Ends in one of three ways:
+#   state=done    the files are live
+#   state=retry   the host turned this runner away, or never said how the
+#                 deployment ended: the job passes and deploy.yml tries again
+#                 later (with `last` set, the job fails instead)
+#   the job fails for anything a later try would not fix
+on:
+  workflow_call:
+    inputs:
+      wait_minutes:
+        type: number
+        default: 0
+      last:
+        type: boolean
+        default: false
+    outputs:
+      state:
+        value: ${{ jobs.deploy.outputs.state }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      state: ${{ steps.deploy.outputs.state }}
+    steps:
+      - name: Wait before trying again
+        if: inputs.wait_minutes > 0
+        run: sleep "${{ inputs.wait_minutes }}m"
+
+      - name: Pull the latest commit on the server and deploy it
+        id: deploy
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+          CPANEL_REPO_ROOT: ${{ secrets.CPANEL_REPO_ROOT }}
+          LAST_TRY: ${{ inputs.last }}
+        run: |
+          root=$(printf %s "$CPANEL_REPO_ROOT" | jq -sRr @uri)
+          api="https://${CPANEL_HOST}:2083/execute"
+
+          finish() { echo "state=$1" >> "$GITHUB_OUTPUT"; exit 0; }
+          try_later() {
+            if [ "$LAST_TRY" = "true" ]; then
+              echo "::error::$1 That was the last try. Run the deploy again later, or ask NixiHost (docs/plan 2.1 item 5 in the theme)."
+              exit 1
+            fi
+            echo "::warning::$1 Trying again later."
+            finish retry
+          }
+
+          # Sets $code and $body.
+          call() {
+            local out
+            out=$(curl -sS --max-time 180 -w '\n%{http_code}' "${api}/$1" \
+              -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_TOKEN}") || true
+            code=${out##*$'\n'}
+            body=${out%$'\n'*}
+          }
+          bot_check() { printf %s "$body" | grep -q '<title>One moment, please'; }
+          show() { echo "$1: HTTP ${code:-none}, not a successful cPanel JSON reply. Body:"; printf %s "$body" | head -c 800; echo; }
+
+          # Calls cPanel until it answers with status 1. A slow or broken reply
+          # gets three tries here; the bot check gets none, it needs a new run.
+          ask() {
+            local what=$1 path=$2 attempt
+            for attempt in 1 2 3; do
+              call "$path"
+              printf %s "$body" | jq -e '.status == 1' > /dev/null 2>&1 && return 0
+              bot_check && try_later "${what}: the host's bot check answered instead of cPanel."
+              show "${what}, attempt ${attempt}"
+              if [ "$attempt" -lt 3 ]; then sleep 20; fi
+            done
+            case "$code" in
+              000|429|5??) try_later "${what}: the host did not answer properly (HTTP ${code})." ;;
+            esac
+            echo "::error::${what} failed after 3 attempts"
+            exit 1
+          }
+
+          ask "VersionControl/update" "VersionControl/update?repository_root=${root}&branch=main"
+          echo "Server repo updated to: $(printf %s "$body" | jq -r '.data.last_update.identifier // "unknown"')"
+
+          ask "VersionControlDeployment/create" "VersionControlDeployment/create?repository_root=${root}"
+          deploy_id=$(printf %s "$body" | jq -r '.data.deploy_id')
+          echo "Deployment ${deploy_id} queued"
+
+          # Poll until the deployment finishes. Usually seconds, but the shared
+          # host sometimes queues deploys for several minutes: allow 10. A reply
+          # that can't be read is skipped, and counted for the log.
+          unread=0
+          last_seen="never listed"
+          for i in $(seq 1 40); do
+            sleep 15
+            call "VersionControlDeployment/retrieve?repository_root=${root}"
+            row=$(printf %s "$body" | jq -c --argjson id "$deploy_id" '.data[]? | select(.deploy_id == $id)' 2>/dev/null) || row=""
+            if [ -z "$row" ]; then
+              unread=$((unread + 1))
+              if [ "$unread" -eq 1 ]; then show "First poll without this deployment (poll ${i})"; fi
+              continue
+            fi
+            last_seen=$(printf %s "$row" | jq -c '.timestamps')
+            if printf %s "$row" | jq -e '.timestamps.succeeded // empty' > /dev/null; then
+              echo "Deployment succeeded"; finish done
+            fi
+            if printf %s "$row" | jq -e '.timestamps.failed // empty' > /dev/null; then
+              echo "::error::Deployment ${deploy_id} failed on the server:"; printf %s "$row" | jq .; exit 1
+            fi
+          done
+          echo "Polls without this deployment: ${unread} of 40. Last seen: ${last_seen}"
+          try_later "Deployment ${deploy_id} did not finish within 10 minutes."
