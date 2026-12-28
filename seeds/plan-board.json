@@ -1,6 +1,6 @@
 {
- "built": "2026-12-28 19:50 UTC",
- "source": "00180d79d7e0176345dee1239701dcc5b77b5f42",
+ "built": "2026-12-28 19:55 UTC",
+ "source": "0f2e6f7855e29e12d822ebe0112e89e0dd8a4ceb",
  "sections": [
   {
    "key": "2",
@@ -1608,10 +1608,45 @@
     {
      "key": "2.4",
      "title": "Decisions waiting",
-     "intro": [
-      "Nothing waiting (2026-12-10)."
-     ],
-     "items": []
+     "intro": [],
+     "items": [
+      {
+       "id": "2.4:maryland-s-two-state-schools-on-md-reports",
+       "lead": "Maryland's two state schools on /md-reports/",
+       "text": "**Maryland's two state schools on /md-reports/** (2026-12-28, bug report 9): the Maryland School for the Blind (12232, 11 reports) and School for the Deaf (12233, 8 reports) are there because `md_scraper.py` takes every provider with a residential child care folder. Keep, label as state residential schools, or take off the page (hide the rows and leave the two out of the scraper, or they come back). Suggested: take them off.",
+       "ask": "",
+       "date": "2026-12-28",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "ae0f994f5f07"
+      },
+      {
+       "id": "2.4:28-utah-congregate-care-licences-not-tracked",
+       "lead": "28 Utah congregate care licences not tracked",
+       "text": "**28 Utah congregate care licences not tracked** (2026-12-28): autism therapy centers, family support centers, children's shelters and a few others, listed in kop-pipeline's `scrapers/ut_not_tracked.json`. Say which to add; the rest get `excluded`.",
+       "ask": "",
+       "date": "2026-12-28",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "3b350029cfd4"
+      }
+     ]
     },
     {
      "key": "2.5",
@@ -4092,6 +4127,24 @@
        "status": "",
        "touched": "",
        "hash": "88345740786f"
+      },
+      {
+       "id": "4.2:utah-programs-the-scraper-never-read",
+       "lead": "Utah programs the scraper never read",
+       "text": "**Utah programs the scraper never read** (2026-12-28, from bug report 10): `utah_citation_scraper.py` reads a fixed list of state ids and Youth Care of Utah (93719, Draper) was never on it. Compared with the state's search (https://provider.dlbc.utah.gov/ccl/facilities, Congregate Care, 171 licences), 60 were missing. 33 ids added (kop-pipeline 1b563a1): Youth Care, 21 more sites of programs already tracked, 11 juvenile justice sites. Open: the run on the owner's PC that posts them (prompt given 2026-12-28; on /ut-reports/ only after it); the 28 left off, in kop-pipeline's `scrapers/ut_not_tracked.json` (2.4); nothing yet warns when the state licenses a new one.",
+       "ask": "",
+       "date": "2026-12-28",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "276b35440f8f"
       }
      ]
     },
