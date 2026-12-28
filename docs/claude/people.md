@@ -23,7 +23,7 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-person-jobs.php  
 # Corrections found by a session go in seeds/person-job-fixes.json ({key, person, job, place, set, why}): kop_apply_person_job_fixes()
 # applies each key once on deploy through kop_pjobs_save() (logged, Undo at People > Past jobs), only while the job still reads that place
 # A missing job is {key, add: true, person_name, set: {place, role, ...}, why}: put on the one industry person of that name, never beside a job
-# already there. The fixes also run after each hourly people sync, so a person seeded in the same deploy is found once they have an id
+# already there; {key, person_name, place, set, why} changes that person's one job there without ids. The fixes also run after each hourly people sync, so a person seeded in the same deploy is found once they have an id
 # Careers fold repeats on display (kop_facility_pages_career_fold()): one place under two unlinked names ("Legacy Outdoor" / "Legacy Outdoor
 # Adventures", unless the short name starts two names or the long one is a campus), and a line another line's role already says ("NATSAP:
 # Board member" beside "NATSAP Board member"); two linked names stay two lines, since they are two records (merge them instead)

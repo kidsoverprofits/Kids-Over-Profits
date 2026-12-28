@@ -1,5 +1,5 @@
 {
-  "_about": "Corrections to people's past jobs ({prefix}kop_person_jobs), applied once each by kop_pjobs_apply_fixes() on deploy through kop_pjobs_save(), so each one is logged and has Undo on KOP Tools > People > Past jobs. A fix applies only while the job still has the place in 'place' and belongs to 'person'. A new fix needs a new 'key'. An entry with 'add': true and 'person_name' adds the job in 'set' to the one person of that name in the industry pool; it waits until the hourly people sync has given them an id.",
+  "_about": "Corrections to people's past jobs ({prefix}kop_person_jobs), applied once each by kop_pjobs_apply_fixes() on deploy through kop_pjobs_save(), so each one is logged and has Undo on KOP Tools > People > Past jobs. A fix applies only while the job still has the place in 'place' and belongs to 'person'. A new fix needs a new 'key'. An entry with 'add': true and 'person_name' adds the job in 'set' to the one person of that name in the industry pool; it waits until the hourly people sync has given them an id. An entry with 'person_name' and 'place' but no ids changes the one job that person has there.",
   "fixes": [
     {
       "key": "hallows-legacy-academy-adventures",
@@ -54,6 +54,13 @@
         "source": "Stories from the Field, episode 19 (2019-01-29)"
       },
       "why": "Stories from the Field ep. 19, January 29, 2019, \"Derek Daley and Gil Hallows: Co-founders of Legacy Outdoor Adventures\" (owner 2026-12-28). He is NATSAP's board president in seeds/tradeorgs.json version 4."
+    },
+    {
+      "key": "daley-legacy-episode-link",
+      "person_name": "Derek Daley",
+      "place": "Legacy Outdoor Adventures",
+      "set": { "source_url": "https://storiesfromthefield.libsyn.com/episode-19-derek-daley-and-gil-hallows-co-founders-of-legacy-outdoor-adventures" },
+      "why": "The episode's own page, dated Jan 29, 2019, for the job daley-legacy-outdoor-adventures adds (owner 2026-12-28)."
     }
   ]
 }

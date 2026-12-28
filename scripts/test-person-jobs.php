@@ -184,7 +184,14 @@ check(kop_pjobs_apply_fixes($add, $done, $opts) === array(), 'an added job is ad
 $again = array();
 $res = kop_pjobs_apply_fixes(array(array('key' => 'a2') + $add[0]), $again, $opts);
 check(strpos($res['a2'] ?? '', 'skipped: already') === 0 && count(kop_pjobs_for_person($zid, $opts)) === 1, 'nor beside a job already there', $res['a2'] ?? '');
+$link = array(array('key' => 'a4', 'person_name' => $new_name, 'place' => 'Add Test Ranch', 'set' => array('source_url' => 'https://example.test/ep')),
+    array('key' => 'a5', 'person_name' => $new_name, 'place' => 'No Such Ranch', 'set' => array('hidden' => 1)));
+$res = kop_pjobs_apply_fixes($link, $done, $opts);
+$zj = kop_pjobs_for_person($zid, $opts);
+check(($res['a4'] ?? '') === 'applied' && count($zj) === 1 && $zj[0]['source_url'] === 'https://example.test/ep' && $zj[0]['role'] === 'Co-founder' && $zj[0]['source'] === 'Test'
+    && strpos($res['a5'] ?? '', 'skipped: no such job') === 0 && !isset($done['a5']), 'a fix by name and place changes only that job', json_encode($res));
 kop_pjobs_undo(kop_pjobs_log_for($zid)[0]['n'], $opts);
+kop_pjobs_undo(kop_pjobs_log_for($zid)[1]['n'], $opts);
 check(kop_pjobs_for_person($zid, $opts) === array(), 'Undo takes an added job off');
 $state = kop_people_load($opts);
 kop_people_create($state, $new_name, kop_people_key($new_name), $opts);
@@ -195,7 +202,7 @@ $keys = array();
 $ok = is_array($seed) && !empty($seed['fixes']);
 foreach ((array) ($seed['fixes'] ?? array()) as $f) {
     $whose = !empty($f['add']) ? trim((string) ($f['person_name'] ?? '')) !== '' && trim((string) ($f['set']['place'] ?? '')) !== ''
-        : (int) ($f['person'] ?? 0) > 0 && (int) ($f['job'] ?? 0) > 0 && ($f['place'] ?? '') !== '';
+        : (((int) ($f['person'] ?? 0) > 0 && (int) ($f['job'] ?? 0) > 0) || trim((string) ($f['person_name'] ?? '')) !== '') && ($f['place'] ?? '') !== '';
     $ok = $ok && !empty($f['key']) && !isset($keys[$f['key']]) && $whose && !empty($f['set']) && !empty($f['why']);
     $keys[$f['key'] ?? ''] = true;
 }
@@ -206,7 +213,7 @@ $has = $mirror->query("SELECT name FROM sqlite_master WHERE type = 'table' AND n
 if ($has) {
     $bad = array();
     foreach ((array) ($seed['fixes'] ?? array()) as $f) {
-        if (!empty($f['add'])) continue;   // no job to match yet
+        if (empty($f['job'])) continue;   // found by name on the site
         $r = $mirror->query('SELECT person_id, place FROM ' . $prefix . 'kop_person_jobs WHERE id = ' . (int) $f['job'])->fetch(PDO::FETCH_ASSOC);
         if (!$r || (int) $r['person_id'] !== (int) $f['person'] || $r['place'] !== $f['place']) $bad[] = $f['key'];
     }
