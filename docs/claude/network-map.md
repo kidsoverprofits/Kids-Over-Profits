@@ -76,6 +76,7 @@ reading rule, natsapEntryStatus(), must match kop_tradeorg_membership_match() in
 blue, former ones grey-blue (`NATSAP_INK`, `NATSAP_FORMER_INK` in canvas.js). The "NATSAP members" button (members.js) fades
 everything else through `renderer.setFaded(ids, 'natsap')`, beside the timeline's own set, and is kept in the link as `natsap=1`.
 The hourly fingerprint covers the memberships of records that name NATSAP.
+LiteSpeed's copy of /network-map/ is purged once after any change to its files or graph.json (`kop_network_map_purge_deployed()`).
 
 Per-line sources (2026-11-19, optional): connections come from many sources (survivor reports a major one), verified with
 LinkedIn, resumes, social media, government reports, industry newsletters, program websites, the Wayback Machine and court

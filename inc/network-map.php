@@ -917,3 +917,32 @@ if (!function_exists('kop_network_map_embed_style')) {
         }
     }
 }
+
+if (!function_exists('kop_network_map_purge_deployed')) {
+    /**
+     * Drop LiteSpeed's copy of /network-map/ on the first request that reaches PHP after a deploy or a map
+     * rebuild changed the page: its template, scripts, stylesheet or graph.json. Without it the old page, with
+     * the old buttons and script list, is served for up to a week. Returns true when it purged.
+     */
+    function kop_network_map_purge_deployed() {
+        $dir = get_stylesheet_directory();
+        $files = array_merge(
+            array($dir . '/templates/page-network-map.php', $dir . '/css/network-map.css', $dir . '/js/network-map-tutorial.js', $dir . '/js/data/network/graph.json'),
+            (array) glob($dir . '/js/network-map/*.js')
+        );
+        $stat = '';
+        foreach ($files as $file) {
+            if (is_readable($file)) $stat .= basename($file) . ':' . filemtime($file) . '-' . filesize($file) . ';';
+        }
+        $stat = md5($stat);
+        if (get_option('kop_network_map_files', '') === $stat) return false;
+        update_option('kop_network_map_files', $stat, true);
+        do_action('litespeed_purge_url', home_url('/network-map/'));
+        return true;
+    }
+    // The purge goes out as a response header: not from the command line or cron (inc/page-text-editor.php).
+    add_action('init', function () {
+        if (PHP_SAPI === 'cli' || (defined('DOING_CRON') && DOING_CRON) || headers_sent() || !has_action('litespeed_purge_url')) return;
+        kop_network_map_purge_deployed();
+    }, 40);
+}
