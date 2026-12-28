@@ -342,6 +342,7 @@ function buildSandbox() {
             return allElements.find((node) => node.getAttribute('id') === id) || null;
         },
         createElement: (tag) => el(tag),
+        createTextNode: (text) => { const node = el('#text'); node._text = String(text); return node; },
         querySelector(sel) { return root.querySelector(sel); },
         querySelectorAll(sel) { return root.querySelectorAll(sel); }
     };
@@ -2326,7 +2327,7 @@ function run() {
     check((statusesShowing.has('rebranded')) === (labels.indexOf('Rebranded (carried on under another name)') !== -1) &&
         (statusesShowing.has('unknown')) === (labels.indexOf('Status unrecorded') !== -1),
         'the legend lists a status that is nowhere on screen, or misses one that is');
-    check((legendScene.nodes.some((n) => n.natsap)) === (labels.indexOf('NATSAP member (name in blue)') !== -1),
+    check((legendScene.nodes.some((n) => n.natsap && n.kind !== 'association' && n.natsapStatus !== 'former')) === (labels.indexOf('NATSAP member (name in blue)') !== -1),
         'the legend and the map disagree about whether a NATSAP member is showing');
     check(labels.indexOf('Facilities') === -1 && labels.indexOf('Companies') === -1,
         'the legend still lists kinds as if they had colours');
@@ -4078,7 +4079,7 @@ function run() {
     const member = hub.natsap && hub.chain ? hub
         : store.nodes.find((n) => n.kind === 'facility' && n.natsap && n.chain);
     const saidOfMember = Card.summary(member, { store });
-    check(saidOfMember.lines.indexOf('Part of ' + member.chain) !== -1 && saidOfMember.lines.indexOf('NATSAP member') !== -1,
+    check(saidOfMember.lines.indexOf('Part of ' + member.chain) !== -1 && saidOfMember.lines.some((l) => /NATSAP member/.test(l)),
         'the card for ' + member.name + ' does not say its group and NATSAP: ' + saidOfMember.lines.join('; '));
     /* A company is in a group's colour as its owner as often as its part. */
     const owner = store.node('bain-capital') || store.nodes.find((n) => n.kind === 'parent' && n.chain);

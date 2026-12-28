@@ -140,7 +140,9 @@ if (!function_exists('kop_tradeorg_activity_labels')) {
             $is_acronym = preg_match('/^[A-Z][A-Z&.]{1,9}$/', $name) === 1;
             $pattern = '/(?<![A-Za-z0-9])' . preg_quote($name, '/') . '(?![A-Za-z0-9])/' . ($is_acronym ? '' : 'i');
             if (preg_match($pattern, $entry)) {
-                return preg_match('/\b(former|formerly|past|previous|no longer|expelled|left)\b/i', $entry) ? 'former' : 'current';
+                return preg_match('/\b(former|formerly|past|previous|no longer|expelled|left)\b/i', $entry)
+                    // "listed as Shortridge Academy; member from 2003, last listed 2020-21", "listed 2011-12": off the list since.
+                    || preg_match('/\blast listed\b|[;(]\s*listed \d{4}/i', $entry) ? 'former' : 'current';
             }
         }
         return '';

@@ -253,8 +253,10 @@
                     when: function (n) { return n.status === 'rebranded'; } },
                 { label: STATUS_LABELS.unknown, status: 'unknown', count: true,
                     when: function (n) { return n.status === 'unknown'; } },
-                { label: 'NATSAP member (name in blue)', status: 'unknown', natsap: true,
-                    when: function (n) { return !!n.natsap; } },
+                { label: 'NATSAP member (name in blue)', status: 'unknown', natsap: true, count: true,
+                    when: function (n) { return !!n.natsap && n.kind !== 'association' && n.natsapStatus !== 'former'; } },
+                { label: 'Former NATSAP member', status: 'unknown', natsap: 'former', count: true,
+                    when: function (n) { return !!n.natsap && n.natsapStatus === 'former'; } },
                 { label: 'Person', kind: 'person', status: 'unknown',
                     when: function (n) { return n.kind === 'person'; } },
                 { label: 'Deaths recorded in the memorial', status: 'unknown', deaths: true,
@@ -266,7 +268,7 @@
                 painter.swatch(built.mark, {
                     kind: entry.kind || 'facility',
                     status: entry.status,
-                    natsap: !!entry.natsap,
+                    natsap: entry.natsap || false,
                     deaths: !!entry.deaths
                 });
             });

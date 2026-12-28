@@ -111,6 +111,7 @@
                 if (card) card.hide();
                 /* The trail is what the timeline keeps; its note follows. */
                 if (app.timeline) app.timeline.sync();
+                if (app.members) app.members.sync();
                 renderChain(app);
                 syncMode(app);
                 syncBoardControls(app);
@@ -284,6 +285,19 @@
             });
         }
 
+        /* NATSAP members picked out of the board (members.js). */
+        if (window.KOPNetworkMembers) {
+            app.members = window.KOPNetworkMembers.create({
+                store: store,
+                renderer: renderer,
+                focus: focus,
+                announce: announce,
+                redraw: function () { viewport.scheduleDraw(); },
+                onChange: function () { if (app.urlState) app.urlState.write(); },
+                button: byId('kop-network-natsap')
+            });
+        }
+
         if (window.KOPNetworkPath) {
             app.path = window.KOPNetworkPath.create({
                 store: store,
@@ -359,6 +373,9 @@
                         if (year) app.timeline.setYear(year);
                         else if (app.timeline.isOpen()) app.timeline.setOpen(false);
                     },
+                    /* NATSAP members picked out, in and out of the link. */
+                    members: function () { return app.members ? app.members.isOn() : false; },
+                    onMembers: function (on) { if (app.members) app.members.setOn(on); },
                     /* A link naming a starter view opens on it. */
                     onView: function (key) {
                         if (key === store.view) return false;

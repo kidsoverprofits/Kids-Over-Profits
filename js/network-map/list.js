@@ -147,7 +147,8 @@
                 status: STATUS_WORDS[node.status] || '',
                 years: node.years || '',
                 group: node.chain || '',
-                natsap: node.natsap ? 'Yes' : '',
+                natsap: !node.natsap || node.kind === 'association' ? ''
+                    : ({ current: 'Current member', former: 'Former member' }[node.natsapStatus] || 'Member, dates not on record'),
                 connections: linesOf[node.id] || 0,
                 hidden: scene.hidden[node.id] || 0,
                 deaths: node.deaths || 0,

@@ -69,7 +69,8 @@
 
         var lines = [];
         if (belongsToGroup(node)) lines.push('Part of ' + node.chain);
-        if (node.natsap) lines.push('NATSAP member');
+        if (node.natsap && node.kind !== 'association') lines.push(node.natsapStatus === 'former' ? 'Former NATSAP member'
+            : 'NATSAP member' + (node.natsapStatus ? '' : ' (dates not on record)'));
         if (node.currentName) lines.push('Now called ' + node.currentName);
         if (node.formerNames && node.formerNames.length) lines.push('Formerly ' + listNames(node.formerNames));
 

@@ -39,9 +39,9 @@
 (function (root) {
     'use strict';
 
-    /** {ids: [...], mode: 'focus'|'expand'|'path'|null, view: key|null, simple: bool, route: [...], list: bool, year: number|null} from a hash string. */
+    /** {ids: [...], mode: 'focus'|'expand'|'path'|null, view: key|null, simple: bool, route: [...], list: bool, year: number|null, natsap: bool} from a hash string. */
     function parse(hash) {
-        var out = { ids: [], mode: null, view: null, simple: false, route: [], list: false, year: null };
+        var out = { ids: [], mode: null, view: null, simple: false, route: [], list: false, year: null, natsap: false };
         var text = String(hash || '').replace(/^#/, '');
         if (!text) return out;
         text.split('&').forEach(function (pair) {
@@ -68,13 +68,15 @@
                 out.list = value === '1';
             } else if (key === 'year' && /^\d{4}$/.test(value)) {
                 out.year = Number(value);
+            } else if (key === 'natsap') {
+                out.natsap = value === '1';
             }
         });
         return out;
     }
 
     /** The hash for a trail, a starter view, Simplify, a lit route, the List switch and the timeline's year, or '' for the plain opening view. */
-    function format(ids, mode, view, simple, route, list, year) {
+    function format(ids, mode, view, simple, route, list, year, natsap) {
         var parts = [];
         if (ids && ids.length) {
             parts.push('open=' + ids.map(encodeURIComponent).join(','));
@@ -89,6 +91,7 @@
         if (simple) parts.push('simple=1');
         if (list) parts.push('list=1');
         if (year) parts.push('year=' + year);
+        if (natsap) parts.push('natsap=1');
         return parts.length ? '#' + parts.join('&') : '';
     }
 
@@ -106,7 +109,8 @@
                 focus.isSimple ? focus.isSimple() : false,
                 focus.litRoute ? focus.litRoute() : null,
                 options.listOpen ? options.listOpen() : false,
-                options.year ? options.year() : null);
+                options.year ? options.year() : null,
+                options.members ? options.members() : false);
             if ((location_.hash || '') === hash) return;
             writing = true;
             var base = String(location_.href || '').split('#')[0];
@@ -127,6 +131,7 @@
             if (options.onList) options.onList(state.list);
             /* The timeline too: on at the year named, or off. */
             if (options.onYear) options.onYear(state.year);
+            if (options.onMembers) options.onMembers(state.natsap);
             if (!state.ids.length && !focus.chain().length && !viewChanged) return;
             focus.restore(state.ids, state.mode);
             /* The trail first, then the route lit on it. A route without a

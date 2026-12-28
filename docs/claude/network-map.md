@@ -23,6 +23,7 @@ node scripts/test-network-modules.js
 # The map on facility pages (embed.js + kop_network_map_slice_from_graph, PHP must match focus.js)
 node scripts/test-network-embed.js [--php=<Local php.exe>]
 node scripts/test-network-timeline.js           # the timeline (store years, timeline.js), seconds
+node scripts/test-network-members.js            # the NATSAP members button (members.js): counts, fade, inks, link natsap=1
 # Researched map years reviewed at KOP Tools > Map Years (inc/network-years.php); accepted ones go on the map at once
 (kop-pipeline) node scripts/build-years-candidates.js [tmp/years-research]   # results -> js/data/network/years-candidates.json
 php scripts/test-network-years.php && python scripts/check-network-years-page.py
@@ -66,6 +67,15 @@ an investor the board already drew by hand (the four behind Sequel, `kind: "inve
 drawer label follow it (`filters.js`, `drawer.js`, `kop_network_map_label()`), and a new kind goes in all four plus
 the build's KINDS and `scripts/test-network-graph.js`. The hourly fingerprint covers the two investor tables and
 `{prefix}kop_network_answers`.
+
+NATSAP membership (2026-12-28): the build's markMemberships() reads each linked record's `memberships` and `accreditations`
+and stamps `natsap: true`, `natsapStatus` ('current' | 'former') and `natsapNote` (the record's dates) on the node; where the
+record says nothing the board's own mark (`natsap_member` in the CSV) stands, with no status ("dates not on record"). The
+reading rule, natsapEntryStatus(), must match kop_tradeorg_membership_match() in `api/lib-tradeorgs.php`: "last listed" and
+"listed 2011-12" are former. A renamed place's two names each take the entry "listed as" that name. Current members' names are
+blue, former ones grey-blue (`NATSAP_INK`, `NATSAP_FORMER_INK` in canvas.js). The "NATSAP members" button (members.js) fades
+everything else through `renderer.setFaded(ids, 'natsap')`, beside the timeline's own set, and is kept in the link as `natsap=1`.
+The hourly fingerprint covers the memberships of records that name NATSAP.
 
 Per-line sources (2026-11-19, optional): connections come from many sources (survivor reports a major one), verified with
 LinkedIn, resumes, social media, government reports, industry newsletters, program websites, the Wayback Machine and court

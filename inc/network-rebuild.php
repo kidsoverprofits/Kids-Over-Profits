@@ -57,6 +57,11 @@ if (!function_exists('kop_network_rebuild_fingerprint')) {
                 $row['identification'] = $f['identification'] ?? null;
                 $row['staff'] = $f['staff'] ?? null;
                 $row['operatingPeriod'] = $f['operatingPeriod'] ?? null;
+                // NATSAP membership (the build's markMemberships): only where the record names it.
+                $member = json_encode(array($f['memberships'] ?? null, $f['accreditations'] ?? null));
+                if (strpos($member, 'NATSAP') !== false || stripos($member, 'Therapeutic Schools and Programs') !== false) {
+                    $row['memberships'] = $member;
+                }
                 hash_update($ctx, json_encode($row) . "\n");
             }
         } while (count($rows) === 500);

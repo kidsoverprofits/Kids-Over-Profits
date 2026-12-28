@@ -527,7 +527,7 @@ function kop_open_data_datasets() {
         $sets['network-nodes'] = array(
             'title'       => 'Network map: people and organizations',
             'group'       => 'Network map',
-            'description' => 'Every person, facility, parent company and organization on the network map, with chain, status and NATSAP membership.',
+            'description' => 'Every person, facility, parent company and organization on the network map, with chain, status and NATSAP membership (natsap_status: current or former by the program\'s record, blank where no dates are on record).',
             'rows'        => static function () use ($graph) {
                 foreach ((array) ($graph()['nodes'] ?? array()) as $n) {
                     yield array(
@@ -539,6 +539,7 @@ function kop_open_data_datasets() {
                         'chain'       => (string) ($n['chain'] ?? ''),
                         'regions'     => (array) ($n['regions'] ?? array()),
                         'natsap'      => !empty($n['natsap']),
+                        'natsap_status' => (string) ($n['natsapStatus'] ?? ''),
                         'dates'       => (string) ($n['dates'] ?? ''),
                         'facility_id' => $n['facilityId'] ?? '',
                         'connections' => (int) ($n['degree'] ?? 0),

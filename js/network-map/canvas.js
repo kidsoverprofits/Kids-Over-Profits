@@ -33,6 +33,9 @@
     var OUTLINE = '#1A1A1A';
     var INK_TEXT = '#1A1A1A';
     var NATSAP_INK = '#0B2BF0';
+    /* A former member: the same blue, greyed, so the two read apart. */
+    var NATSAP_FORMER_INK = '#4A5A9E';
+    function natsapInk(natsap) { return natsap === 'former' ? NATSAP_FORMER_INK : NATSAP_INK; }
 
     /* Company colours, for the lines: the board's own where it gave one
      * (meta.chainColours), this palette for a chain it left black. Indexed
@@ -1454,9 +1457,9 @@
         pathRounded(ctx, x0, y0, width, height, kind === 'person' ? height / 2 : 6 + inflate);
     }
 
-    /* The board's dark ink for a name, blue for a NATSAP member. */
+    /* The board's dark ink for a name, blue for a NATSAP member, muted for a former one. */
     function inkOn(spec) {
-        return spec.natsap ? NATSAP_INK : INK_TEXT;
+        return spec.natsap ? natsapInk(spec.natsap) : INK_TEXT;
     }
 
     /* A line's colour at full strength. Staff lines are drawn translucent so
@@ -1771,7 +1774,7 @@
         if (spec.natsap) {
             ctx.beginPath();
             ctx.arc(x, y, r + (spec.deaths ? 5.5 : 2.5), 0, Math.PI * 2);
-            ctx.strokeStyle = NATSAP_INK;
+            ctx.strokeStyle = natsapInk(spec.natsap);
             ctx.lineWidth = 1.5;
             ctx.stroke();
         }
@@ -1819,7 +1822,7 @@
             ctx.beginPath();
             ctx.moveTo(size / 2 - 4, size / 2 + 0.5);
             ctx.lineTo(size / 2 + 4, size / 2 + 0.5);
-            ctx.strokeStyle = NATSAP_INK;
+            ctx.strokeStyle = natsapInk(spec.natsap);
             ctx.lineWidth = 2;
             ctx.stroke();
         }
@@ -2189,10 +2192,18 @@
         }
 
         /* Ids to draw faded under any emphasis, or null: the timeline's
-         * names that were not operating in its year (timeline.js). */
+         * names that were not operating in its year (timeline.js), and the
+         * names that are no NATSAP member while members are picked out
+         * (members.js). Each source keeps its own set; a name in either fades. */
         renderer.faded = null;
-        renderer.setFaded = function (ids) {
-            renderer.faded = ids && Object.keys(ids).length ? ids : null;
+        var fadedBy = {};
+        renderer.setFaded = function (ids, source) {
+            fadedBy[source || 'timeline'] = ids;
+            var all = {};
+            Object.keys(fadedBy).forEach(function (key) {
+                Object.keys(fadedBy[key] || {}).forEach(function (id) { all[id] = true; });
+            });
+            renderer.faded = Object.keys(all).length ? all : null;
         };
 
         renderer.setEmphasis = function (next) {
@@ -2669,7 +2680,7 @@
 
                 scratch.kind = node.kind;
                 scratch.status = node.status;
-                scratch.natsap = node.natsap;
+                scratch.natsap = node.natsap && node.natsapStatus === 'former' ? 'former' : node.natsap;
                 scratch.deaths = node.deaths;
                 scratch.border = renderer.clusterInk(node);
 
@@ -3205,6 +3216,7 @@
         STATUS_FILLS: STATUS_FILLS,
         OUTLINE: OUTLINE,
         NATSAP_INK: NATSAP_INK,
+        NATSAP_FORMER_INK: NATSAP_FORMER_INK,
         CHAIN_COLOURS: CHAIN_COLOURS,
         CHAIN_NONE: CHAIN_NONE,
         EDGE_STYLES: EDGE_STYLES,

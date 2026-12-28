@@ -222,6 +222,13 @@
                 body.appendChild(el('p', 'kop-network__drawer-aliases', 'Also called ' + alsoCalled.join(', ')));
             }
 
+            /* Trade group membership, with the dates the record gives. */
+            if (node.natsap && node.kind !== 'association') {
+                body.appendChild(el('p', 'kop-network__drawer-aliases',
+                    (node.natsapStatus === 'former' ? 'Former NATSAP member' : 'NATSAP member') +
+                    (node.natsapNote ? ' (' + node.natsapNote + ')' : (node.natsapStatus ? '' : ' (dates not on record)'))));
+            }
+
             if (node.deaths) {
                 var deaths = el('p', 'kop-network__drawer-deaths');
                 deaths.appendChild(el('span', '',

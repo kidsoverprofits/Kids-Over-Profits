@@ -367,6 +367,10 @@ $kop_net_directory = function_exists('kop_location_index_url')
 								aria-pressed="false" title="Only ownership, leadership, board and membership lines">
 								Simplify
 							</button>
+							<button type="button" class="kop-network__stage-button" id="kop-network-natsap"
+								aria-pressed="false" title="Pick out the members of the trade group NATSAP, current and former">
+								NATSAP members
+							</button>
 						</div>
 						<div class="kop-network__zoom" role="group" aria-label="Zoom">
 							<button type="button" class="kop-network__stage-button kop-network__stage-button--icon"

@@ -228,6 +228,10 @@
                     chain: raw.chain || '',
                     regions: raw.regions || [],
                     natsap: !!raw.natsap,
+                    /* 'current' or 'former' by the program's own record, ''
+                     * where only the board marks it; and the record's dates. */
+                    natsapStatus: raw.natsap ? (raw.natsapStatus || '') : '',
+                    natsapNote: raw.natsap ? (raw.natsapNote || '') : '',
                     /* A program for adults (its record's related category). */
                     adult: !!raw.adult,
                     importance: raw.importance || 0,
