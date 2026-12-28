@@ -3909,7 +3909,8 @@ if (!function_exists('kop_facility_pages_summary_sentence')) {
     function kop_facility_pages_summary_sentence($name, $type, $place, $operator, $status, $start, $end, $years_text, $operator_past = false) {
         $closed = in_array($status, array('Closed', 'Transferred'), true) || ($end !== '' && $end !== null);
         $verb = $closed ? 'was' : 'is';
-        $noun = $type !== '' ? kop_facility_pages_type_phrase($type) : 'program';
+        // The type "Other" is a form choice, not a noun: "was a program", never "was an other".
+        $noun = $type !== '' && strcasecmp(trim((string) $type), 'Other') !== 0 ? kop_facility_pages_type_phrase($type) : 'program';
         $article = preg_match('/^[aeiou]/i', $noun) ? 'an' : 'a';
         $first = $name . ' ' . $verb . ' ' . $article . ' ' . $noun;
         if ($place !== '') $first .= ' in ' . $place;
