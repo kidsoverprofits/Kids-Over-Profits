@@ -4,6 +4,16 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-28 (plan 2.4, Maryland schools on /md-reports/)
+
+### 2.4 Decisions waiting
+
+- **Maryland's two schools on /md-reports/** (2026-12-28, bug report 9): the Maryland School for the Blind (12232) and School for the
+  Deaf (12233) are there because `md_scraper.py` takes every provider with a residential child care folder. Keep, label or take off.
+  Settled 2026-12-28: the owner chose to label them. `SCHOOL_LABELS` in `js/inspections/states/md.js` shows "Residential school for
+  blind students" and "Residential school for deaf students" (`node scripts/test-md-school-labels.js`). Not "state school": the Maryland
+  Manual calls the School for the Blind a private, nonprofit school.
+
 ## Moved 2026-12-22 (plan 4.2, NV facilities listed twice)
 
 ### 4.2 Inspection reports

@@ -37,6 +37,8 @@ php api/clean-or-inspections.php [apply]      # on the server (ea-php82), or /wp
 # pages are read from __NEXT_DATA__, SPEP from its button/region accordion, the PREA list from the page drawn in headless
 # Chromium (_rendered_download_links(); needs Playwright). Closed programs prod files under: DJJ_CLOSED_FACILITIES; reports
 # no index lists any more: DJJ_EXTRA_QI_REPORTS.
+# MD: SCHOOL_LABELS in js/inspections/states/md.js tags the schools for the blind and the deaf (owner 2026-12-28): a school, not a treatment program
+node scripts/test-md-school-labels.js
 # UT: the finding statement is declarativeStatement in Utah's API since mid-2026 (findingText before); utah_citation_scraper.py
 # reads both (STATEMENT_KEYS) and won't post when most findings lack one. raw_content keeps "rule: title — statement" (ut.js and
 # api/inspection-verdicts/ut.php count only those lines: a title-only line shows "No findings"); level, CMP, correction action/date/

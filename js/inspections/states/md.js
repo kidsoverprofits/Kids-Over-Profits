@@ -72,6 +72,16 @@
         'Periodic': 'Periodic inspection'
     };
 
+    // Schools the state licenses as residential child care, tagged so they don't read as treatment programs (owner,
+    // 2026-12-28, after a reader's report). Keyed by program_name, which md_scraper.py makes from the provider's folder.
+    // Not "state school" for both: the Maryland Manual calls the School for the Blind "a private, nonprofit school"
+    // (https://msa.maryland.gov/msa/mdmanual/25ind/priv/html/blif.html); the School for the Deaf gives "free public
+    // education" (https://msa.maryland.gov/msa/mdmanual/25ind/html/24deaff.html).
+    var SCHOOL_LABELS = {
+        'MD-maryland-school-for-the-blind-the': 'Residential school for blind students',
+        'MD-maryland-school-for-the-deaf-the': 'Residential school for deaf students'
+    };
+
     // Abbreviations the comments use, explained only when a report uses them.
     var ABBREVIATIONS = [
         [/\bRCYCP\b|\bRYCYP\b/, 'RCYCP: Residential Child and Youth Care Practitioner certification, which Maryland requires of direct care staff.'],
@@ -369,7 +379,7 @@
         // The provider and every site its reports name: a site's own name or
         // licence number finds its provider.
         searchText: function (f) {
-            var parts = [f.name, f.licence_type];
+            var parts = [f.name, f.licence_type, SCHOOL_LABELS[f.id]];
             f.reports.forEach(function (r) {
                 r.sites.forEach(function (s) { parts.push(s.name, s.licence); });
             });
@@ -392,6 +402,7 @@
             var latest = reports.reduce(function (max, r) { return Math.max(max, parseDate(r.report_date).getTime()); }, 0);
 
             var stats = [{ text: ctx.plural(reports.length, 'report'), tone: 'neutral' }];
+            if (SCHOOL_LABELS[facility.id]) stats.unshift({ text: SCHOOL_LABELS[facility.id], tone: 'neutral' });
             if (safety) {
                 stats.push({
                     text: ctx.plural(safety, 'citation') + ' that may present safety risks (' + ctx.plural(safetyReports, 'report') + ')',
