@@ -1,5 +1,5 @@
 {
-  "_about": "Corrections to people's past jobs ({prefix}kop_person_jobs), applied once each by kop_pjobs_apply_fixes() on deploy through kop_pjobs_save(), so each one is logged and has Undo on KOP Tools > People > Past jobs. A fix applies only while the job still has the place in 'place' and belongs to 'person'. A new fix needs a new 'key'.",
+  "_about": "Corrections to people's past jobs ({prefix}kop_person_jobs), applied once each by kop_pjobs_apply_fixes() on deploy through kop_pjobs_save(), so each one is logged and has Undo on KOP Tools > People > Past jobs. A fix applies only while the job still has the place in 'place' and belongs to 'person'. A new fix needs a new 'key'. An entry with 'add': true and 'person_name' adds the job in 'set' to the one person of that name in the industry pool; it waits until the hourly people sync has given them an id.",
   "fixes": [
     {
       "key": "hallows-legacy-academy-adventures",
@@ -43,6 +43,17 @@
         "source_url": "https://kidsoverprofits.org/wp-content/uploads/babe-thern-oaks-narvin-lichfield-wwasps-73748-wayback.pdf"
       },
       "why": "The wiki page the job cites lists Southern Oaks Therapeutic Boarding School/Youth Ranch among the programs on the former Carolina Springs Academy site in Donalds, SC, and babe (2018) found Lichfield running it there. It is now another name of Wake Up Call for Teens (#14008), not Southern Oaks Center in Pelham, AL (#13695)."
+    },
+    {
+      "key": "daley-legacy-outdoor-adventures",
+      "add": true,
+      "person_name": "Derek Daley",
+      "set": {
+        "place": "Legacy Outdoor Adventures",
+        "role": "Co-founder",
+        "source": "Stories from the Field, episode 19 (2019-01-29)"
+      },
+      "why": "Stories from the Field ep. 19, January 29, 2019, \"Derek Daley and Gil Hallows: Co-founders of Legacy Outdoor Adventures\" (owner 2026-12-28). He is NATSAP's board president in seeds/tradeorgs.json version 4."
     }
   ]
 }

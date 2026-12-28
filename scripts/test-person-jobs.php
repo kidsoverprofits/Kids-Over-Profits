@@ -164,11 +164,39 @@ $fl = kop_pjobs_log_for($pid);
 check($fl && (int) $fl[0]['id'] === $fx, 'a fix is in the People screen\'s log (Undo there)');
 kop_pjobs_undo($fl[0]['n'], $opts);
 kop_pjobs_undo($fl[1]['n'], $opts);
+// An added job: by name, waiting until the person has an id.
+$new_name = 'Zebulon Addtest';
+$add = array(array('key' => 'a1', 'add' => true, 'person_name' => $new_name, 'set' => array('place' => 'Add Test Ranch', 'role' => 'Co-founder', 'source' => 'Test')));
+$done = array();
+$res = kop_pjobs_apply_fixes($add, $done, $opts);
+check(strpos($res['a1'] ?? '', 'skipped: nobody') === 0 && !$done, 'an added job waits while nobody has the name', $res['a1'] ?? '');
+$state = kop_people_load($opts);
+$harmed = kop_people_create($state, $new_name, kop_people_key($new_name), $opts, 'harmed');
+$res = kop_pjobs_apply_fixes($add, $done, $opts);
+check(strpos($res['a1'] ?? '', 'skipped: nobody') === 0 && !$done, '...or only someone outside the industry pool does');
+$state = kop_people_load($opts);
+$zid = kop_people_create($state, $new_name, kop_people_key($new_name), $opts);
+$res = kop_pjobs_apply_fixes($add, $done, $opts);
+$zj = kop_pjobs_for_person($zid, $opts);
+check(($res['a1'] ?? '') === 'applied' && isset($done['a1']) && count($zj) === 1 && $zj[0]['place'] === 'Add Test Ranch' && $zj[0]['role'] === 'Co-founder',
+    'and goes on the person once they have an id', json_encode($res));
+check(kop_pjobs_apply_fixes($add, $done, $opts) === array(), 'an added job is added once');
+$again = array();
+$res = kop_pjobs_apply_fixes(array(array('key' => 'a2') + $add[0]), $again, $opts);
+check(strpos($res['a2'] ?? '', 'skipped: already') === 0 && count(kop_pjobs_for_person($zid, $opts)) === 1, 'nor beside a job already there', $res['a2'] ?? '');
+kop_pjobs_undo(kop_pjobs_log_for($zid)[0]['n'], $opts);
+check(kop_pjobs_for_person($zid, $opts) === array(), 'Undo takes an added job off');
+$state = kop_people_load($opts);
+kop_people_create($state, $new_name, kop_people_key($new_name), $opts);
+$res = kop_pjobs_apply_fixes(array(array('key' => 'a3') + $add[0]), $again, $opts);
+check(strpos($res['a3'] ?? '', 'skipped: more than one') === 0, 'two people with the name: left alone', $res['a3'] ?? '');
 $seed = json_decode((string) file_get_contents($root . '/seeds/person-job-fixes.json'), true);
 $keys = array();
 $ok = is_array($seed) && !empty($seed['fixes']);
 foreach ((array) ($seed['fixes'] ?? array()) as $f) {
-    $ok = $ok && !empty($f['key']) && !isset($keys[$f['key']]) && (int) ($f['person'] ?? 0) > 0 && (int) ($f['job'] ?? 0) > 0 && ($f['place'] ?? '') !== '' && !empty($f['set']) && !empty($f['why']);
+    $whose = !empty($f['add']) ? trim((string) ($f['person_name'] ?? '')) !== '' && trim((string) ($f['set']['place'] ?? '')) !== ''
+        : (int) ($f['person'] ?? 0) > 0 && (int) ($f['job'] ?? 0) > 0 && ($f['place'] ?? '') !== '';
+    $ok = $ok && !empty($f['key']) && !isset($keys[$f['key']]) && $whose && !empty($f['set']) && !empty($f['why']);
     $keys[$f['key'] ?? ''] = true;
 }
 check($ok, 'seeds/person-job-fixes.json: every fix has a unique key, person, job, place, set and why');
@@ -178,6 +206,7 @@ $has = $mirror->query("SELECT name FROM sqlite_master WHERE type = 'table' AND n
 if ($has) {
     $bad = array();
     foreach ((array) ($seed['fixes'] ?? array()) as $f) {
+        if (!empty($f['add'])) continue;   // no job to match yet
         $r = $mirror->query('SELECT person_id, place FROM ' . $prefix . 'kop_person_jobs WHERE id = ' . (int) $f['job'])->fetch(PDO::FETCH_ASSOC);
         if (!$r || (int) $r['person_id'] !== (int) $f['person'] || $r['place'] !== $f['place']) $bad[] = $f['key'];
     }

@@ -349,7 +349,7 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
    [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox).
 54. **NATSAP's three new leaders** (seeds/tradeorgs.json version 4, 2026-12-28): after the hourly people sync,
    [People](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-people) has Megan Stokes, Derek Daley and
-   Alec Stone with ids in the industry pool. Then on Derek Daley > Past jobs add: place Legacy Outdoor Adventures,
-   role Co-founder, source "Stories from the Field, episode 19 (2019-01-29)". `seeds/person-job-fixes.json` only
-   changes jobs already on file, so it can't add this one. `scripts/test-tradeorgs.php` and `test-people.php` were
-   run on a stand-in built from the public API, not on `tmp/prod.sqlite`: run both once where the mirror is.
+   Alec Stone with ids in the industry pool, and Derek Daley > Past jobs shows Co-founder, Legacy Outdoor
+   Adventures (`seeds/person-job-fixes.json`, added by the same sync; not added if two people have the name).
+   `scripts/test-tradeorgs.php`, `test-people.php` and `test-person-jobs.php` were
+   run on a stand-in built from the public API, not on `tmp/prod.sqlite`: run them once where the mirror is.

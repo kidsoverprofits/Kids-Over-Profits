@@ -318,6 +318,11 @@ if (!function_exists('kop_pjobs_apply_fixes')) {
      * kop_pjobs_save() (logged, Undo on KOP Tools > People > Past jobs), once per key ($done holds the keys applied).
      * A fix is skipped while the job is gone, is someone else's, or no longer has the place it names (someone
      * changed it since). Returns [key => 'applied' | 'skipped: why'].
+     *
+     * A fix {key, add: true, person_name, set: {place, role, ...}} adds a job instead. The person is found by name in
+     * the industry pool, so a name seeded in the same deploy waits here for the hourly sync to give it an id
+     * (kop_people_sync_cron() runs the fixes again after it). Skipped while the name is nobody's or two people's,
+     * or when the person already has a job at that place (shown or taken off).
      */
     function kop_pjobs_apply_fixes(array $fixes, array &$done, array $opts = array()) {
         $out = array();
@@ -326,6 +331,15 @@ if (!function_exists('kop_pjobs_apply_fixes')) {
         foreach ($fixes as $f) {
             $key = (string) ($f['key'] ?? '');
             if ($key === '' || isset($done[$key])) continue;
+            if (!empty($f['add'])) {
+                try {
+                    $out[$key] = kop_pjobs_apply_add($f, $opts);
+                    if ($out[$key] === 'applied') $done[$key] = gmdate('Y-m-d H:i:s');
+                } catch (Throwable $e) {
+                    $out[$key] = 'skipped: ' . $e->getMessage();
+                }
+                continue;
+            }
             $row = kop_facility_db_rows("SELECT * FROM {$t} WHERE id = ?", array((int) ($f['job'] ?? 0)), $opts)[0] ?? null;
             if (!$row) { $out[$key] = 'skipped: no such job'; continue; }
             if ((int) $row['person_id'] !== (int) ($f['person'] ?? 0)) { $out[$key] = 'skipped: another person\'s job'; continue; }
@@ -339,5 +353,27 @@ if (!function_exists('kop_pjobs_apply_fixes')) {
             }
         }
         return $out;
+    }
+
+    /** One {add: true} fix of kop_pjobs_apply_fixes(): 'applied' or 'skipped: why'. */
+    function kop_pjobs_apply_add(array $f, array $opts = array()) {
+        $name = trim((string) ($f['person_name'] ?? ''));
+        $set = (array) ($f['set'] ?? array());
+        $fold = function ($s) { return trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower((string) $s))); };
+        $place = $fold($set['place'] ?? '');
+        if ($name === '' || $place === '') return 'skipped: an added job needs person_name and a place';
+        $state = kop_people_load($opts);
+        $ids = array();
+        foreach ($state['by_key'][kop_people_pool_key('industry', kop_people_key($name))] ?? array() as $id) {
+            $id = kop_people_resolve($state, $id);
+            if ($id) $ids[$id] = true;
+        }
+        if (count($ids) !== 1) return $ids ? 'skipped: more than one ' . $name : 'skipped: nobody named ' . $name . ' yet';
+        $pid = (int) key($ids);
+        foreach (kop_facility_db_rows('SELECT person_id, place FROM ' . kop_pjobs_table($opts), array(), $opts) as $r) {
+            if ($fold($r['place']) === $place && kop_people_resolve($state, (int) $r['person_id']) === $pid) return 'skipped: already has a job there';
+        }
+        kop_pjobs_save($pid, 0, $set, $opts);
+        return 'applied';
     }
 }

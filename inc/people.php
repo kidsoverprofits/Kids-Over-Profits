@@ -1148,6 +1148,8 @@ if (!function_exists('kop_people_sync_cron')) {
         try {
             kop_people_install();
             kop_people_sync();
+            // A seeded job for a person this sync has just given an id (seeds/person-job-fixes.json, "add").
+            if (function_exists('kop_apply_person_job_fixes')) kop_apply_person_job_fixes();
         } catch (Throwable $e) {
             error_log('kop_people_sync: ' . $e->getMessage());
         }
