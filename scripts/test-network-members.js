@@ -4,9 +4,9 @@
  *
  *   node scripts/test-network-members.js
  *
- * The store's membership fields, the counts, the fade and how it shares the
- * renderer with the timeline's, the link's natsap=1, the page's button and
- * script, and the words in the list and card. A few seconds.
+ * The store's membership fields, the counts, the lines on the board with the
+ * switch on and off, the link's natsap=1, the page's button and script, and
+ * the words in the card. A few seconds.
  */
 'use strict';
 
@@ -47,19 +47,16 @@ const M = sandbox.KOPNetworkMembers;
 const counts = M.countsOf([current, former, undated, other, store.node('natsap')]);
 check(counts.total === 3 && counts.current === 1 && counts.former === 1 && counts.undated === 1,
     'counts are ' + JSON.stringify(counts) + ' (NATSAP itself is not its own member)');
-check(M.sentence(counts) === '3 NATSAP members on the board: 1 current, 1 former, 1 with no dates on record.', M.sentence(counts));
+check(M.sentence(counts) === 'Membership lines on: 3 NATSAP members on the board, 1 current, 1 former, 1 with no dates on record.', M.sentence(counts));
 
-/* The fade: members keep their strength, the timeline's set is untouched. */
-const faded = {};
+/* The button: on and off through focus, said in the live region. */
 const classes = {};
 const attrs = {};
 let onClick = null;
-let scene = { nodes: [current, former, other] };
+let lines = false;
 let said = '';
 const api = M.create({
-    store,
-    renderer: { setFaded: (ids, source) => { faded[source || 'timeline'] = ids; } },
-    focus: { scene: () => scene },
+    focus: { membersOn: () => lines, setMembers: (v) => { lines = v; }, scene: () => ({ nodes: [current, former, other] }) },
     announce: (text) => { said = text; },
     button: {
         addEventListener: (type, fn) => { onClick = fn; },
@@ -69,14 +66,34 @@ const api = M.create({
 });
 onClick();
 check(api.isOn() && attrs['aria-pressed'] === 'true' && classes['is-on'], 'the button does not show it is on');
-check(faded.natsap[other.id] && !faded.natsap[current.id] && !faded.natsap[former.id], 'the wrong names fade');
-check(!('timeline' in faded), 'the members button wrote the timeline\'s fade');
-check(/^2 NATSAP members on the board: 1 current, 1 former\.$/.test(said), 'said "' + said + '"');
-scene = { nodes: [other] };
-api.sync();
-check(faded.natsap === null, 'a board with no member on it is faded whole');
+check(said === 'Membership lines on: 2 NATSAP members on the board, 1 current, 1 former.', 'said "' + said + '"');
 onClick();
-check(!api.isOn() && faded.natsap === null, 'off leaves a fade behind');
+check(!api.isOn() && attrs['aria-pressed'] === 'false' && said === 'Membership lines off.', 'the button does not turn off');
+
+/* The board itself: no line to NATSAP when off, one to every member when on. */
+const tradeLines = (scene) => scene.edges.filter((e) => store.isTradeLine(e));
+const makeFocus = () => {
+    const stub = new Proxy({}, { get: (t, k) => (k in t ? t[k] : (k === 'scene' ? { nodes: [], edges: [] } : () => 0)), set: (t, k, v) => { t[k] = v; return true; } });
+    return sandbox.KOPNetworkFocus.create({ store, renderer: stub, viewport: stub, announce() {}, onChange() {} });
+};
+let focus = null;
+try { focus = makeFocus(); } catch (e) { failures.push('focus did not start: ' + e.message); }
+if (focus) {
+    const off = focus.scene();
+    check(tradeLines(off).length === 0, 'membership lines are drawn while off');
+    check(!store.visible().edges.some((e) => store.isTradeLine(e)), 'the store lets a hand-drawn membership line through');
+    check(!!store.visible().nodeIds['crater-lake-school'], 'a program only joined to NATSAP left the map');
+    try { focus.setMembers(true); } catch (e) { /* drawing needs a real stage; the scene does not */ }
+    check(focus.membersOn(), 'the lines did not turn on');
+    const on = focus.scene();
+    const shown = on.nodes.filter((n) => n.natsap && n.id !== 'natsap');
+    check(shown.length > 0 && tradeLines(on).length === shown.length, tradeLines(on).length + ' lines for ' + shown.length + ' members on the board');
+    check(!!on.nodeIds.natsap, 'NATSAP is not on the board with its lines');
+    check(on.nodes.length === off.nodes.length + (off.nodeIds.natsap ? 0 : 1), 'turning the lines on brought more than NATSAP');
+    check(JSON.stringify(on.hidden[shown[0].id]) === JSON.stringify(off.hidden[shown[0].id]), 'the lines changed a "+N"');
+    try { focus.setMembers(false); } catch (e) { /* as above */ }
+    check(tradeLines(focus.scene()).length === 0, 'the lines stayed after turning off');
+}
 
 /* The two inks differ, and both read on every status fill (4.5:1). */
 const C = sandbox.KOPNetworkCanvas;
@@ -102,7 +119,7 @@ check(U.format(['a'], 'focus', null, false, null, false, null, true) === '#open=
 
 const page = fs.readFileSync(path.join(ROOT, 'templates', 'page-network-map.php'), 'utf8');
 const enqueue = fs.readFileSync(path.join(ROOT, 'inc', 'enqueue.php'), 'utf8');
-check(page.indexOf('id="kop-network-natsap"') !== -1, 'the page has no NATSAP members button');
+check(page.indexOf('id="kop-network-natsap"') !== -1, 'the page has no membership lines button');
 check(/'timeline', 'members',/.test(enqueue), 'members.js is not loaded on the page');
 
 failures.forEach((f) => console.error('  FAIL ' + f));

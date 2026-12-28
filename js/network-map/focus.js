@@ -339,6 +339,52 @@
         };
 
         /*
+         * NATSAP membership lines, on or off (members.js has the button). On,
+         * NATSAP is on the board with a line to every member showing. It
+         * brings no member that was not there: all of them at once is a
+         * tangle nobody can read. Off, no such line is drawn.
+         * Membership is the program record's (node.natsap, natsapStatus), so
+         * the lines are made here rather than read from the store: they never
+         * join two members in a route or count in a "+N". Not on a route.
+         */
+        var members = false;
+        focus.membersOn = function () { return members; };
+        focus.setMembers = function (on) {
+            on = !!on;
+            if (on === members) return;
+            members = on;
+            if (!store.ready) { onChange(); return; }
+            if (chain.length) enterFocus();
+            else { showOpeningView(); onChange(); }
+        };
+
+        /** The scene's nodes and edges with NATSAP and its members' lines added. */
+        function addMemberLines(nodes, edges, live) {
+            var body = store.node('natsap');
+            if (!body || !live[body.id]) return { nodes: nodes, edges: edges };
+            var out = nodes.slice();
+            var on = Object.create(null);
+            out.forEach(function (node) { on[node.id] = true; });
+            var joined = out.filter(function (node) { return node.natsap && node !== body; });
+            if (!joined.length) return { nodes: nodes, edges: edges };
+            if (!on[body.id]) out.push(body);
+            return {
+                nodes: out,
+                edges: edges.concat(joined.map(function (node) {
+                    var former = node.natsapStatus === 'former';
+                    return {
+                        id: 'natsap:' + node.id,
+                        source: body, target: node, sourceId: body.id, targetId: node.id,
+                        category: 'membership', former: former,
+                        roles: [former ? 'former member' : 'member'], raw: former ? 'former member' : 'member',
+                        direction: 'none', crossesChain: false, crossesRegion: false,
+                        provenance: 'membership', cite: ''
+                    };
+                }))
+            };
+        }
+
+        /*
          * A route lit on the board in view (2d.6): the answer to "how do
          * these two connect" asked while a board is already built. Where
          * showPath replaces the board with the route alone, this keeps the
@@ -656,6 +702,11 @@
                     nodes = settled.nodes;
                     edges = settled.edges;
                 }
+            }
+            if (members && !inPath()) {
+                var joined = addMemberLines(nodes, edges, visible.nodeIds);
+                nodes = joined.nodes;
+                edges = joined.edges;
             }
             var shown = Object.create(null);
             nodes.forEach(function (node) { shown[node.id] = true; });
@@ -1571,7 +1622,7 @@
             current = scene;
             litEdges();
 
-            var key = mode + (simple ? '+simple' : '') +
+            var key = mode + (simple ? '+simple' : '') + (members ? '+members' : '') +
                 (lit ? '+route:' + lit.ids.join(',') : '') + ':' + chain.join(',');
             if (key !== seedKey) {
                 /* The first click off a grown opening view settles from the

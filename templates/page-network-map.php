@@ -368,8 +368,8 @@ $kop_net_directory = function_exists('kop_location_index_url')
 								Simplify
 							</button>
 							<button type="button" class="kop-network__stage-button" id="kop-network-natsap"
-								aria-pressed="false" title="Pick out the members of the trade group NATSAP, current and former">
-								NATSAP members
+								aria-pressed="false" title="Show or hide the lines from the trade group NATSAP to its members, current and former">
+								Membership lines
 							</button>
 						</div>
 						<div class="kop-network__zoom" role="group" aria-label="Zoom">

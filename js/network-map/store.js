@@ -568,7 +568,11 @@
                 if (!f.categories[edge.category]) continue;
                 if (f.crossRegionOnly && !edge.crossesRegion) continue;
                 if (!eligibleIds[edge.sourceId] || !eligibleIds[edge.targetId]) continue;
-                candidates.push(edge);
+                /* A program's line to NATSAP is drawn by the membership switch
+                 * (focus.setMembers), from every member's record, so the few
+                 * the board drew by hand stay out of the lines here. They
+                 * still count, or a name with no other line would go. */
+                if (!store.isTradeLine(edge)) candidates.push(edge);
                 degrees[edge.sourceId] = (degrees[edge.sourceId] || 0) + 1;
                 degrees[edge.targetId] = (degrees[edge.targetId] || 0) + 1;
             }
@@ -613,6 +617,13 @@
         };
 
         /* --------------------------------------------------------- reads -- */
+
+        /** Is this line a program's or company's membership of NATSAP? */
+        store.isTradeLine = function (edge) {
+            return edge.category === 'membership' &&
+                (edge.sourceId === 'natsap' || edge.targetId === 'natsap') &&
+                edge.source.kind !== 'person' && edge.target.kind !== 'person';
+        };
 
         store.node = function (id) {
             return store.nodeById[id] || null;

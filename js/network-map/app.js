@@ -285,14 +285,11 @@
             });
         }
 
-        /* NATSAP members picked out of the board (members.js). */
+        /* NATSAP membership lines, on or off (members.js). */
         if (window.KOPNetworkMembers) {
             app.members = window.KOPNetworkMembers.create({
-                store: store,
-                renderer: renderer,
                 focus: focus,
                 announce: announce,
-                redraw: function () { viewport.scheduleDraw(); },
                 onChange: function () { if (app.urlState) app.urlState.write(); },
                 button: byId('kop-network-natsap')
             });
@@ -373,7 +370,7 @@
                         if (year) app.timeline.setYear(year);
                         else if (app.timeline.isOpen()) app.timeline.setOpen(false);
                     },
-                    /* NATSAP members picked out, in and out of the link. */
+                    /* The membership lines, in and out of the link. */
                     members: function () { return app.members ? app.members.isOn() : false; },
                     onMembers: function (on) { if (app.members) app.members.setOn(on); },
                     /* A link naming a starter view opens on it. */

@@ -23,7 +23,7 @@ node scripts/test-network-modules.js
 # The map on facility pages (embed.js + kop_network_map_slice_from_graph, PHP must match focus.js)
 node scripts/test-network-embed.js [--php=<Local php.exe>]
 node scripts/test-network-timeline.js           # the timeline (store years, timeline.js), seconds
-node scripts/test-network-members.js            # the NATSAP members button (members.js): counts, fade, inks, link natsap=1
+node scripts/test-network-members.js            # the membership lines button (members.js): lines on and off, counts, inks, link natsap=1
 # Researched map years reviewed at KOP Tools > Map Years (inc/network-years.php); accepted ones go on the map at once
 (kop-pipeline) node scripts/build-years-candidates.js [tmp/years-research]   # results -> js/data/network/years-candidates.json
 php scripts/test-network-years.php && python scripts/check-network-years-page.py
@@ -73,8 +73,12 @@ and stamps `natsap: true`, `natsapStatus` ('current' | 'former') and `natsapNote
 record says nothing the board's own mark (`natsap_member` in the CSV) stands, with no status ("dates not on record"). The
 reading rule, natsapEntryStatus(), must match kop_tradeorg_membership_match() in `api/lib-tradeorgs.php`: "last listed" and
 "listed 2011-12" are former. A renamed place's two names each take the entry "listed as" that name. Current members' names are
-blue, former ones grey-blue (`NATSAP_INK`, `NATSAP_FORMER_INK` in canvas.js). The "NATSAP members" button (members.js) fades
-everything else through `renderer.setFaded(ids, 'natsap')`, beside the timeline's own set, and is kept in the link as `natsap=1`.
+blue, former ones grey-blue (`NATSAP_INK`, `NATSAP_FORMER_INK` in canvas.js). The "Membership lines" button (members.js, focus.setMembers)
+puts NATSAP on the board with a dashed line to every member showing, and takes them off again; off is the default. The lines are
+made in focus.js (addMemberLines) from node.natsap, never stored, so they join nothing in a route and count in no "+N"; the few the
+board drew by hand (store.isTradeLine) are left out of the store's visible lines. No member is brought onto the board by it.
+The facility pages' slice leaves the same lines out (kop_network_map_is_trade_line()).
+Kept in the link as `natsap=1`.
 The hourly fingerprint covers the memberships of records that name NATSAP.
 LiteSpeed's copy of /network-map/ is purged once after any change to its files or graph.json (`kop_network_map_purge_deployed()`).
 

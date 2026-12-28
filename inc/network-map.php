@@ -510,10 +510,24 @@ if (!function_exists('kop_network_map_slice_index')) {
             if (!isset($nodes[$s], $nodes[$t], $positions[$s], $positions[$t])) {
                 continue;
             }
+            // A program's line to NATSAP is the map's membership switch (store.isTradeLine in store.js), off here.
+            if (kop_network_map_is_trade_line($edge, $nodes)) {
+                continue;
+            }
             $adjacent[$s][] = array('other' => $t, 'edge' => $edge, 'outgoing' => true);
             $adjacent[$t][] = array('other' => $s, 'edge' => $edge, 'outgoing' => false);
         }
         return array($nodes, $adjacent);
+    }
+}
+
+if (!function_exists('kop_network_map_is_trade_line')) {
+    /** Is this line a program's or company's membership of NATSAP? store.isTradeLine() in js/network-map/store.js. */
+    function kop_network_map_is_trade_line(array $edge, array $nodes) {
+        $s = (string) $edge['source'];
+        $t = (string) $edge['target'];
+        return ($edge['category'] ?? '') === 'membership' && ($s === 'natsap' || $t === 'natsap')
+            && ($nodes[$s]['kind'] ?? '') !== 'person' && ($nodes[$t]['kind'] ?? '') !== 'person';
     }
 }
 
@@ -606,7 +620,8 @@ if (!function_exists('kop_network_map_slice_pack')) {
         }
         $out_edges = array();
         foreach ((array) ($graph['edges'] ?? array()) as $edge) {
-            if (isset($out_positions[(string) $edge['source']], $out_positions[(string) $edge['target']])) {
+            if (isset($out_positions[(string) $edge['source']], $out_positions[(string) $edge['target']])
+                && !kop_network_map_is_trade_line($edge, $nodes)) {
                 $out_edges[] = $edge;
             }
         }
@@ -703,7 +718,7 @@ if (!function_exists('kop_network_map_cached_slice')) {
         $overrides = kop_network_map_status_overrides();
         $year_overrides = kop_network_map_year_overrides();
         $flips = function_exists('kop_network_map_rename_flips') ? kop_network_map_rename_flips() : array();
-        $cache_key .= ':' . substr(md5(wp_json_encode(array($overrides, $year_overrides, $flips, array_keys(kop_network_map_edge_drops())))), 0, 8) . ':v2';
+        $cache_key .= ':' . substr(md5(wp_json_encode(array($overrides, $year_overrides, $flips, array_keys(kop_network_map_edge_drops())))), 0, 8) . ':v3';
         $transient = 'kop_nm_slice_' . md5($kind . ':' . $key);
         $cached = get_transient($transient);
         if (is_array($cached) && ($cached['_key'] ?? '') === $cache_key) {

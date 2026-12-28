@@ -84,6 +84,8 @@
         staff:      { colour: 'rgba(26, 26, 26, 0.5)', width: 1.15, dash: null, label: 'Other staff' },
         /* Dashed the way the board's key draws a professional association. */
         membership: { colour: 'rgba(26, 26, 26, 0.55)', width: 1.3, dash: [5, 5], label: 'Member' },
+        /* A program that has left the trade group (focus.js, addMemberLines). */
+        formerMembership: { colour: 'rgba(26, 26, 26, 0.55)', width: 1.3, dash: [2, 5], label: 'Former member' },
         /* Two places joined by somebody who worked at both. The person is
          * not a name on the board; they are this line, and hovering it says
          * who. Dash-dot, so it reads as a different kind of statement from a
@@ -566,7 +568,8 @@
         if (edge.direction === 'renamed') return EDGE_STYLES.rebrand;
         if (edge.direction === 'acquirer') return EDGE_STYLES.acquired;
         var base = isPeopleLine(edge) ? EDGE_STYLES.people
-            : (EDGE_STYLES[edge.category] || EDGE_STYLES._default);
+            : (edge.former && edge.category === 'membership' ? EDGE_STYLES.formerMembership
+                : (EDGE_STYLES[edge.category] || EDGE_STYLES._default));
         if (OWN_COLOUR[edge.category] || !colourOf) return base;
         var colour = colourOf(edge);
         if (!colour) return base;
@@ -2042,7 +2045,7 @@
          * colour; a line between two companies is neither's, so it stays the
          * plain ink of its kind. */
         function lineColour(edge) {
-            if (edge.category === 'membership') return board.membershipColour;
+            if (edge.category === 'membership') return edge.former ? NATSAP_FORMER_INK : board.membershipColour;
             var a = companyOf(edge.source);
             var b = companyOf(edge.target);
             if (a && b && a !== b) return '';
@@ -2192,18 +2195,10 @@
         }
 
         /* Ids to draw faded under any emphasis, or null: the timeline's
-         * names that were not operating in its year (timeline.js), and the
-         * names that are no NATSAP member while members are picked out
-         * (members.js). Each source keeps its own set; a name in either fades. */
+         * names that were not operating in its year (timeline.js). */
         renderer.faded = null;
-        var fadedBy = {};
-        renderer.setFaded = function (ids, source) {
-            fadedBy[source || 'timeline'] = ids;
-            var all = {};
-            Object.keys(fadedBy).forEach(function (key) {
-                Object.keys(fadedBy[key] || {}).forEach(function (id) { all[id] = true; });
-            });
-            renderer.faded = Object.keys(all).length ? all : null;
+        renderer.setFaded = function (ids) {
+            renderer.faded = ids && Object.keys(ids).length ? ids : null;
         };
 
         renderer.setEmphasis = function (next) {
