@@ -1,6 +1,6 @@
 {
- "built": "2026-12-28 16:44 UTC",
- "source": "f9310ffdab3ebe0bc50f49e211fce1cf109f244b",
+ "built": "2026-12-28 16:47 UTC",
+ "source": "60afd00752eaa250ad9595795c321a92f2374a34",
  "sections": [
   {
    "key": "2",
@@ -3570,7 +3570,7 @@
       {
        "id": "3:natsap-s-three-new-leaders",
        "lead": "NATSAP's three new leaders",
-       "text": "**NATSAP's three new leaders** (seeds/tradeorgs.json version 4, 2026-12-28): after the hourly people sync, [People](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-people) has Megan Stokes, Derek Daley and Alec Stone with ids in the industry pool. Then on Derek Daley > Past jobs add: place Legacy Outdoor Adventures, role Co-founder, source \"Stories from the Field, episode 19 (2019-01-29)\". `seeds/person-job-fixes.json` only changes jobs already on file, so it can't add this one. `scripts/test-tradeorgs.php` and `test-people.php` were run on a stand-in built from the public API, not on `tmp/prod.sqlite`: run both once where the mirror is.",
+       "text": "**NATSAP's three new leaders** (seeds/tradeorgs.json version 4, 2026-12-28): after the hourly people sync, [People](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-people) has Megan Stokes, Derek Daley and Alec Stone with ids in the industry pool, and Derek Daley > Past jobs shows Co-founder, Legacy Outdoor Adventures (`seeds/person-job-fixes.json`, added by the same sync; not added if two people have the name). `scripts/test-tradeorgs.php`, `test-people.php` and `test-person-jobs.php` were run on a stand-in built from the public API, not on `tmp/prod.sqlite`: run them once where the mirror is.",
        "ask": "",
        "date": "2026-12-28",
        "why": "",
@@ -3583,7 +3583,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "e6e0f4dfeb79"
+       "hash": "49adff40e66f"
       }
      ]
     }
