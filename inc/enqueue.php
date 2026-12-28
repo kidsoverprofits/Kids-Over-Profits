@@ -142,6 +142,18 @@ add_action('init', function () {
 }, 40);
 
 /**
+ * Same for one state report page: its cached copy keeps the old address of js/inspections/states/<st>.js, so a change
+ * there only shows once the page is cleared. Bump the version and name the page (1: the Maryland school labels).
+ */
+if (!defined('KOP_REPORT_PAGE_PURGE')) define('KOP_REPORT_PAGE_PURGE', '1:md-reports');
+add_action('init', function () {
+    if (get_option('kop_report_page_purge') === KOP_REPORT_PAGE_PURGE) return;
+    update_option('kop_report_page_purge', KOP_REPORT_PAGE_PURGE, false);
+    list(, $slug) = explode(':', KOP_REPORT_PAGE_PURGE, 2);
+    do_action('litespeed_purge_url', home_url('/' . $slug . '/'));
+}, 40);
+
+/**
  * Enqueue admin submissions page scripts and styles
  */
 function kop_enqueue_admin_submissions() {
