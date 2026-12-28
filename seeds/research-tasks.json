@@ -39286,7 +39286,33 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "cornucopia-st-mary-ky:when-did-cornucopia-buy-and-sell-the-saint-mary",
+   "section": "Cornucopia (St. Mary, KY)",
+   "title": "When did Cornucopia buy and sell the Saint Mary's College campus, and what records show children living there?",
+   "text": "The new record for Cornucopia says 1977-1982. The years rest on secondary sources: one gives a mid-1977 purchase and a 1982 sale, another says Ken Keyes Jr. left by 1982 or 1983. The Marion County deeds should settle both. So far one former child resident's Reddit post is the only source found for children living there. Also check whether Clear Mind Training Center and Living Love Church (equip.org) were the same organization.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-27, Claude, adding the Cornucopia record, 2026-12-27",
+   "directions": [
+    {
+     "label": "Equip.org on Ken Keyes Jr.",
+     "url": "https://www.equip.org/articles/ken-keyes-jr/",
+     "kind": "note"
+    },
+    {
+     "label": "Encyclopedia page with the 1977 and 1982 dates",
+     "url": "https://en-academic.com/dic.nsf/enwiki/428539",
+     "kind": "note"
+    },
+    {
+     "label": "Reddit post",
+     "url": "https://www.reddit.com/r/cults/s/HtBZFzpQ5h",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-27 01:24"
+ "built": "2026-12-28 01:48"
 }

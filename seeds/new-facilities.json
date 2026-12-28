@@ -12956,5 +12956,86 @@
         "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)"
       ]
     }
+  },
+  {
+    "location_id": 43,
+    "location_name": "KENTUCKY",
+    "provenance_source": "Survivor post on r/cults, checked against local history by KOP, Dec 2026",
+    "facility": {
+      "identification": {
+        "name": "Cornucopia",
+        "currentName": "",
+        "currentOperator": "",
+        "currentOwners": [],
+        "otherNames": [
+          "Cornucopia Institute"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "St. Mary",
+        "state": "KY",
+        "zip": "",
+        "country": "United States"
+      },
+      "location": "St. Mary, KY",
+      "operatingPeriod": {
+        "startYear": 1977,
+        "endYear": 1982,
+        "status": "Closed",
+        "notes": [
+          "Ken Keyes Jr. left the campus by 1982 or 1983. (Historic Heartland Trails, \"Uncover Saint Mary's College: A Kentucky Legacy Lives On\": https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/)"
+        ]
+      },
+      "facilityDetails": {
+        "type": "Other",
+        "gender": "",
+        "capacity": null,
+        "ageRange": {
+          "min": null,
+          "max": null
+        }
+      },
+      "staff": {
+        "administrator": [
+          {
+            "name": "Ken Keyes Jr.",
+            "role": "Founder",
+            "source": "Historic Heartland Trails",
+            "sourceUrl": "https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/",
+            "pastJobs": []
+          }
+        ],
+        "notableStaff": [],
+        "pastTTIJobs": []
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.reddit.com/r/cults/s/HtBZFzpQ5h",
+          "label": "Reddit: former child resident on being sent to Cornucopia around 1977-1978",
+          "kind": "social",
+          "source": "r/cults"
+        },
+        {
+          "url": "https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/",
+          "label": "Historic Heartland Trails: Saint Mary's College and the Cornucopia years",
+          "kind": "reference",
+          "source": "Historic Heartland Trails"
+        }
+      ],
+      "criticalIncidents": {
+        "customIncidents": [
+          "1977-1978: A former child resident says one training exercise involved stripping naked in front of a large group and saying what they liked and disliked about their bodies. The children refused to do it. (Former child resident, r/cults: https://www.reddit.com/r/cults/s/HtBZFzpQ5h)"
+        ]
+      },
+      "federalFunding": [],
+      "notes": [
+        "Cornucopia was different from most programs listed here. It was not set up as a school or treatment program for teens. It was a residential \"consciousness center\" where people paid to attend Ken Keyes Jr.'s workshops, staying from days to months. (Historic Heartland Trails, \"Uncover Saint Mary's College: A Kentucky Legacy Lives On\": https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/)",
+        "It is listed because parents sent children to live there. A former child resident says about 12 to 15 children were there around 1977-1978, lived in the dorms and went through the center's \"higher consciousness\" training. (Former child resident, r/cults: https://www.reddit.com/r/cults/s/HtBZFzpQ5h)",
+        "It used the vacant Saint Mary's College campus in Marion County. (Historic Heartland Trails, \"Uncover Saint Mary's College: A Kentucky Legacy Lives On\": https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/)"
+      ]
+    }
   }
 ]
