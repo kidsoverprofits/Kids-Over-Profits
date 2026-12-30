@@ -69,6 +69,9 @@ php scripts/discover-articles.php --dry-run --max-facilities 40 --no-topics   # 
 # "Gordonstoun") and is filed by the step above, else it is filed under the industry in general (related_category_news,
 # as "Move to <industry>" with nothing picked; Indian boarding schools go to their own page). 'tti' and 'neither' wait.
 # The AI's one-sentence reason is in the article's notes and its Recently done line; Undo as above
+# A batch whose call failed (both clouds held) is kept in option kop_related_ai_pending (ids, local AI key, since) and
+# asked about again as it was, minus any reviewed, linked or filed since, until an answer comes or a week passes
+# (2026-12-30): a batch rebuilt from the queue had another key, so the local AI's saved answer was never taken.
 # Then a waiting article from a Claude research agent (submitted_by KOP_AGENT_NEWS_SENDER) linked to a TTI program, with a
 # summary and not a front page title (kop_facdisc_site_title()), is approved by 'auto'; one whose link is already live is
 # rejected as a duplicate (kop_facdisc_approve_agent_news(), owner 2026-12-05). Undo in Recently done; never decided twice

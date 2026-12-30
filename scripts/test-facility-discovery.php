@@ -369,6 +369,25 @@ $q->exec("UPDATE news_submissions SET status = 'submitted' WHERE id = 1");
 $q->exec("DELETE FROM related_category_news WHERE news_id = 1");
 $check('an undone filing is never redone', kop_facdisc_sort_related($q, true, 10, $fake) === array() && $calls === 0);
 $check('no answer at all (out of calls) changes nothing', kop_facdisc_sort_related($q, true, 10, function () { throw new Exception('rate limit'); }) === array());
+
+// A batch whose call failed is asked about again as it was, under the same key, though a newer article has come in
+// since (the local AI's saved answer is found by that key; a rebuilt batch never had it, 2026-12-30).
+$ins->execute(array(8, 'Group home closes', 'A group home for adults closed.', '[]', null));
+$ins->execute(array(9, 'Clinic fined', 'A clinic was fined.', '[]', null));
+kop_facdisc_sort_related($q, true, 10, function () { throw new Exception('Gemini rate limit (AI budget) | saved for the local AI'); });
+$held = get_option('kop_related_ai_pending', array());
+$check('a failed batch is kept with its articles and key', ($held['ids'] ?? null) === array(9, 8) && strpos((string) ($held['key'] ?? ''), 'facdisc-about:') === 0, json_encode($held));
+$ins->execute(array(10, 'Newer story', 'A newer story came in.', '[]', null));
+kop_facdisc_sort_related($q, true, 10, function () { throw new Exception('rate limit'); });
+$check('...and kept as it was while calls still fail', get_option('kop_related_ai_pending', array()) === $held);
+$asked = '';
+kop_facdisc_sort_related($q, true, 10, function ($prompt) use (&$asked) { $asked = $prompt; return '{"articles":[]}'; });
+$check('the next answer is for the same articles, not the newer one', strpos($asked, "#9\n") !== false && strpos($asked, "#8\n") !== false
+    && strpos($asked, "#10\n") === false);
+$check('...and the kept batch is let go once it is answered', get_option('kop_related_ai_pending', 'gone') === 'gone');
+$asked = '';
+kop_facdisc_sort_related($q, true, 10, function ($prompt) use (&$asked) { $asked = $prompt; return '{"articles":[]}'; });
+$check('then the queue is read as usual', strpos($asked, "#10\n") !== false);
 $GLOBALS['kop_test_wpdb_writes'] = false;
 $GLOBALS['kop_test_options'] = array();
 

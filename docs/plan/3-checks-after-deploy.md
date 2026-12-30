@@ -328,7 +328,13 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   was recorded only at the first :00 after its enrich. **Fixed 2026-12-24:** a submitted article waits for the enrich,
   up to 12 hours (`kop_closure_waits_for_enrich()`). Check a week on: no new Closure scan answer older than a day on
   the AI Usage line, and news_closure_scans rows for new articles dated after their `_kop_ai_backfilled_at`.
-  Facilities from News (3 stuck) not checked yet.
+  **Facilities from News, cause found 2026-12-24, fixed 2026-12-30:** the 3 are from `kop_facdisc_sort_related()`
+  (jobs saved Dec 12 07:50, Dec 20 20:00, Dec 22 07:50, each with both clouds held). Its key is the md5 of the batch's
+  article ids, and the batch was rebuilt each run as the newest 10 waiting articles with a summary and no link. Between
+  runs the set changed: the enrich fills summaries at :25 and the next :50 run links the names it found (11903 and
+  11905 linked 08:50 Dec 12; 11967-11969 08:50 Dec 22; 11961 20:15 Dec 20), so the held batch never recurred. Now a
+  failed batch is kept (option `kop_related_ai_pending`) and asked about again under its key until answered, a week
+  at most. Check a week on: no Facilities from News answer older than a day on the AI Usage line.
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;

@@ -107,6 +107,9 @@ function get_option($name, $default = false) {
 }
 // Stored only for a test on a scratch copy (kop_test_wpdb_writes); a no-op everywhere else, as before.
 function update_option($name = '', $value = null) { if (!empty($GLOBALS['kop_test_wpdb_writes'])) $GLOBALS['kop_test_options'][$name] = $value; return true; }
+if (!function_exists('delete_option')) {
+    function delete_option($name = '') { unset($GLOBALS['kop_test_options'][$name]); return true; }
+}
 /* Only the pages the templates actually look up by slug. Returning null for
  * everything used to mean the facility page's "where to report this" callout
  * was never rendered by this harness at all, so a break in it would have gone

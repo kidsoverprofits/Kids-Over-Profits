@@ -1581,33 +1581,61 @@ function kop_facdisc_sort_related(PDO $pdo, $write = true, $limit = 10, $ask = n
     $read = is_array($read) ? array_intersect_key($read, array_flip($waiting)) : array();
 
     $index = kop_facdisc_alias_index($pdo);
-    $batch = array();
-    foreach ($rows as $r) {
+    $asks = function (array $r) use ($filed, $company, $read, $index, $first) {
         $nid = (int) $r['id'];
-        if (isset($filed[$nid]) || isset($company[$nid])) continue;
-        if (isset($read[$nid]) && (($read[$nid]['about'] ?? '') !== '' || (int) ($read[$nid]['tries'] ?? 0) >= 2)) continue;
-        if (function_exists('kop_news_error_page_summary') && kop_news_error_page_summary($r['summary'])) continue;
+        if (isset($filed[$nid]) || isset($company[$nid])) return false;
+        if (isset($read[$nid]) && (($read[$nid]['about'] ?? '') !== '' || (int) ($read[$nid]['tries'] ?? 0) >= 2)) return false;
+        if (function_exists('kop_news_error_page_summary') && kop_news_error_page_summary($r['summary'])) return false;
         // A name that is a program's or a company's on record, not linked yet (links are made when an article is
         // saved): it is about one of ours, so a person looks.
         foreach (kop_normalize_facility_mentions($r['facilities_mentioned'] ?? '') as $m) {
             $fid = !empty($m['facility_id']) ? (int) $m['facility_id'] : kop_resolve_mention_to_facility((string) $m['name'], $index);
-            if ($fid !== null && (int) $fid <= $first) continue 2;
+            if ($fid !== null && (int) $fid <= $first) return false;
         }
-        $batch[$nid] = $r;
-        if (count($batch) >= $limit) break;
+        return true;
+    };
+
+    // A batch whose call failed is asked about again, the same articles under the same key, until an answer comes:
+    // the local AI saves the prompt under that key, and a batch rebuilt from the queue an hour later (new articles
+    // read by the enrich join it, newly linked ones leave) never had that key again, so the answer was never taken
+    // (3 answers left this way, 2026-12-12 to 12-22, docs/plan/3-checks-after-deploy.md). Kept a week, as the job is.
+    $pending = get_option('kop_related_ai_pending', array());
+    $pending = is_array($pending) && !empty($pending['ids']) && time() - (int) ($pending['since'] ?? 0) < 7 * DAY_IN_SECONDS
+        ? $pending : array();
+    $batch = array();
+    if ($pending) {
+        $want = array_flip(array_map('intval', $pending['ids']));
+        foreach ($rows as $r) {
+            if (isset($want[(int) $r['id']]) && $asks($r)) $batch[(int) $r['id']] = $r;
+        }
+        if (!$batch) $pending = array();   // every one of them was reviewed, linked or filed since
     }
+    if (!$pending) {
+        foreach ($rows as $r) {
+            if (!$asks($r)) continue;
+            $batch[(int) $r['id']] = $r;
+            if (count($batch) >= $limit) break;
+        }
+    }
+    if (!$batch && $write && get_option('kop_related_ai_pending')) delete_option('kop_related_ai_pending');
     if (!$batch) return array();
+    $local_key = $pending ? (string) $pending['key'] : 'facdisc-about:' . md5(implode(',', array_keys($batch)));
 
     try {
         $prompt = kop_facdisc_about_prompt(array_values($batch));
         require_once get_stylesheet_directory() . '/api/ai-providers.php';
         $raw = $ask ? call_user_func($ask, $prompt) : kop_ai_generate_alternating($prompt, array('maxTokens' => 1500,
-            'temperature' => 0.1, 'localKey' => 'facdisc-about:' . md5(implode(',', array_keys($batch)))));
+            'temperature' => 0.1, 'localKey' => $local_key));
         $data = is_array($raw) ? $raw : kop_ai_extract_json((string) $raw);
     } catch (Throwable $e) {
-        // Out of calls or no answer: the same articles are asked about on a later run.
+        // Out of calls or no answer: the same articles are asked about on a later run, under the same key.
+        if ($write) {
+            update_option('kop_related_ai_pending', array('ids' => $pending ? array_map('intval', $pending['ids']) : array_keys($batch),
+                'key' => $local_key, 'since' => $pending ? (int) $pending['since'] : time()), false);
+        }
         return array();
     }
+    if ($write && $pending) delete_option('kop_related_ai_pending');
     $answers = array();
     $choices = kop_facdisc_about_choices();
     foreach ((array) ($data['articles'] ?? array()) as $a) {
