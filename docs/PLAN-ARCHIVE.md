@@ -2871,7 +2871,7 @@ holds none of them; the NY Post article of 6/20/2026 (news 213) covers the first
 
 What is known (CourtListener search `"Education Plus Corporation"`, type r, 2026-10-14):
 - Most are in the Northern District of New York (`nynd`, 3:26-cv-01397 onward), cause 18 U.S.C. 1962 (RICO),
-  nature of suit 360 personal injury; a few are in the Southern and Eastern Districts (Pizzoferrato,
+  nature of suit 360 personal injury; a few are in the Southern and Eastern Districts (V.P.,
   1:26-cv-03396 E.D.N.Y. filed 2026-06-05 and 1:26-cv-05250 S.D.N.Y.; Savinovich, 1:26-cv-08085 S.D.N.Y.).
   Older: Kohlhaus v. Education Plus Corp., 3:23-cv-01453 (N.D.N.Y., 2023-11-19).
 - Defendants named on Doe v. Education Plus Corporation (3:26-cv-01397): Education Plus Corporation, Betty,
