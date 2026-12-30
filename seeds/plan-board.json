@@ -1,6 +1,6 @@
 {
- "built": "2026-12-28 20:00 UTC",
- "source": "e55712dc9f815c62d0c56d7308dcd1b6b6c9c311",
+ "built": "2026-12-30 18:33 UTC",
+ "source": "54bfc34b86530ebbc6ee7dacde38097ff2120838",
  "sections": [
   {
    "key": "2",
@@ -1614,19 +1614,24 @@
        "id": "2.4:28-utah-congregate-care-licences-not-tracked",
        "lead": "28 Utah congregate care licences not tracked",
        "text": "**28 Utah congregate care licences not tracked** (2026-12-28): autism therapy centers, family support centers, children's shelters and a few others, listed in kop-pipeline's `scrapers/ut_not_tracked.json`. Say which to add; the rest get `excluded`.",
-       "ask": "",
+       "ask": "Which of the 28 Utah congregate care licences should the Utah inspection scraper add?",
        "date": "2026-12-28",
-       "why": "",
-       "go": [],
+       "why": "The scraper reads none of them now; the ones you pick go on its list and the rest are marked excluded.",
+       "go": [
+        {
+         "label": "The 28 licences",
+         "url": "https://github.com/kidsoverprofits/kop-pipeline/blob/main/scrapers/ut_not_tracked.json"
+        }
+       ],
        "choices": [],
-       "time": "",
+       "time": "10 min",
        "kind": "do",
        "focus": false,
        "steps": [],
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "3b350029cfd4"
+       "hash": "53a7d1f33f39"
       }
      ]
     },
@@ -5727,7 +5732,7 @@
       {
        "id": "4.4:follow-up-emails-the-owner-decides-what-goes-out",
        "lead": "Follow-up emails: the owner decides what goes out",
-       "text": "**Follow-up emails: the owner decides what goes out** (owner, 2026-12-22, on the pending facility edits: \"i don't like that. i don't like that at all.\"). Approving or rejecting any submission whose sender asked to hear back sends a fixed form letter 10 minutes later (`kop_followup_run()` / `kop_followup_compose()` in `inc/submission-followup.php`). The approved letter says the submission \"has been reviewed and added to\" the site and thanks them, even when what was added is a survivor's account kept private, or a parent's account of their son's death (#63). There is no admin way to stop one email: the only stop is the link inside the email. Nine data suggestions are held for this (2.3 #19). Options the owner picked from (2026-12-22): a \"Don't send the update\" control for admins on the card; no \"added\" wording for testimony that stays private; hold every email for the owner's OK instead of sending on a timer; a gentler letter the owner approves. Ask the owner which of these to build before writing code; whatever is built covers every kind in `kop_followup_kinds()`, the Review inbox cards and Submissions Review, and the app's admin mode (the app follows the website). **Built 2026-12-22** (owner: \"build a toggle that is switched off by default\", and decided items not sent go to their own queue): `send_ok` switch per follow-up, off by default; \"Send the update email\" checkbox on Review inbox and Submissions Review cards; queue \"Update emails not sent\" (`inc/review-inbox/followups.php`). The app reaches both through the Review inbox web view. Still open: - Step (owner): the receipt mailed at sign-up and the public form still promise \"We will email this address once, when it has been reviewed\" (`kop_followup_send_receipt()`, `kop_followup_fields()`); say whether to reword them. - Step: after deploy, open Review inbox on the site and on a phone-width window; check a held data card (#80) shows the switch unticked and nothing has been mailed for the nine held rows.",
+       "text": "**Follow-up emails: the owner decides what goes out** (owner, 2026-12-22, on the pending facility edits: \"i don't like that. i don't like that at all.\"). Approving or rejecting any submission whose sender asked to hear back sends a fixed form letter 10 minutes later (`kop_followup_run()` / `kop_followup_compose()` in `inc/submission-followup.php`). The approved letter says the submission \"has been reviewed and added to\" the site and thanks them, even when what was added is a survivor's account kept private, or a parent's account of their son's death (#63). There is no admin way to stop one email: the only stop is the link inside the email. Nine data suggestions are held for this (2.3 #19). Options the owner picked from (2026-12-22): a \"Don't send the update\" control for admins on the card; no \"added\" wording for testimony that stays private; hold every email for the owner's OK instead of sending on a timer; a gentler letter the owner approves. Ask the owner which of these to build before writing code; whatever is built covers every kind in `kop_followup_kinds()`, the Review inbox cards and Submissions Review, and the app's admin mode (the app follows the website). **Built 2026-12-22** (owner: \"build a toggle that is switched off by default\", and decided items not sent go to their own queue): `send_ok` switch per follow-up, off by default; \"Send the update email\" checkbox on Review inbox and Submissions Review cards; queue \"Update emails not sent\" (`inc/review-inbox/followups.php`). The app reaches both through the Review inbox web view. Still open:",
        "ask": "",
        "date": "2026-12-22",
        "why": "",
@@ -5736,11 +5741,26 @@
        "time": "",
        "kind": "do",
        "focus": false,
-       "steps": [],
+       "steps": [
+        {
+         "id": "say-whether-to-reword-the-receipt-mailed-at-sign-u",
+         "label": "Say whether to reword the receipt mailed at sign-up and the public form, which still promise \"We will email this address once, when it has been reviewed\" (`kop_followup_send_receipt()`, `kop_followup_fields()`)",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "open-review-inbox-on-the-site-and-on-a-phone-width",
+         "label": "Open Review inbox on the site and on a phone-width window; check a held data card (#80) shows the switch unticked and nothing has been mailed for the nine held rows",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "86fda70b7686"
+       "hash": "02cd1597cc59"
       },
       {
        "id": "4.4:plan-board-open-work-from-the-october-cloud-sessions",
@@ -6169,9 +6189,9 @@
       {
        "id": "4.6:family-foundation-school-lawsuits-one-record-per-case",
        "lead": "Family Foundation School lawsuits, one record per case",
-       "text": "**Family Foundation School lawsuits, one record per case** (owner, Plan Board 2026-10-25). The ~33 federal suits against Education Plus Corporation (2026; background PLAN-ARCHIVE.md 3.23): one lawsuit record per docket, each linked to record 12050 and to NATSAP, seeded through `seeds/lawsuits.json` with docket numbers and full court names so the nightly status check follows them (a `KOP_COURTLISTENER_TOKEN` for 30+ dockets). Plaintiffs filed under initials or as Doe stay that way everywhere. Then 3.23's steps 2-5: read each complaint, staff named as defendants onto the record's staff list cited to the complaint, and the wiki line for entry 533.",
+       "text": "**Family Foundation School lawsuits, one record per case** (owner, Plan Board 2026-10-25). The ~33 federal suits against Education Plus Corporation (2026; background PLAN-ARCHIVE.md 3.23): one lawsuit record per docket, each linked to record 12050 and to NATSAP, seeded through `seeds/lawsuits.json` with docket numbers and full court names so the nightly status check follows them (a `KOP_COURTLISTENER_TOKEN` for 30+ dockets). Plaintiffs filed under initials or as Doe stay that way everywhere. Then 3.23's steps 2-5: read each complaint, staff named as defendants onto the record's staff list cited to the complaint, and the wiki line for entry 533. **Records published 2026-12-30** (owner's yes that day): 36 cases, one per docket, all linked to 12050; the lead case (3:26-cv-01397) is row 353, the other 35 are in `seeds/lawsuits.json`. NATSAP is listed on the 34 whose docket names it: not Nestor (3:26-cv-01856, first complaint leaves it out) and not Candito (3:26-cv-01817, the free docket copy lists no defendants; PACER would show them). Doe v. NBT Bank (3:26-cv-02402, class action against the bank only) is not seeded. Only the lead complaint was read, so the other summaries say so. Two pairs share a caption and carry the docket number in the name. Still open: read the other complaints and the late December 2026 amended ones, the staff list, the wiki line, and the January 28, 2027 conference.",
        "ask": "",
-       "date": "2026-10-25",
+       "date": "2026-12-30",
        "why": "",
        "go": [],
        "choices": [],
@@ -6182,7 +6202,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "f77e8caf34a1"
+       "hash": "cbb1d7f85d6f"
       },
       {
        "id": "4.6:imports-approve-error-pages",
@@ -6241,9 +6261,9 @@
       {
        "id": "4.6:research-tasks-worked-2026-11-19-tti-research-channel-owner",
        "lead": "Research tasks worked 2026-11-19 (tti-research channel, owner picked: Liparote, marketing companies and trade groups, federal funding, network map; 22 tasks)",
-       "text": "**Research tasks worked 2026-11-19 (tti-research channel, owner picked: Liparote, marketing companies and trade groups, federal funding, network map; 22 tasks)**: 14 answered in `seeds/research-tasks.json`, 2 of them settled (Teens In Crisis, Teen Revitalization: `seeds/marketers.json` fills version 3, with the new `dropNotes`), 8 left open (Liparote, Help My Teen, Lifelines, 2 Boot Camp, Exceed, AMATS, NATC, Evoke Cascades). The cloud session had no research key, no `tmp/prod.sqlite` and no kop-data checkout. Still open: a. **Sources sent** (2026-11-19, 4bf078d9): 53 sent (38 website, 8 lawsuit, 7 article), 3 already held; file deleted. The 12 answers and 2 settled cards imported (checked on the live list). No Wayback copies to archive. The 18c fixes: all applied 2026-11-19 (see c). b. **Owner checks**: Liparote v. Discovery Ranch (D. Utah 2:26-cv-00503) on PACER for an Aug 4, 2026 dismissal; Help My Teen and Lifelines Family Services filings at the Utah Division of Corporations; Wayback captures of teenswithproblems.com (about 2002) and 2bootcamp.com (about 2003); AMATS's formation in the Georgia and Oregon business registries; whether NATWC (National Association of Therapeutic Wilderness Camping, Markleysburg PA, last seen 2010) dissolved; a USAspending recipient search for Evoke at Cascades / Evoke Therapy Programs. c. **Record fixes the answers point to: all applied 2026-11-19** (owner: \"Apply all of A-M; add the fill code\"). Federal funding (kop-data `federal-funding/proposals.json`): KidsPeace, Youth For Tomorrow, Northern Virginia JDC (2b20187), MercyFirst \"raised to\" and Shenandoah Valley 2021-June 2023 / still running (e8c8a85). The YFT entry already on record 12825 rewritten by `seeds/facility-records.json` (seed version 173, 50b451d4, ref kept). The other four cards were still waiting in Review inbox > Federal funding at the 11:52 mirror, so they need no record edit. New fill code: `kop_tradeorgs_apply_fills()` (`seeds/tradeorgs.json` version 3) and `replaceItems` / `dropItems` for both fills (`kop_seed_fill_edit_list()`), 8ee09ca7: OBH Council founded 1996, five founders, IRS name and EIN, chairs, NATSAP 2024; the live NATSAP lobbying line swapped for the corrected one; NIPSA, SBSA, YATA Active. Marketers version 4: Best Choice per-enrollment fee and lead network, Exceed keeps Vive and drops Sunset Bay and Oklahoma ATC (Exceed card answered). The reputation article's 2006 paragraph corrected too (`natsap-reputation-plans` seed_version 4). Network map (kop-data 7b9edad): Laurel Hills merged into Laurel Oaks, Hastings Youth Academy node (record 100694) + rebrand line to Deep Creek, Journey Home unpinned from record 9672; rebuild dispatched (kop-pipeline run 44586798615). **After deploy**: check /trade-organizations/ (OBH Council, NATSAP, NIPSA, SBSA, YATA) and /marketing-companies/ (Best Choice, Exceed) show the fills; record 12825's facility page shows $30.2M; the map shows Laurel Oaks with the Ramsay and UHS lines and Hastings -> Deep Creek. Open: Journey Home's staff lines (Andrea Jones, Donovan Tagaloa, Emily Smith) still on the FHW node: whose program were they at? Re-checked on production 2026-11-19 (16:25): `kop_federal_funding_edits` does not exist; only record 12825 held an ff entry of the three, already rewritten. The live NATSAP record (tradeorgs_master 1) had the fill's lobbying line but not congress.gov H.R. 1738 (added; the NABH release is there as `prnewswire.com` without www). Owner: NATSAP is closed. Source: its board's October 2026 wind-down email, quoted by All Kinds of Therapy (2026-10-19; sent to Websites Sent In): status set to **Closing** (dues fund work \"through January 1\", final conference January 25-27, 2027) with a notes line and that link, on the record and in the seed record. The actual end date and the lawsuits it cites are a research task (`trade-organizations:natsap-did-it-shut-down-…`). **Research task answered 2026-11-19, not settled:** NATSAP has not shut down yet. natsap.org is up and lists the \"2027 Final Annual Conference, January 27-28, 2027 in Provo, UT\" (the email said January 25-27); the latest Form 990 is FY2024 (ProPublica, filed 2025-11-17, no final return). The board's \"multi-count lawsuits\" are the Family Foundation School RICO suits (#15 above: about 35 federal dockets, June 22 to October 29, 2026, lead Doe v. Education Plus Corp., N.D.N.Y. 3:26-cv-01397), which name NATSAP as a defendant; none is in `lawsuits` yet (#15 still open). The lead docket went to lawsuit review with all docket numbers in its notes (drop that card if #15 seeds it). Open: (a) owner: OK the NATSAP record line naming the suits and the Provo/January 27-28 conference (shown in session 2026-11-19); (b) **after January 28, 2027**: re-check natsap.org, a final Form 990 and Maryland SDAT, then set NATSAP to Closed with the date and source and settle the task.",
+       "text": "**Research tasks worked 2026-11-19 (tti-research channel, owner picked: Liparote, marketing companies and trade groups, federal funding, network map; 22 tasks)**: 14 answered in `seeds/research-tasks.json`, 2 of them settled (Teens In Crisis, Teen Revitalization: `seeds/marketers.json` fills version 3, with the new `dropNotes`), 8 left open (Liparote, Help My Teen, Lifelines, 2 Boot Camp, Exceed, AMATS, NATC, Evoke Cascades). The cloud session had no research key, no `tmp/prod.sqlite` and no kop-data checkout. Still open: a. **Sources sent** (2026-11-19, 4bf078d9): 53 sent (38 website, 8 lawsuit, 7 article), 3 already held; file deleted. The 12 answers and 2 settled cards imported (checked on the live list). No Wayback copies to archive. The 18c fixes: all applied 2026-11-19 (see c). b. **Owner checks**: Liparote v. Discovery Ranch (D. Utah 2:26-cv-00503) on PACER for an Aug 4, 2026 dismissal; Help My Teen and Lifelines Family Services filings at the Utah Division of Corporations; Wayback captures of teenswithproblems.com (about 2002) and 2bootcamp.com (about 2003); AMATS's formation in the Georgia and Oregon business registries; whether NATWC (National Association of Therapeutic Wilderness Camping, Markleysburg PA, last seen 2010) dissolved; a USAspending recipient search for Evoke at Cascades / Evoke Therapy Programs. c. **Record fixes the answers point to: all applied 2026-11-19** (owner: \"Apply all of A-M; add the fill code\"). Federal funding (kop-data `federal-funding/proposals.json`): KidsPeace, Youth For Tomorrow, Northern Virginia JDC (2b20187), MercyFirst \"raised to\" and Shenandoah Valley 2021-June 2023 / still running (e8c8a85). The YFT entry already on record 12825 rewritten by `seeds/facility-records.json` (seed version 173, 50b451d4, ref kept). The other four cards were still waiting in Review inbox > Federal funding at the 11:52 mirror, so they need no record edit. New fill code: `kop_tradeorgs_apply_fills()` (`seeds/tradeorgs.json` version 3) and `replaceItems` / `dropItems` for both fills (`kop_seed_fill_edit_list()`), 8ee09ca7: OBH Council founded 1996, five founders, IRS name and EIN, chairs, NATSAP 2024; the live NATSAP lobbying line swapped for the corrected one; NIPSA, SBSA, YATA Active. Marketers version 4: Best Choice per-enrollment fee and lead network, Exceed keeps Vive and drops Sunset Bay and Oklahoma ATC (Exceed card answered). The reputation article's 2006 paragraph corrected too (`natsap-reputation-plans` seed_version 4). Network map (kop-data 7b9edad): Laurel Hills merged into Laurel Oaks, Hastings Youth Academy node (record 100694) + rebrand line to Deep Creek, Journey Home unpinned from record 9672; rebuild dispatched (kop-pipeline run 44586798615). **After deploy**: check /trade-organizations/ (OBH Council, NATSAP, NIPSA, SBSA, YATA) and /marketing-companies/ (Best Choice, Exceed) show the fills; record 12825's facility page shows $30.2M; the map shows Laurel Oaks with the Ramsay and UHS lines and Hastings -> Deep Creek. Open: Journey Home's staff lines (Andrea Jones, Donovan Tagaloa, Emily Smith) still on the FHW node: whose program were they at? Re-checked on production 2026-11-19 (16:25): `kop_federal_funding_edits` does not exist; only record 12825 held an ff entry of the three, already rewritten. The live NATSAP record (tradeorgs_master 1) had the fill's lobbying line but not congress.gov H.R. 1738 (added; the NABH release is there as `prnewswire.com` without www). Owner: NATSAP is closed. Source: its board's October 2026 wind-down email, quoted by All Kinds of Therapy (2026-10-19; sent to Websites Sent In): status set to **Closing** (dues fund work \"through January 1\", final conference January 25-27, 2027) with a notes line and that link, on the record and in the seed record. The actual end date and the lawsuits it cites are a research task (`trade-organizations:natsap-did-it-shut-down-…`). **Research task answered 2026-11-19, not settled:** NATSAP has not shut down yet. natsap.org is up and lists the \"2027 Final Annual Conference, January 27-28, 2027 in Provo, UT\" (the email said January 25-27); the latest Form 990 is FY2024 (ProPublica, filed 2025-11-17, no final return). The board's \"multi-count lawsuits\" are the Family Foundation School RICO suits (#15 above: about 35 federal dockets, June 22 to October 29, 2026, lead Doe v. Education Plus Corp., N.D.N.Y. 3:26-cv-01397), which name NATSAP as a defendant; they were published as 36 records on 2026-12-30 (#15). Open: (a) owner: OK the NATSAP record line naming the suits and the Provo/January 27-28 conference (shown in session 2026-11-19); (b) **after January 28, 2027**: re-check natsap.org, a final Form 990 and Maryland SDAT, then set NATSAP to Closed with the date and source and settle the task.",
        "ask": "NATSAP closing",
-       "date": "2026-11-19",
+       "date": "2026-12-30",
        "why": "",
        "go": [],
        "choices": [],
@@ -6283,7 +6303,7 @@
        "left": "The record says 'Closing'. NATSAP has not shut down; its final conference is January 27-28, 2027 (plan 4.6 item 18c). Waiting on that date.",
        "status": "waiting",
        "touched": "2026-11-19",
-       "hash": "562b1d2727f1"
+       "hash": "957761b5e67d"
       },
       {
        "id": "4.6:program-website-scan-2026-11-19-gao-prep-call-2026-11-30",
