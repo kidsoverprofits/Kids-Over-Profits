@@ -44,7 +44,8 @@ php api/scan-closure-reports.php --type=closure   # on the server (ea-php82): dr
 # Bill corrections and new bills by hand: seeds/legislation-updates.json + seeds/legislation.json (inc/legislation-updates.php, bump 'version')
 php -d extension=pdo_sqlite -d extension=mbstring scripts/test-status-checks.php   # parsing, matching, what is a change, runs with a made-up AI
 # A CourtListener docket feed is read without its own <updated> stamp (kop_sc_cl_feed_steady(), 2026-12-30): a feed with no
-# entries stamps the fetch time, so the docket was never "unchanged" and went to the AI every night.
+# entries stamps the fetch time, so the docket was never "unchanged" and went to the AI every night. A feed with no
+# <entry> is replaced by the docket page (?order_by=desc), which still gives the court and the dates filed and terminated.
 php api/check-record-statuses.php [--kind=bill --ids=19] [apply]   # on the server (ea-php82): dry run prints what it finds
 # News discovery (scripts/discover-articles.php, cPanel cron 01:30 + 13:30 Central, docs/news-processor/README.md): r/troubledteens, Google News
 # topic queries, then the facility sweep: every record and every name it has had (closed too), distinctive names several to one Google News

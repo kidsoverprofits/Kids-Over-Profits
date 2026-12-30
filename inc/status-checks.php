@@ -673,8 +673,11 @@ function kop_sc_check_lawsuit(array $suit) {
                 $terminated = kop_sc_clean_date($docket['terminated']);
                 $ref = 'cl:' . $docket['docket_id'] . '|' . $terminated;
                 // The docket's feed lists its newest entries; the page itself starts at the oldest.
-                $text = kop_sc_html_text(kop_sc_cl_feed_steady(kop_sc_cl_fetch('https://www.courtlistener.com/docket/' . $docket['docket_id'] . '/feed/')), 9000);
-                if (strlen($text) < 100) {
+                $feed = (string) kop_sc_cl_fetch('https://www.courtlistener.com/docket/' . $docket['docket_id'] . '/feed/');
+                $text = kop_sc_html_text(kop_sc_cl_feed_steady($feed), 9000);
+                // A feed with no entries (nothing in the RECAP Archive) says only the case name; the docket page still
+                // gives the court, the dates filed and terminated and the last known filing (lawsuit 247, 2026-12-30).
+                if (strlen($text) < 100 || stripos($feed, '<entry') === false) {
                     $text = kop_sc_html_text(kop_sc_cl_fetch($url . (strpos($url, '?') === false ? '?' : '&') . 'order_by=desc'), 9000);
                 }
                 $text = trim('Case: ' . $docket['case_name'] . ($docket['court'] !== '' ? ' (' . $docket['court'] . ')' : '')) . "\n" . $text

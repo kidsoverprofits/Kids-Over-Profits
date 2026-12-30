@@ -327,5 +327,28 @@ check('an empty feed reads the same whenever it is fetched',
 check('a feed with entries keeps each entry\'s own date', strpos(kop_sc_cl_feed_steady($feed('2019-04-25T00:00:00-07:00', $entry)), '<updated>2019-04-25T00:00:00-07:00</updated><summary>') !== false
     && substr_count(kop_sc_cl_feed_steady($feed('2019-04-25T00:00:00-07:00', $entry)), '<updated>') === 1);
 
+// A feed with no entries falls back to the docket page, which still gives the dates (lawsuit 247, 2026-12-30).
+$fetched = array();
+$sent = '';
+$suit247 = array('id' => 247, 'case_name' => 'Steakley v. Universal Health Services', 'case_number' => '2:09-cv-02725', 'court' => 'U.S. District Court for the Western District of Tennessee',
+    'jurisdiction' => 'Federal', 'status' => 'filed', 'outcome' => '', 'settlement_amount' => '', 'source_urls' => '[]', 'document_urls' => '[]',
+    '_sc_ref' => 'cl:12659320|', '_sc_url' => 'https://www.courtlistener.com/docket/12659320/steakley/', '_sc_hash' => '', '_sc_outcome' => '');
+$page = '<html><body><h1>Steakley v. Universal Health Services, Inc.</h1><p>Date Filed: Nov. 5, 2009</p><p>Date Terminated: July 30, 2010</p>'
+    . '<p>Date of Last Known Filing: July 30, 2010</p><p>There are no entries for this docket in the RECAP Archive.</p></body></html>';
+$GLOBALS['kop_sc_fetch_stub'] = function ($url) use (&$fetched, $feed, $entry, $page) {
+    $fetched[] = $url;
+    if (strpos($url, '/feed/') !== false) return $feed(gmdate('c'), strpos($url, '/12659320/') !== false ? '' : $entry);
+    if (strpos($url, '/docket/') !== false) return $page;
+    return '';
+};
+$GLOBALS['kop_sc_ai_stub'] = function ($prompt) use (&$sent) { $sent = $prompt; return '{"same_case": true, "status": "closed", "outcome": "", "quote": "Date Terminated: July 30, 2010"}'; };
+kop_sc_check_lawsuit($suit247);
+check('an empty feed falls back to the docket page, and its dates reach the AI',
+    count(array_filter($fetched, function ($u) { return strpos($u, 'order_by=desc') !== false; })) === 1 && strpos($sent, 'Date Terminated: July 30, 2010') !== false, implode(' ', $fetched));
+$fetched = array();
+kop_sc_check_lawsuit(array_merge($suit247, array('_sc_ref' => 'cl:14890099|', '_sc_url' => 'https://www.courtlistener.com/docket/14890099/walker/')));
+check('a feed with entries is read alone', !array_filter($fetched, function ($u) { return strpos($u, 'order_by=desc') !== false; }), implode(' ', $fetched));
+unset($GLOBALS['kop_sc_fetch_stub'], $GLOBALS['kop_sc_ai_stub']);
+
 echo $failures ? "\n$failures FAILED\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);

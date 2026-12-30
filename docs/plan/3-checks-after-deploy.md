@@ -342,9 +342,11 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   Services, CourtListener docket 12659320), whose feed has no entries: CourtListener stamps such a feed's `<updated>`
   with the fetch time, so the text differed nightly, the docket went to the AI every night (Dec 25-30) and the prompt
   never came again. The stamp is now dropped (`kop_sc_cl_feed_steady()`). Check after the next nightly run: lawsuit 247's
-  record_status_sources row says "same" and no Bill and lawsuit updates AI call is logged for it. Still open: with an
-  empty feed the check never sees that docket's filings (it does not fall back to the docket page unless the feed text
-  is under 100 characters).
+  record_status_sources row says "same" and no Bill and lawsuit updates AI call is logged for it. A feed with no
+  entries now falls back to the docket page (`?order_by=desc`: court, dates filed and terminated, last known filing),
+  so each such docket is asked about once more on the first night after deploy, then reads "same". Check that lawsuit
+  247 is asked once (its page says terminated July 30, 2010) and not again the night after; if it is, the page text
+  moves (the December donation banner is the likely part) and needs stripping like the feed stamp.
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;
