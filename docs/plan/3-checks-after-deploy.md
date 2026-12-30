@@ -342,10 +342,11 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
    [Directory](https://kidsoverprofits.org/tti-program-index/?view=location) location tab with "ohio wildrness camp" offers it
    as a "Did you mean" button that finds it. Watch the popup's speed on a misspelled search the first time after a deploy
    (the name index is built once a day) and whether near misses look unrelated; report them with the popup's flag.
-53. **Serious violations scan on post** (2026-12-22): the next scraper run's log prints "serious violations scan read N new or
-   changed reports" per batch (or a scan error). The catch-up already ran by hand on the server on 2026-12-22 (43,519
+53. **Serious violations scan on post** (2026-12-22): confirmed 2026-12-30 by an Arizona scraper run: its batch log read
+   "serious violations scan read 15 new or changed reports, 4 new findings queued for review", and the server holds the
+   15 scan rows and the 4 pending AZ cards (ids 3828-3831). The catch-up already ran by hand on the server on 2026-12-22 (43,519
    reports, 215 cards added, 206 pending withdrawn; backup `~/kop-backups/inspection-highlights-2026-12-22-before-rescan.json`).
-   Still to look at: the 29 Oregon cards (label "Substantiated abuse: ...") at
+   Still to look at: the 29 Oregon cards (label "Substantiated abuse: ...") and the 4 new Arizona cards at
    [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox).
 54. **NATSAP's three new leaders** (seeds/tradeorgs.json version 4, 2026-12-28): after the hourly people sync,
    [People](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-people) has Megan Stokes, Derek Daley and
