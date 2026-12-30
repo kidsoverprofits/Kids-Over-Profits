@@ -3131,6 +3131,2472 @@
         }
       ],
       "news_ids": []
+    },
+    {
+      "case_name": "C.R. v. Education Plus Corporation",
+      "case_number": "6:26-cv-01409",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-07-21",
+      "status": "in_progress",
+      "plaintiffs": [
+        "C.R."
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Linda Drake",
+        "Franklin Central School District",
+        "Ivan Fras",
+        "Diane Geer",
+        "Paul Geer",
+        "Debbi Knack",
+        "Lackawanna College",
+        "Oneonta City School District",
+        "Susan Runge",
+        "Audra Towsley",
+        "Ted Towsley",
+        "United Health Services Hospitals, Inc.",
+        "Village of Hancock Police Department",
+        "Doe defendants (not named)"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/73652588/cr-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "S.H. v. Education Plus Corporation",
+      "case_number": "3:26-cv-01412",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-07-21",
+      "status": "in_progress",
+      "plaintiffs": [
+        "S.H."
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Jan Cheripko",
+        "Ivan Fras",
+        "Garnet Health Medical Center Catskills-Callicoon",
+        "Lackawanna College",
+        "Jackie Petriella",
+        "Joseph Petriella",
+        "Susan Runge",
+        "Village of Hancock Police Department",
+        "Doe defendants (not named)"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/73653503/sh-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Saez v. Education Plus Corporation",
+      "case_number": "3:26-cv-01450",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-07-24",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Saez"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Boyds Mills",
+        "Paul Geer",
+        "High Focus Centers",
+        "Highlights for Children, Inc.",
+        "Michael Losicco",
+        "Penn Medicine Princeton Health",
+        "Princeton House Behavioral Health",
+        "Sullivan County Community College",
+        "The Trustees of the University of Pennsylvania",
+        "Village of Hancock Police Department",
+        "Doe defendants (not named)"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/73680135/saez-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Van Arsdale v. Education Plus Corporation",
+      "case_number": "3:26-cv-01462",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-06-29",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Van Arsdale"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Suzanne Cusack",
+        "Linda Drake",
+        "Ivan Fras",
+        "Diane Geer",
+        "Garnet Health Medical Center Catskills-Callicoon",
+        "Paul Geer",
+        "Half Hollow Hills Central School District",
+        "Village of Hancock Police Department",
+        "Lackawanna College",
+        "Susan Runge",
+        "Villa Veritas Foundation Inc.",
+        "Highlights for Children, Inc.",
+        "Boyds Mills"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. It was first filed on June 29, 2026 in the Eastern District of New York (1:26-cv-03885) and moved to the Northern District on July 29, 2026. The defendants listed include those added by the July 30, 2026 amended complaint. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/73689457/van-arsdale-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Barley v. Education Plus Corporation",
+      "case_number": "3:26-cv-01493",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-03",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Barley"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Edward Anderson",
+        "Matthew Dingle",
+        "Lackawanna College",
+        "Michael Losicco",
+        "Roxanne Losicco",
+        "Joseph Petriella",
+        "Christopher Stein",
+        "The Eastridge Corporation",
+        "Village of Hancock Police Department",
+        "Randy Whiting"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/73716649/barley-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Cowan-Johnson v. Education Plus Corporation",
+      "case_number": "6:26-cv-01560",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-13",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Cowan-Johnson"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Ascension Alexian Brothers Behavioral Health Hospital",
+        "Camelot Care Centers, Inc.",
+        "Paul Geer",
+        "Specialized Education Services, Inc.",
+        "Town of Hancock, New York",
+        "Village of Hancock Police Department",
+        "Doe defendants (not named)"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74649405/cowan-johnson-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Valentine v. Education Plus Corporation",
+      "case_number": "3:26-cv-01563",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-14",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Valentine"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Lackawanna College",
+        "Nancy Newcomb",
+        "Susan Runge",
+        "Christine Speicher",
+        "Town of Hancock, New York",
+        "Village of Hancock Police Department",
+        "Tom Wood"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74652858/valentine-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Boza II v. Education Plus Corporation",
+      "case_number": "3:26-cv-01609",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-21",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Boza II"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Lackawanna College",
+        "Susan Runge",
+        "Town of Hancock, New York",
+        "Village of Hancock Police Department"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74683819/boza-ii-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Bruin v. Education Plus Corporation",
+      "case_number": "3:26-cv-01654",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Bruin"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74723103/bruin-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Lewis v. Education Plus Corporation",
+      "case_number": "3:26-cv-01655",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Lewis"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Tommy Cummings",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74717760/lewis-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Bartolomeo v. Education Plus Corporation",
+      "case_number": "3:26-cv-01656",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-08-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Bartolomeo"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Diane Geer",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Village of Hancock Police Department"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74717762/bartolomeo-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Haham v. Education Plus Corporation",
+      "case_number": "3:26-cv-01735",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-14",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Haham"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Michael Losicco",
+        "Roxy Losicco",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Village of Hancock Police Department"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74787917/haham-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Dellinger v. Education Plus Corporation",
+      "case_number": "3:26-cv-01767",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-17",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Dellinger"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Altior Healthcare, LLC",
+        "Innercept, LLC",
+        "PT Innercept Inc.",
+        "Pine Tree Equity III, LP",
+        "Pine Tree Equity IV, LP",
+        "Pine Tree Equity Partners, LLC"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. It also names Innercept, LLC and Altior Healthcare, LLC. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74808026/dellinger-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "V.P. v. Education Plus Corporation",
+      "case_number": "3:26-cv-01777",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-06-05",
+      "status": "in_progress",
+      "plaintiffs": [
+        "V.P."
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Suzanne Cusack",
+        "Linda Drake",
+        "Diane Geer",
+        "Garnet Health Medical Center Catskills-Callicoon",
+        "Village of Hancock Police Department",
+        "Ivan Fras",
+        "Lackawanna College",
+        "Northern Valley Regional High School District at Demarest",
+        "Paul Geer",
+        "Susan Runge",
+        "Town of Hancock, New York",
+        "Villa Veritas Foundation Inc."
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Personal injury"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a personal injury case. It was the first of these suits, filed on June 5, 2026 in the Eastern District of New York (1:26-cv-03396). It moved to the Southern District (1:26-cv-05250) on June 22 and to the Northern District on September 18, 2026. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74814875/vp-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "J.K. v. Education Plus Corporation",
+      "case_number": "3:26-cv-01780",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-18",
+      "status": "in_progress",
+      "plaintiffs": [
+        "J.K."
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Paul Geer",
+        "Susan Runge",
+        "Doe defendants (not named)"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74824810/jk-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Bellows v. Education Plus Corporation",
+      "case_number": "3:26-cv-01784",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-21",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Bellows"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74830099/bellows-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Candito v. Education Plus Corporation",
+      "case_number": "3:26-cv-01817",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-23",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Candito"
+      ],
+      "defendants": [
+        "Education Plus Corporation"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [],
+      "claims": [],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The free copy of the docket does not list the other defendants, so only the company in the case name is shown here. An amended complaint was filed on December 28, 2026. KOP has not read either complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74844166/candito-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Frank v. Education Plus Corporation",
+      "case_number": "3:26-cv-01839",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Frank"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Garnet Health Medical Center Catskills",
+        "West Milford Township Board of Education"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74865320/frank-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Zobell v. Education Plus Corporation",
+      "case_number": "3:26-cv-01840",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Zobell"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74865249/zobell-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Capsouras v. Education Plus Corporation",
+      "case_number": "3:26-cv-01841",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Capsouras"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Paul Geer"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74866056/capsouras-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Sullivan v. Education Plus Corporation (3:26-cv-01842)",
+      "case_number": "3:26-cv-01842",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Sullivan"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74874348/sullivan-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Sullivan v. Education Plus Corporation (3:26-cv-01849)",
+      "case_number": "3:26-cv-01849",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Sullivan"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74867792/sullivan-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Nestor v. Education Plus Corporation",
+      "case_number": "3:26-cv-01856",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-09-28",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Nestor"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Paul Geer"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. Unlike most of the related cases, the first complaint does not name the National Association of Therapeutic Schools and Programs (NATSAP). An amended complaint was filed on December 28, 2026, which KOP has not read. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74873891/nestor-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "M.P. v. Education Plus Corporation",
+      "case_number": "3:26-cv-01866",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-01",
+      "status": "in_progress",
+      "plaintiffs": [
+        "M.P."
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Four Winds, Inc.",
+        "Greyhound Lines, Inc."
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74904073/mp-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Kelly v. Education Plus Corporation",
+      "case_number": "3:26-cv-01867",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-01",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Kelly"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Paul Geer",
+        "Susan Runge"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74908056/kelly-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Baldwin v. Education Plus Corporation",
+      "case_number": "3:26-cv-02076",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-07",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Baldwin"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Paul Geer",
+        "Acadia Healthcare Company, Inc.",
+        "Aspen Education Group, Inc.",
+        "Aspen Youth, Inc.",
+        "Bain Capital Private Equity, LP",
+        "CRC Health Group, Inc.",
+        "CRC Health, LLC",
+        "SUWS of the Carolinas, Inc."
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. It also names companies tied to other programs: Aspen Education Group, CRC Health, Acadia Healthcare, Bain Capital Private Equity and SUWS of the Carolinas. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74935580/baldwin-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Tell v. Education Plus Corporation",
+      "case_number": "3:26-cv-02087",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-08",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Tell"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc."
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74942344/tell-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Verbin v. Education Plus Corporation",
+      "case_number": "3:26-cv-02095",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-12",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Verbin"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Paul Geer",
+        "Tom Wood"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74952747/verbin-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Haggerty v. Education Plus Corporation",
+      "case_number": "3:26-cv-02107",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-13",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Haggerty"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Binghamton City School District",
+        "Lackawanna College"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74959909/haggerty-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Caponera v. Education Plus Corporation",
+      "case_number": "3:26-cv-02118",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-15",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Caponera"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Paul Geer",
+        "Lackawanna College"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74975133/caponera-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Savinovich v. Education Plus Corporation",
+      "case_number": "3:26-cv-02155",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-20",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Savinovich"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Paul Geer"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. An earlier version was filed on September 16, 2026 in the Southern District of New York (1:26-cv-08085). The plaintiff dropped it on October 19 and filed this case the next day. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/74992694/savinovich-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Brooks v. Education Plus Corporation",
+      "case_number": "3:26-cv-02228",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-29",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Brooks"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Paul Geer",
+        "Garnet Health Medical Center Catskills-Callicoon"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/75050492/brooks-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Blythe v. Education Plus Corporation",
+      "case_number": "3:26-cv-02229",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-29",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Blythe"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Village of Hancock Police Department"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/75041854/blythe-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Mintegui v. Education Plus Corporation",
+      "case_number": "3:26-cv-02230",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-10-29",
+      "status": "in_progress",
+      "plaintiffs": [
+        "Mintegui"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "NBT Bancorp Inc.",
+        "NBT Bank, N.A.",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "French Woods Performing Arts Inc.",
+        "Paul Geer",
+        "Lackawanna College",
+        "Susan Runge"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/75046071/mintegui-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Doe v. Education Plus Corporation (3:26-cv-02395)",
+      "case_number": "3:26-cv-02395",
+      "court": "United States District Court for the Northern District of New York",
+      "jurisdiction": "Federal",
+      "filing_date": "2026-11-20",
+      "status": "in_progress",
+      "plaintiffs": [
+        "John Doe"
+      ],
+      "defendants": [
+        "Education Plus Corporation",
+        "Betty Argiros",
+        "Cindy Argiros",
+        "Emmanuel Argiros",
+        "Chapel Hill Land Holdings LLC",
+        "County of Delaware, New York",
+        "Delaware County Board of Supervisors",
+        "Delaware County Sheriff's Office",
+        "K9-5 Inc.",
+        "Kasos Co Family LP",
+        "Kasos Enterprises LLC",
+        "The Hancock Herald",
+        "Village of Hancock, New York",
+        "National Association of Therapeutic Schools and Programs",
+        "Jeffrey Brain",
+        "Boyds Mills",
+        "Highlights for Children, Inc.",
+        "Eagle Valley Search, Rescue and Recovery Team, Inc.",
+        "Sysco Corporation",
+        "Sysco Syracuse, LLC",
+        "Town of Hancock, New York",
+        "Linda Drake",
+        "French Woods Performing Arts Inc.",
+        "Diane Geer",
+        "Paul Geer",
+        "Village of Hancock Police Department",
+        "Susan Runge"
+      ],
+      "facilities_mentioned": [
+        "Family Foundation School (Hancock, New York)"
+      ],
+      "staff_mentioned": [
+        "Paul Geer",
+        "Emmanuel \"Mike\" Argiros"
+      ],
+      "organizations_mentioned": [
+        "National Association of Therapeutic Schools and Programs"
+      ],
+      "claims": [
+        "Civil racketeering (RICO, 18 U.S.C. 1962)"
+      ],
+      "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
+      "settlement_amount": "",
+      "summary": "One of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York, filed in 2026 against Education Plus Corporation and others. The docket lists it as a civil racketeering (RICO) case. The National Association of Therapeutic Schools and Programs (NATSAP) is one of the defendants. The defendants shown here come from the docket. KOP has not read this case's complaint.",
+      "source_urls": [
+        "https://www.courtlistener.com/docket/75158115/doe-v-education-plus-corporation/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "New York",
+        "Family Foundation School",
+        "closed facility",
+        "RICO",
+        "NATSAP"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 12050,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
     }
   ],
   "updates": [
@@ -3463,6 +5929,11 @@
     {
       "lawsuit_id": 13,
       "facility_id": 10335,
+      "link_type": "primary"
+    },
+    {
+      "lawsuit_id": 353,
+      "facility_id": 12050,
       "link_type": "primary"
     }
   ],
