@@ -335,6 +335,16 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   11905 linked 08:50 Dec 12; 11967-11969 08:50 Dec 22; 11961 20:15 Dec 20), so the held batch never recurred. Now a
   failed batch is kept (option `kop_related_ai_pending`) and asked about again under its key until answered, a week
   at most. Check a week on: no Facilities from News answer older than a day on the AI Usage line.
+  **Fact fold (2026-12-30):** its one stuck answer (job Dec 13) was pruned with its log, so the program is unknown. Its
+  key was the prompt, which marks each line WAITING or ON HAND: a line approved before the retry changed the prompt.
+  The key is now the unit and the chunk's line keys (`kop_fold_ai_local_key()`).
+  **Bill and lawsuit updates (2026-12-30):** the answer saved Dec 24 08:37 is lawsuit 247 (Steakley v. Universal Health
+  Services, CourtListener docket 12659320), whose feed has no entries: CourtListener stamps such a feed's `<updated>`
+  with the fetch time, so the text differed nightly, the docket went to the AI every night (Dec 25-30) and the prompt
+  never came again. The stamp is now dropped (`kop_sc_cl_feed_steady()`). Check after the next nightly run: lawsuit 247's
+  record_status_sources row says "same" and no Bill and lawsuit updates AI call is logged for it. Still open: with an
+  empty feed the check never sees that docket's filings (it does not fall back to the docket page unless the feed text
+  is under 100 characters).
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;

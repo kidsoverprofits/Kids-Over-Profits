@@ -660,13 +660,24 @@ function kop_fold_ai_parse($reply, array $ids, array $ask) {
     return $out;
 }
 
+/**
+ * The local AI's key for a chunk: the unit, the lines sent (each line's key is its id and words, kop_fold_ai_lkey())
+ * and the lines asked. Not the prompt itself: a waiting line approved before the retry turns WAITING into ON HAND in
+ * the prompt, which gave it another key, so an answer the local AI had saved was never taken (2026-12-30). A line
+ * whose words changed still gets a new question.
+ */
+function kop_fold_ai_local_key($unit, array $ids, array $ask, array $lk) {
+    $keys = function (array $list) use ($lk) { return implode('|', array_map(function ($id) use ($lk) { return $lk[$id]; }, $list)); };
+    return 'fold:' . $unit . ':' . md5($keys($ids) . '#' . $keys($ask));
+}
+
 /** The AI call (a test sets $GLOBALS['kop_fold_ai_call'] to answer without the network). Throws what the providers threw. */
-function kop_fold_ai_call($prompt) {
-    if (!empty($GLOBALS['kop_fold_ai_call']) && is_callable($GLOBALS['kop_fold_ai_call'])) return (string) call_user_func($GLOBALS['kop_fold_ai_call'], $prompt);
+function kop_fold_ai_call($prompt, $local_key = null) {
+    if (!empty($GLOBALS['kop_fold_ai_call']) && is_callable($GLOBALS['kop_fold_ai_call'])) return (string) call_user_func($GLOBALS['kop_fold_ai_call'], $prompt, $local_key);
     require_once get_stylesheet_directory() . '/api/ai-providers.php';
     $GLOBALS['kop_ai_job'] = kop_fold_ai_job();
     try {
-        return kop_ai_generate_alternating($prompt, array('maxTokens' => 4000, 'temperature' => 0.1));
+        return kop_ai_generate_alternating($prompt, array('maxTokens' => 4000, 'temperature' => 0.1, 'localKey' => (string) $local_key));
     } finally {
         unset($GLOBALS['kop_ai_job']);
     }
@@ -764,7 +775,7 @@ function kop_fold_ai_judge(array $rg, array &$S, array $x) {
         $chunk_key = substr(md5(implode('|', array_map(function ($id) use ($lk) { return $lk[$id]; }, $ch['ids']))), 0, 12);
         try {
             $S['ai_calls'] = ($S['ai_calls'] ?? 0) + 1;
-            $reply = kop_fold_ai_call($prompt);
+            $reply = kop_fold_ai_call($prompt, kop_fold_ai_local_key($rg['unit'], $ch['ids'], $ch['ask'], $lk));
         } catch (Throwable $e) {
             $msg = $e->getMessage();
             $S['ai_errors'][] = $rg['unit'] . ': ' . mb_substr($msg, 0, 200);

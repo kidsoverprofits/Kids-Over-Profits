@@ -315,5 +315,17 @@ if (!file_exists($mirror)) {
     check('settled and closed lawsuits are not checked', !array_filter($suits, function ($s) { return in_array($s['status'], array('settled', 'closed'), true); }));
 }
 
+// A docket feed with no entries stamps <updated> with the moment it was fetched: without that stamp the same docket
+// reads the same each night, so it is "unchanged" and a held prompt comes again (lawsuit 247, 2026-12-30).
+$feed = function ($stamp, $entries) {
+    return '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Docket updates for A v. B, 2:09-cv-1</title>'
+        . '<updated>' . $stamp . '</updated><author><name>Free Law Project</name></author>' . $entries . '</feed>';
+};
+$entry = '<entry><title>Entry #34</title><updated>2019-04-25T00:00:00-07:00</updated><summary>Order of dismissal</summary></entry>';
+check('an empty feed reads the same whenever it is fetched',
+    kop_sc_html_text(kop_sc_cl_feed_steady($feed('2026-12-30T18:52:44.097496+00:00', ''))) === kop_sc_html_text(kop_sc_cl_feed_steady($feed('2026-12-31T08:37:01.1+00:00', ''))));
+check('a feed with entries keeps each entry\'s own date', strpos(kop_sc_cl_feed_steady($feed('2019-04-25T00:00:00-07:00', $entry)), '<updated>2019-04-25T00:00:00-07:00</updated><summary>') !== false
+    && substr_count(kop_sc_cl_feed_steady($feed('2019-04-25T00:00:00-07:00', $entry)), '<updated>') === 1);
+
 echo $failures ? "\n$failures FAILED\n" : "\nAll passed\n";
 exit($failures ? 1 : 0);

@@ -302,9 +302,21 @@ function kop_test_fact_fold_ai(callable $check, callable $w, callable $get, call
     $d1 = $w($F1, $inc, 'Injury: Staff ignored a camper\'s asthma attack on a mountain hike.', '2025-07-01', 304);
     $d2 = $w($F1, $inc, 'Injury: Counselors waited before calling for help when a camper had an asthma attack at the lake.', '2025-07-03', 305);
 
+    // The local AI's key stays when only a line's WAITING/ON HAND label changes, and changes with its words (2026-12-30).
+    $lk1 = array(1 => kop_fold_ai_lkey(1, 'A line'), 2 => kop_fold_ai_lkey(2, 'Another line'));
+    $lk2 = array(1 => kop_fold_ai_lkey(1, 'A line, reworded'), 2 => $lk1[2]);
+    $k1 = kop_fold_ai_local_key('r:1', array(1, 2), array(1), $lk1);
+    $check('fact-fold: the local AI key is the unit and the lines, not the prompt',
+        $k1 === kop_fold_ai_local_key('r:1', array(1, 2), array(1), $lk1) && strpos($k1, 'fold:r:1:') === 0
+        && $k1 !== kop_fold_ai_local_key('r:1', array(1, 2), array(1), $lk2)
+        && $k1 !== kop_fold_ai_local_key('r:1', array(1, 2), array(2), $lk1)
+        && $k1 !== kop_fold_ai_local_key('r:2', array(1, 2), array(1), $lk1));
+    $keys_seen = array();
+
     $calls = 0;
     $plan = 'bad';
-    $GLOBALS['kop_fold_ai_call'] = function ($prompt) use (&$calls, &$plan) {
+    $GLOBALS['kop_fold_ai_call'] = function ($prompt, $local_key = null) use (&$calls, &$plan, &$keys_seen) {
+        $keys_seen[] = $local_key;
         $calls++;
         if ($plan === 'bad') return 'Sorry, here is my reading: line 1 looks like line 2.';
         $num = array();

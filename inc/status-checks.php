@@ -549,6 +549,20 @@ function kop_sc_recent_filing_text($docketId, $count = 3, $chars = 1800) {
     return $out !== '' ? "\n\nNEWEST FILINGS" . $out : '';
 }
 
+/**
+ * A docket feed without its own <updated> stamp (the one before the first entry). In a feed with entries it is the
+ * newest entry's date, which that entry carries too; in a feed with none it is the moment of the fetch, so the text
+ * differed every night: the docket was never "unchanged", it went to the AI each night, and a prompt saved for the
+ * local AI never came again (lawsuit 247, Steakley v. Universal Health Services, 2026-12-24 to 12-30).
+ */
+function kop_sc_cl_feed_steady($raw) {
+    $raw = (string) $raw;
+    $cut = stripos($raw, '<entry');
+    $head = $cut === false ? $raw : substr($raw, 0, $cut);
+    $head = preg_replace('#<updated>[^<]*</updated>#i', '', $head, 1);
+    return $cut === false ? $head : $head . substr($raw, $cut);
+}
+
 /** A docket link already on the record (CourtListener, Justia dockets), for cases CourtListener's search did not find. */
 function kop_sc_lawsuit_docket_link(array $suit) {
     foreach (array('source_urls', 'document_urls') as $col) {
@@ -659,7 +673,7 @@ function kop_sc_check_lawsuit(array $suit) {
                 $terminated = kop_sc_clean_date($docket['terminated']);
                 $ref = 'cl:' . $docket['docket_id'] . '|' . $terminated;
                 // The docket's feed lists its newest entries; the page itself starts at the oldest.
-                $text = kop_sc_html_text(kop_sc_cl_fetch('https://www.courtlistener.com/docket/' . $docket['docket_id'] . '/feed/'), 9000);
+                $text = kop_sc_html_text(kop_sc_cl_feed_steady(kop_sc_cl_fetch('https://www.courtlistener.com/docket/' . $docket['docket_id'] . '/feed/')), 9000);
                 if (strlen($text) < 100) {
                     $text = kop_sc_html_text(kop_sc_cl_fetch($url . (strpos($url, '?') === false ? '?' : '&') . 'order_by=desc'), 9000);
                 }

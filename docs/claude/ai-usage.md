@@ -17,6 +17,8 @@ php -d extension=mbstring scripts/test-ai-usage.php
 # At most KOP_FOLD_AI_CALLS_PER_RUN (10) calls an hourly run, each checked against the budget first (kop_fold_ai_budget_ok()); a spent
 # budget or a provider's limit stops only the AI part (the rules go on) and the record waits on kop_fold_state.ai_todo. A full pass of the
 # 11-02 mirror: about 160 calls, ~306k tokens, 16 hourly runs; afterwards only new or changed lines are asked (answers cached per line).
+# Its local AI key is the unit and the chunk's line keys (kop_fold_ai_local_key(), 2026-12-30), not the prompt, so a line approved
+# before the retry (WAITING -> ON HAND in the prompt) no longer loses the local AI's saved answer.
 php -d extension=pdo_sqlite -d extension=mbstring -d memory_limit=2G scripts/fold-dry-run.php --ai-estimate     # calls, lines, tokens; no call
 php -d extension=pdo_sqlite -d extension=mbstring -d memory_limit=2G scripts/fold-dry-run.php --ai --facility=N # real calls, one record, writes nothing
 (kop-pipeline) python scripts/fornits-crawl.py                   # resumable, one request per 3 s
