@@ -39379,8 +39379,29 @@
      "url": "https://www.allkindsoftherapy.com/blog/natsap-board-annouces-closure",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Read in Chrome on 2026-12-30. The January 25-27 dates in the board's October 19 email (as reproduced by All Kinds of Therapy) were marked tentative; the event page has the final dates. The page gives the venue address as 777 N Palisade Drive, Orem, UT 84097, though its description says Provo.",
+    "claims": [
+     {
+      "claim": "NATSAP's final conference runs January 27-28, 2027",
+      "url": "https://members.natsap.org/events/Details/2027-annual-conference-1736224",
+      "quote": "Wednesday, January 27, 2027 9:00 AM - Thursday, January 28, 2027 12:00 PM (MST)"
+     },
+     {
+      "claim": "It is held at Cirque Lodge in Utah",
+      "url": "https://members.natsap.org/events/Details/2027-annual-conference-1736224",
+      "quote": "This final event will be held at the Cirque Lodge program in their Provo, Utah location on January 27th and 28th."
+     }
+    ],
+    "by": "Claude session 2026-12-30",
+    "at": "2026-12-30"
+   },
+   "settled": {
+    "text": "The event page gives January 27-28, 2027, matching the update on Investigatory Spotlight: NATSAP (post 1025); no change to the post needed.",
+    "at": "2026-12-30"
+   }
   }
  ],
- "built": "2026-12-30 18:48"
+ "built": "2026-12-30 18:53"
 }
