@@ -18057,5 +18057,200 @@
         "pastTTIJobs": []
       }
     }
+  },
+  {
+    "id": 12347,
+    "unique_name": "Crater Lake School",
+    "version": 3,
+    "note": "Owner 2026-12-30: type, gender, ages and capacity (NATSAP 2003 list, Woodbury 2000), past owner, two Oregon DHS licensing lines, three operating-period notes, four incidents, six notes and 13 staff (Woodbury Reports 1997-2002, The Bulletin 2004, Los Angeles Times and AP 1991, JTSP 2019); Bobbi Christensen's entry made fuller. Everything seeded in version 2 kept.",
+    "source": "The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01",
+    "source_url": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+    "facility": {
+      "identification": {
+        "name": "Crater Lake School",
+        "currentName": "",
+        "otherNames": [],
+        "pastNames": [],
+        "legalName": "",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [
+          "Bobbi Christensen, formerly known as Bobbi Trott (program owner in 2000, president in 2004)"
+        ],
+        "knownReferrers": []
+      },
+      "facilityDetails": {
+        "type": "Boarding School",
+        "capacity": 25,
+        "currentCensus": null,
+        "ageRange": {
+          "min": 13,
+          "max": 18
+        },
+        "gender": "Co-ed"
+      },
+      "fieldNotes": {
+        "facilityDetails.type": [
+          "Boarding School (NATSAP member list, archived 2003-01-02: https://web.archive.org/web/20030102072213/http://www.natsap.org:80/programs_list.asp)"
+        ],
+        "facilityDetails.gender": [
+          "Co-ed (NATSAP member list, archived 2003-01-02: https://web.archive.org/web/20030102072213/http://www.natsap.org:80/programs_list.asp)"
+        ],
+        "facilityDetails.ageRange": [
+          "13 to 18 (NATSAP member list, archived 2003-01-02: https://web.archive.org/web/20030102072213/http://www.natsap.org:80/programs_list.asp)"
+        ],
+        "facilityDetails.capacity": [
+          "25 (Woodbury Reports, August 2000: https://www.strugglingteens.com/archives/2000/8/visit01.html)"
+        ]
+      },
+      "licensing": [
+        "Oregon Department of Human Services: boarding school license due to expire at the end of January 2004; the school's president told the state she would not renew it (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Oregon Department of Human Services: refused a higher-level license to operate as a residential treatment center, October 2003 (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)"
+      ],
+      "operatingPeriod": {
+        "startYear": 1997,
+        "endYear": 2004,
+        "status": "Closed",
+        "yearsOfOperation": "1997-2004",
+        "notes": [
+          "Opened August 29, 1997 (Woodbury Reports, October 1997: https://www.strugglingteens.com/archives/1997/10/news03.html)",
+          "Closed since August 2003, when regulators closed it down; in January 2004 the state said it would not reopen (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+          "Founders: The Bulletin says Bobbi Christensen opened the school with her then-husband (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/); Woodbury Reports calls David A. Giem, M.D., the founder (Woodbury Reports, December 2000: https://www.strugglingteens.com/archives/2000/12/seen01.html)"
+        ]
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "1998 to 2003: State documents dating back to 1998 show chronic runaways, mishandled prescription drugs, food and heating fuel shortages, harsh discipline and a sex-related conviction of a staff member, The Bulletin reported. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+          "2003-05: Abuse: A staff member assaulted a student, and when the student tried to call police the phone cord was ripped from the receiver, according to a state incident report cited by The Bulletin. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+          "2003-08: Runaway: After regulators closed the school, staff took students camping in Washington, where a 17-year-old student left unnoticed and kayaked across Puget Sound from Blake Island to Seattle. Police and the Coast Guard searched into the night. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+          "Reported 2004-01: Investigation: The Oregon Attorney General's Office was investigating allegations of misleading marketing and failure to make refunds. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)"
+        ]
+      },
+      "notes": [
+        "Bobbi Christensen opened the school in 1997 with her then-husband. In 1991, when she was known as Bobbi Trott, she had agreed in a legal settlement to close a California camp and never to operate a similar facility again. That camp's problems included the deaths of three teens and four would-be rescuers in a Sierra Nevada lake. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Christensen said the settlement was binding only in California. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In January 1999, while running the school, she was on the first board of NATSAP, the programs' trade association. (Woodbury Reports, \"NATSAP Launched\", April 1999: https://www.strugglingteens.com/archives/1999/4/news01.html)",
+        "State documents going back to 1998 record concerns about runaways, mishandled prescription drugs, shortages of food and heating fuel, and harsh discipline. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "A state incident report says a staff member assaulted a student in May 2003, and that the phone cord was ripped out when the student tried to call police. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In August 2003 state officials told the school to send the children home. That October the state refused it a higher-level license. (The Bulletin, \"Officials angered over troubled school\", 2003-12-12: https://bendbulletin.com/?p=385742)",
+        "After The Bulletin and KATU-TV reported on the school and Christensen's history in December 2003, Governor Ted Kulongoski said, \"They should have been barred.\" (The Bulletin, \"Officials angered over troubled school\", 2003-12-12: https://bendbulletin.com/?p=385742)",
+        "In January 2004 Christensen gave up on reopening the school and said she would not renew its license. The Oregon Attorney General's Office was then investigating allegations of misleading marketing and unpaid refunds. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Connection: Bobbi Trott and her husband, Tim Christiansen (as the paper spelled it), operated Camp O'Neal in California. In February 1990 three teenage residents of the camp fell through thin ice at Convict Lake and died, and four adults, two of them camp staff, drowned trying to save them. State officials then disclosed that the camp had a history of violating licensing standards, including alleged improper supervision, and its license was suspended in March 1990. In February 1991 the couple agreed to the permanent revocation of the license and pledged never to become involved in a similar business. They denied state allegations that they had mismanaged the camp. (Los Angeles Times, \"State Revokes License of Troubled Camp\", 1991-02-26: https://drive.google.com/file/d/1gOjmvg6MK18ZHeSqIue1gLZ5Y3J0cdoU/view) The state Department of Social Services also banned the camp's owners for life from participating in any community care facility. (Associated Press in The Press Democrat, \"Camp where boys drowned loses license\", 1991-02-27, p. 6: https://drive.google.com/file/d/1D0-MslPJ41fM8b_2bcWg1J-VvDlcU8mD/view) The Bulletin identified Trott as Bobbi Christensen, president of Crater Lake School; she said the settlement was binding only in California. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Licensing: The state refused a license to treat severely impaired teenagers, and state records and interviews indicated the school had already been admitting and treating them, The Bulletin reported. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "School's response: In August 1998 Christensen wrote that state agencies had found \"no substantiation\" to allegations made against the school. (Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html)",
+        "NATSAP: One of the founding programs (Journal of Therapeutic Schools and Programs, vol. XI, 2019, \"A Brief History of the National Association of Therapeutic Schools and Programs, Reprinted and Updated\", p. 20: https://www.researchgate.net/publication/335482080). Bobbi Christensen sat on the first board of directors (Woodbury Reports, April 1999: https://www.strugglingteens.com/archives/1999/4/news01.html) and chaired the 2001 conference (Journal of Therapeutic Schools and Programs, vol. XI, 2019, \"A Brief History of the National Association of Therapeutic Schools and Programs, Reprinted and Updated\", p. 24: https://www.researchgate.net/publication/335482080).",
+        "Funding: New Jersey's Lawrence Township School District paid between $25,000 and $35,000 each for two special-needs students to attend in the year before January 2004. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Census: 19 students on July 18, 2000. (Woodbury Reports, August 2000: https://www.strugglingteens.com/archives/2000/8/visit01.html)"
+      ],
+      "staff": {
+        "administrator": [
+          {
+            "name": "Bobbi Christensen (formerly Bobbi Trott)",
+            "role": "Former Co-founder, Owner and President (1997, 2000, 2004)",
+            "pastJobs": "Co-operator - Camp O'Neal (before 1991)",
+            "source": "The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/; Woodbury Reports, August 2000: https://www.strugglingteens.com/archives/2000/8/visit01.html; Los Angeles Times, \"State Revokes License of Troubled Camp\", 1991-02-26: https://drive.google.com/file/d/1gOjmvg6MK18ZHeSqIue1gLZ5Y3J0cdoU/view",
+            "sourceUrl": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+            "personId": 1998
+          },
+          {
+            "name": "Tim Christensen",
+            "role": "Former Co-founder (1997-1998), died April 1998",
+            "pastJobs": "Co-operator - Camp O'Neal (before 1991)",
+            "source": "Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html; The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/; Los Angeles Times, \"State Revokes License of Troubled Camp\", 1991-02-26: https://drive.google.com/file/d/1gOjmvg6MK18ZHeSqIue1gLZ5Y3J0cdoU/view (spelled Christiansen)",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1998/8/news04.html"
+          },
+          {
+            "name": "David A. Giem, M.D.",
+            "role": "Former Founder, Headmaster (1997) and Medical Director (1998)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 1997: https://www.strugglingteens.com/archives/1997/8/np01.html; Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html; Woodbury Reports, December 2000: https://www.strugglingteens.com/archives/2000/12/seen01.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1997/8/np01.html"
+          },
+          {
+            "name": "Eric Thomas",
+            "role": "Former Headmaster (1998-1999)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html; Woodbury Reports, April 1999: https://www.strugglingteens.com/archives/1999/4/seen02.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1998/8/news04.html"
+          },
+          {
+            "name": "Scott F. Young",
+            "role": "Former Headmaster (1999)",
+            "pastJobs": "Staff - Raven's Way, Alaska (before 1999)",
+            "source": "Woodbury Reports, April 1999: https://www.strugglingteens.com/archives/1999/4/seen02.html; Woodbury Reports, July 1999: https://www.strugglingteens.com/archives/1999/7/seen03.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1999/4/seen02.html"
+          },
+          {
+            "name": "Steve Long",
+            "role": "Former Program Director (2000) and Director (2001)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 2000: https://www.strugglingteens.com/archives/2000/8/visit01.html; Woodbury Reports, March 2001: https://www.strugglingteens.com/archives/2001/3/seen01.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/2000/8/visit01.html"
+          },
+          {
+            "name": "Rick Snyder",
+            "role": "Former Program Director (2000-2001)",
+            "pastJobs": "Staff - Rocky Mountain Academy (before 2000)",
+            "source": "Woodbury Reports, December 2000: https://www.strugglingteens.com/archives/2000/12/seen03.html; Woodbury Reports, March 2001: https://www.strugglingteens.com/archives/2001/3/seen01.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/2000/12/seen03.html"
+          }
+        ],
+        "notableStaff": [
+          {
+            "name": "Tony Swan",
+            "role": "Former Clinical Director (1999)",
+            "pastJobs": "Staff - Raven's Way, Alaska (before 1999)",
+            "source": "Woodbury Reports, July 1999: https://www.strugglingteens.com/archives/1999/7/seen03.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1999/7/seen03.html"
+          },
+          {
+            "name": "Dr. Melnick",
+            "role": "Former Psychiatrist (1999)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, April 1999: https://www.strugglingteens.com/archives/1999/4/seen02.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1999/4/seen02.html"
+          },
+          {
+            "name": "David Hedelman, M.A.",
+            "role": "Former Therapist (2000)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 2000: https://www.strugglingteens.com/archives/2000/8/visit01.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/2000/8/visit01.html"
+          },
+          {
+            "name": "Dr. Don Bars",
+            "role": "Former Consultant (1999)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, July 1999: https://www.strugglingteens.com/archives/1999/7/seen01.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1999/7/seen01.html"
+          },
+          {
+            "name": "Delana Heidrich",
+            "role": "Former Teacher (2000) and Head Teacher (2001)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, December 2000: https://www.strugglingteens.com/archives/2000/12/seen03.html; Woodbury Reports, April 2002: https://www.strugglingteens.com/archives/2002/4/seennheard.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/2000/12/seen03.html"
+          },
+          {
+            "name": "Ernie Patterson",
+            "role": "Former Faculty (1998)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1998/8/news04.html"
+          },
+          {
+            "name": "Kristin Daly",
+            "role": "Former Faculty (1998)",
+            "pastJobs": "",
+            "source": "Woodbury Reports, August 1998: https://www.strugglingteens.com/archives/1998/8/news04.html",
+            "sourceUrl": "https://www.strugglingteens.com/archives/1998/8/news04.html"
+          }
+        ],
+        "pastTTIJobs": []
+      }
+    }
   }
 ]
