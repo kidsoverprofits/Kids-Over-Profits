@@ -70,12 +70,28 @@ $check('a current operator filed as a past one is "moved"', count($rows) === 1 &
 
 $b = $a;
 $b['identification']['otherNames'] = array();
-$b['staff']['administrator'] = array(array('name' => 'Jane Roe', 'role' => 'Executive Director', 'pastJobs' => ''));
+$b['staff']['administrator'] = array(array('name' => 'Jane Roe', 'role' => 'Admissions Director', 'pastJobs' => ''));
 $b['ttiPractices'] = array();
 $rows = $kinds($stored(kop_corrections_diff($a, $b)));
 $check('a removed name is a correction', in_array('Other names:removed:Pine Ridge>', $rows, true), implode(' | ', $rows));
-$check('a staff member\'s changed role is a correction', in_array('Administrators:changed:Jane Roe (Director)>Jane Roe (Executive Director)', $rows, true));
+$check('a staff member\'s role that only gains words is new detail, not a correction', !preg_grep('/^Administrators:/', $rows), implode(' | ', $rows));
 $check('an unticked practice is a correction', in_array('Practices:removed:Level system>', $rows, true));
+
+// A staff entry made fuller (owner 2026-12-30, Crater Lake School): new detail, kept as an addition, never shown.
+$p = $a;
+$p['staff']['administrator'] = array(array('name' => 'Bobbi Trott Christensen', 'role' => 'Founder, President', 'personId' => 1998));
+$q = $p;
+$q['staff']['administrator'] = array(array('name' => 'Bobbi Christensen (formerly Bobbi Trott)', 'role' => 'Former Co-founder, Owner and President (1997, 2000, 2004)', 'personId' => 1998));
+$rows = kop_corrections_diff($p, $q);
+$check('a fuller name and role are one addition, nothing shown', $kinds($rows) === array('Administrators:added:Bobbi Trott Christensen (Founder, President)>Bobbi Christensen (formerly Bobbi Trott) (Former Co-founder, Owner and President (1997, 2000, 2004))')
+    && !$stored($rows), implode(' | ', $kinds($rows)));
+$r2 = $p;
+$r2['staff']['administrator'][0]['role'] = 'Admissions Coordinator';
+$check('a role that drops words is still a correction', $kinds($stored(kop_corrections_diff($p, $r2))) === array('Administrators:changed:Bobbi Trott Christensen (Founder, President)>Bobbi Trott Christensen (Admissions Coordinator)'));
+$r3 = $p;
+$r3['staff']['administrator'][0]['name'] = 'Roberta Smith';
+$rows = $kinds($stored(kop_corrections_diff($p, $r3)));
+$check('a different name is still a correction', $rows === array('Administrators:removed:Bobbi Trott Christensen (Founder, President)>'), implode(' | ', $rows));
 
 $b = $a;
 $b['location']['street'] = '9 Elm Rd';
@@ -137,6 +153,19 @@ kop_corrections_record($db, 'facility', 8, 'Later', $a, $d);
 $pdo->exec("UPDATE wp_kop_corrections SET created_at = '2020-01-01 00:00:00' WHERE record_id = 8");
 kop_corrections_record($db, 'facility', 8, 'Later', $d, $a);
 $check('a change back made the next day is a correction of its own', $count("record_id = 8 AND undone_at IS NULL") === 2);
+
+// A fuller staff entry, saved and then put back (both ways: a new name, and the same name with a longer role).
+kop_corrections_record($db, 'facility', 10, 'Crater', $p, $q);
+$check('a fuller staff entry logs no correction, one addition', $count("record_id = 10 AND change_kind <> 'added'") === 0 && $count('record_id = 10') === 1);
+kop_corrections_record($db, 'facility', 10, 'Crater', $q, $p);
+$check('putting it back shows nothing and takes the addition back', $count("record_id = 10 AND change_kind <> 'added'") === 0
+    && $count("record_id = 10 AND undone_at IS NOT NULL") === 1);
+$w = $p;
+$w['staff']['administrator'][0]['role'] = 'Founder, President and Owner';
+kop_corrections_record($db, 'facility', 11, 'Crater', $p, $w);
+kop_corrections_record($db, 'facility', 11, 'Crater', $w, $p);
+$check('a longer role put back shows nothing and takes the addition back', $count("record_id = 11 AND change_kind <> 'added'") === 0
+    && $count("record_id = 11 AND undone_at IS NOT NULL") === 1, json_encode($pdo->query('SELECT change_kind, before_value, after_value, undone_at FROM wp_kop_corrections WHERE record_id = 11')->fetchAll(PDO::FETCH_ASSOC)));
 
 kop_corrections_with(array('batch' => 'suggestion:9'), function () use ($db, $a, $c) {
     return kop_corrections_record($db, 'facility', 6, 'Other', $a, $c);

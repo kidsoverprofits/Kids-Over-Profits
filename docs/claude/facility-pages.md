@@ -200,7 +200,9 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-record-correction
 - Every fact on a facility or company record that is changed, taken off or moved to another list (a current
   operator filed as a past one) is a row in `{prefix}kop_corrections`, written as the save happens
   (`inc/record-corrections.php`, owner 2026-11-30). New facts are not corrections and are never shown; case,
-  spacing and punctuation changes are left off. `kop_corrections_specs()` names every compared field: testimony,
+  spacing and punctuation changes are left off. A staff entry whose new name and role keep every word of the old
+  ones and only gain words ("Director" -> "Executive Director", a fuller name) is new detail too: one 'added' row
+  holding before and after, never shown, taken back if the entry is put back (owner 2026-12-30). `kop_corrections_specs()` names every compared field: testimony,
   notes, field notes, provenance, legacy and folders are never compared. A new public field that should be
   listed goes there.
 - Facility writes are logged inside `kop_facility_save()`. Company writes are logged at each writer

@@ -276,6 +276,17 @@ if (!function_exists('kop_corrections_fold')) {
     }
 }
 
+if (!function_exists('kop_corrections_words_kept')) {
+    /** Does $new hold every word of $old (case, spacing and punctuation aside)? An empty $old is kept by anything. */
+    function kop_corrections_words_kept($old, $new) {
+        $have = array_flip(array_filter(explode(' ', kop_corrections_fold($new)), 'strlen'));
+        foreach (array_filter(explode(' ', kop_corrections_fold($old)), 'strlen') as $w) {
+            if (!isset($have[$w])) return false;
+        }
+        return true;
+    }
+}
+
 if (!function_exists('kop_corrections_text')) {
     function kop_corrections_text($v) {
         if ($v === null || $v === false) return '';
@@ -436,7 +447,29 @@ if (!function_exists('kop_corrections_diff')) {
             }
             $a = kop_corrections_items(kop_corrections_get($before, $path), $type);
             $b = kop_corrections_items(kop_corrections_get($after, $path), $type);
+            $person = function ($item) { return $item[0] . ($item[1] !== '' ? ' (' . $item[1] . ')' : ''); };
+            $fuller = array();   // keys of $b that are a fuller form of an entry of $a
             foreach ($a as $key => $item) {
+                // A staff entry that keeps every word of its name and role and only gains words ("Bobbi Trott
+                // Christensen (Founder, President)" -> "Bobbi Christensen (formerly Bobbi Trott) (Former Co-founder,
+                // Owner and President)") is new detail, not a correction: kept as an addition, never shown (owner 2026-12-30).
+                if ($type === 'people') {
+                    $wider = null;
+                    if (isset($b[$key])) {
+                        if (kop_corrections_fold($item[1]) !== kop_corrections_fold($b[$key][1]) && $item[1] !== ''
+                            && kop_corrections_words_kept($item[1], $b[$key][1])) $wider = $key;
+                    } else {
+                        foreach ($b as $bk => $bi) {
+                            if (isset($a[$bk]) || isset($fuller[$bk])) continue;
+                            if (kop_corrections_words_kept($item[0], $bi[0]) && kop_corrections_words_kept($item[1], $bi[1])) { $wider = $bk; break; }
+                        }
+                    }
+                    if ($wider !== null) {
+                        $fuller[$wider] = true;
+                        $rows[] = array('field' => $path, 'label' => $label, 'kind' => 'added', 'before' => $person($item), 'after' => $person($b[$wider]), 'key' => $wider);
+                        continue;
+                    }
+                }
                 if (!isset($b[$key])) {
                     if ($group !== '') $gone[$group][$key] = array($path, $item[0]);
                     $text = $item[0] . ($item[1] !== '' ? ' (' . $item[1] . ')' : '');
@@ -448,7 +481,7 @@ if (!function_exists('kop_corrections_diff')) {
                 }
             }
             foreach ($b as $key => $item) {
-                if (isset($a[$key])) continue;
+                if (isset($a[$key]) || isset($fuller[$key])) continue;
                 if ($group !== '') $came[$group][$key] = array($path, $item[0]);
                 $rows[] = array('field' => $path, 'label' => $label, 'kind' => 'added', 'before' => '', 'after' => $item[0], 'key' => $key);
             }
@@ -528,7 +561,8 @@ if (!function_exists('kop_corrections_record')) {
                     } elseif ($r['kind'] === 'removed' && $o['change_kind'] === 'added') {
                         $back = kop_corrections_fold($o['after_value']) === kop_corrections_fold($r['before']);
                     } else {
-                        $back = $o['change_kind'] !== 'added'
+                        // A fuller staff entry is an 'added' row with a before value; putting the role back takes it back too.
+                        $back = ($o['change_kind'] !== 'added' || (string) $o['before_value'] !== '')
                             && kop_corrections_fold($o['after_value']) === kop_corrections_fold($r['before'])
                             && kop_corrections_fold($o['before_value']) === kop_corrections_fold($r['after']);
                     }

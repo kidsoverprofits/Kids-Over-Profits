@@ -209,6 +209,8 @@ if (!function_exists('kop_pnotes_clause')) {
             || preg_match('/^(' . $adverb . ')?(' . $status . ')\s+' . $before . '([A-Z0-9"])/', $s)) {
             return kop_pnotes_end('It was ' . kop_pnotes_article($s) . ' ' . $s);
         }
+        // "closed since August 2003": a state that lasts, not the closing itself ("It closed since" is not English).
+        if (preg_match('/^closed\s+since\b/', $s)) return kop_pnotes_end('It has been ' . $s);
         // "closed in 2008", "opened in 1998": the program did it.
         // "closed in 2008" (it did) vs "closed January 2014 by Youth Services International" (it was).
         if (preg_match('/^(?:closed|opened|reopened|shut down|moved)\b(?!\s+by\b)/', $s) && !preg_match('/^\w+(?:\s+down)?\s+[^.;]{0,30}\bby\s+[A-Z]/', $s)) return kop_pnotes_end('It ' . $s);

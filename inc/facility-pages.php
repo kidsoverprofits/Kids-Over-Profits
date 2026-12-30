@@ -2032,7 +2032,8 @@ if (!function_exists('kop_facility_pages_woodbury_clean')) {
         $words = '#(?:,\s*)?Woodbury Reports(?:,\s*[A-Za-z]+\.?\s+\d{4})?(?:\s*\(\#\d+\))?(?:,\s*pp?\.\s*[\d\x{2013}-]+)?(?:,\s*)?#iu';
         $out = preg_replace_callback('#\(((?:[^()]|\([^()]*\))*)\)#', static function ($m) use ($words) {
             if (stripos($m[1], 'Woodbury Reports') === false) return $m[0];
-            $kept = trim(preg_replace('/\s+/', ' ', (string) preg_replace($words, ' ', $m[1])), " \t\n,;");
+            // "(Woodbury Reports, August 2000: https://...)" leaves ": https://...": the colon goes with the wording.
+            $kept = trim(preg_replace('/\s+/', ' ', (string) preg_replace($words, ' ', $m[1])), " \t\n,;:");
             return $kept !== '' ? '(' . $kept . ')' : '';
         }, $text);
         $out = preg_replace('/[ \t]{2,}/', ' ', (string) $out);
