@@ -39354,7 +39354,33 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "natsap:what-are-the-dates-of-natsap-s-final-conference",
+   "section": "NATSAP",
+   "title": "What are the dates of NATSAP's final conference at Cirque Lodge: January 25-27 or January 27-28, 2027?",
+   "text": "The NATSAP board's October 19, 2026 email, as reproduced by All Kinds of Therapy, gives tentative dates of January 25-27, 2027 and says the conference is no longer in Nashville. The NATSAP event page, as cited on the Investigatory Spotlight: NATSAP update (post 1025), gives January 27 and 28, 2027 at Cirque Lodge in Utah. The event page returns 403 to automated fetches, so it needs reading and archiving from a browser. If the dates differ, the update paragraph on post 1025 needs correcting.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-30, Claude session 2026-12-30 (NATSAP spotlight update)",
+   "directions": [
+    {
+     "label": "Investigatory Spotlight: NATSAP",
+     "url": "https://kidsoverprofits.org/investigatory-spotlight-natsap/",
+     "kind": "note"
+    },
+    {
+     "label": "NATSAP 2027 Annual Conference event page",
+     "url": "https://members.natsap.org/events/Details/2027-annual-conference-1736224",
+     "kind": "note"
+    },
+    {
+     "label": "All Kinds of Therapy: NATSAP Board Annouces Closure",
+     "url": "https://www.allkindsoftherapy.com/blog/natsap-board-annouces-closure",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-30 17:41"
+ "built": "2026-12-30 18:48"
 }
