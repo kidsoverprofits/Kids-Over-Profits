@@ -565,5 +565,16 @@
         "<li>CBS News (1999, June 15). <em>Unsafe Haven: FAQ.</em> CBS News. https://www.cbsnews.com/news/unsafe-haven-faq/</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Charter Medical Corporation. (1994). <em>Annual report for fiscal 1994 (Form 10-K)</em>, list of hospitals: Charter Provo Canyon School, December 1985. <a href=\"https://www.sec.gov/Archives/edgar/data/19411/0000019411-94-000008.txt\">https://www.sec.gov/Archives/edgar/data/19411/0000019411-94-000008.txt</a></li>\n<!-- /wp:list-item -->"
       ]
     ]
+  },
+  {
+    "post": "three-springs-inc",
+    "fix": "2026-12-30-laney-natsap",
+    "note": "Owner 2026-12-30: Sequel TSI's press release of February 22, 2010 dates Sharon Laney's NATSAP offices (Vice President 2005-2006, President 2007-2008) and says she had been Chief Juvenile Probation Officer of Jackson County, Alabama.",
+    "replace": [
+      [
+        "Jacksonville County Chief Juvenile Probation Officer, NATSAP President (2004-2008)",
+        "Jackson County Chief Juvenile Probation Officer, NATSAP Vice President (2005-2006) and President (2007-2008)"
+      ]
+    ]
   }
 ]

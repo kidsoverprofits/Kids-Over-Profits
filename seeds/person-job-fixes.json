@@ -61,6 +61,38 @@
       "place": "Legacy Outdoor Adventures",
       "set": { "source_url": "https://storiesfromthefield.libsyn.com/episode-19-derek-daley-and-gil-hallows-co-founders-of-legacy-outdoor-adventures" },
       "why": "The episode's own page, dated Jan 29, 2019, for the job daley-legacy-outdoor-adventures adds (owner 2026-12-28)."
+    },
+    {
+      "key": "laney-natsap-offices",
+      "person": 870,
+      "job": 2583,
+      "place": "National Association of Therapeutic Schools and Programs (NATSAP)",
+      "set": { "role": "Vice President (2005-2006) and President (2007-2008), ex-officio board member (2009-2010)", "years": "", "source": "Sequel TSI press release, February 22, 2010; Woodbury Reports, December 2008 (#172), p. 22", "source_url": "https://kidsoverprofits.org/wp-content/uploads/2025/06/Sharon-Laney-Leadership-Award.pdf" },
+      "why": "Press release, Feb 22, 2010: she \"served as Vice President in 2005 – 2006, President 2007 – 2008, and is presently Immediate Past President and ex-officio to the Board.\" 2011 was only the date of the Woodbury issue that calls her a past president. Woodbury Reports, December 2008, p. 22, lists her ex-officio for 2009 and 2010 (owner 2026-12-30)."
+    },
+    {
+      "key": "laney-natsap-2007-duplicate",
+      "person": 870,
+      "job": 2579,
+      "place": "Natsap",
+      "set": { "hidden": 1 },
+      "why": "The same presidency as job 2583, under NATSAP's short name (owner 2026-12-30)."
+    },
+    {
+      "key": "laney-kissimmee-ex-officio",
+      "person": 870,
+      "job": 2660,
+      "place": "Sequel TSI Kissimmee",
+      "set": { "role": "COO, Chief Operating Officer" },
+      "why": "The ex-officio NATSAP seat was for 2009 and 2010, not 2008, and is held on job 2583 (owner 2026-12-30)."
+    },
+    {
+      "key": "laney-kissimmee-ex-officio-2",
+      "person": 870,
+      "job": 2837,
+      "place": "Sequel TSI Kissimmee",
+      "set": { "role": "COO, Chief Operating Officer, Administrator" },
+      "why": "As laney-kissimmee-ex-officio (owner 2026-12-30)."
     }
   ]
 }

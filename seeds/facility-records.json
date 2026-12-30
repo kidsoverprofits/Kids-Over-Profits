@@ -17025,5 +17025,1037 @@
         "In January 2004 Christensen gave up on reopening the school and said she would not renew its license. The Oregon Attorney General's Office was then investigating allegations of misleading marketing and unpaid refunds. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)"
       ]
     }
+  },
+  {
+    "id": 10349,
+    "unique_name": "Oakley School",
+    "version": 3,
+    "note": "Owner 2026-12-30: James Meyer's dates. He was named NATSAP treasurer for 2009 and 2010 (NATSAP was formed in 1999), joined its board in 2003, and was Oakley's academic director from 1998 and executive director from July 2005. Only his entry changes; the rest of the staff list is copied from production 2026-12-30.",
+    "source": "Woodbury Reports, December 2008 (#172), p. 22",
+    "source_url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1208.pdf#page=22",
+    "facility": {
+      "staff": {
+        "administrator": [
+          {
+            "name": "James Meyer",
+            "role": "Former Executive Director (2005-2013); NATSAP board member from 2003, named Treasurer for 2009-2010",
+            "source": "Woodbury Reports, December 2008 (#172), p. 22; NATSAP News, 4th quarter 2006, p. 1; AIM House announcement, July 16, 2013",
+            "pastJobs": "later Executive Director - AIM House (2013) [joined 2013-08]",
+            "personId": 419,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1208.pdf#page=22"
+          },
+          {
+            "name": "Paul Taylor",
+            "role": "Former Executive Director (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, September 2013, p. 10",
+            "pastJobs": "Executive Director - Copper Canyon Academy (2008) [promoted 2008-03-01]",
+            "personId": 420,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0913.pdf#page=10"
+          },
+          {
+            "name": "Janet Mulitalo",
+            "role": "Former Executive Director (2015-2016, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Alpine Academy\" (as of 2025-12-18)",
+            "pastJobs": "Program Director, Director, Director of Strategic Development - Alpine Academy (2003-2022) [promoted 2011]; Vice President of Business Development - InnerChange (2014-2015); Executive Director - West Ridge Academy (2016-2025); later Staff - unnamed \"faith-based\" program (before 2022); later Director - Utah Youth Village (before 2025); later Assistant Executive Director - OASIS Ascent (2025)",
+            "personId": 556,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/alpineacademy"
+          },
+          {
+            "name": "Ron S. Tuinei",
+            "role": "Former Program Director",
+            "source": "r/troubledteens wiki, page \"Copper Hills Youth Center\" (as of 2025-12-18)",
+            "pastJobs": "Program Supervisor - Heritage RTC (1993-2010); Counselor - Slate Canyon Youth Center (2002-2003); Program Director and Risk Management Director - Cottonwood Treatment Center (2010-2013); Program Director, later Executive Director, Executive Director - Provo Canyon School (2016-2020); CEO - Copper Hills Youth Center (2020-2025)",
+            "personId": 511,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/copperhills"
+          }
+        ],
+        "notableStaff": [
+          {
+            "name": "Alejandra Alvarez",
+            "role": "Former Food Services Assistant (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "",
+            "personId": 421,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Amber Margolis",
+            "role": "Former Assistant House Coach (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "Staff - Aspen Achievement Academy (before 2013); Staff - Passages to Recovery (before 2013)",
+            "personId": 422,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Arwynn Harris Jensen",
+            "role": "Former Admissions, Experiential Education teacher (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, November 2008 (#171), p. 17",
+            "pastJobs": "later Admissions Director - Outback Therapeutic Expeditions (2010) [joined 2010-05]",
+            "personId": 423,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1108.pdf#page=17"
+          },
+          {
+            "name": "Carrie Shoumatoff",
+            "role": "Former Director of Admissions, Admissions Director (2009-2011, Woodbury Reports)",
+            "source": "Woodbury Reports, August 2009 (#180), p. 18",
+            "pastJobs": "later Admission Director - Gateway Academy (2012) [joined 2012]",
+            "personId": 424,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0809.pdf#page=18"
+          },
+          {
+            "name": "Carrie Thompson",
+            "role": "Former Admissions, Director of Admissions (2007-2008, Woodbury Reports)",
+            "source": "Woodbury Reports, July 2007 (#155), p. 31",
+            "pastJobs": "",
+            "personId": 425,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0707.pdf#page=31"
+          },
+          {
+            "name": "Jack Ledbetter",
+            "role": "Former Assistant House Coach (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "Staff - Second Nature (before 2013)",
+            "personId": 426,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Joanne Duffy",
+            "role": "Former English Teacher (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "English Teacher - The Winter Sports School (before 2013)",
+            "personId": 427,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Kori Mayeski",
+            "role": "Former Director of Academics (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, November 2013, p. 10",
+            "pastJobs": "",
+            "personId": 428,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1113.pdf#page=10"
+          },
+          {
+            "name": "Kyle Oberly",
+            "role": "Former Assistant House Coach (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "",
+            "personId": 429,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Lauren Alexander",
+            "role": "Former College Counselor (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, November 2008 (#171), p. 17",
+            "pastJobs": "",
+            "personId": 430,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1108.pdf#page=17"
+          },
+          {
+            "name": "Lauren Clark",
+            "role": "Former Admissions Counselor (2010, Woodbury Reports)",
+            "source": "Woodbury Reports, June 2010, p. 14",
+            "pastJobs": "",
+            "personId": 1840,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0610.pdf#page=14"
+          },
+          {
+            "name": "Mark G. Del Vecchio",
+            "role": "Former Academic Director (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, November 2008 (#171), p. 17",
+            "pastJobs": "",
+            "personId": 432,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1108.pdf#page=17"
+          },
+          {
+            "name": "Renee McLane",
+            "role": "Former Assistant House Coach (2013, Woodbury Reports)",
+            "source": "Woodbury Reports, April 2013, p. 11",
+            "pastJobs": "Staff - Elements Wilderness Program (before 2013)",
+            "personId": 433,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0413.pdf#page=11"
+          },
+          {
+            "name": "Jared Balmer",
+            "role": "Former Founder",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "Co-Founder - Copper Hills Youth Center (1986) [founded 1986]; Founder, Founder and Executive Director - Aspen Institute for Behavioral Assessment (2006-2025) [founded 2006; founded 2007; founded 2021; founded 2025]; Executive Director, Founder, Staff - WayPoint Academy (2011-2025) [founded 2013; founded 2013; founded 2013; founded 2013; joined 2021; founded 2025; founded 2025]; Executive Director, Staff, Co-Founder - Island View RTC (before 2013) [founded 2025; founded 2025; founded 2025; founded 2025]; Executive Director - Viewpoint Center (2021); Staff - Island View Residential Treatment Center (2021) [founded 2021]; Co-founder - Rivendell Psychiatric Hospital (before 2025) [founded 2025; founded 2025; founded 2025]; Staff - Natsap (2025); Staff - Aspen Education Group (before 2025)",
+            "personId": 249,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/oakley"
+          },
+          {
+            "name": "Lorin Broadbent",
+            "role": "Former Founder",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "later Staff - Island View RTC (2025) [founded 2025; founded 2025]",
+            "personId": 2117,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/oakley"
+          },
+          {
+            "name": "W. Kimball DeLaMare",
+            "role": "Former Founder",
+            "source": "r/troubledteens wiki",
+            "pastJobs": "Director - Utah KIDS Center of America (1989); Co-founder - Island View RTC (1990-2025) [founded 1990; founded 2025; founded 2025; founded 2025]; Director - KIDS of Greater Salt Lake (before 1990); President - Natsap (1999); Founder, Co-founder - Aspen Institute for Behavioral Assessment (2007-2025) [founded 2007; founded 2025; founded 2025; founded 2025]; Staff - KIDS of Bergen County (before 2025); later Director - KIDS Center (2026)",
+            "personId": 250,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/oakley"
+          },
+          {
+            "name": "Brian Murdock",
+            "role": "Former Therapist",
+            "source": "Woodbury Reports, September 2009 (#181), p. 14",
+            "pastJobs": "Clinical Director, Clinical Director/Owner, Co-Founder, Owner - Daniels Academy (2008-2025) [owns 2009; founded 2025]; Therapist - Heritage Youth Services (before 2025); Therapist - Academy at Canyon Creek (before 2025)",
+            "personId": 712,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0909.pdf#page=14"
+          },
+          {
+            "name": "Denise Dryden",
+            "role": "Former Admissions",
+            "source": "Woodbury Reports, August 2008 (#168), p. 30",
+            "pastJobs": "Director of Admission - Aspen Institute for Behavioral Assessment (2008) [joined 2008-07-18]; Owner, Founder/Coach - Denise Dryden Coaching (2012) [owns 2012; founded 2012]; Admissions - Viewpoint Center (2021); Admissions - NorthStar Center (before 2021)",
+            "personId": 254,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0808.pdf#page=30"
+          },
+          {
+            "name": "Katherine Nieroth",
+            "role": "Former Staff (2011, Woodbury Reports)",
+            "source": "Woodbury Reports, December 2011, p. 7",
+            "pastJobs": "",
+            "personId": 4590,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1211.pdf#page=7"
+          },
+          {
+            "name": "Kathleen Robbins",
+            "role": "Former Clinical Director, Therapist (2020, Woodbury Reports)",
+            "source": "Woodbury Reports, October 2013, p. 9",
+            "pastJobs": "Therapist - Outback Therapeutic Expeditions (2013) [joined 2013]",
+            "personId": 435,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1013.pdf#page=9"
+          },
+          {
+            "name": "Andrew Nichols",
+            "role": "Former Director of Experiential Education (2007, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Oakley School\" (as of 2025-12-18)",
+            "pastJobs": "",
+            "personId": 4591,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/oakley"
+          },
+          {
+            "name": "Coady Schueler",
+            "role": "Former Therapist/Psychiatrist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "later Therapist - Second Nature Wilderness Program (2025); later Staff - Open Sky Wilderness Therapy (before 2025)",
+            "personId": 1895,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "David E. Mayeski",
+            "role": "Former Strategic Development Coordinator (2014, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Aspiro Wilderness Adventure Therapy\" (as of 2025-12-18)",
+            "pastJobs": "Therapist, Admissions and Marketing Director, Clinical Director - New Haven RTC (2001-2021); Admissions Director - La Europa Academy (2005-2025) [joined 2021]; Admissions Director - Moonridge Academy (2006); Admissions Counselor - New Haven (2012) [joined 2012]; Support service initiatives and counseling - Pinkerton Academy (before 2012); later Staff - New Haven Residential Treatment Center (before 2021); later Family Services Director - Aspiro Wilderness Adventure Therapy (2025); later Family Services Director - Aspiro Wilderness (2025)",
+            "personId": 224,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/aspiro"
+          },
+          {
+            "name": "Ken Murphy",
+            "role": "Former Therapist (1993, r/troubledteens wiki)",
+            "source": "HEAL, staff list for Aspen Achievement Academy (archived 2025-08-21)",
+            "pastJobs": "Therapist - Alternative Youth Adventures (1993); later Wilderness Therapist - Passages to Recovery (2012); later Therapist - Aspen Achievement Academy (before 2012)",
+            "personId": 586,
+            "sourceUrl": "https://web.archive.org/web/20250821184218/https://www.heal-online.org/aspenache.html"
+          },
+          {
+            "name": "Lauren Clark Angerosa",
+            "role": "Former Admissions Counselor (2010, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"ROOTs Transition\" (as of 2025-12-18)",
+            "pastJobs": "later Admissions Counselor - Outback Therapeutic Expeditions (2012); later Admissions Director - Eva Carlston Academy (2017); later Admissions Director - WinGate Wilderness (2019); later Director of Admissions - ROOTS Transition (2021)",
+            "personId": 1840,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/rootstransition"
+          },
+          {
+            "name": "Matthew Dahlin",
+            "role": "Former Assistant Clinical Director (2012, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Crossroads Academy RTC\" (as of 2025-12-18)",
+            "pastJobs": "Supervisor/Mentor - Willow Creek School (2007); Supervisor/Mentor, Staff, Clinical Director - Crossroads Academy RTC (2008-2025)",
+            "personId": 4592,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/crossroads"
+          },
+          {
+            "name": "Mike Bulloch",
+            "role": "Former Clinical Director",
+            "source": "HEAL, staff list for ViewPoint Center (archived 2025-07-12)",
+            "pastJobs": "Founder and Clinical Director, Clinical Director - Aspen Institute for Behavioral Assessment (2007-2025) [founded 2007; founded 2025]; Clinical Director and Assistant Executive Director, Staff (Green Team Therapist), Executive Director - WayPoint Academy (2013-2025) [founded 2013; founded 2013; joined 2021; founded 2025]; Clinical Director - Viewpoint Center (2021); Staff (Green Team Therapist) - Island View RTC (before 2021); Staff - Aspen Education Group (before 2025)",
+            "personId": 251,
+            "sourceUrl": "https://web.archive.org/web/20250712032437/https://heal-online.org/aspeninst.html"
+          },
+          {
+            "name": "Mike McKinney",
+            "role": "Former Trails Coordinator & Head Instructor",
+            "source": "r/troubledteens wiki, page \"Pacific Quest\" (as of 2025-12-18)",
+            "pastJobs": "Lead Instructor - SUWS Idaho (1998); Co-founder, Co-Founder and Co-Executive Director - Pacific Quest (2004) [founded 2004; founded 2004]; Admissions Director - Coral Reef Academy (before 2004)",
+            "personId": 3255,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/pacificquest"
+          },
+          {
+            "name": "Mollie Mylar",
+            "role": "Former House Supervisor, later Admissions Director, Admissions",
+            "source": "HEAL, staff list for Sunrise Residential Treatment Center and Boarding School (archived 2022-07-21)",
+            "pastJobs": "Director of Admissions, Admissions Director - Sunrise RTC (2010-2025); Admissions - Second Nature Wilderness Program (before 2022); Admissions Director, Admissions - Willow Creek School (before 2022) [joined 2025]; Staff - Second Nature (before 2025); Director of Professional Relations - Visions Adolescent Treatment Center (2025)",
+            "personId": 4593,
+            "sourceUrl": "https://web.archive.org/web/20220721030853/https://www.heal-online.org/sunrise.htm"
+          },
+          {
+            "name": "Robert Donaldson",
+            "role": "Former Staff",
+            "source": "HEAL, staff list for Aspen Achievement Academy (archived 2025-08-21)",
+            "pastJobs": "Wilderness Field Instructor - Aspen Achievement Academy (2001-2017) [joined 2001]",
+            "personId": 627,
+            "sourceUrl": "https://web.archive.org/web/20250821184218/https://www.heal-online.org/aspenache.html"
+          },
+          {
+            "name": "Shannon Weaver",
+            "role": "Former Admissions and Marketing Director (2015, r/troubledteens wiki)",
+            "source": "r/troubledteens wiki, page \"Aspiro Wilderness Adventure Therapy\" (as of 2025-12-18)",
+            "pastJobs": "Therapist - New Haven RTC (2002); Therapist - Telos RTC (2006); later Director of Marketing and Outreach - Aspiro Wilderness Adventure Therapy (2025)",
+            "personId": 4594,
+            "sourceUrl": "https://www.reddit.com/r/troubledteens/wiki/index/aspiro"
+          },
+          {
+            "name": "Adam Heesch",
+            "role": "Former Art Instructor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4595,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Alan Frum",
+            "role": "Former Nightwatch",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4596,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Alex Prugh",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4597,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Amber Cole",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4598,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Amber Stremke",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4599,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Amy Bradford",
+            "role": "Former Nurse",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4600,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Arch Egbert",
+            "role": "Former Counselor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4601,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Ari Ewell",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4602,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Becky Edwards",
+            "role": "Former Human Resources",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4603,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Berta Catalan",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4604,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Bethany Elson",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4605,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Bill Weston",
+            "role": "Former Maintenance Director",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4606,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Brad Maynard",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4607,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Caleb Oshier",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4608,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Cathy Eliason",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4609,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Cayetana Montes",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4610,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Charlene Smith",
+            "role": "Former Counselor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4611,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Charles Haer",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4612,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Chris Melzer",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4613,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Craig Jacobs",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4614,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Craig Veitinger",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4615,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Dallas Gines",
+            "role": "Former Learning Specialist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4616,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Diego Ibarra",
+            "role": "Former Head Chef",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4617,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Doug Zakaras",
+            "role": "Former Alumni Coordinator",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4618,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Evan Frost",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4619,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Heidi Matthews",
+            "role": "Former Librarian",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4620,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "James Healey",
+            "role": "Former Recovery Counselor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4621,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jamie Douglas",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4622,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jay Williams",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4623,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jeanette Rodriguez",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4624,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jennifer Leahy",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4625,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jerilyn Pence",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4626,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jillaire Page",
+            "role": "Former Receptionist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4627,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Jodi Rice",
+            "role": "Former Office Asst.",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4628,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Joe Criswell",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4629,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Julie Flack",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4630,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Julie Scheid",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4631,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Julie Sheeran",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4632,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Justin Spitzer",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4633,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Kathy Sorenson",
+            "role": "Former Business Office",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4634,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Kay Katchuk",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4635,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Kjarsten Christensen",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4636,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Lana Dalton",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4637,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Laura Preece",
+            "role": "Former Registrar",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4638,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Lauren Alexander Hansen",
+            "role": "Former Admissions",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 430,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Leah Hibbeln",
+            "role": "Former Clinical Intern",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4640,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Leah Ronnow",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4641,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Leslie Czerwinski",
+            "role": "Former Intervention Coordinator",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4642,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Mark Wittbank",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4643,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Matthew Smith",
+            "role": "Former Academic Director",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4644,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Melanie Bosworth",
+            "role": "Former Nurse",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "Nurse and medical coordinator - Daniels Academy (2013) [joined 2013]",
+            "personId": 713,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Melyssa Bonnell",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4645,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Michael Karam",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4646,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Neil Amonson",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4647,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Nicole Dietz",
+            "role": "Former Trails Counselor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4648,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Nikki McGee",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4649,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Olga Garcia",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4650,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Pat Jones",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4651,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Penni Warr",
+            "role": "Former Admin. Asst.",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4652,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Prisca Sosa",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4653,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Rachel Farrington",
+            "role": "Former Parent Check In",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4654,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Richard Noel",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4655,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Rod Andrus",
+            "role": "Former Clinical Director",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4656,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Roxi Nelson",
+            "role": "Former Therapist",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4657,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Russell Love",
+            "role": "Former Athletic Director",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4658,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Sandra Wilde",
+            "role": "Former Transportation",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4659,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Sara White",
+            "role": "Former Counselor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4660,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Sarah Jones",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4661,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Stacy Santos",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4662,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Steve Bristow",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4663,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Steve Young",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4664,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Tim Campbell",
+            "role": "Former Teacher",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4665,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Tobias MacPhee",
+            "role": "Former Residential",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4666,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Todd Coleman",
+            "role": "Former Experiential Director",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4667,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Tucker Voss",
+            "role": "Former Recreation/Child Labor",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4668,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Tyler Pim",
+            "role": "Former Night Staff",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4669,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Tyrone Gortat",
+            "role": "Former Facilities Asst.",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4670,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Valerie Brusnahan",
+            "role": "Former Kitchen",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "",
+            "personId": 4671,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          },
+          {
+            "name": "Wes Selent",
+            "role": "Former Director of Student Life",
+            "source": "HEAL, staff list for Oakley School (archived 2025-07-09)",
+            "pastJobs": "later Staff - Solstice West (2022); later Program Director, Founder - Equinox RTC (2025) [founded 2025]; later Program Director - Magnolia Mill School (before 2025)",
+            "personId": 1976,
+            "sourceUrl": "https://web.archive.org/web/20250709160811/https://heal-online.org/oakley.html"
+          }
+        ],
+        "pastTTIJobs": []
+      }
+    }
+  },
+  {
+    "id": 11129,
+    "unique_name": "Kissimmee Youth Academy",
+    "version": 3,
+    "note": "Owner 2026-12-30: Sharon Laney's ex-officio NATSAP seat was for 2009 and 2010, not 2008; her NATSAP presidency is held on her past jobs (seeds/person-job-fixes.json). Only her entry changes; the rest of the staff list is copied from production 2026-12-30.",
+    "source": "Woodbury Reports, December 2008 (#172), p. 22",
+    "source_url": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1208.pdf#page=22",
+    "facility": {
+      "staff": {
+        "administrator": [
+          {
+            "name": "Dawn Buchanan",
+            "role": "",
+            "pastJobs": "",
+            "personId": 882
+          },
+          {
+            "name": "Dana Hampson",
+            "role": "Group Administrator, Paint Rock and Duck River Programs (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, September 2008 (#169), p. 25",
+            "pastJobs": "",
+            "personId": 865,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0908.pdf#page=25"
+          },
+          {
+            "name": "Angie Fusco",
+            "role": "Former Counselor, Counselor Supervisor, Assistant Administrator, Special Projects Manager, Program Administrator and Director of Organizational Development, Director of Organizational Development",
+            "source": "Woodbury Reports, September 2009 (#181), p. 19",
+            "pastJobs": "Program Administrator, Administrator, Executive Director - Eagle Summit (2008-2011); Director of staff development and training - Presbyterian Children's Services (before 2009); Executive Director - Auldern Academy (2013) [joined 2013]",
+            "personId": 27,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0909.pdf#page=19"
+          },
+          {
+            "name": "Aida Porras",
+            "role": "Vice President of Marketing (2009, Woodbury Reports)",
+            "source": "Woodbury Reports, May 2009 (#177), p. 16",
+            "pastJobs": "Director of Marketing, Private Programs, VP Marketing - Pathway of Madison County (2007-2009)",
+            "personId": 866,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0509.pdf#page=16"
+          }
+        ],
+        "notableStaff": [
+          {
+            "name": "Douglas W. Adams",
+            "role": "Consulting Psychiatrist (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, September 2008 (#169), p. 25",
+            "pastJobs": "",
+            "personId": 867,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0908.pdf#page=25"
+          },
+          {
+            "name": "Candace Bynum",
+            "role": "Former Admissions and Marketing Director",
+            "source": "Woodbury Reports, February 2007 (#150), p. 29",
+            "pastJobs": "Referral Relations Representative, Admissions and Marketing Director - Eckerd Youth Alternatives, Inc. (2006) [left 2006-12-31]",
+            "personId": 868,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0207.pdf#page=29"
+          },
+          {
+            "name": "Tere Snodgrass",
+            "role": "Former Admissions and marketing",
+            "source": "Woodbury Reports, December 2007 (#160), p. 29",
+            "pastJobs": "Southeast Regional Director of Business Development - Provo Canyon School (2006) [joined 2006]; Assistant Admissions Director - Silverado Academy (2007) [promoted 2007-10-29]; Admissions and marketing - Aspen Achievement Academy (before 2007); Admissions and marketing - Auldern (before 2007); Admissions and marketing - Provo Canyon (before 2007); Admissions and marketing - Academy at Canyon Creek (before 2007)",
+            "personId": 550,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1207.pdf#page=29"
+          },
+          {
+            "name": "Susan Hardy",
+            "role": "Former Staff",
+            "source": "Woodbury Reports, October 2006 (#146), p. 10",
+            "pastJobs": "Executive Director - Adirondack Leadership Expeditions (2006); Executive Director - Stone Mountain School (2007-2009) [joined 2007-06-04]; Academic Director - Lake House Academy (2011) [joined 2011]",
+            "personId": 869,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1006.pdf#page=10"
+          },
+          {
+            "name": "Dean Porterfield",
+            "role": "Director of Clinical Programming for Private Programs (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, September 2008 (#169), p. 25",
+            "pastJobs": "Program Administrator - Three Springs of Duck River (2008); later Clinical Coordinator for the Youth Program - Cumberland Heights Treatment Center (2010) [joined 2010-08]",
+            "personId": 50,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0908.pdf#page=25"
+          },
+          {
+            "name": "Sharon Laney",
+            "role": "COO, Chief Operating Officer (2008, Woodbury Reports), NATSAP Ex-Officio Board member (2009-2010)",
+            "source": "Woodbury Reports, December 2008 (#172), p. 22",
+            "pastJobs": "later Program Administrator - Three Springs Paint Rock Valley (2009) [joined 2009-02-27]; later Executive Director - Lake House Academy (2011-2013) [joined 2011]; later Director of Operations - Trails Carolina (before 2011)",
+            "personId": 870,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-1208.pdf#page=22"
+          },
+          {
+            "name": "Sarah Raynor",
+            "role": "Staff Psychologist, Paint Rock Programs (2008, Woodbury Reports)",
+            "source": "Woodbury Reports, September 2008 (#169), p. 25",
+            "pastJobs": "",
+            "personId": 871,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/2024/12/woodbury-0908.pdf#page=25"
+          }
+        ],
+        "pastTTIJobs": []
+      }
+    }
   }
 ]
