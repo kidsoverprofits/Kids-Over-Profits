@@ -11,6 +11,7 @@ get_header();
 require_once get_stylesheet_directory() . '/api/config.php';
 require_once dirname(__DIR__) . '/inc/choice-lists.php';   // KOP Tools > Dropdown Lists
 require_once get_stylesheet_directory() . '/api/facility-aliases.php';  // kop_normalize_name_key, kop_collect_self_names
+require_once get_stylesheet_directory() . '/api/news-mentions.php';     // kop_facility_mention_names
 
 /**
  * Lawsuit posts kept for their longer write-up (plan 4.7 item 17d, 2026-10-25): lawsuit id => post slug. The
@@ -190,8 +191,8 @@ $facility_profile_url = static function (string $name, int $facility_id = 0) use
 // (kop_facility_link_resolve_placed()).
 $mention_pairs = [];
 foreach ($lawsuits as $case) {
-    foreach (json_decode($case['facilities_mentioned'] ?? '[]', true) ?: [] as $m) {
-        if (is_string($m)) $mention_pairs[] = [$m, (string) ($case['jurisdiction'] ?? '')];
+    foreach (kop_facility_mention_names($case['facilities_mentioned'] ?? '[]') as $m) {
+        $mention_pairs[] = [$m, (string) ($case['jurisdiction'] ?? '')];
     }
 }
 $mention_urls = function_exists('kop_facility_link_resolve_placed') ? kop_facility_link_resolve_placed($mention_pairs) : [];
@@ -304,7 +305,7 @@ $facility_tags_for = static function (array $mentions, array $linked, string $pl
         <?php foreach ($lawsuits as $case):
             $plaintiffs   = json_decode($case['plaintiffs']   ?? '[]', true) ?: [];
             $defendants   = json_decode($case['defendants']   ?? '[]', true) ?: [];
-            $facilities   = json_decode($case['facilities_mentioned'] ?? '[]', true) ?: [];
+            $facilities   = kop_facility_mention_names($case['facilities_mentioned'] ?? '[]');   // a mention is a name or {name, facility_id}
             $claims       = json_decode($case['claims']       ?? '[]', true) ?: [];
             $source_urls  = json_decode($case['source_urls']  ?? '[]', true) ?: [];
             $writeup_slug = kop_lawsuit_writeups()[(int) $case['id']] ?? '';
