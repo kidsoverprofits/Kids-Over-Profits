@@ -16962,5 +16962,68 @@
         "In December 2018 News 12 reported that officials said nine of the trafficking victims came from Hawthorne Cedar Knolls. (News 12 Westchester, 2018-12-14: https://westchester.news12.com/officials-vulnerable-teens-from-cedar-knolls-were-victims-in-sex-trafficking-ring-39645375)"
       ]
     }
+  },
+  {
+    "id": 9851,
+    "unique_name": "Camp O’Neal",
+    "version": 2,
+    "note": "Owner 2026-12-30: its executive director Bobbi Trott is Bobbi Christensen, later president of Crater Lake School (12347) and on NATSAP's first board.",
+    "source": "The Bulletin, 2004-01-01",
+    "source_url": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+    "facility": {
+      "staff": {
+        "administrator": [
+          {
+            "name": "Bobbi Trott Christensen",
+            "role": "Former Executive Director (1990, as Bobbi Trott)",
+            "source": "Review-Herald, February 1990, on MTN Mouse",
+            "pastJobs": "",
+            "personId": 1998,
+            "sourceUrl": "https://mtnmouse.com/sar_history_archive/article19900219convict_lake.html"
+          }
+        ],
+        "notableStaff": [],
+        "pastTTIJobs": []
+      },
+      "notes": [
+        "In 1991 Bobbi Trott, later known as Bobbi Christensen, agreed in a legal settlement to close the camp and never to operate a similar facility again. The Bulletin does not name the camp. It describes a California camp where three teens and four would-be rescuers died in a Sierra Nevada lake. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In 1997 she opened Crater Lake School in Oregon with her then-husband. She said the settlement was binding only in California. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In January 1999 she was on the first board of NATSAP, the programs' trade association. (Woodbury Reports, \"NATSAP Launched\", April 1999: https://www.strugglingteens.com/archives/1999/4/news01.html)"
+      ]
+    }
+  },
+  {
+    "id": 12347,
+    "unique_name": "Crater Lake School",
+    "version": 2,
+    "note": "Owner 2026-12-30: president Bobbi Christensen (formerly Trott), her 1991 California settlement, the state's concerns and the 2004 closure, from The Bulletin.",
+    "source": "The Bulletin, 2004-01-01",
+    "source_url": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+    "facility": {
+      "staff": {
+        "administrator": [
+          {
+            "name": "Bobbi Trott Christensen",
+            "role": "Founder, President",
+            "source": "The Bulletin, 2004-01-01",
+            "pastJobs": "",
+            "personId": 1998,
+            "sourceUrl": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/"
+          }
+        ],
+        "notableStaff": [],
+        "pastTTIJobs": []
+      },
+      "notes": [
+        "Bobbi Christensen opened the school in 1997 with her then-husband. In 1991, when she was known as Bobbi Trott, she had agreed in a legal settlement to close a California camp and never to operate a similar facility again. That camp's problems included the deaths of three teens and four would-be rescuers in a Sierra Nevada lake. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "Christensen said the settlement was binding only in California. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In January 1999, while running the school, she was on the first board of NATSAP, the programs' trade association. (Woodbury Reports, \"NATSAP Launched\", April 1999: https://www.strugglingteens.com/archives/1999/4/news01.html)",
+        "State documents going back to 1998 record concerns about runaways, mishandled prescription drugs, shortages of food and heating fuel, and harsh discipline. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "A state incident report says a staff member assaulted a student in May 2003, and that the phone cord was ripped out when the student tried to call police. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)",
+        "In August 2003 state officials told the school to send the children home. That October the state refused it a higher-level license. (The Bulletin, \"Officials angered over troubled school\", 2003-12-12: https://bendbulletin.com/?p=385742)",
+        "After The Bulletin and KATU-TV reported on the school and Christensen's history in December 2003, Governor Ted Kulongoski said, \"They should have been barred.\" (The Bulletin, \"Officials angered over troubled school\", 2003-12-12: https://bendbulletin.com/?p=385742)",
+        "In January 2004 Christensen gave up on reopening the school and said she would not renew its license. The Oregon Attorney General's Office was then investigating allegations of misleading marketing and unpaid refunds. (The Bulletin, \"Crater Lake School 'throwing in the towel'\", 2004-01-01: https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/)"
+      ]
+    }
   }
 ]

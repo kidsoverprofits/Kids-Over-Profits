@@ -39312,7 +39312,49 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "camp-o-neal-and-crater-lake-scho:what-exactly-did-bobbi-trott-s-1991-settlement-w",
+   "section": "Camp O'Neal and Crater Lake School",
+   "title": "What exactly did Bobbi Trott's 1991 settlement with California say, and did it name Camp O'Neal?",
+   "text": "The Bulletin (2004-01-01) says she agreed never to operate a similar facility again. Christensen said it bound her only in California. The settlement itself has not been read. The Bulletin does not name the camp. Los Angeles Times stories of Feb 22, 1990 (staff include a Tim Christensen) and Feb 26, 1991 (cited on Fornits for the camp's sale) would not open from this session. A Fornits poster says Tim Christensen was her husband; not confirmed.",
+   "context": "",
+   "records": [
+    9851,
+    12347
+   ],
+   "found": "found 2026-12-30, found 2026-12-30, Claude, linking Camp O'Neal and Crater Lake School",
+   "directions": [
+    {
+     "label": "The Bulletin, 2004-01-01",
+     "url": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+     "kind": "note"
+    },
+    {
+     "label": "Fornits thread that cites the 1991 LA Times story",
+     "url": "https://www.fornits.com/phpbb/index.php?topic=37365.0",
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "key": "camp-o-neal-and-crater-lake-scho:how-did-the-oregon-attorney-general-s-investigat",
+   "section": "Camp O'Neal and Crater Lake School",
+   "title": "How did the Oregon Attorney General's investigation of Crater Lake School end?",
+   "text": "In January 2004 the office was investigating allegations of misleading marketing and unpaid refunds, and had sent Christensen a proposed settlement she had not returned (The Bulletin, 2004-01-01). No outcome found. Oregon Department of Justice records or a Klamath County court file could settle it.",
+   "context": "",
+   "records": [
+    12347
+   ],
+   "found": "found 2026-12-30, found 2026-12-30, Claude, linking Camp O'Neal and Crater Lake School",
+   "directions": [
+    {
+     "label": "The Bulletin, 2004-01-01",
+     "url": "https://bendbulletin.com/2004/01/01/crater-lake-school-throwing-in-the-towel/",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-28 01:48"
+ "built": "2026-12-30 17:41"
 }
