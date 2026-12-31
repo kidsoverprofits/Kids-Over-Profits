@@ -75,9 +75,18 @@
         });
     }
 
+    /**
+     * Utah's finding text carries HTML line breaks ("...session. <br/><br/>").
+     * The page escapes text, so they showed as tags: each run of them starts a
+     * new paragraph instead (Claude note #47).
+     */
+    function findingText(text) {
+        return safeString(text).replace(/(\s*<br\s*\/?>\s*)+/gi, '\n').trim();
+    }
+
     function readJsonFindings(list) {
         return (Array.isArray(list) ? list : []).filter(Boolean).map(function (x) {
-            return { rule: safeString(x.rule_number), title: safeString(x.rule_description), text: safeString(x.finding_text) };
+            return { rule: safeString(x.rule_number), title: safeString(x.rule_description), text: findingText(x.finding_text) };
         });
     }
 
@@ -110,10 +119,10 @@
             }
             var f = l.match(/^(R\d[\w.()\-]*):\s*(.*?)\s+\u2014\s+(.*)$/);
             if (f) {
-                findings.push({ rule: f[1], title: f[2], text: f[3] });
+                findings.push({ rule: f[1], title: f[2], text: findingText(f[3]) });
             } else if (l && findings.length && !checklists.length) {
                 // Finding text with its own line breaks continues here.
-                findings[findings.length - 1].text += ' ' + l;
+                findings[findings.length - 1].text = findingText(findings[findings.length - 1].text + '\n' + l);
             }
         });
         var cats = report.categories || {};
@@ -418,7 +427,7 @@
                             return ui.finding({
                                 title: f.title || 'Rule not met',
                                 citation: f.rule,
-                                evidence: [f.text]
+                                evidence: f.text.split('\n')
                             });
                         }).join('');
                 }

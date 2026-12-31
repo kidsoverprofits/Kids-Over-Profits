@@ -42,7 +42,8 @@ node scripts/test-md-school-labels.js
 # UT: the finding statement is declarativeStatement in Utah's API since mid-2026 (findingText before); utah_citation_scraper.py
 # reads both (STATEMENT_KEYS) and won't post when most findings lack one. raw_content keeps "rule: title — statement" (ut.js and
 # api/inspection-verdicts/ut.php count only those lines: a title-only line shows "No findings"); level, CMP, correction action/date/
-# verification go in categories_json "Findings". Rows the Sept 28 / Nov 1 2026 runs stripped: ut_backfill_statements.py rebuilds
+# verification go in categories_json "Findings". Utah's statements carry <br/> tags: ut.js findingText() and
+# kop_facility_pages_ut_findings() turn them into line breaks (the page escapes text, so they used to show). Rows the Sept 28 / Nov 1 2026 runs stripped: ut_backfill_statements.py rebuilds
 # only the finding lines of each prod row (checklist lines and the facility row kept as prod has them); dry run unless --post
 # UT checklists: census/capacity come from two side-by-side boxes on the checklist PDF, read by word position first
 # (layout_reading; the text regexes are the fallback, they swap the boxes and drop program numbers). A read with capacity or census
