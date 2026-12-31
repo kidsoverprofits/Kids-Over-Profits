@@ -39401,7 +39401,36 @@
     "text": "The event page gives January 27-28, 2027, matching the update on Investigatory Spotlight: NATSAP (post 1025); no change to the post needed.",
     "at": "2026-12-30"
    }
+  },
+  {
+   "key": "arizona:what-year-did-horizon-recovery-the-behavioral-he",
+   "section": "Arizona",
+   "title": "What year did Horizon Recovery, the behavioral health homes in Glendale, Peoria and Buckeye, Arizona, open?",
+   "text": "KOP's 2011 start year came from a Woodbury Reports item (February 2011) about Deer Valley Academy, a different program, and was taken off on 2026-12-31. Horizon Recovery's CEO wrote through the contact form on 2026-12-19 that it was founded in 2022 (the company's claim, unchecked). The earliest Arizona inspections on file are initial compliance inspections on 2024-09-20 (Glendale) and 2024-11-20 (Peoria, Buckeye). The Arizona Corporation Commission's filings for Horizon Recovery Arrowhead LLC, Horizon Recovery Deer Valley LLC and Horizon Recovery Buckeye LLC should date the companies.",
+   "context": "",
+   "records": [
+    100328,
+    12234,
+    12235,
+    12236
+   ],
+   "found": "found 2026-12-31, Claude session 2026-12-31 (Horizon Recovery listing check)",
+   "directions": []
+  },
+  {
+   "key": "arizona:did-arizona-accept-a-plan-of-correction-and-clos",
+   "section": "Arizona",
+   "title": "Did Arizona accept a plan of correction and close every finding at Horizon Recovery's three homes, and what penalties were paid?",
+   "text": "Horizon Recovery's CEO wrote on 2026-12-19 that the state accepted a plan of correction for every finding, every finding is closed, and six enforcement actions totaling $3,750 were paid (the company's claim, unchecked). KOP's copies of the 16 Arizona inspection reports for licences BH10217, BH10372 and BH10461 hold no outcome details. AZ Care Check's inspection and enforcement records for the three licences would settle it; if they confirm it, the outcome belongs beside the findings on the facility pages.",
+   "context": "",
+   "records": [
+    12234,
+    12235,
+    12236
+   ],
+   "found": "found 2026-12-31, Claude session 2026-12-31 (Horizon Recovery listing check)",
+   "directions": []
   }
  ],
- "built": "2026-12-30 18:53"
+ "built": "2026-12-31 17:02"
 }

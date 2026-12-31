@@ -18252,5 +18252,57 @@
         "pastTTIJobs": []
       }
     }
+  },
+  {
+    "id": 12235,
+    "unique_name": "Horizon Recovery – Buckeye",
+    "version": 1,
+    "note": "Owner 2026-12-31: open, not closed. Horizon Recovery's Dec 19 contact message said so; the closed status had no source. AZ Care Check lists license BH10461 at 22190 West Ashleigh Marie Drive as Active (KOP's AZ Care Check copy of 2026-11-30: licence effective 11/26/2026, expires 11/25/2027, capacity 10; inspections 2024-11-20 initial, 2025-12-02 and 2026-10-05 complaints).",
+    "source": "Arizona Department of Health Services, AZ Care Check: HORIZON RECOVERY, license BH10461",
+    "source_url": "https://azcarecheck.azdhs.gov/s/facility-details?facilityId=001cs00000WoAt8AAF&programType=Health%20Care%20Facilities",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "yearsOfOperation": "",
+        "notes": [
+          "Open: the Arizona Department of Health Services (AZ Care Check) lists this home's license, BH10461, as Active, effective November 26, 2026 and expiring November 25, 2027 (read November 30, 2026): https://azcarecheck.azdhs.gov/s/facility-details?facilityId=001cs00000WoAt8AAF&programType=Health%20Care%20Facilities"
+        ]
+      },
+      "licensing": [
+        "Arizona Department of Health Services: Behavioral Health Residential Facility license BH10461, capacity 10, Active, effective November 26, 2026, expires November 25, 2027 (AZ Care Check, read November 30, 2026)"
+      ]
+    }
+  },
+  {
+    "id": 12236,
+    "unique_name": "Horizon Recovery – Deer Valley",
+    "version": 1,
+    "note": "Owner 2026-12-31: start year 2011 taken off. It came from Woodbury fact 1432 (fuzzy match, applied 2026-10-01): Woodbury Reports, February 2011, pp. 13-14 is about Deer Valley Academy, the day school Sequel / Paint Rock Valley opened for students with Asperger's, a different program. No source for the year yet.",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "yearsOfOperation": "",
+        "notes": []
+      }
+    }
+  },
+  {
+    "id": 100328,
+    "unique_name": "Horizon Recovery",
+    "version": 1,
+    "note": "Owner 2026-12-31: start year 2011 taken off (it came from the Deer Valley home's wrong Woodbury match). No source for the year yet.",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "yearsOfOperation": "",
+        "notes": []
+      }
+    }
   }
 ]
