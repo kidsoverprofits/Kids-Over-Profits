@@ -4,6 +4,22 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-31 (plan 4.3, Ain Dah Yung Center operator)
+
+### 4.3 Records, names and data quality
+
+- From "Left over from the owner's four record fixes (2026-11-26)":
+    - **Ain Dah Yung Center (12994) still lists "our home" as operator and owner**: a leftover of the legal name
+      "Ain Dah Yung (Our Home) Center" (GuideStar, EIN 41-1697692). Clear `currentOperator` / `currentOwners` and
+      put the legal name in `identification.legalName` (a `seeds/facility-records.json` entry, version 2). Not done:
+      the owner listed only the name.
+  Step: Clear 'our home' as operator on Ain Dah Yung Center (12994)
+  Settled 2026-12-31 (owner's yes): `seeds/facility-records.json` version 2 for 12994 (template assignments 230,
+  [9980bb25](https://github.com/kidsoverprofits/Kids-Over-Profits/commit/9980bb25b7bf327cf9678099cea5410acc1f7325))
+  cleared `currentOperator`, `currentOwner` and `currentOwners` and set `identification.legalName` to "Ain Dah Yung (Our Home)
+  Center" (GuideStar, https://www.guidestar.org/profile/41-1697692). Checked live the same day: the page shows the legal name
+  and no operator or owner.
+
 ## Moved 2026-12-28 (plan 2.4, Maryland schools on /md-reports/)
 
 ### 2.4 Decisions waiting
