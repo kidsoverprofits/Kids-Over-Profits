@@ -177,5 +177,13 @@
       "year": 0
     },
     "note": "Second copy of Glen Mills Schools, made by the news scan on 2026-11-19 from CBS Philadelphia (2026-11-17), with no address. The program is already on file as The Clock Tower Schools, whose past name is Glen Mills Schools (the first copy, 100420, was merged in as a rename on 2026-10-16). Merged as a rename with no year, so the Closed status and 2019 end year stay with the Glen Mills name and do not close The Clock Tower Schools. Owner request 2026-12-31. Undo on the Merged tab."
+  },
+  {
+    "keep": 12061,
+    "keep_name": "Henry Ittleson Community Residence",
+    "drop": 12131,
+    "drop_name": "JBFCS Henry Ittleson Community Residence I",
+    "as_duplicate": "alias",
+    "note": "One residence: New York City's 2015 facility list has JBFCS Henry Ittleson Community Residence I at 2215 Holland Ave, Bronx, and the State Education Department lists Henry Ittleson Community Residence at the same address (opengovny.com, institution 800000089981). OMH's program list has only one. Record 12131 had no address. Owner's yes 2026-12-31. Undo on the Merged tab."
   }
 ]

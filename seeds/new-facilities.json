@@ -13037,5 +13037,105 @@
         "It used the vacant Saint Mary's College campus in Marion County. (Historic Heartland Trails, \"Uncover Saint Mary's College: A Kentucky Legacy Lives On\": https://historicheartlandtrails.com/three-centurys-of-life-a-saint-marys-college-story/)"
       ]
     }
+  },
+  {
+    "location_id": 14,
+    "location_name": "NEW YORK",
+    "provenance_source": "New York OMH closure review, checked against court and press by KOP, Dec 2026",
+    "facility": {
+      "identification": {
+        "name": "Henry Ittleson Center",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Henry Ittleson Center RTF",
+          "Ittleson Center"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Bronx",
+        "state": "NY",
+        "zip": "10471",
+        "country": "United States"
+      },
+      "address": {
+        "street": "5050 Iselin Avenue",
+        "city": "Bronx",
+        "state": "NY",
+        "zip": "10471"
+      },
+      "location": "Bronx, NY",
+      "operatingPeriod": {
+        "startYear": 1984,
+        "endYear": 2021,
+        "status": "Closed",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "",
+        "capacity": 32,
+        "ageRange": {
+          "min": 5,
+          "max": 12
+        }
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf",
+          "label": "New York OMH project review, CPAR #83 (2021-09-22): closure of the Henry Ittleson Center, 5050 Iselin Avenue",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf",
+          "label": "Behavioral Health Services Advisory Council minutes (2021-09-22): vote on the closure",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/",
+          "label": "THE CITY and ProPublica (2022-06-08): New York Let Residences for Kids With Serious Mental Health Problems Vanish",
+          "kind": "news",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://law.justia.com/cases/new-york/other-courts/2017/2017-ny-slip-op-51296-u.html",
+          "label": "Bronx Supreme Court decision, 2017 NY Slip Op 51296(U) (2017-09-26): sexual abuse case against a former employee",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.nbcnewyork.com/news/local/henry-ittleson-center-bronx-emotionally-disturbed-kids-willie-bowman-counselor-rape-girls-arrest/90421/",
+          "label": "NBC New York (2017-04-07): former counselor indicted",
+          "kind": "news",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.riverdalepress.com/stories/missing-ittleson-center-girl-has-been-found,72823",
+          "label": "The Riverdale Press (2020-12-09): missing girl found",
+          "kind": "news",
+          "source": "New York OMH, court and press check, Dec 2026"
+        }
+      ],
+      "criticalIncidents": {
+        "customIncidents": [
+          "2014-2015: A former counselor was indicted in April 2017 on charges that he raped or sexually abused three girls ages 12 to 14 between October 2014 and October 2015. The Jewish Board said it suspended him, reported the allegations and later fired him. (NBC New York, 2017-04-07: https://www.nbcnewyork.com/news/local/henry-ittleson-center-bronx-emotionally-disturbed-kids-willie-bowman-counselor-rape-girls-arrest/90421/)",
+          "November-December 2020: Four girls went missing from the center within about four weeks. All returned safely. (The Riverdale Press, \"Missing Ittleson Center girl has been found\", 2020-12-09: https://www.riverdalepress.com/stories/missing-ittleson-center-girl-has-been-found,72823)"
+        ]
+      },
+      "federalFunding": [],
+      "notes": [
+        "It was a 32-bed residential treatment facility for children ages 5 to 12, in operation since 1984. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)",
+        "In September 2017 a Bronx judge dismissed some counts against the former counselor because the alleged acts took place outside the Bronx, and let the rest go forward. (Bronx Supreme Court, 2017 NY Slip Op 51296(U), 2017-09-26: https://law.justia.com/cases/new-york/other-courts/2017/2017-ny-slip-op-51296-u.html)",
+        "The Jewish Board closed all three of its residential treatment facilities in 2021, two in Hawthorne and one in the Bronx. Every resident had already been discharged when it presented the closure plan to the state's Behavioral Health Services Advisory Council that September. (THE CITY and ProPublica, \"New York Let Residences for Kids With Serious Mental Health Problems Vanish\", 2022-06-08: https://www.thecityreporter.nyc/2022/06/08/new-york-residential-treatment-facilities-mental-health/)",
+        "In September 2021 the council voted unanimously in favor of the closures. (Behavioral Health Services Advisory Council, Minutes, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/bhsac-meeting-minutes-092221.pdf)",
+        "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)"
+      ]
+    }
   }
 ]

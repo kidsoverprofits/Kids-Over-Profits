@@ -18439,5 +18439,75 @@
         ]
       }
     }
+  },
+  {
+    "id": 12061,
+    "unique_name": "Henry Ittleson Community Residence",
+    "version": 1,
+    "note": "Owner 2026-12-31: the address on file, 5050 Iselin Ave, is the closed Henry Ittleson Center's (OMH, CPAR #83); this residence is at 2215 Holland Ave. Its second copy (12131) is merged in by seeds/facility-merges.json.",
+    "source": "New York City Department of City Planning, Bronx Community District 11 facility list, 2015",
+    "source_url": "https://www.nyc.gov/assets/planning/download/pdf/community/community-portal/fac_sites/bx11_fac_sites.pdf",
+    "facility": {
+      "identification": {
+        "name": "Henry Ittleson Community Residence",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "address": "2215 Holland Ave, Bronx, NY 10467",
+      "addressParts": {
+        "street": "2215 Holland Ave",
+        "city": "Bronx",
+        "state": "NY",
+        "zip": "10467"
+      },
+      "location": "Bronx, NY",
+      "locationDetails": {
+        "city": "Bronx",
+        "state": "NY",
+        "zip": "10467",
+        "country": "United States",
+        "additionalLocations": [],
+        "formerLocations": []
+      },
+      "facilityDetails": {
+        "type": "Group Home",
+        "gender": "Co-ed",
+        "capacity": 8,
+        "currentCensus": null,
+        "ageRange": {
+          "min": 10,
+          "max": 14
+        }
+      },
+      "resourceLinks": [
+        {
+          "url": "https://data.ny.gov/resource/6nvr-tbv8.json?$q=ittleson",
+          "label": "New York OMH program list (2026-11-02): JBFCS Henry Ittleson Community Residence I, Children & Youth Community Residence, Bronx",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/planning/download/pdf/community/community-portal/fac_sites/bx11_fac_sites.pdf",
+          "label": "New York City Planning, Bronx Community District 11 facility list (2015): 2215 Holland Ave, 8 beds",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        },
+        {
+          "url": "https://omh.ny.gov/omhweb/childservice/docs/childrens-community-residences-map.pdf",
+          "label": "New York OMH children's community residence map: co-ed, ages 10 to 14",
+          "kind": "government",
+          "source": "New York OMH, court and press check, Dec 2026"
+        }
+      ],
+      "notes": [
+        "The state mental health office lists it as a children and youth community residence in the Bronx, run by the Jewish Board. (New York OMH, program list, updated 2026-11-02: https://data.ny.gov/resource/6nvr-tbv8.json?$q=ittleson)",
+        "The city's 2015 facility list puts it at 2215 Holland Avenue with 8 beds. (New York City Department of City Planning, Bronx Community District 11 facility list, 2015: https://www.nyc.gov/assets/planning/download/pdf/community/community-portal/fac_sites/bx11_fac_sites.pdf)",
+        "A state map lists it as co-ed, for ages 10 to 14. (New York OMH, Children's Community Residence Map: https://omh.ny.gov/omhweb/childservice/docs/childrens-community-residences-map.pdf)"
+      ]
+    }
   }
 ]

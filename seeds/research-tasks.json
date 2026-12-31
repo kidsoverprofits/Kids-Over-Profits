@@ -39510,7 +39510,28 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "lawsuit-details-to-find:how-did-the-2017-bronx-sexual-abuse-case-against",
+   "section": "Lawsuit details to find",
+   "title": "How did the 2017 Bronx sexual abuse case against a former Henry Ittleson Center counselor end?",
+   "text": "A former counselor at the Henry Ittleson Center (5050 Iselin Avenue, Bronx) was indicted in April 2017. A September 2017 decision (2017 NY Slip Op 51296(U)) dismissed some counts over venue and kept the rest. One web search on 2026-12-31 found no verdict, plea or sentence.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-31, Hawthorne research session, 2026-12-31",
+   "directions": [
+    {
+     "label": "NBC New York, 2017-04-07",
+     "url": "https://www.nbcnewyork.com/news/local/henry-ittleson-center-bronx-emotionally-disturbed-kids-willie-bowman-counselor-rape-girls-arrest/90421/",
+     "kind": "note"
+    },
+    {
+     "label": "Bronx Supreme Court decision, 2017 NY Slip Op 51296(U)",
+     "url": "https://law.justia.com/cases/new-york/other-courts/2017/2017-ny-slip-op-51296-u.html",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-31 17:12"
+ "built": "2026-12-31 17:24"
 }
