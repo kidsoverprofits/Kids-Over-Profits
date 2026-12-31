@@ -13251,5 +13251,73 @@
       ],
       "notes": []
     }
+  },
+  {
+    "location_id": 14,
+    "location_name": "NEW YORK",
+    "provenance_source": "Two Child Victims Act suits read on NYSCEF (Westchester 61642/2025, Bronx 70020/2021E), checked against SILive (2024) and the 2013 Senate bill by KOP, Dec 2026 (owner 2026-12-31)",
+    "facility": {
+      "identification": {
+        "name": "Geller House",
+        "currentName": "",
+        "currentOperator": "Jewish Board of Family and Children's Services",
+        "currentOwners": [],
+        "otherNames": [
+          "Geller House School",
+          "Gellar House"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Staten Island",
+        "state": "NY",
+        "zip": "10305",
+        "country": "United States"
+      },
+      "address": {
+        "street": "77 Chicago Avenue",
+        "city": "Staten Island",
+        "state": "NY",
+        "zip": "10305"
+      },
+      "location": "Staten Island, NY",
+      "operatingPeriod": {
+        "startYear": 1971,
+        "endYear": null,
+        "status": "Closed",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Short-term Residential Treatment Center",
+        "gender": "",
+        "capacity": null,
+        "ageRange": {
+          "min": 11,
+          "max": 16
+        }
+      },
+      "licensing": [],
+      "resourceLinks": [
+        {
+          "url": "https://www.silive.com/news/2024/12/former-staten-island-foster-care-facility-sold-possibly-turned-into-yeshiva.html",
+          "label": "SILive (2024-12): former Staten Island foster care facility sold; may soon become a yeshiva",
+          "kind": "news",
+          "source": "SILive, New York Senate and court check, Dec 2026"
+        },
+        {
+          "url": "https://www.nysenate.gov/legislation/bills/2013/2013-s5011",
+          "label": "New York Senate bill S5011 (2013, chapter 277): Hawthorne Cedar Knolls school district may teach at Geller House, 77 Chicago Avenue",
+          "kind": "government",
+          "source": "SILive, New York Senate and court check, Dec 2026"
+        }
+      ],
+      "federalFunding": [],
+      "notes": [
+        "It opened in 1971 as a short-term residential rapid intervention center run by the Jewish Board for children ages 11 to 16 from all five boroughs, with assessment, treatment and aftercare planning. (SILive, Paul Liotta, \"Former Staten Island foster care facility sold; may soon become a yeshiva\", 2024-12: https://www.silive.com/news/2024/12/former-staten-island-foster-care-facility-sold-possibly-turned-into-yeshiva.html)",
+        "The Hawthorne Cedar Knolls Union Free School District ran its school. A 2013 state law (chapter 277) let the district keep teaching there, outside its own boundaries, year round. (New York Senate, bill S5011, sponsor's memo, 2013: https://www.nysenate.gov/legislation/bills/2013/2013-s5011)",
+        "In February 2023 the Jewish Board said it planned to close Geller House because demand for its services had fallen; the city's children's services agency had not given it a new contract. The Jewish Board sold the building in November 2024 for $2.5 million. (SILive, Paul Liotta, 2024-12: https://www.silive.com/news/2024/12/former-staten-island-foster-care-facility-sold-possibly-turned-into-yeshiva.html)"
+      ]
+    }
   }
 ]
