@@ -5597,6 +5597,359 @@
         }
       ],
       "news_ids": []
+    },
+    {
+      "case_name": "Derrick v. Glen Mills Schools",
+      "case_number": "2:19-cv-01541-HB",
+      "court": "U.S. District Court for the Eastern District of Pennsylvania",
+      "jurisdiction": "Federal",
+      "filing_date": "2019-04-11",
+      "status": "settled",
+      "plaintiffs": [
+        "Derrick (pseudonym, former student), by his mother",
+        "Walter (pseudonym, former student), by his parent",
+        "Thomas (pseudonym, former student), by his mother",
+        "Sean (pseudonym, former student), by his grandmother"
+      ],
+      "defendants": [
+        "Glen Mills Schools",
+        "Randy Ireson (former executive director)",
+        "Andre Walker",
+        "Robert Taylor",
+        "Teresa D. Miller (Pennsylvania DHS)",
+        "Theodore Dallas (Pennsylvania DHS)",
+        "Cathy Utz (Pennsylvania DHS)",
+        "Pedro A. Rivera (Secretary of Education)",
+        "Pennsylvania Department of Education",
+        "Chester County Intermediate Unit",
+        "John Does"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [
+        "Randy Ireson (former executive director)"
+      ],
+      "organizations_mentioned": [
+        "Pennsylvania Department of Human Services",
+        "Pennsylvania Department of Education",
+        "Chester County Intermediate Unit",
+        "Juvenile Law Center",
+        "Education Law Center",
+        "Dechert LLP"
+      ],
+      "claims": [
+        "Eighth Amendment (Section 1983)",
+        "Fourteenth Amendment due process and equal protection (Section 1983)",
+        "Individuals with Disabilities Education Act",
+        "Americans with Disabilities Act, Title II",
+        "Section 504 of the Rehabilitation Act",
+        "Pennsylvania Public School Code",
+        "state common law"
+      ],
+      "outcome": "On December 19, 2019, Judge Harvey Bartle III mostly denied the motions to dismiss, struck the injunctive-relief class and dismissed the Fourteenth Amendment due process theories. In January 2023 the Chester County Intermediate Unit settled for $3 million: $1.35 million for an education fund, $1.35 million in education damages and $300,000 in fees; the court approved the dismissal of the claims against it on February 17, 2023. On May 13, 2024 the court denied class certification, and the Third Circuit declined to hear the appeal. In August 2024 the Department of Education and the Department of Human Services settled for $450,000 in total, and the Department of Education agreed to keep its program-monitoring office, a complaint process and unannounced visits through January 17, 2027. After further settlements, the named plaintiffs' remaining claims were voluntarily dismissed in February 2025.",
+      "settlement_amount": "",
+      "summary": "Four former Glen Mills students, filing under pseudonyms through their parents or grandparents, sued the school, its former executive director and staff, state human services and education officials and the Chester County Intermediate Unit in federal court on April 11, 2019, as a proposed class action. The complaint alleged physical abuse by staff and a failure to give students, including students with disabilities, an adequate education, and said state agencies kept placing children at the school without stopping it. The plaintiffs were represented by the Juvenile Law Center, the Education Law Center and Dechert LLP.",
+      "source_urls": [
+        "https://jlc.org/cases/glen-mills-schools",
+        "https://www.elc-pa.org/cases/derrick-et-al-v-glen-mills-schools-et-al/",
+        "https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_19-cv-01541/pdf/USCOURTS-paed-2_19-cv-01541-1.pdf",
+        "https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_19-cv-01541/pdf/USCOURTS-paed-2_19-cv-01541-2.pdf",
+        "https://www.elc-pa.org/wp-content/uploads/2023/01/Glen-Mills-CCIU-SETTLEMENT-release.pdf",
+        "https://www.chalkbeat.org/philadelphia/2019/4/11/22186398/lawsuit-filed-on-behalf-of-glen-mills-students-naming-state-officials-and-seeking-millions",
+        "https://www.cbsnews.com/philadelphia/news/3-million-settlement-in-lawsuit-against-glen-mills-schools/",
+        "https://www.inquirer.com/education/glen-mills-schools-settlement-abuse-shutdown-20240802.html",
+        "https://dockets.justia.com/docket/circuit-courts/ca3/24-8018"
+      ],
+      "document_urls": [
+        "https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_19-cv-01541/pdf/USCOURTS-paed-2_19-cv-01541-1.pdf",
+        "https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_19-cv-01541/pdf/USCOURTS-paed-2_19-cv-01541-2.pdf",
+        "https://www.elc-pa.org/wp-content/uploads/2023/01/Glen-Mills-CCIU-SETTLEMENT-release.pdf",
+        "https://jlc.org/sites/default/files/attachments/2019-04/Glen%20Mills%20Complaint%20FINAL.pdf",
+        "https://www.elc-pa.org/wp-content/uploads/2019/12/Glen-Mills-D59-2019.12.19-MTD-Opinion-002.pdf"
+      ],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "class action",
+        "physical abuse",
+        "education",
+        "IDEA",
+        "ADA",
+        "settlement"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": [
+        11691,
+        11693,
+        11694
+      ]
+    },
+    {
+      "case_name": "Miller v. The Glen Mills Schools",
+      "case_number": "2:19-cv-01292-HB",
+      "court": "U.S. District Court for the Eastern District of Pennsylvania",
+      "jurisdiction": "Federal",
+      "filing_date": "2019-03-27",
+      "status": "unknown",
+      "plaintiffs": [
+        "Mother Miller (pseudonym), parent of Billy Miller (pseudonym, 17)",
+        "Charlie Jones (pseudonym, former student)"
+      ],
+      "defendants": [
+        "The Glen Mills Schools",
+        "John Does 1-100"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [
+        "Berger Montague",
+        "Kairys, Rudovsky, Messing, Feinberg & Lin"
+      ],
+      "claims": [
+        "Fourth, Eighth and Fourteenth Amendments (Section 1983)",
+        "negligence",
+        "intentional infliction of emotional distress",
+        "negligent infliction of emotional distress",
+        "negligent supervision"
+      ],
+      "outcome": "On December 17, 2019, Judge Harvey Bartle III dismissed the Fourth Amendment and Fourteenth Amendment due process claims and struck the injunctive-relief class, and let the Eighth Amendment, emotional distress and damages-class allegations go forward. Glen Mills answered in January 2020. The docket copy read (Justia) ends there, and no later ruling, settlement or dismissal was found in court records or news.",
+      "settlement_amount": "",
+      "summary": "A proposed class action filed March 27, 2019 for everyone who attended Glen Mills and suffered or was at risk of physical abuse. The complaint said Billy Miller was beaten by staff in 2016 and Charlie Jones had three ribs broken in 2018, and sought more than $5 million. The plaintiffs were represented by Berger Montague and David Rudovsky.",
+      "source_urls": [
+        "https://dockets.justia.com/docket/pennsylvania/paedce/2:2019cv01292/554847",
+        "https://www.courtlistener.com/opinion/9931521/",
+        "https://www.classaction.org/media/miller-v-the-glen-mills-schools-et-al.pdf"
+      ],
+      "document_urls": [
+        "https://www.classaction.org/media/miller-v-the-glen-mills-schools-et-al.pdf"
+      ],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "class action",
+        "physical abuse"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "El-Khashab v. Glen Mills School",
+      "case_number": "19-2224",
+      "court": "U.S. District Court for the Eastern District of Pennsylvania",
+      "jurisdiction": "Federal",
+      "filing_date": "",
+      "status": "unknown",
+      "plaintiffs": [
+        "Sameena El-Khashab, parent of a former student (M.E.)"
+      ],
+      "defendants": [
+        "Glen Mills School",
+        "Randy Ireson"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [
+        "Randy Ireson"
+      ],
+      "organizations_mentioned": [],
+      "claims": [],
+      "outcome": "Not found. The Miller docket (entry 17, June 2019) put that case's response on hold pending this one. No ruling, settlement or dismissal was found in court records or news.",
+      "settlement_amount": "",
+      "summary": "A proposed class action filed in about May 2019 by the parent of a former student, M.E. It alleged that staff assaulted M.E. 15 to 20 times over five months in 2017, made him hold stress positions for more than 14 hours and told him to say his injuries came from football.",
+      "source_urls": [
+        "https://www.aboutlawsuits.com/glen-mills-class-action-lawsuit-157449/",
+        "https://dockets.justia.com/docket/pennsylvania/paedce/2:2019cv01292/554847"
+      ],
+      "document_urls": [],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "class action",
+        "physical abuse"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Glen Mills Schools mass tort (Philadelphia Court of Common Pleas)",
+      "case_number": "",
+      "court": "Philadelphia Court of Common Pleas",
+      "jurisdiction": "Pennsylvania",
+      "filing_date": "",
+      "status": "in_progress",
+      "plaintiffs": [
+        "About 800 former students, in individual suits (names withheld here)"
+      ],
+      "defendants": [
+        "The Glen Mills Schools"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [
+        "Eisenberg, Rothweiler, Winkler, Eisenberg & Jeck",
+        "Berger Montague"
+      ],
+      "claims": [
+        "physical abuse",
+        "sexual abuse"
+      ],
+      "outcome": "In June 2020 Judge Arnold New made the Glen Mills cases a mass tort; Law.com reported 785 men represented, and Berger Montague says more than 800 claims. In June 2024 Judge Joshua Roberts cancelled the first bellwether trials, and after court-ordered mediation new bellwether dates were set in August 2024. The court's mass tort list of September 15, 2025 still lists Glen Mills Schools, with Nancy J. Winkler and Shanon J. Carson as plaintiffs' liaison counsel and Daniel T. Fitch for the defense. No overall settlement was found.",
+      "settlement_amount": "",
+      "summary": "Former students began filing individual abuse suits against Glen Mills in Philadelphia's Court of Common Pleas in late 2019; by February 2020 there were 15, with plaintiffs who attended from the 1980s to recent years. The court grouped them as a mass tort in 2020.",
+      "source_urls": [
+        "https://www.courts.phila.gov/pdf/cpcivil/Mass-Tort-Docket-and-Liaison-Counsel-List.pdf",
+        "https://www.nbcphiladelphia.com/news/local/i-went-into-this-dark-shell-2-men-recount-beatings-sexual-assaults-inside-shuttered-glen-mills-schools/2281895/",
+        "https://www.law.com/thelegalintelligencer/2020/02/05/glen-mills-victims-seek-mass-tort-status-in-philadelphia-common-pleas-court/",
+        "https://www.law.com/thelegalintelligencer/2020/06/16/glen-mills-litigation-over-abuse-allegations-is-consolidated-into-mass-tort/",
+        "https://www.law.com/thelegalintelligencer/2024/06/18/phila-judge-cancels-impending-first-trials-in-glen-mills-schools-abuse-mass-tort/",
+        "https://www.law.com/thelegalintelligencer/2024/08/27/glen-mills-schools-mass-tort-gets-new-bellwether-dates-after-pause-in-trial-schedule/"
+      ],
+      "document_urls": [
+        "https://www.courts.phila.gov/pdf/cpcivil/Mass-Tort-Docket-and-Liaison-Counsel-List.pdf"
+      ],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "mass tort",
+        "physical abuse",
+        "sexual abuse"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": [
+        11692
+      ]
+    },
+    {
+      "case_name": "Chambers v. Glen Mills Schools",
+      "case_number": "24-3250",
+      "court": "U.S. District Court for the Eastern District of Pennsylvania",
+      "jurisdiction": "Federal",
+      "filing_date": "",
+      "status": "dismissed",
+      "plaintiffs": [
+        "Roy Chambers Jr. (pro se)",
+        "A Civil Rights Organization by R.C.",
+        "God Face Ministries"
+      ],
+      "defendants": [
+        "Glen Mills Schools"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [],
+      "claims": [
+        "Americans with Disabilities Act",
+        "Rehabilitation Act",
+        "Eighth Amendment",
+        "Sentencing Reform Act",
+        "state law"
+      ],
+      "outcome": "On August 30, 2024, Judge Kearney dismissed the two organizations for lack of standing, dismissed the disability and Eighth Amendment claims with prejudice as time-barred, dismissed the Sentencing Reform Act claim, and dismissed the state claims without prejudice, pointing him to the lawyers leading the Philadelphia mass tort.",
+      "settlement_amount": "",
+      "summary": "A former student placed at Glen Mills by a Connecticut court in 1995-97 sued on his own in July 2024, saying staff beat him when he refused orders to spit on other students and punched him in the abdomen.",
+      "source_urls": [
+        "https://www.courtlistener.com/opinion/10200536/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "physical abuse",
+        "pro se",
+        "statute of limitations"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": []
+    },
+    {
+      "case_name": "Four former students v. The Glen Mills Schools (2026, sexual abuse)",
+      "case_number": "",
+      "court": "",
+      "jurisdiction": "Pennsylvania",
+      "filing_date": "",
+      "status": "filed",
+      "plaintiffs": [
+        "Four former students (names withheld)"
+      ],
+      "defendants": [
+        "The Glen Mills Schools",
+        "Pennsylvania Department of Human Services",
+        "Pennsylvania Department of Education",
+        "Chester County Intermediate Unit",
+        "Unidentified defendants"
+      ],
+      "facilities_mentioned": [
+        "Glen Mills Schools (Concordville, Delaware County, Pennsylvania)"
+      ],
+      "staff_mentioned": [],
+      "organizations_mentioned": [
+        "Herman Law",
+        "Chester County Intermediate Unit"
+      ],
+      "claims": [
+        "sexual abuse",
+        "concealment"
+      ],
+      "outcome": "",
+      "settlement_amount": "",
+      "summary": "Four former students sued in November 2026 (announced November 17), saying counselors, guards and a nurse sexually abused them at ages 13 to 16 between 2004 and 2013, that the abuse was concealed and that they were threatened to keep them from reporting it. One plaintiff said his parents' concerns about physical abuse were dismissed. The Chester County Intermediate Unit told reporters it was unaware of the suit or had not been served. They are represented by Herman Law. The court and docket number were not stated in the coverage read.",
+      "source_urls": [
+        "https://hermanlaw.com/glen-mills-schools-sexual-abuse-lawsuit-filed/",
+        "https://6abc.com/post/4-former-students-allege-sexual-abuse-shuttered-glen-mills-schools-delaware-county/20048518/",
+        "https://www.cbsnews.com/philadelphia/news/glen-mills-schools-new-lawsuit/",
+        "https://www.mychesco.com/a/news/cciu-named-in-glen-mills-sexual-abuse-lawsuit/"
+      ],
+      "document_urls": [],
+      "tags": [
+        "Pennsylvania",
+        "juvenile placement",
+        "sexual abuse"
+      ],
+      "facility_links": [
+        {
+          "facility_id": 11643,
+          "link_type": "primary"
+        }
+      ],
+      "news_ids": [
+        11454,
+        11455,
+        11619,
+        11643
+      ]
     }
   ],
   "updates": [
