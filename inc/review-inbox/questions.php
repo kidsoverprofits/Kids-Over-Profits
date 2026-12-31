@@ -7,7 +7,7 @@
  * 'settle' here, as reviewer "questions page"); the rest wait here: anything
  * people disagree on, and an answer whose note says they are not sure
  * (kop_q_hedged()). A staff answer is accepted at once and writes nothing,
- * except a Yes with a year the record has no years for, which waits here
+ * except a Yes with a year outside the years their role gives, which waits here
  * flagged (kop_q_staff_new_years(), Claude note #50). A Yes to a practice
  * goes through after one person (kop_q_needed()); a No to one goes through
  * once KOP_Q_AGREE people say no with nobody saying otherwise, and until then
@@ -40,7 +40,7 @@ kop_rinbox_register('questions', function () {
             . 'it goes through on its own and is listed under Settled with Undo. A Yes to a practice goes through after one person, '
             . 'and a No to one after ' . KOP_Q_AGREE . ' people say no (practices change over time): until then it is collected under Collecting no answers. '
             . 'Answers about staff ("was X there when you were?") are accepted at once and change nothing on the record, except when a reader remembers '
-            . 'someone there in a year the record has no years for them: that waits here, flagged. So does an answer whose note says they are not sure. '
+            . 'someone there in a year outside the years their role gives: that waits here, flagged. So does an answer whose note says they are not sure. '
             . 'Remembered rules and the notes are read into lines under What readers remember. '
             . 'Use this answer writes it to the record (a program\'s facts wait for its next write-up); Dismiss stops asking.',
         'views'       => array('waiting' => 'Waiting', 'collecting' => 'Collecting no answers', 'settled' => 'Settled', 'dismissed' => 'Dismissed'),

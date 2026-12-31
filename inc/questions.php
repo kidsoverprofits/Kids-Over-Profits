@@ -34,7 +34,7 @@
  * the owner's way until then (kop_q_is_no()). Staff members ("was X there
  * when you were?", owner 2026-12-31, Claude note #50): every answer is
  * accepted at once and writes nothing to the record, except a Yes with a
- * year the record has no years for (kop_q_staff_new_years()): that waits in
+ * year outside the years the role gives (kop_q_staff_new_years()): that waits in
  * the Review inbox, flagged, and Use this answer writes the years. What settling writes:
  *   facility fields  a row in the Woodbury Facts table (extra.via
  *                    'questions', its source "Answers on the questions
@@ -350,15 +350,16 @@ function kop_q_staff_years_on_file(array $q) {
 }
 
 /**
- * The years readers remember a staff member there that the record does not have them working
- * (outside kop_q_staff_years_on_file(), or every year when it has none), sorted. Empty: every answer
- * is accepted at once and writes nothing (owner, 2026-12-31, Claude note #50); otherwise the question
- * waits in the Review inbox, flagged.
+ * The years readers remember a staff member there outside the years the record has them working
+ * (kop_q_staff_years_on_file()), sorted. Empty: every answer is accepted at once and writes nothing
+ * (owner, 2026-12-31, Claude note #50); otherwise the question waits in the Review inbox, flagged.
+ * A role with no years has nothing a reader's year could fall outside, so it never flags (Claude note #51).
  */
 function kop_q_staff_new_years(array $q, array $rows) {
     $on_file = kop_q_staff_years_on_file($q);
+    if (!$on_file) return array();
     return array_values(array_filter(kop_q_staff_years_said($rows), function ($y) use ($on_file) {
-        return !$on_file || $y < $on_file[0] || $y > $on_file[1];
+        return $y < $on_file[0] || $y > $on_file[1];
     }));
 }
 
@@ -1305,9 +1306,10 @@ if (function_exists('add_action')) {
         update_option('kop_q_staff_redone', array('at' => gmdate('c')) + kop_q_redo_staff(), false);
     });
     add_action('admin_init', function () {
-        if (get_option('kop_q_staff_accepted')) return;
-        update_option('kop_q_staff_accepted', array('at' => gmdate('c'), 'running' => 1), false);
-        update_option('kop_q_staff_accepted', array('at' => gmdate('c')) + kop_q_accept_staff(), false);
+        // Run again under a new option after Claude note #51 (a role with no years no longer flags).
+        if (get_option('kop_q_staff_accepted_2')) return;
+        update_option('kop_q_staff_accepted_2', array('at' => gmdate('c'), 'running' => 1), false);
+        update_option('kop_q_staff_accepted_2', array('at' => gmdate('c')) + kop_q_accept_staff(), false);
     });
     add_action('init', function () {
         add_rewrite_rule('^questions/?$', 'index.php?kop_questions=1', 'top');

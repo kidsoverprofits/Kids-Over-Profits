@@ -109,12 +109,12 @@ $srow = function ($id, $who, $yes, $year = null) {
 $sq = $staff[0];
 check('staff: a Yes with no year flags nothing', kop_q_staff_new_years($sq, array($srow(1, 'a', true))) === array());
 check('staff: a No flags nothing', kop_q_staff_new_years($sq, array($srow(1, 'a', false))) === array());
-check('staff: a Yes with a year the record lacks is flagged', kop_q_staff_new_years($sq, array($srow(1, 'a', true, 2003), $srow(2, 'b', true, 1999))) === array(1999, 2003));
+check('staff: a Yes with a year, where the role gives no years, flags nothing (Claude note #51)', kop_q_staff_new_years($sq, array($srow(1, 'a', true, 2003), $srow(2, 'b', true, 1999))) === array());
 $dated = $sq;
 $dated['person']['role'] = 'Director (2000-2005)';
 check('staff: years on file come from the role', kop_q_staff_years_on_file($dated) === array(2000, 2005) && kop_q_staff_years_on_file($sq) === null);
 check('staff: a year inside the years on file is not flagged, one outside is',
-    kop_q_staff_new_years($dated, array($srow(1, 'a', true, 2003))) === array() && kop_q_staff_new_years($dated, array($srow(1, 'a', true, 1996))) === array(1996));
+    kop_q_staff_new_years($dated, array($srow(1, 'a', true, 2003))) === array() && kop_q_staff_new_years($dated, array($srow(1, 'a', true, 1996), $srow(2, 'b', true, 2009))) === array(1996, 2009));
 $dated['person']['role'] = 'Therapist (2019-present)';
 check('staff: "present" runs to this year', kop_q_staff_years_on_file($dated) === array(2019, (int) gmdate('Y')));
 $pt = function (array $answers) {

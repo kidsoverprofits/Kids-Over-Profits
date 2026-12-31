@@ -54,8 +54,8 @@ node scripts/test-report-generator-v2.js copies.jsonl   # the form's report: leg
 # saying otherwise settles it; a No needs KOP_Q_AGREE people and nobody saying otherwise (kop_q_is_no(): practices change over
 # time), and sits under Collecting no answers until then. Staff ("was X there when you were?", owner 2026-12-31, Claude note #50):
 # every answer is accepted at once and writes nothing, except a Yes with a year outside the years the person's role gives on that
-# record (all years when it gives none; kop_q_staff_new_years()), which waits flagged "a year not on file"; Use this answer then
-# writes the years into the role. kop_q_accept_staff() ran once on admin_init (option kop_q_staff_accepted) for those waiting before. Facility values go in as
+# record (a role with no years never flags, Claude note #51; kop_q_staff_new_years()), which waits flagged "a year not on file"; Use this answer then
+# writes the years into the role. kop_q_accept_staff() ran once on admin_init for those waiting before (option kop_q_staff_accepted, again as kop_q_staff_accepted_2 after note #51). Facility values go in as
 # Woodbury Facts rows (extra.via 'questions', badged "Questions page" there and in Conflicts, kop_wbf_origin()) through kop_wbf_apply(), so they are held for the write-up and conflicts wait as usual;
 # name years through kop_name_eras_save(); companies through kop_dired_edit(); conflicts through kop_rinbox_conflicts_act().
 # Email is optional and only for "tell me when my answers are checked" (the page says so): kop_q_notify() puts the reader's answers
