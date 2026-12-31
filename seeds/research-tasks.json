@@ -39509,7 +39509,74 @@
      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "Read on NYSCEF 2026-12-31 (party search for Hawthorne Cedar Knolls; each complaint, and for the two disposed suits the closing order). To add: 61636, 61637, 61638, 61639, 61647, 68542, 76788 and 76829/2025 (eight Hawthorne Cedar Knolls RTC suits, same plaintiffs' firm as the seven March 2025 suits). 61642/2025 and Bronx 70020/2021E are about Geller House (Staten Island), which KOP has no record for. Not to add: 450998/2025 (2023 day-school injury) and 950679/2020 (duplicate of the held D.S.P. suit). Plaintiff naming is the owner's decision: 61636-61639, 68542, 76788 and 76829 use full names; 61642 and 61647 use pseudonyms. Closure date: 76788/2025 puts a placement in April 2018 for about a year, and 59839/2025 a 2019 placement; the Jewish Board's own Linda Avenue FAQ says the residential program closed in 2018. Complaints are allegations, so record 12059 keeps 2018.",
+    "claims": [
+     {
+      "claim": "61636/2025 (Westchester, filed 2025-04-21, active): a boy placed at Hawthorne Cedar Knolls RTC June 2014 to December 2015 alleges sexual abuse by a woman staff member who ran the Boys Unit",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Plaintiff resided at Hawthorne RTC for approximately 18 months from in or around June 2014 to December 2015, during which time he was forced to endure sexual abuse by Defendant Jane Doe, an employee of Hawthorne RTC"
+     },
+     {
+      "claim": "61637/2025 (Westchester, filed 2025-04-21, active): a plaintiff placed at 14 in 2013 or 2014 for about a month alleges sexual abuse by a night-shift staff member",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Plaintiff resided at Hawthorne RTC for approximately one (1) month, during which time she was forced to endure sexual abuse by Defendant John Doe, an employee of Hawthorne RTC"
+     },
+     {
+      "claim": "61638/2025 (Westchester, filed 2025-04-21, active): a girl placed at 14 around 2013 alleges sexual abuse around 2014 by a staff member who mostly worked in the boys' cottages",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Plaintiff resided at Hawthorne RTC for nearly one (1) year before she was forced to endure sexual abuse by Defendant John Doe, an employee of Hawthorne RTC"
+     },
+     {
+      "claim": "61639/2025 (Westchester, filed 2025-04-21, active): a boy placed at 15 to 17, 2014 to 2016, alleges sexual abuse by a staff member",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Plaintiff resided at Hawthorne RTC for approximately two and a half (2.5) years, during which time he was forced to endure sexual abuse by Defendant John Doe, an employee of Hawthorne RTC"
+     },
+     {
+      "claim": "61642/2025 (Westchester, filed 2025-04-21, active) is about Geller House in Staten Island, not the Hawthorne campus; the school district is still a defendant",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "In or around December 2012 to March 2013 , when Plaintiff OCVA-HCK was fourteen (14) years old, she was placed in the care and custody of Geller House"
+     },
+     {
+      "claim": "61647/2025 (Westchester, filed 2025-04-21, active): a boy placed at about 15 in 2014 for about three years alleges sexual abuse by a staff member called Mr. Butler or Mr. Buttler",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "who went by either the name “Mr. Buttler” or “Mr. Butler”, and was employed at Hawthorne RTC in or around 2014 to 2017"
+     },
+     {
+      "claim": "68542/2025 (Westchester, filed 2025-08-12): a boy placed at 15 in April 2017 for one to two months alleges sexual abuse by a woman counselor",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Plaintiff resided at Hawthorne RTC for approximately one to two months in or around April 2017, during which time he was forced to endure sexual abuse by Defendant Jane Doe"
+     },
+     {
+      "claim": "76788/2025 (Westchester, filed 2025-12-08): a girl says she was placed in April 2018 and stayed about a year, and alleges sexual abuse by an Administrator on Duty near the end of her stay",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "In or around April 2018, when Plaintiff was fifteen (15) years old, she was placed at the Hawthorne RTC in Hawthorne, New York."
+     },
+     {
+      "claim": "76829/2025 (Westchester, filed 2025-12-08): a girl placed at about 15 around 2015 alleges sexual abuse by a teacher at the district's high school called Mr. G",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Defendant John Doe worked as a teacher at Defendant Hawthorne UFSD’s high school, located at 226 Linda Avenue, Hawthorne, NY 10532."
+     },
+     {
+      "claim": "450998/2025 (filed in Queens as 710401/2024, moved to New York County, active) is a 2023 day-school injury case, not abuse in residential care: it alleges assault and battery by a teacher (\"Mr. E\") at Cedar Knolls Academy on April 27, 2023, and says the student was struck while the teacher was opening a door",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "as he was struck while the door being opened by said Defendant at the aforementioned school."
+     },
+     {
+      "claim": "950679/2020 (New York County) was discontinued in March 2023 because the same plaintiff's Westchester suit 61082/2021 goes on; KOP already holds that suit as D.S.P. v. Westchester County (lawsuit 365). The complaint places him at Hawthorne in about 1977",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "WHEREAS Plaintiff has a matter pending in the Supreme Court of New York, County of Westchester, Index No. 61082/2021, which shall proceed as against the Defendants named herein"
+     },
+     {
+      "claim": "70020/2021E (Bronx) is about Geller House School in Staten Island around 1998 (rape by the assistant director); it was dismissed as abandoned in August 2025 and the plaintiff filed a notice of appeal (2025-06841)",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "ORDERED that the action is dismissed."
+     }
+    ],
+    "by": "Claude session (NYSCEF read in the owner's Chrome, 2026-12-31)",
+    "at": "2026-12-31"
+   }
   },
   {
    "key": "lawsuit-details-to-find:how-did-the-2017-bronx-sexual-abuse-case-against",
@@ -39598,5 +39665,5 @@
    "directions": []
   }
  ],
- "built": "2026-12-31 17:46"
+ "built": "2026-12-31 18:10"
 }
