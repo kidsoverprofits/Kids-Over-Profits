@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 16:21 UTC",
- "source": "674f38c349bd78e5a0466d04b0df6a3293d2de27",
+ "built": "2026-12-31 16:28 UTC",
+ "source": "cf7975caeb80566ecfc3803e27cc4544f4f76334",
  "sections": [
   {
    "key": "2",
@@ -4118,9 +4118,9 @@
       {
        "id": "4.2:utah-programs-the-scraper-never-read",
        "lead": "Utah programs the scraper never read",
-       "text": "**Utah programs the scraper never read** (2026-12-28, from bug report 10): `utah_citation_scraper.py` reads a fixed list of state ids and Youth Care of Utah (93719, Draper) was never on it. Compared with the state's search (https://provider.dlbc.utah.gov/ccl/facilities, Congregate Care, 171 licences), 60 were missing. 33 ids added (kop-pipeline 1b563a1): Youth Care, 21 more sites of programs already tracked, 11 juvenile justice sites. Open: the run on the owner's PC that posts them (prompt given 2026-12-28; on /ut-reports/ only after it); the 28 left off, in kop-pipeline's `scrapers/ut_not_tracked.json` (2.4); nothing yet warns when the state licenses a new one.",
+       "text": "**Utah programs the scraper never read** (2026-12-28, from bug report 10): `utah_citation_scraper.py` reads a fixed list of state ids and Youth Care of Utah (93719, Draper) was never on it. Compared with the state's search (https://provider.dlbc.utah.gov/ccl/facilities, Congregate Care, 171 licences), 60 were missing. 33 ids added (kop-pipeline 1b563a1): Youth Care, 21 more sites of programs already tracked, 11 juvenile justice sites. Run on the owner's PC Dec 30-31, checked on /ut-reports/ 2026-12-31 11:27 AM ET: Youth Care is live (47 inspections, 8 findings) with 26 more of the 33. Open: the last six ids on the list are not on the site (93765 Split Mountain, 93766 Castle Country, 93821 Farmington Bay, 93822 Washington County, 94214 Springville Alta & DSI, 97237 Weber DSI; why is not known: either the state's site gave no answer for them or the last part of the upload failed, prompt given 2026-12-31; a run now names what it could not read); the 28 left off, in kop-pipeline's `scrapers/ut_not_tracked.json` (2.4); nothing yet warns when the state licenses a new one.",
        "ask": "",
-       "date": "2026-12-28",
+       "date": "2026-12-31",
        "why": "",
        "go": [],
        "choices": [],
@@ -4131,7 +4131,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "276b35440f8f"
+       "hash": "a5bd363b9a85"
       }
      ]
     },
