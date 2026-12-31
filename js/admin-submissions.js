@@ -187,6 +187,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Type and status are tab rows; the hidden inputs hold the current value.
     const typeTabs = Array.from(document.querySelectorAll('.type-tabs [data-type]'));
+    // loadStats(): the counts' request in flight, and whether another call came in meanwhile.
+    let statsRunning = null;
+    let statsAgain = false;
     const statusTabs = Array.from(document.querySelectorAll('.status-tabs [data-status]'));
 
     function markTabs(tabs, attr, value) {
@@ -755,10 +758,32 @@ document.addEventListener('DOMContentLoaded', () => {
         return Number(stats.submitted || stats.pending || 0);
     }
 
-    async function loadStats() {
-        loadTabCounts();
+    /*
+     * Counts load one request at a time (owner's 500s, 2026-12-31): each manage-submissions.php
+     * request holds two database connections (api/config.php's PDO and WordPress's own), and one
+     * request per tab at once after every decision went over the host's max_user_connections.
+     * A call made while counts are loading runs once more when they finish, never alongside.
+     */
+    function loadStats() {
+        if (statsRunning) { statsAgain = true; return statsRunning; }
+        statsRunning = (async () => {
+            try {
+                do {
+                    statsAgain = false;
+                    await loadStatsOnce();
+                } while (statsAgain);
+            } finally {
+                statsRunning = null;
+            }
+        })();
+        return statsRunning;
+    }
+
+    async function loadStatsOnce() {
+        const current = typeFilter ? typeFilter.value : 'wiki';
+        let stats = null;
         try {
-            const stats = await fetchStats(typeFilter ? typeFilter.value : 'wiki');
+            stats = await fetchStats(current);
             if (stats) {
                 statPending.textContent = pendingCount(stats);
                 statApproved.textContent = stats.approved || 0;
@@ -775,25 +800,26 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error('Failed to load stats:', error);
         }
+        await loadTabCounts(current, stats);
     }
 
     /**
      * Pending count on every type tab, so a queue with work in it is visible
-     * without opening it.
+     * without opening it. One tab after another; the open tab's count is the one just loaded.
      */
-    function loadTabCounts() {
-        typeTabs.forEach(async tab => {
+    async function loadTabCounts(current, currentStats) {
+        for (const tab of typeTabs) {
             const badge = tab.querySelector('.tab-count');
-            if (!badge) return;
+            if (!badge) continue;
             try {
-                const stats = await fetchStats(tab.dataset.type);
+                const stats = tab.dataset.type === current && currentStats ? currentStats : await fetchStats(tab.dataset.type);
                 const n = stats ? pendingCount(stats) : 0;
                 badge.textContent = n > 0 ? String(n) : '';
                 badge.hidden = n === 0;
             } catch (error) {
                 badge.hidden = true;
             }
-        });
+        }
     }
 
     /**
