@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 18:02 UTC",
- "source": "03070614fa43b51736ea1896688d378470e03372",
+ "built": "2026-12-31 18:05 UTC",
+ "source": "4aef681f908d8e409fc5c25dbe4f50f9927c7752",
  "sections": [
   {
    "key": "2",
@@ -6937,6 +6937,39 @@
        "status": "",
        "touched": "2026-12-22",
        "hash": "1cbf77511fa9"
+      },
+      {
+       "id": "4.7:timeline-incident-cards-drop-their-source",
+       "lead": "Timeline incident cards drop their source",
+       "text": "**Timeline incident cards drop their source** (2026-12-31, found fixing Campbell Lodge Boys Home 13827). On a facility page's timeline, an incident card shows no source link unless the line cites HEAL, Woodbury Reports, Fornits or the r/troubledteens wiki. `kop_facility_pages_incidents()` (`inc/facility-pages.php:1762`) splits out `cite` and `url` only for those four; any other citation, such as \"(WLKY, ...: https://...)\", stays inside the text with `cite` and `url` empty. `kop_ptl_incident_event()` (`inc/profile-timeline.php:1165`) builds the card's `sources` from `cite` and `url`, so they are empty. It also strips the links and shortens the text with `kop_ptl_short($text, 600)` (line 1177), which cuts at the last \". \" before 600 characters. A long line loses its citation, or keeps half of it: https://kidsoverprofits.org/facility/campbell-lodge-boys-home-ky/ shows the WLKY line ending in \"(WLKY, \"Workers told state of problems at Ky.\". The app gets the same timeline (`kop_mobile_timeline()`, `inc/mobile-api.php:414`). Fix: in `kop_facility_pages_incidents()`, take any closing \"(... : https://...)\" citation, including one with several \"; \"-separated links, off the text into `cite` and `url` (and `also` for the extra links), so the card lists it under sources; carry it into the app's timeline and `docs/app-parity.json` in the same session.",
+       "ask": "Nothing",
+       "date": "2026-12-31",
+       "why": "Incident lines cited to news outlets or state records show no source on the timeline, and long ones show a cut-off citation.",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [
+        {
+         "id": "split-every-closing-citation-into-cite-and-url-in",
+         "label": "Split every closing citation into cite and url in kop_facility_pages_incidents(); add cases to scripts/test-facility-pages.php",
+         "url": "",
+         "note": "",
+         "answer": ""
+        },
+        {
+         "id": "after-deploy-check-the-campbell-lodge-timeline-sho",
+         "label": "After deploy, check the Campbell Lodge timeline shows the WLKY and Enquirer sources and no cut-off citation",
+         "url": "",
+         "note": "",
+         "answer": ""
+        }
+       ],
+       "left": "",
+       "status": "",
+       "touched": "2026-12-31",
+       "hash": "39ee57d547bd"
       }
      ]
     },
