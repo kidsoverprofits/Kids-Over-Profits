@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 17:13 UTC",
- "source": "9fea875d557b2e9bd53baab203bff2c6141cbf67",
+ "built": "2026-12-31 17:15 UTC",
+ "source": "94e1ea6157052abaa6370ef1e16b7485e6df311a",
  "sections": [
   {
    "key": "2",
@@ -6475,7 +6475,7 @@
       {
        "id": "4.6:hawthorne-ny-sources-to-send-2026-12-26",
        "lead": "Hawthorne, NY sources to send (2026-12-26)",
-       "text": "**Hawthorne, NY sources to send (2026-12-26)**: six articles on Hawthorne Cedar Knolls, Linden Hill and the Goldsmith Center in `docs/research-sources/2026-12-26-hawthorne-jewish-board.not-sent.json`, and one more suit (S.A., Westchester 56668/2020) in `docs/research-sources/2026-12-27-hawthorne-lawsuit.not-sent.json`. No session here has had the research key. Send both with `(kop-pipeline) python scripts/send-sources.py <files>`. The News 12 headline was checked 2026-12-26 and is right. Expect \"held\" for the Daily Voice article: its link is already a source on the seven-suits case. No `summary` is set on the articles, so they wait in news review. Court records read 2026-12-31 in the owner's Chrome on the New York courts' e-filing site (`iapps.courts.state.ny.us/nyscef/CaseSearch`; it refuses automated browsers): the seven suits, P.O., D.S.P., S.T. and S.A. are up to date (lawsuit-updates 2026-12-31a). The party search lists more suits KOP does not hold; the index numbers are in Research Tasks.",
+       "text": "**Hawthorne, NY sources to send (2026-12-26)**: six articles on Hawthorne Cedar Knolls, Linden Hill and the Goldsmith Center in `docs/research-sources/2026-12-26-hawthorne-jewish-board.not-sent.json`, and one more suit (S.A., Westchester 56668/2020) in `docs/research-sources/2026-12-27-hawthorne-lawsuit.not-sent.json`. No session here has had the research key. Send both with `(kop-pipeline) python scripts/send-sources.py <files>`. The News 12 headline was checked 2026-12-26 and is right. Expect \"held\" for the Daily Voice article: its link is already a source on the seven-suits case. No `summary` is set on the articles, so they wait in news review. Court records read 2026-12-31 in the owner's Chrome on the New York courts' e-filing site (`iapps.courts.state.ny.us/nyscef/CaseSearch`; it refuses automated browsers): the seven suits, P.O., D.S.P., S.T. and S.A. are up to date (lawsuit-updates 2026-12-31b). The party search lists more suits KOP does not hold; the index numbers are in Research Tasks.",
        "ask": "",
        "date": "2026-12-31",
        "why": "",
@@ -6488,7 +6488,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "8881e652d757"
+       "hash": "55adf6bdadfc"
       },
       {
        "id": "4.6:henry-ittleson-records-owner-decision-2026-12-26",
