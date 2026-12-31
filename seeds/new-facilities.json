@@ -13137,5 +13137,119 @@
         "The state's 2021 review of the closures cites, for the three facilities together, falling census, staffing problems, repair costs and deficits. It also cites a high rate and excessive duration of restraints, serious incidents including youth going AWOL, and allegations of abuse. (New York OMH, Project Review for CPAR #83, 2021-09-22: https://omh.ny.gov/omhweb/bh_services_council/omh-projects-09222021.pdf)"
       ]
     }
+  },
+  {
+    "location_id": 3,
+    "location_name": "UTAH",
+    "provenance_source": "Utah DHHS Division of Licensing and Background Checks, Find a Facility, licence 142874, read 2026-12-31 (owner 2026-12-31)",
+    "facility": {
+      "identification": {
+        "name": "Relaunch",
+        "currentName": "",
+        "currentOperator": "",
+        "currentOwners": [],
+        "otherNames": [],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "Cedar Hills",
+        "state": "UT",
+        "zip": "84062",
+        "country": "United States"
+      },
+      "address": {
+        "street": "4037 West Cimarron",
+        "city": "Cedar Hills",
+        "state": "UT",
+        "zip": "84062"
+      },
+      "location": "Cedar Hills, UT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "Residential Treatment Center",
+        "gender": "",
+        "capacity": 2,
+        "ageRange": {
+          "min": null,
+          "max": null
+        }
+      },
+      "licensing": [
+        "Utah DHHS Division of Licensing and Background Checks: Residential Treatment, capacity 2, facility 142874, first licensed 2026-04-20, licence expires 2027-04-30 (Utah DHHS Division of Licensing and Background Checks, Find a Facility, 2026-12-31)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://ccl.utah.gov/ccl/facility/142874",
+          "label": "Utah Find a Facility: Relaunch (142874)",
+          "kind": "government",
+          "source": "Utah DHHS Division of Licensing and Background Checks, Find a Facility"
+        }
+      ],
+      "notes": []
+    }
+  },
+  {
+    "location_id": 3,
+    "location_name": "UTAH",
+    "provenance_source": "Utah DHHS Division of Licensing and Background Checks, Find a Facility, licence 120966, read 2026-12-31 (owner 2026-12-31)",
+    "facility": {
+      "identification": {
+        "name": "Unconditional LOv3",
+        "currentName": "",
+        "currentOperator": "",
+        "currentOwners": [],
+        "otherNames": [
+          "Unconditional LOv3, LLC (RS)"
+        ],
+        "pastNames": [],
+        "knownReferrers": []
+      },
+      "locationDetails": {
+        "city": "American Fork",
+        "state": "UT",
+        "zip": "84003",
+        "country": "United States"
+      },
+      "address": {
+        "street": "243 S 100 E",
+        "city": "American Fork",
+        "state": "UT",
+        "zip": "84003"
+      },
+      "location": "American Fork, UT",
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Open",
+        "notes": []
+      },
+      "facilityDetails": {
+        "type": "",
+        "gender": "",
+        "capacity": 4,
+        "ageRange": {
+          "min": null,
+          "max": null
+        }
+      },
+      "licensing": [
+        "Utah DHHS Division of Licensing and Background Checks: Residential Support, capacity 4, facility 120966, first licensed 2026-05-14, licence expires 2027-05-31 (Utah DHHS Division of Licensing and Background Checks, Find a Facility, 2026-12-31)"
+      ],
+      "resourceLinks": [
+        {
+          "url": "https://ccl.utah.gov/ccl/facility/120966",
+          "label": "Utah Find a Facility: Unconditional LOv3, LLC (RS) (120966)",
+          "kind": "government",
+          "source": "Utah DHHS Division of Licensing and Background Checks, Find a Facility"
+        }
+      ],
+      "notes": []
+    }
   }
 ]
