@@ -771,8 +771,16 @@ if (!function_exists('kop_suggestion_merge_into')) {
             foreach ($over as $k => $v) {
                 $p = $path === '' ? (string) $k : $path . '.' . $k;
                 if (in_array($p, $keep, true) || in_array($p, array('identification.name', 'identification.nameKey'), true)) continue;
-                if (is_array($v) && $v && array_keys($v) !== range(0, count($v) - 1)) {
+                // An empty list or map says nothing. The form sends a map it never shows (ttiPractices)
+                // as {}, which decodes as an empty array: treated as a list it re-indexed the record's
+                // map and dropped every key (three records lost their practices on 2026-12-22).
+                if (is_array($v) && !$v) continue;
+                $base_is_map = is_array($base[$k] ?? null) && $base[$k] && array_keys($base[$k]) !== range(0, count($base[$k]) - 1);
+                if (is_array($v) && array_keys($v) !== range(0, count($v) - 1)) {
                     $base[$k] = $merge(is_array($base[$k] ?? null) ? $base[$k] : array(), $v, $p);
+                } elseif (is_array($v) && $base_is_map) {
+                    // A list sent where the record keeps a map: never flatten the map.
+                    continue;
                 } elseif (is_array($v)) {
                     $have = is_array($base[$k] ?? null) ? array_values($base[$k]) : array();
                     $seen = array_map(function ($i) { return mb_strtolower(kop_suggestion_item_text($i)); }, $have);

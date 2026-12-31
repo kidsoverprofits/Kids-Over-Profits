@@ -439,5 +439,18 @@ $check('preview: a whole-record edit is the record as sent', $pv && $pv['facilit
 $check('preview: a name with no record has no page to preview',
     kop_suggestion_preview_doc($pdo, array('facilities' => array(array('identification' => array('name' => 'Zzq No Such Program Anywhere')))), 0, '', 'wpdl_') === null);
 
+// The form sends maps it never shows as {} (an empty array once decoded): the record's map keeps its keys.
+$flags = array('hasRestraint' => true, 'hasSeclusion' => true);
+$rec = $live['doc'];
+$rec['ttiPractices'] = $flags;
+$sent = array('identification' => array('name' => $name), 'ttiPractices' => array(), 'otherTtiPractices' => array('Level system'));
+$m = kop_suggestion_merge_into($rec, $sent, (int) $row['id']);
+$check('merge: an empty practices map leaves the record\'s practices as they are', ($m['ttiPractices'] ?? null) === $flags, json_encode($m['ttiPractices'] ?? null));
+$m = kop_suggestion_merge_into($rec, $sent + array('criticalIncidents' => array('hasDeaths' => true)), (int) $row['id']);
+$check('merge: a ticked flag is added beside the record\'s own', ($m['criticalIncidents']['hasDeaths'] ?? null) === true && $m['ttiPractices'] === $flags);
+$m = kop_suggestion_merge_into($rec, array('ttiPractices' => array('Restraint')), (int) $row['id']);
+$check('merge: a list sent where the record keeps a map never flattens the map',
+    ($m['ttiPractices']['hasRestraint'] ?? null) === true && ($m['ttiPractices']['hasSeclusion'] ?? null) === true, json_encode($m['ttiPractices']));
+
 echo $fails ? "\n$fails failed\n" : "\nAll passed\n";
 exit($fails ? 1 : 0);
