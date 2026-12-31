@@ -103,6 +103,7 @@ function kop_rinbox_q_item($key) {
     $tally = kop_q_tally($rows);
     $hows = kop_q_hows();
     $ask = $question ? $question['ask'] : ($state ? (string) $state['ask'] : '');
+    if ($ask === '') $ask = kop_q_ask_for_key($key); // no longer asked: rebuild its words, never show the bare key (Claude note #52)
     $details = array();
     $links = array();
     $options = array();

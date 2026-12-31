@@ -639,6 +639,55 @@ function kop_q_for_company($oid) {
     return array_values(array_filter(kop_q_company_questions((int) $oid, $op, $name, $url), function ($q) use ($closed) { return !isset($closed[$q['key']]); }));
 }
 
+/**
+ * A facility document with every answered field emptied, so that
+ * kop_q_facility_questions() asks every question it could (staff roles
+ * without their years; the closing year needs status 'Closed', which
+ * kop_q_ask_for_key() sets). Pure: the test calls it.
+ */
+function kop_q_blank_facility_doc(array $doc) {
+    $doc['operatingPeriod'] = array('status' => '');
+    if (isset($doc['location']) && is_array($doc['location'])) $doc['location']['city'] = '';
+    $doc['facilityDetails'] = array();
+    $doc['ttiPractices'] = array();
+    foreach (array('administrator', 'notableStaff') as $list) {
+        foreach ((array) ($doc['staff'][$list] ?? array()) as $i => $s) {
+            if (is_array($s)) $doc['staff'][$list][$i]['role'] = trim(preg_replace('/\s*\(?\b(1[89]\d\d|20\d\d)\b[^)]*\)?/', '', (string) ($s['role'] ?? '')));
+        }
+    }
+    return $doc;
+}
+
+/**
+ * The words of a question by its key, also once it is no longer asked (the
+ * record has the answer now): the Review inbox titles its card with them
+ * instead of the bare key (Claude note #52). '' when the record is gone or the
+ * key is a conflict that has been resolved.
+ */
+function kop_q_ask_for_key($key) {
+    $key = (string) $key;
+    if (preg_match('/^f(\d+)\./', $key, $m)) {
+        $doc = function_exists('kop_on_file_doc') ? kop_on_file_doc((int) $m[1]) : null;
+        if (!$doc) return '';
+        $blank = kop_q_blank_facility_doc((array) $doc['doc']);
+        $ref = kop_q_facility_ref((int) $m[1], (array) $doc['doc']);
+        $list = kop_q_facility_questions((int) $m[1], $blank, array(), $ref);
+        if (substr($key, -7) === '.closed') {
+            $blank['operatingPeriod'] = array('status' => 'Closed');
+            $list = kop_q_facility_questions((int) $m[1], $blank, array(), $ref);
+        }
+    } elseif (preg_match('/^o(\d+)\./', $key, $m)) {
+        $row = kop_q_company_row((int) $m[1]);
+        if (!$row) return '';
+        $name = function_exists('kop_dired_name') ? kop_dired_name($row) : (string) $row['name'];
+        $list = kop_q_company_questions((int) $m[1], array(), $name);
+    } else {
+        return '';
+    }
+    foreach ($list as $q) if ($q['key'] === $key) return (string) $q['ask'];
+    return '';
+}
+
 /** One open question by its key, or null (answered on the record since, settled, dismissed, unknown). */
 function kop_q_get($key) {
     $key = (string) $key;

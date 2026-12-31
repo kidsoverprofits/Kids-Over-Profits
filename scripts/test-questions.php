@@ -53,6 +53,19 @@ check('a closed record with no end year asks when it closed', in_array('f7.close
 foreach (array('f7.status', 'f7.opened', 'f7.city', 'f7.gender', 'f7.ages') as $gone) check("filled record does not ask $gone", !in_array($gone, $k, true));
 check('an earlier name with an end year is not asked', !preg_grep('/\.renamed\./', $k));
 
+// ---- A filled record blanked again asks everything (the inbox titles a no-longer-asked card with it, Claude note #52) ----
+$full['operatingPeriod']['endYear'] = 2016;
+$full['ttiPractices'] = array('hasLevelSystem' => true, 'hasRestraint' => true);
+$blank = kop_q_blank_facility_doc($full);
+$k = keys_of(kop_q_facility_questions(7, $blank, array(), $ref));
+foreach (array('f7.status', 'f7.opened', 'f7.city', 'f7.gender', 'f7.ages', 'f7.practice.hasLevelSystem', 'f7.practice.hasRestraint') as $want) {
+    check("blanked record asks $want again", in_array($want, $k, true), implode(', ', $k));
+}
+check('blanked record asks about the staff member whose role had years', count(preg_grep('/\.staff\./', $k)) === 2);
+$blank['operatingPeriod'] = array('status' => 'Closed');
+$closed = array_values(array_filter(kop_q_facility_questions(7, $blank, array(), $ref), function ($q) { return $q['key'] === 'f7.closed'; }));
+check('blanked closed record gives the closing-year words', $closed && $closed[0]['ask'] === 'What year did Test Ranch close?');
+
 // ---- Companies ----
 $cq = keys_of(kop_q_company_questions(3, array('founded' => '', 'status' => '', 'parentCompanies' => array()), 'Acme Youth'));
 check('an empty company gets four questions', $cq === array('o3.founded', 'o3.hq', 'o3.status', 'o3.owner'), implode(', ', $cq));
