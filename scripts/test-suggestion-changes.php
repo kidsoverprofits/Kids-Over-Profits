@@ -85,7 +85,8 @@ $check('a whole-record edit equal to the record is "nothing new"', !$c['entries'
 
 $whole['operatingPeriod']['status'] = '';
 $whole['facilityDetails']['type'] = '';
-$c = kop_suggestion_changes($pdo, array('facilities' => array($whole)), 'Fixed it', 'wpdl_');
+// As save-suggestion.php stores it: with the record as it was when sent.
+$c = kop_suggestion_changes($pdo, array('facilities' => array($whole), '_whenSent' => array((int) $row['id'] => $doc)), 'Fixed it', 'wpdl_');
 $labels = array_column($c['entries'][0]['changes'] ?? array(), 'kind', 'label');
 $check('a whole-record edit shows a field it empties', ($labels['Program type'] ?? '') === 'removed', json_encode($labels));
 $check('...and only those (status emptied = Unknown, which Approve would write)', array_keys($labels) == array('Status', 'Program type') || array_keys($labels) == array('Program type', 'Status'), json_encode($labels));
@@ -398,7 +399,7 @@ if ($rec['notes'] && $rec['facilityDetails']['gender'] !== '') {
     array_shift($whole_entry['notes']);
     $whole_entry['facilityDetails']['gender'] = '';
     $whole_entry['facilityDetails']['type'] = $rec['facilityDetails']['type'] . ' (edited)';
-    $wp = array('facilities' => array($whole_entry));
+    $wp = array('facilities' => array($whole_entry), '_whenSent' => array((int) $krow['id'] => $rec));
     $c = $card($wp);
     $nr = $row_for($c, 'Notes');
     $cr = $row_for($c, 'Gender');
@@ -451,6 +452,53 @@ $check('merge: a ticked flag is added beside the record\'s own', ($m['criticalIn
 $m = kop_suggestion_merge_into($rec, array('ttiPractices' => array('Restraint')), (int) $row['id']);
 $check('merge: a list sent where the record keeps a map never flattens the map',
     ($m['ttiPractices']['hasRestraint'] ?? null) === true && ($m['ttiPractices']['hasSeclusion'] ?? null) === true, json_encode($m['ttiPractices']));
+
+// An old whole-record edit approved after the record changed (plan 4.4 #27, The Lord's Ranch): what the reader
+// left as it was takes the record's value today, what the reader changed takes theirs.
+$base = array('a' => 'x', 'flags' => array('hasRestraint' => true), 'list' => array('one', 'two'), 'gone' => 'k');
+$now  = array('a' => 'x', 'flags' => array('hasRestraint' => true, 'hasSeclusion' => true), 'list' => array('one', 'two', 'three'),
+    'gone' => 'k', 'legacy' => array('mergedFacilities' => array(array('name' => 'M'))));
+$sent = array('a' => 'reader', 'flags' => array('hasRestraint' => true), 'list' => array('two', 'four'));
+$r = kop_suggestion_rebase($base, $sent, $now);
+$check('rebase: a value the reader changed is theirs', $r['a'] === 'reader', json_encode($r));
+$check('rebase: a key added to the record since stays, and one added to a map since', isset($r['legacy']['mergedFacilities']) && $r['flags'] === array('hasRestraint' => true, 'hasSeclusion' => true), json_encode($r));
+$check('rebase: list items: the reader\'s removal goes, their addition comes, one added since stays', $r['list'] === array('two', 'three', 'four'), json_encode($r['list']));
+$check('rebase: a key the reader took out (and nobody changed since) is gone', !array_key_exists('gone', $r), json_encode($r));
+$check('rebase: nothing the reader changed gives the record as it is now', kop_suggestion_rebase($base, $base, $now) === $now);
+$check('rebase: a record unchanged since gives the reader\'s copy', kop_suggestion_rebase($base, $sent, $base) === $sent);
+
+// End to end on a record: sent before the record gained practices and a merge, approved after.
+$lrow = $pdo->query("SELECT id, json_data FROM facilities_v2 WHERE json_extract(json_data, '$.operatingPeriod.status') = 'Open' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$lid = (int) $lrow['id'];
+$then = kop_facility_load($lid, $popts)['doc'];
+$then['ttiPractices'] = array();
+$then['legacy'] = array();
+kop_v2_save_facility_entries($pdo, 'wpdl_', array($then), array());
+$then = kop_facility_load($lid, $popts)['doc'];
+$entry = $then;
+$entry['facility_id'] = $lid;
+$entry['operatingPeriod']['status'] = 'Closed';
+$entry['operatingPeriod']['endYear'] = 2016;
+$payload = kop_suggestion_capture_when_sent($pdo, array('facilities' => array($entry)), 'wpdl_');
+$check('send: the record behind a whole-record entry is kept with it', isset($payload['_whenSent'][$lid]) && !isset(kop_suggestion_capture_when_sent($pdo, $mini(array()), 'wpdl_')['_whenSent']));
+$later = $then;
+$later['ttiPractices'] = array('hasRestraint' => true, 'hasLevelSystem' => true);
+$later['legacy'] = array('mergedFacilities' => array(array('name' => 'Zzq Merged In', 'facility_id' => 999999)));
+kop_v2_save_facility_entries($pdo, 'wpdl_', array($later), array());
+$c = kop_suggestion_changes($pdo, $payload, 'Closed', 'wpdl_');
+$kinds = array_column($c['entries'][0]['changes'] ?? array(), 'kind', 'label');
+$check('card: only the reader\'s change shows; practices added since are not "removed"', isset($kinds['Status']) && !isset($kinds['TTI practices']) && !preg_grep('/ractice/', array_keys($kinds)), json_encode($kinds));
+$pv = kop_suggestion_preview_doc($pdo, $payload, 0, '', 'wpdl_');
+$check('preview: the same as Approve', $pv && $pv['doc']['operatingPeriod']['status'] === 'Closed' && ($pv['doc']['ttiPractices']['hasLevelSystem'] ?? null) === true);
+$res = kop_suggestion_resolve_entries($pdo, $payload['facilities'], 'Closed', 'wpdl_', $payload['_whenSent']);
+kop_v2_save_facility_entries($pdo, 'wpdl_', $res['facilities'], array());
+$got = kop_facility_load($lid, $popts)['doc'];
+$check('approve: the reader\'s closure is saved', $got['operatingPeriod']['status'] === 'Closed' && (int) $got['operatingPeriod']['endYear'] === 2016, json_encode($got['operatingPeriod']));
+$check('approve: practices and the merge made since are kept', ($got['ttiPractices']['hasRestraint'] ?? null) === true && ($got['ttiPractices']['hasLevelSystem'] ?? null) === true
+    && ($got['legacy']['mergedFacilities'][0]['name'] ?? '') === 'Zzq Merged In', json_encode(array($got['ttiPractices'], $got['legacy'])));
+$res = kop_suggestion_resolve_entries($pdo, $payload['facilities'], 'Closed', 'wpdl_', null);
+$check('approve: one sent before copies were kept removes nothing from the record', ($res['facilities'][0]['ttiPractices']['hasLevelSystem'] ?? null) === true
+    && ($res['facilities'][0]['legacy']['mergedFacilities'][0]['name'] ?? '') === 'Zzq Merged In' && $res['facilities'][0]['operatingPeriod']['status'] === 'Closed');
 
 echo $fails ? "\n$fails failed\n" : "\nAll passed\n";
 exit($fails ? 1 : 0);

@@ -387,6 +387,11 @@ try {
     
     // Prepare the JSON data for storage: facilities in the v2 shape (the checks above read the form's).
     $data = kop_suggestion_normalize_facilities($data, $effective_category);
+    // Each record a whole-record entry was made from, as it stands now: Approve keeps what
+    // changes on it before the review (kop_suggestion_rebase() in lib-suggestion-changes.php).
+    if (function_exists('kop_suggestion_capture_when_sent')) {
+        $data = kop_suggestion_capture_when_sent($pdo, $data, isset($GLOBALS['wpdb']->prefix) ? $GLOBALS['wpdb']->prefix : '');
+    }
     $json_data = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     
     // Insert into suggested_edits table

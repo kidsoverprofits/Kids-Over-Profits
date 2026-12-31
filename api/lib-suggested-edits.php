@@ -689,6 +689,9 @@ if (!function_exists('kop_apply_suggested_edit')) {
 
             $decoded_data = json_decode($json_data, true);
             $project_data = kop_extract_project_data($decoded_data);
+            // The records as they stood when this was sent (api/save-suggestion.php): read, never saved.
+            $when_sent = is_array($project_data[kop_suggestion_when_sent_key()] ?? null) ? $project_data[kop_suggestion_when_sent_key()] : null;
+            unset($project_data[kop_suggestion_when_sent_key()]);
             $resolved_master_id = kop_resolve_submission_project_name($master_id, $project_data, $id);
 
             // US State names for location project detection
@@ -866,7 +869,7 @@ if (!function_exists('kop_apply_suggested_edit')) {
                 // state) is matched to its record and only its filled fields merged in; without this the
                 // save could not find the record and made a second, mostly blank facility.
                 if (!empty($project_data['facilities']) && is_array($project_data['facilities'])) {
-                    $resolved = kop_suggestion_resolve_entries($pdo, $project_data['facilities'], (string) ($submission['reason'] ?? ''), $v2_prefix);
+                    $resolved = kop_suggestion_resolve_entries($pdo, $project_data['facilities'], (string) ($submission['reason'] ?? ''), $v2_prefix, $when_sent);
                     $project_data['facilities'] = $resolved['facilities'];
                     if ($resolved['all_on_file'] && empty($project_data['operator'])) {
                         // Only facilities already on file: save them, and make no company named after one.

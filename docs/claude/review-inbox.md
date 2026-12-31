@@ -139,7 +139,11 @@ python scripts/test-review-inbox-ui.py           # the page in a browser against
 # Data suggestions (suggested_edits, the "Data" queue) show "What changed" on the card, not the record sent: api/lib-suggestion-changes.php
 # finds the record (facility_id, the /facility/<slug>/ or /<state>/ page named in the reason, name + state, the one record with that name),
 # normalizes both sides and lists only fields whose sent value differs; empty, "Unknown" and unticked flags are no information. Dropped
-# list items and emptied fields show only for whole-record edits (facility_id sent), which Approve writes over the record. Raw JSON is folded.
+# list items and emptied fields show only for whole-record edits (facility_id sent). Raw JSON is folded. A whole-record edit is laid onto
+# the record as it is at Approve (kop_suggestion_approval_entry()): save-suggestion.php keeps each record as it stood when sent under
+# `_whenSent`, and kop_suggestion_rebase() takes the reader's value only where they changed it, so a merge, practices or other change made
+# to the record since stays (plan 4.4 #27, The Lord's Ranch). One sent before 2026-12-31 has no copy and is merged without removing
+# anything. The card, the page preview and Approve all use the same document.
 # A changed value is diffed word by word on the card (wordDiff() in js/admin-submissions.js: <del>/<ins> class sugg-wd). Each facility on
 # file has "Preview the page after Approve": /facility/<slug>/?kop_sugg_preview=<id>&entry=<index> (inc/suggestion-preview.php, admins
 # only, pending rows only) draws the page from kop_suggestion_preview_doc() (the same merge/replace as Approve, nothing written) via

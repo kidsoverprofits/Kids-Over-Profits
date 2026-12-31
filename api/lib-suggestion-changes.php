@@ -51,7 +51,18 @@ if (!function_exists('kop_suggestion_changes')) {
             // Both sides through the normalizer, so a stored entry's key order never reads as a change.
             $rec_doc = $record ? kop_facility_normalize($record['doc'], array('facility_id' => $record['id'])) : array();
             $rec_segs = array();
-            $changes = kop_suggestion_diff(kop_suggestion_flatten($rec_doc, $rec_segs), kop_suggestion_flatten($sent), $whole && $record);
+            // A whole-record edit shows what Approve would write: the reader's changes on the record as
+            // it is now, so a change made to the record since the suggestion was sent never reads as removed.
+            $shown = $sent;
+            if ($whole && $record) {
+                try {
+                    $shown = kop_facility_normalize(kop_suggestion_approval_entry($entry, $record, $data[kop_suggestion_when_sent_key()] ?? null),
+                        array('facility_id' => $record['id']));
+                } catch (Throwable $e) {
+                    $shown = $sent;
+                }
+            }
+            $changes = kop_suggestion_diff(kop_suggestion_flatten($rec_doc, $rec_segs), kop_suggestion_flatten($shown), $whole && $record);
             if (!$changes) {
                 if ($record) $out['unchanged'][] = $name;
                 continue;
@@ -304,7 +315,7 @@ if (!function_exists('kop_suggestion_flatten_any')) {
 if (!function_exists('kop_suggestion_other_skip')) {
     /** Top-level keys of a sent project that are bookkeeping, not something sent in. */
     function kop_suggestion_other_skip() {
-        return array('facilities', 'name', 'projectName', 'category', 'timestamp', 'currentFacilityIndex', 'documentFolderId');
+        return array('facilities', 'name', 'projectName', 'category', 'timestamp', 'currentFacilityIndex', 'documentFolderId', kop_suggestion_when_sent_key());
     }
 }
 
@@ -659,8 +670,8 @@ if (!function_exists('kop_suggestion_preview_doc')) {
      * The record one facility entry of a suggestion would leave behind if it
      * were approved now, for the page preview (inc/suggestion-preview.php).
      * The same steps as Approve (kop_apply_suggested_edit()), nothing written:
-     * an entry with its facility_id replaces the record (unpublished survivor
-     * testimony put back), one without is merged in (kop_suggestion_merge_into()),
+     * unpublished survivor testimony put back, then the entry laid onto the
+     * record as it is now (kop_suggestion_approval_entry()),
      * then kop_facility_normalize() with the record's own id, name and
      * provenance, as kop_v2_save_facility_entries() saves it.
      * Returns {facility_id, doc}, or null when the entry is about no record on
@@ -675,19 +686,15 @@ if (!function_exists('kop_suggestion_preview_doc')) {
         $fid = kop_suggestion_find_facility($entry, kop_facility_normalize($entry), (string) $reason, $opts);
         $record = $fid ? kop_facility_load($fid, $opts) : null;
         if (!$record) return null;
-        if ((int) ($entry['facility_id'] ?? 0) > 0) {
-            $after = $entry;
-            if (function_exists('kop_preserve_hidden_testimony') && !empty($record['doc']['survivorTestimony'])) {
-                $restored = kop_preserve_hidden_testimony(array($entry), array(array(
-                    'facility_id'      => $record['id'],
-                    'identification'   => array('name' => $record['doc']['identification']['name'] ?? ''),
-                    'survivorTestimony' => $record['doc']['survivorTestimony'],
-                )));
-                $after = $restored[0];
-            }
-        } else {
-            $after = kop_suggestion_merge_into($record['doc'], $entry, $record['id']);
+        if ((int) ($entry['facility_id'] ?? 0) > 0 && function_exists('kop_preserve_hidden_testimony') && !empty($record['doc']['survivorTestimony'])) {
+            $restored = kop_preserve_hidden_testimony(array($entry), array(array(
+                'facility_id'      => $record['id'],
+                'identification'   => array('name' => $record['doc']['identification']['name'] ?? ''),
+                'survivorTestimony' => $record['doc']['survivorTestimony'],
+            )));
+            $entry = $restored[0];
         }
+        $after = kop_suggestion_approval_entry($entry, $record, $data[kop_suggestion_when_sent_key()] ?? null);
         $doc = kop_facility_normalize($after, array('facility_id' => $record['id'], 'unique_name' => $record['unique_name']));
         $doc['provenance'] = $record['doc']['provenance'] ?? $doc['provenance'];
         return array('facility_id' => $record['id'], 'doc' => $doc);
@@ -803,23 +810,153 @@ if (!function_exists('kop_suggestion_merge_into')) {
     }
 }
 
+if (!function_exists('kop_suggestion_when_sent_key')) {
+    /**
+     * Where a suggestion keeps the records its whole-record entries were made from, as they
+     * stood when it was sent: {facility_id: document}, at the project level of the payload.
+     * Approve compares against it so a change made to the record since is not undone.
+     */
+    function kop_suggestion_when_sent_key() {
+        return '_whenSent';
+    }
+}
+
+if (!function_exists('kop_suggestion_capture_when_sent')) {
+    /** At send time (api/save-suggestion.php): the record behind each whole-record entry, added to the data. */
+    function kop_suggestion_capture_when_sent(PDO $pdo, array $data, $prefix = '') {
+        if (!function_exists('kop_facility_load')) require_once dirname(__DIR__) . '/inc/facility-store.php';
+        $out = array();
+        foreach ((array) ($data['facilities'] ?? array()) as $entry) {
+            $fid = is_array($entry) ? (int) ($entry['facility_id'] ?? 0) : 0;
+            if ($fid <= 0 || isset($out[$fid])) continue;
+            try {
+                $record = kop_facility_load($fid, array('pdo' => $pdo, 'prefix' => $prefix));
+            } catch (Throwable $e) {
+                $record = null;
+            }
+            if ($record) $out[$fid] = $record['doc'];
+        }
+        unset($data[kop_suggestion_when_sent_key()]);
+        if ($out) $data[kop_suggestion_when_sent_key()] = $out;
+        return $data;
+    }
+}
+
+if (!function_exists('kop_suggestion_rebase')) {
+    /**
+     * Three-way merge of a whole-record edit: $base is the record when the suggestion
+     * was sent, $sent the reader's copy, $now the record today. What the reader left as
+     * it was takes the record's current value; what the reader changed takes theirs.
+     * Maps go key by key, lists item by item (an item the reader removed goes, one they
+     * added is added, items added to the record since stay). When both changed the same
+     * plain value, the reader's wins: the reviewer approved it.
+     */
+    function kop_suggestion_rebase($base, $sent, $now) {
+        $canon = function ($v) use (&$canon) {
+            if (!is_array($v)) return $v;
+            if ($v && array_keys($v) !== range(0, count($v) - 1)) ksort($v);
+            return array_map($canon, $v);
+        };
+        $same = function ($a, $b) use ($canon) {
+            $ea = is_array($a) ? !$a : ($a === null || $a === '');
+            $eb = is_array($b) ? !$b : ($b === null || $b === '');
+            if ($ea && $eb) return true;
+            return json_encode($canon($a)) === json_encode($canon($b));
+        };
+        if ($same($sent, $base)) return $now;
+        if ($same($now, $base)) return $sent;
+        $is_map = function ($v) { return is_array($v) && $v && array_keys($v) !== range(0, count($v) - 1); };
+        if ($is_map($base) || $is_map($sent) || $is_map($now)) {
+            $b = is_array($base) ? $base : array();
+            $s = is_array($sent) ? $sent : array();
+            $n = is_array($now) ? $now : array();
+            $out = array();
+            foreach (array_keys($n + $s + $b) as $k) {
+                $in_s = array_key_exists($k, $s);
+                $in_n = array_key_exists($k, $n);
+                $v = kop_suggestion_rebase($b[$k] ?? null, $s[$k] ?? null, $n[$k] ?? null);
+                // A key the reader took out and the record did not change since is gone.
+                if (!$in_s && !$in_n) continue;
+                if (!$in_s && array_key_exists($k, $b) && $same($n[$k] ?? null, $b[$k])) continue;
+                // One the record dropped since, which the reader left as it was, stays dropped.
+                if ($v === null && !$in_n) continue;
+                $out[$k] = $v;
+            }
+            return $out;
+        }
+        if (is_array($base) || is_array($sent) || is_array($now)) {
+            $key = function ($item) { return mb_strtolower(trim(kop_suggestion_item_text($item))); };
+            $b = array_map($key, is_array($base) ? array_values($base) : array());
+            $s = is_array($sent) ? array_values($sent) : array();
+            $s_keys = array_map($key, $s);
+            $removed = array_diff($b, $s_keys);
+            $out = array();
+            $seen = array();
+            foreach ((is_array($now) ? array_values($now) : array()) as $item) {
+                $k = $key($item);
+                if (in_array($k, $removed, true) || in_array($k, $seen, true)) continue;
+                $out[] = $item;
+                $seen[] = $k;
+            }
+            foreach ($s as $i => $item) {
+                $k = $s_keys[$i];
+                if (in_array($k, $b, true) || in_array($k, $seen, true)) continue;
+                $out[] = $item;
+                $seen[] = $k;
+            }
+            return $out;
+        }
+        return $sent;
+    }
+}
+
+if (!function_exists('kop_suggestion_approval_entry')) {
+    /**
+     * What Approve saves for one facility entry about a record on file, and what the
+     * card and the page preview compare: an entry with its facility_id is the reader's
+     * edit laid onto the record as it is now (kop_suggestion_rebase() against the copy
+     * kept when it was sent); one sent before copies were kept, or a mini-form entry,
+     * is merged in without removing anything (kop_suggestion_merge_into()).
+     */
+    function kop_suggestion_approval_entry(array $entry, array $record, $when_sent = null) {
+        $fid = (int) $record['id'];
+        $base = is_array($when_sent) ? ($when_sent[$fid] ?? $when_sent[(string) $fid] ?? null) : null;
+        if ((int) ($entry['facility_id'] ?? 0) > 0 && is_array($base)) {
+            $opts = array('facility_id' => $fid);
+            $doc = kop_suggestion_rebase(kop_facility_normalize($base, $opts), kop_facility_normalize($entry, $opts),
+                kop_facility_normalize($record['doc'], $opts));
+            $doc['facility_id'] = $fid;
+            return $doc;
+        }
+        return kop_suggestion_merge_into($record['doc'], $entry, $fid);
+    }
+}
+
 if (!function_exists('kop_suggestion_resolve_entries')) {
     /**
      * Before Approve saves a suggestion: each facility entry without a
      * facility_id that is about a record on file (kop_suggestion_find_facility())
      * becomes that record with the entry's filled values merged in, so the save
-     * updates it instead of making a second, mostly blank facility.
+     * updates it instead of making a second, mostly blank facility. An entry
+     * with its facility_id (the full data form) is laid onto the record as it
+     * is now (kop_suggestion_approval_entry() with $when_sent, the copies kept
+     * when the suggestion was sent), so a change made to the record since stays.
      * Returns {facilities, all_on_file}: all_on_file when every entry is now a
      * record on file, which Approve then saves alone (no company is made from
      * a mini-form's facility name).
      */
-    function kop_suggestion_resolve_entries(PDO $pdo, array $facilities, $reason, $prefix) {
+    function kop_suggestion_resolve_entries(PDO $pdo, array $facilities, $reason, $prefix, $when_sent = null) {
         $opts = array('pdo' => $pdo, 'prefix' => $prefix);
         $all = (bool) $facilities;
         $merged_any = false;
         foreach ($facilities as $i => $entry) {
             if (!is_array($entry)) { $all = false; continue; }
-            if ((int) ($entry['facility_id'] ?? 0) > 0) continue;
+            if ((int) ($entry['facility_id'] ?? 0) > 0) {
+                // A whole-record edit: laid onto the record as it is now, so what changed on it since stays.
+                $record = kop_facility_load((int) $entry['facility_id'], $opts);
+                if ($record) $facilities[$i] = kop_suggestion_approval_entry($entry, $record, $when_sent);
+                continue;
+            }
             $fid = kop_suggestion_find_facility($entry, kop_facility_normalize($entry), (string) $reason, $opts);
             $record = $fid ? kop_facility_load($fid, $opts) : null;
             if (!$record) { $all = false; continue; }
