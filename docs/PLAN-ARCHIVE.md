@@ -4,6 +4,33 @@ Finished items moved out of [PLAN.md](PLAN.md) once nothing open needed their co
 under the heading they had there. Newest move first. Commit SHAs that name
 `carlygaejepsen/Kids-Over-Profits` resolve in the archived old repository.
 
+## Moved 2026-12-31 (plan 4.2, Utah same-day inspections)
+
+### 4.2 Inspection reports
+
+- From item 3:
+   **Same-day inspections lost from the database** (found 2026-12-26): `_build_report()` in kop-pipeline's `utah_citation_scraper.py` makes the
+   `report_id` the inspection's date, and `uq_report (facility_id, report_id)` keeps one row, so of two inspections of a facility on one day only
+   one is kept (whichever was posted last). In the export of 2026-03-18, 182 of 2,328 inspections at 81 facilities share a day with another
+   one. Checked against the nightly copy: at least 25 of the inspections it lacks have findings (Eagle Ranch Academy 2025-05-12, 3; New
+   Beginnings 2025-03-28, 3). Facility pages, the severe findings scan, the KOP-made PDFs and the rankings never see them; /ut-reports/ does,
+   from the data files. Provo campus: 32 of 36, two lost this way and two (2022-12-05, 2023-01-17) that only a data file has. Fix in the scraper: the inspection prod already holds keeps the plain date (match it by type
+   and findings, its place in the state's list is not fixed), the others get `-2`, `-3`; the seen-state needs the same ids
+   (`inspection_state_id()` is the date too, so a second inspection added later for a day already seen is skipped). Then post only the missing
+   ones, from the data files too: a full repost would undo the corrected checklist numbers. The site takes such ids since 2026-12-26 (`kop_utinv_url()`, `kopCopyUrl()`
+   in ut.js). Runs on the owner's PC; the prompt for it was given to the owner on 2026-12-26.
+  Settled 2026-12-31: `utah_citation_scraper.py` gives each inspection of a day its own id (`assign_state_ids()`: the date, then `-2`, `-3`),
+  from the facility's whole list, and `.utah_state.json` keeps each id's fingerprint (types, rules, checklist ids) so the ids stay the same
+  between runs; an inspection the state lists twice (same day, types and checklist) is posted once (`distinct_inspections()`); each run
+  saves the API's answers to `My Drive/KOP Inspection Reports/ut_api/<date>/`. `scrapers/ut_same_day_backfill.py` listed what prod lacked
+  from the API, the three data files and every git version of them, matched each day's plain date to the row prod held (296 of 296 agree
+  on types and rules), re-read the checklists with today's readers and posted only the missing rows, with prod's facility rows unchanged:
+  944 reports (380 a day's second or third inspection; 120 findings), 129 of them at six tracked facilities the state refuses and prod had
+  no row for (new facility rows). Eagle Ranch 2025-05-12-2 and New Beginnings 2025-03-28-2 (3 findings each) are on the site; Provo
+  Campus has 42 rows, not 36: seven June-August 2026 monitoring visits only an old export held. Mirror after the post: 4,828 UT reports,
+  no older row changed. Commit: [e57f95ab](https://github.com/kidsoverprofits/kop-pipeline/commit/e57f95ab911ba8197b0525d84064d978abf06de1). Left to Research Tasks (State inspection reports): the six findings at the Provo
+  Canyon campuses posted without the state's statement, and two inspections whose findings the state has since dropped.
+
 ## Moved 2026-12-31 (plan 4.3, Ain Dah Yung Center operator)
 
 ### 4.3 Records, names and data quality

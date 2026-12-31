@@ -39570,7 +39570,33 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "state-inspection-reports:what-did-utah-s-statements-say-for-6-findings-at",
+   "section": "State inspection reports",
+   "title": "What did Utah's statements say for 6 findings at the UHS Provo Canyon campuses in July 2026?",
+   "text": "Utah's API no longer publishes Provo Campus (93696) or Springville Campus (93697): it answers 'You do not have access to the requested facility.' Our only copies of these inspections are the scraper's exports of 2026-09-29 and 2026-11-03 (kop-pipeline scrapers/middle/ut_reports_with_ocr.json in git history), made while the scraper read the old field name, so they hold the rule but not the state's statement. The reports built from them carry '(Utah's record gives no statement for this finding.)': 93696 2026-07-14-2 Conditional, Monitoring Inspection (R501-1-8(1)(a)-(i), R501-14-5(2)(a)-(b)); 93696 2026-07-22-2 (the same two rules); 93696 2026-07-27-2 (R380-80-6(1)(a)-(i)); 93697 2026-07-28 (R380-80-5(10)). Look for an archived copy of https://cclapi.dlbc.utah.gov/api/public/facilities/93696 and /93697 or the state's facility page (ccl.utah.gov/ccl/facility/<id>) from August to December 2026 (the Wayback CDX answered 429 on 2026-12-31), or a public records copy of the findings, then put the statements on those rows.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-31, Utah same-day inspections fix (kop-pipeline ut_same_day_backfill.py)",
+   "directions": [
+    {
+     "label": "From the notes: cclapi.dlbc.utah.gov/api/public/facilities/93696",
+     "url": "https://cclapi.dlbc.utah.gov/api/public/facilities/93696",
+     "kind": "note"
+    }
+   ]
+  },
+  {
+   "key": "state-inspection-reports:did-utah-withdraw-the-findings-it-once-listed-fo",
+   "section": "State inspection reports",
+   "title": "Did Utah withdraw the findings it once listed for Star Guides (2026-09-17) and Sorenson's Ranch School (2026-02-02)?",
+   "text": "Utah's API listed each of these inspections twice with one checklist, one copy with findings and one without. Star Guides (93688), Announced, Annual Inspection of 2026-09-17, checklist 1225584: the scraper's export of 2026-11-03 (kop-pipeline scrapers/middle/ut_reports_with_ocr.json at a38346d) has a copy citing R501-1-8(3), R501-1-13(1)(a)-(h) and R501-1-16(2)(a)-(q). Sorenson's Ranch School (93660), 3rd Unannounced of 2026-02-02, checklist 853359: the export of 2026-03-18 (ut_reports_03182026.json) has a copy citing R501-1-8(3). On 2026-12-31 the API lists each once, with no findings, and prod's rows show none. Find out whether the state withdrew or overturned the findings (an appeal, a corrected record) or still has them, and if it has them put them on prod's rows (report_id 2026-09-17 and 2026-02-02).",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-31, Utah same-day inspections fix (kop-pipeline ut_same_day_backfill.py)",
+   "directions": []
   }
  ],
- "built": "2026-12-31 17:29"
+ "built": "2026-12-31 17:46"
 }
