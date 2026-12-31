@@ -39547,6 +39547,29 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "center-for-success-and-independe:when-did-the-center-for-success-and-independence",
+   "section": "Center for Success and Independence (Houston, TX)",
+   "title": "When did the Center for Success and Independence in Houston close?",
+   "text": "Marked Closed on 2026-12-31 with no end year. Its own site (tcsi.org) says it is closed and gives no date. Texas HHSC's search no longer lists operation 844802 (read 2026-12-31); KOP's copy of the state data from 2026-05-01 still had a full permit. Look for a dated source: Wayback captures of tcsi.org in 2026, a Texas HHSC closure date for operation 844802, Harris County foreclosure notices for 3722 Pinemont Dr, and the nonprofit's next Form 990 (EIN 76-0604033).",
+   "context": "",
+   "records": [
+    10681
+   ],
+   "found": "found 2026-12-31, bug report #11 check, 2026-12-31",
+   "directions": [
+    {
+     "label": "Texas child care search",
+     "url": "https://childcare.hhs.texas.gov/Public/ChildCareSearch",
+     "kind": "note"
+    },
+    {
+     "label": "Program website",
+     "url": "https://www.tcsi.org/",
+     "kind": "note"
+    }
+   ]
   }
  ],
  "built": "2026-12-31 17:29"
