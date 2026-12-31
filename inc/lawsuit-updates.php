@@ -40,8 +40,10 @@ function kop_lawsuit_docket_key($number) {
 function kop_lawsuit_rows_by_docket(PDO $pdo, $docket, $name_contains = '', $published_only = false) {
     $key = kop_lawsuit_docket_key($docket);
     if ($key === '') return array();
-    $digits = preg_replace('/\D+/', '', substr($key, -5));
-    $like = '%' . ltrim($digits, '0') . '%';
+    // The last run of digits as the court writes it: a New York number has a slash ("57585/2020"), so digits
+    // joined across it are never in the column. The key decides which of the rows found are the same case.
+    preg_match('/(\d{1,5})\D*$/', strpos($key, '-') !== false ? $key : (string) $docket, $m);
+    $like = '%' . ltrim($m[1] ?? '', '0') . '%';
     $st = $pdo->prepare('SELECT * FROM lawsuits WHERE case_number LIKE ?'
         . ($published_only ? " AND publication_status IN ('approved','published')" : '') . ' ORDER BY id');
     $st->execute(array($like));

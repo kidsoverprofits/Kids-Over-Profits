@@ -31,6 +31,19 @@ function check($ok, $label, $detail = '') {
 
 $spec = json_decode((string) file_get_contents($root . '/seeds/lawsuit-updates.json'), true);
 check(is_array($spec) && !empty($spec['version']), 'seeds/lawsuit-updates.json reads, with a version');
+// A row is found by its case number however the court writes it (a New York index number has a slash).
+define('ABSPATH', $root . '/');
+require_once $root . '/inc/lawsuit-updates.php';
+$mini = new PDO('sqlite::memory:');
+$mini->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$mini->exec('CREATE TABLE lawsuits (id INTEGER PRIMARY KEY, case_name TEXT, case_number TEXT, publication_status TEXT)');
+$add = $mini->prepare("INSERT INTO lawsuits (case_name, case_number, publication_status) VALUES (?, ?, 'published')");
+$numbers = array('57585/2020' => '57585/2020', '61082/2021' => '61082/2021', '1:21-cv-00848-RJJ-RSK' => '21-cv-848', '200500204' => '200500204');
+foreach (array_keys($numbers) as $n) $add->execute(array('Case ' . $n, (string) $n));
+foreach ($numbers as $stored => $asked) {
+    $rows = kop_lawsuit_rows_by_docket($mini, (string) $asked);
+    check(count($rows) === 1 && $rows[0]['case_number'] === (string) $stored, "case number $asked finds only its own row");
+}
 if (!file_exists($mirror)) {
     echo "SKIP the mirror checks: no $mirror (python ../kop-pipeline/scripts/sync-prod-sqlite.py)\n";
     exit($fails ? 1 : 0);
@@ -61,7 +74,6 @@ $pdo->exec('CREATE UNIQUE INDEX t_lfl ON lawsuit_facility_links (lawsuit_id, fac
 $pdo->exec('CREATE UNIQUE INDEX t_lnl ON lawsuit_news_links (lawsuit_id, news_id)');
 $pdo->exec('DETACH DATABASE prod');
 
-define('ABSPATH', $root . '/');
 $GLOBALS['kop_test_options'] = array();
 function add_action() {}
 function add_filter() {}
@@ -69,7 +81,6 @@ function get_option($k, $d = false) { return $GLOBALS['kop_test_options'][$k] ??
 function update_option($k, $v) { $GLOBALS['kop_test_options'][$k] = $v; return true; }
 function wp_json_encode($v, $f = 0) { return json_encode($v, $f); }
 function get_stylesheet_directory() { return dirname(__DIR__); }
-require $root . '/inc/lawsuit-updates.php';
 
 $snapshot = function () use ($pdo) {
     $out = array();
