@@ -9506,8 +9506,8 @@
   {
     "id": 11643,
     "unique_name": "The Clock Tower Schools",
-    "version": 1,
-    "note": "Names the network map draws this facility under (js/data/network/graph.json, from the research board), added 2026-09-24. Past: Glen Mills School.",
+    "version": 2,
+    "note": "Names the network map draws this facility under (js/data/network/graph.json, from the research board), added 2026-09-24. Past: Glen Mills School. Version 2 (owner request 2026-12-31): six Glen Mills cases added in seeds/lawsuits.json, so resources.hasLawsuits is on; the other resources flags and identification are copied unchanged from the production copy (record last updated 2026-11-28).",
     "facility": {
       "identification": {
         "name": "The Clock Tower Schools",
@@ -9522,6 +9522,38 @@
         "currentOwner": "",
         "currentOwners": [],
         "knownReferrers": []
+      },
+      "resources": {
+        "notes": [],
+        "hasNews": false,
+        "hasAudio": false,
+        "hasOther": false,
+        "hasStaff": false,
+        "hasVideo": false,
+        "hasNATSAP": false,
+        "hasParent": false,
+        "hasStudent": false,
+        "hasWebsite": false,
+        "hasLawsuits": true,
+        "hasResearch": false,
+        "newsDetails": "",
+        "hasFinancial": false,
+        "hasViolations": false,
+        "hasInspections": false,
+        "hasSettlements": false,
+        "hasSocialMedia": false,
+        "studentDetails": "",
+        "customResources": [],
+        "hasStateReports": false,
+        "hasPoliceReports": false,
+        "hasPressReleases": false,
+        "hasPropertyRecords": false,
+        "hasSurvivorStories": false,
+        "hasRegulatoryFilings": false,
+        "pressReleasesDetails": "",
+        "hasEnrollmentDocuments": false,
+        "hasPromotionalMaterials": false,
+        "hasArticlesOfOrganization": false
       }
     }
   },
