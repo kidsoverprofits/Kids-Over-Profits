@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 16:53 UTC",
- "source": "ec7247d799e3f172889dad21b398e44745fa3198",
+ "built": "2026-12-31 17:01 UTC",
+ "source": "e3cf4fa89f9ad787b309c2f57ac359ec3fedd094",
  "sections": [
   {
    "key": "2",
@@ -4150,6 +4150,24 @@
        "status": "",
        "touched": "",
        "hash": "a5bd363b9a85"
+      },
+      {
+       "id": "4.2:98-california-findings-that-had-no-card-until-the-2026-12-31",
+       "lead": "98 California findings that had no card until the 2026-12-31 rescan",
+       "text": "**98 California findings that had no card until the 2026-12-31 rescan** (found 2026-12-31): the scanner base 11 rescan added 149 pending cards; 51 come from the new rules, but 98 are California findings the previous rules also find (checked by running the 2026-12-30 scanner file on those reports). Their reports (mostly created 2026-05-01, updated 2026-12-08 to 12-14) were first scanned on 2026-12-22 at version 1001 and got no card then. Not the cause: a twin report's card (none held the same facility and text on 2026-12-22 or 2026-12-31), a card deleted since, a cap in `kop_ih_scan()`. Not yet checked: whether those reports' `categories_json` changed after 2026-12-22 without `updated_at` moving. Some of the 98 look like boilerplate (a plan of correction, \"This section describes ... acts that constitute physical abuse\"). Backup from before the rescan: `~/kop-backups/inspection-highlights-2026-12-31-before-base-11.json`.",
+       "ask": "",
+       "date": "2026-12-31",
+       "why": "",
+       "go": [],
+       "choices": [],
+       "time": "",
+       "kind": "do",
+       "focus": false,
+       "steps": [],
+       "left": "",
+       "status": "",
+       "touched": "",
+       "hash": "c437a2826c6d"
       }
      ]
     },
