@@ -8,7 +8,7 @@
   "case_number": "56668/2020",
   "court": "Supreme Court of the State of New York, Westchester County",
   "jurisdiction": "New York",
-  "status": "ruling",
+  "status": "settled",
   "plaintiffs": [
    "S.A."
   ],
@@ -28,18 +28,20 @@
    "Negligence",
    "Negligent supervision and retention"
   ],
-  "outcome": "On September 26, 2022 the court dismissed the complaint against the school district. 2022 NY Slip Op 34628(U). The decision does not say what became of the claims against the Jewish Board.",
-  "summary": "A former resident of Hawthorne Cedar Knolls alleges that a cook at the facility sexually abused him three times in 1978 and 1979, when he was about 14 to 15, and that he told a night counselor about the first time and nothing was done. In September 2022 the court dismissed the case against the school district, which taught in a separate building and had no role in running the facility. An earlier decision, on May 19, 2021, had dismissed every claim except negligence and negligent supervision and retention.",
+  "outcome": "Settled with the Jewish Board. The settlement was filed on February 12, 2024 and the case against the Board was discontinued with prejudice on May 6, 2024. The court had already dismissed the complaint against the school district. 2022 NY Slip Op 34628(U), dated September 26, 2022; the court's docket lists it as filed September 26, 2023.",
+  "summary": "A former resident of Hawthorne Cedar Knolls alleges that a cook at the facility sexually abused him three times in 1978 and 1979, when he was about 14 to 15, and that he told a night counselor about the first time and nothing was done. The court later dismissed the case against the school district, which taught in a separate building and had no role in running the facility. An earlier decision, on May 19, 2021, had dismissed every claim except negligence and negligent supervision and retention.",
   "source_urls": [
-   "https://www.nycourts.gov/reporter/pdfs/2022/2022_34628.pdf"
+   "https://www.nycourts.gov/reporter/pdfs/2022/2022_34628.pdf",
+   "https://iapps.courts.state.ny.us/nyscef/CaseSearch"
   ],
   "tags": [
    "New York",
    "sexual abuse",
    "closed facility"
   ],
-  "notes": "A fourth decided suit over Hawthorne Cedar Knolls that KOP does not hold. No filing date in the decision. The decision names the accused employee; left out here.",
+  "notes": "A fourth decided suit over Hawthorne Cedar Knolls that KOP does not hold. Filing date and settlement from the court's e-filing site (docs. 1, 66, 68), read 2026-12-31. The published decision is dated 2022, but the motion it decides was made in April 2023 and the docket has the decision on September 26, 2023, so the year on the decision looks wrong. The decision names the accused employee; left out here.",
   "submitter_name": "Claude research agent",
-  "via": "web"
+  "via": "web",
+  "filing_date": "2020-06-24"
  }
 ]

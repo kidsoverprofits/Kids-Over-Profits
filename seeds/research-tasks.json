@@ -39257,7 +39257,38 @@
      "url": "https://trellis.law/case/36119/59855-2025/t-t-v-hawthorne-cedar-knolls-union-free-school-district-jewish-board-family-children-s-services-inc-john-doe",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "All seven are open before Justice Doris M. Gonzalez. Six concern Hawthorne Cedar Knolls and one, MCVA-HCK, Linden Hill.",
+    "claims": [
+     {
+      "claim": "The seven suits filed March 26, 2025 are CCVA-HCK 59832/2025, MCVA-HCK 59834/2025, JCVA-HCK 59839/2025, DCVA-HCK 59849/2025, TCVA-HCK 59855/2025, GCVA-HCK 59863/2025 and WCVA-HCK 59867/2025, each v. Hawthorne Cedar Knolls Union Free School District et al.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Party search \"Hawthorne Cedar Knolls\", received 03/26/2025, case status Active"
+     },
+     {
+      "claim": "T.T. is TCVA-HCK: the amended filings of May 8, 2025 use the pseudonym the court assigned.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Doc. 10 in each docket: \"to reflect change of plaintiff's pseudonym assigned by the Court\""
+     },
+     {
+      "claim": "Six concern Hawthorne Cedar Knolls; MCVA-HCK concerns Linden Hill.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "Amended complaints (doc. 11), paragraph 8: \"she was placed in the care and custody of Linden Hill Residential Treatment Center\""
+     },
+     {
+      "claim": "All seven are open and in discovery.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "So-ordered stipulation, November 17, 2026: \"Defendants to have extension from November 5, 2026, to February 1, 2027\""
+     }
+    ],
+    "by": "Claude session 2026-12-31",
+    "at": "2026-12-31"
+   },
+   "settled": {
+    "text": "Index numbers, status and centers added to the seven-suits case (lawsuit-updates 2026-12-31a).",
+    "at": "2026-12-31"
+   }
   },
   {
    "key": "lawsuit-details-to-find:how-did-the-p-o-d-s-p-and-s-t-lawsuits-over-hawt",
@@ -39285,7 +39316,38 @@
      "url": "https://www.nycourts.gov/reporter//pdfs/2023/2023_33514.pdf",
      "kind": "note"
     }
-   ]
+   ],
+   "answer": {
+    "text": "P.O. and D.S.P. settled; no amount is in the settlement filings. S.T. is open. The parts of its complaint read here (first pages) give the address of the Hawthorne Cedar Knolls campus and no program name.",
+    "claims": [
+     {
+      "claim": "P.O. was filed July 23, 2020 and settled with the Jewish Board in February 2024.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "57585/2020, doc. 64, filed 02/13/2024: \"the above entitled action is settled between Plaintiff and Defendants, THE JEWISH BOARD OF FAMILY AND CHILDREN'S SERVICES, INC.\""
+     },
+     {
+      "claim": "D.S.P. was filed August 12, 2021 and settled in October 2025.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "61082/2021, doc. 162, filed 10/13/2025: \"the above entitled action be marked settled\""
+     },
+     {
+      "claim": "S.T. was filed November 5, 2019 and is still open, with two motions filed April 27, 2026 and no ruling listed.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "950202/2019, case status Active, motions 003 and 004"
+     },
+     {
+      "claim": "The S.T. complaint gives the school's address, not a program name.",
+      "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+      "quote": "950202/2019, doc. 14, paragraph 8: \"owned a boarding school facility located at or about 226 Linda Avenue, in the Hamlet of Hawthorne\""
+     }
+    ],
+    "by": "Claude session 2026-12-31",
+    "at": "2026-12-31"
+   },
+   "settled": {
+    "text": "Filing dates, statuses and outcomes added to all three cases (lawsuit-updates 2026-12-31a).",
+    "at": "2026-12-31"
+   }
   },
   {
    "key": "cornucopia-st-mary-ky:when-did-cornucopia-buy-and-sell-the-saint-mary",
@@ -39430,7 +39492,25 @@
    ],
    "found": "found 2026-12-31, Claude session 2026-12-31 (Horizon Recovery listing check)",
    "directions": []
+  },
+  {
+   "key": "lawsuit-details-to-find:what-do-the-other-lawsuits-that-name-hawthorne-c",
+   "section": "Lawsuit details to find",
+   "title": "What do the other lawsuits that name Hawthorne Cedar Knolls allege, and which should KOP add?",
+   "text": "The court's party search for \"Hawthorne Cedar Knolls\" on December 31, 2026 lists suits KOP does not hold. Their complaints have not been read. Westchester: 61636, 61637, 61638, 61639, 61642 and 61647/2025 (all received April 21, 2025; five of them are in the same November 2026 discovery order as the seven March suits, 61642 is not), 68542/2025, 76788/2025, 76829/2025. New York County: 450998/2025, 950679/2020. Bronx: 70020/2021E (appeal 2025-06841). It also lists Child Victims Act suits from 2020 and 2021 where the City of New York or its children's services agency is the first defendant. Several plaintiffs sue under their full names; decide how KOP names them before adding. Also check: one of the seven March suits (59839/2025) gives a 2019 placement at Hawthorne Cedar Knolls, while record 12059 says the residential program closed in 2018.",
+   "context": "",
+   "records": [
+    12059
+   ],
+   "found": "found 2026-12-31, Hawthorne session 2026-12-31",
+   "directions": [
+    {
+     "label": "New York courts e-filing search (needs a person's browser)",
+     "url": "https://iapps.courts.state.ny.us/nyscef/CaseSearch",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-31 17:02"
+ "built": "2026-12-31 17:12"
 }

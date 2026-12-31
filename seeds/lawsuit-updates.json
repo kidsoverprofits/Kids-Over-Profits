@@ -1,90 +1,83 @@
 {
   "_about": "One-time corrections to existing lawsuit rows, applied by inc/lawsuit-updates.php when 'version' changes. Each row matches id AND its current case_name; only the listed fields change, add_source_urls is merged into source_urls, move_facility_links moves the case's link from one record to another, and the note is appended to reviewer_notes once (not again when the file is run under a later version). New cases in seeds/lawsuits.json are inserted in the same pass. An update may name its case by 'match': {docket, name_contains} (or {name_contains, filing_date} for a row with no docket number) instead of id + case_name (only a lone match counts; the replaced values go into the note). 'unpublish_duplicates' takes second copies of one case off the site without deleting them: each entry names the row to keep and the rows to drop by id AND case_name; the kept row gets their sources, documents, facility mentions, empty fields and link rows, and each dropped row is set to rejected with a note (kop_apply_lawsuit_unpublish_dupes(); runs before the updates). 'merge_duplicates' joins second copies of one case (same docket, filing date and court), keeping the row with the full docket number: kop_apply_lawsuit_merges().",
-  "version": "2026-12-30",
+  "version": "2026-12-31a",
   "updates": [
     {
-      "id": 353,
-      "case_name": "Doe v. Education Plus Corporation (N.D.N.Y. 3:26-cv-01397), lead case of the Family Foundation School RICO suits",
+      "match": {
+        "name_contains": "Seven former residents Hawthorne",
+        "filing_date": "2025-03-26"
+      },
       "set": {
-        "case_name": "Doe v. Education Plus Corporation (3:26-cv-01397)",
-        "case_number": "3:26-cv-01397",
-        "court": "United States District Court for the Northern District of New York",
-        "jurisdiction": "Federal",
-        "filing_date": "2026-07-16",
+        "case_number": "59832/2025, 59834/2025, 59839/2025, 59849/2025, 59855/2025, 59863/2025, 59867/2025",
         "status": "in_progress",
         "plaintiffs": [
-          "Jane Doe"
+          "CCVA-HCK",
+          "MCVA-HCK",
+          "JCVA-HCK",
+          "DCVA-HCK",
+          "TCVA-HCK",
+          "GCVA-HCK",
+          "WCVA-HCK"
         ],
-        "defendants": [
-          "Education Plus Corporation",
-          "Betty Argiros",
-          "Cindy Argiros",
-          "Emmanuel Argiros",
-          "Chapel Hill Land Holdings LLC",
-          "County of Delaware, New York",
-          "Delaware County Board of Supervisors",
-          "Delaware County Sheriff's Office",
-          "K9-5 Inc.",
-          "Kasos Co Family LP",
-          "Kasos Enterprises LLC",
-          "The Hancock Herald",
-          "Village of Hancock, New York",
-          "NBT Bancorp Inc.",
-          "NBT Bank, N.A.",
-          "National Association of Therapeutic Schools and Programs",
-          "Jeffrey Brain",
-          "Suzanne Cusack",
-          "Linda Drake",
-          "Nancy Edwards",
-          "Ivan Fras",
-          "Garnet Health Medical Center Catskills-Callicoon",
-          "Diane Geer",
-          "Paul Geer",
-          "Village of Hancock Police Department",
-          "Lackawanna College",
-          "Michael Losicco",
-          "Roxy Losicco",
-          "Heather Palmer",
-          "Quest Family Services Inc.",
-          "Susan Runge",
-          "Villa Veritas Foundation Inc.",
-          "Karen Wells",
-          "Jennifer Whipple"
-        ],
-        "facilities_mentioned": [
-          "Family Foundation School (Hancock, New York)"
-        ],
-        "staff_mentioned": [
-          "Paul Geer",
-          "Emmanuel \"Mike\" Argiros"
-        ],
-        "organizations_mentioned": [
-          "National Association of Therapeutic Schools and Programs"
-        ],
-        "claims": [
-          "Civil racketeering (RICO, 18 U.S.C. 1962)",
-          "Trafficking (18 U.S.C. 1595)",
-          "Trafficking under New York Social Services Law 483-bb",
-          "Deceptive business practices under New York General Business Law 349",
-          "Fraud"
-        ],
-        "outcome": "Open as of December 30, 2026. Answers and motions to dismiss are on hold under a December 8, 2026 order that covers the 37 related cases. A conference is set for January 28, 2027 in Binghamton.",
-        "summary": "The lead case of 37 related federal cases over the Family Foundation School, a boarding school in Hancock, New York. The plaintiff, suing as Jane Doe, brings civil racketeering, trafficking, fraud and deceptive practices claims against Education Plus Corporation, members of the Argiros family, former teacher Paul Geer, local government bodies, a bank and others. The complaint calls the National Association of Therapeutic Schools and Programs (NATSAP) \"a national membership and accreditation organization,\" says the school was a founding member, and alleges the school used its membership as \"a legitimacy shield.\" NATSAP's board said, in an email published by All Kinds of Therapy, that lawsuits against it \"have no merit\" and that \"requiring accreditation does not make us an accrediting body.\" The email did not name the cases. On December 28, 2026 the plaintiff asked to file an amended complaint that would drop NBT Bank, NBT Bancorp, K9-5 Inc. and Heather Palmer and add seven defendants. These are allegations.",
-        "source_urls": [
-          "https://www.courtlistener.com/docket/73640402/doe-v-education-plus-corporation/",
-          "https://www.courtlistener.com/docket/73640402/1/doe-v-education-plus-corporation/",
-          "https://www.allkindsoftherapy.com/blog/natsap-board-annouces-closure"
-        ],
-        "tags": [
-          "New York",
-          "Family Foundation School",
-          "closed facility",
-          "RICO",
-          "NATSAP"
-        ],
-        "publication_status": "published"
+        "outcome": "All seven open as of December 31, 2026, before Justice Doris M. Gonzalez. A November 17, 2026 order gives the defendants until February 1, 2027 to hand over earlier complaints, reports and investigations of sexual abuse.",
+        "summary": "Seven former residents of the Hawthorne Cedar Knolls and Linden Hill residential treatment centers in Hawthorne, New York, filed seven separate lawsuits on March 26, 2025, recorded here together. They allege they were sexually abused as children while living there, and that the abuse was systemic and enabled by staff over a period of years. One complaint alleges that a resident became pregnant by a staff member, that a paternity test confirmed it, and that after Linden Hill fired him he was hired at another facility run by the same school district and the Jewish Board, where he allegedly abused at least one more girl. The plaintiffs, female and male, were minors at the time. One says a staff member, named in her suit only as \"John Doe,\" raped her about 15 times in the year she lived there, when she was about 15. Another says a male roommate raped him when he was 15, and some of the suits say staff failed to protect residents from each other. The defendants are the school district and the Jewish Board, which ran both centers. In May 2025 the court gave each plaintiff a pseudonym. The amended complaints say where each plaintiff lived and whom they accuse. Six concern Hawthorne Cedar Knolls: CCVA-HCK (index no. 59832/2025), a staff member, 2017 or 2018; JCVA-HCK (59839/2025), another resident, about 2019; DCVA-HCK (59849/2025), a staff member, 2016; TCVA-HCK (59855/2025, first filed as T.T.), another resident, 2013; GCVA-HCK (59863/2025), another resident and later a staff member, after a placement in September 2016; and WCVA-HCK (59867/2025), two staff members, 2017. One concerns Linden Hill: MCVA-HCK (59834/2025), a staff member, 2016. These are allegations."
       },
-      "note": "Filled in from the docket and the complaint and published. The other 35 Family Foundation School cases were added as their own records in the same pass (docs/plan/4.6 #15)."
+      "add_source_urls": [
+        "https://iapps.courts.state.ny.us/nyscef/CaseSearch"
+      ],
+      "note": "Index numbers, status and the center each case concerns, read on the court's e-filing site (NYSCEF) on 2026-12-31: the seven dockets, pages 2 and 3 of each amended complaint (doc. 11, 2025-05-08) and the so-ordered stipulation of 2026-11-17. Pseudonyms are the court's. JCVA-HCK's complaint gives a 2019 placement, after the 2018 closing year on record 12059."
+    },
+    {
+      "match": {
+        "docket": "57585/2020",
+        "name_contains": "P.O."
+      },
+      "set": {
+        "filing_date": "2020-07-23",
+        "status": "settled",
+        "outcome": "Settled with the Jewish Board. The settlement was filed on February 13, 2024 and the case against the Board was discontinued with prejudice on May 6, 2024. The settlement papers do not give an amount. On October 10, 2023 the court had denied the Board's motion for summary judgment and dismissed the complaint against the school district. 2023 NY Slip Op 33514(U)."
+      },
+      "add_source_urls": [
+        "https://iapps.courts.state.ny.us/nyscef/CaseSearch"
+      ],
+      "note": "Filing date and settlement read on the court's e-filing site (NYSCEF docs. 1, 64 and 65) on 2026-12-31."
+    },
+    {
+      "match": {
+        "docket": "61082/2021",
+        "name_contains": "D.S.P."
+      },
+      "set": {
+        "filing_date": "2021-08-12",
+        "status": "settled",
+        "outcome": "Settled. A settlement signed for the plaintiff, the Jewish Board and Westchester County was filed on October 13, 2025, and a discontinuance with prejudice on December 4, 2025. The settlement filing does not give an amount. On April 12, 2024 the court had denied the Jewish Board's motion for summary judgment, struck the demand for punitive damages against the county and otherwise let the case against the county go on. 2024 NY Slip Op 24118."
+      },
+      "add_source_urls": [
+        "https://iapps.courts.state.ny.us/nyscef/CaseSearch"
+      ],
+      "note": "Filing date and settlement read on the court's e-filing site (NYSCEF docs. 1, 162 and 164) on 2026-12-31."
+    },
+    {
+      "match": {
+        "docket": "950202/2019",
+        "name_contains": "S.T."
+      },
+      "set": {
+        "filing_date": "2019-11-05",
+        "status": "in_progress",
+        "facilities_mentioned": [
+          {
+            "name": "Hawthorne Cedar Knolls RTC",
+            "facility_id": 12059
+          }
+        ],
+        "outcome": "Open as of December 31, 2026. The plaintiff filed the case for a jury trial on January 26, 2026. On April 27, 2026 the school district moved to dismiss and the Jewish Board moved for summary judgment. The court's docket shows no ruling on either motion.",
+        "summary": "A former student alleges that an employee, sued as Nelson \"Doe,\" sexually abused the plaintiff at the defendants' boarding school from 1980 to 1982. The complaint gives the school's address, 226 Linda Avenue in Hawthorne, and the amended complaint of October 2022 says the Jewish Board and the Hawthorne Cedar Knolls Union Free School District ran it. In September 2022 the court dismissed The Cedar Knolls Foundation, a defendant that did not exist until 2007, let the plaintiff add the school district, and dismissed the claim that the Jewish Board was automatically liable for the employee's acts. It let the claim that the Board negligently kept, supervised or trained him continue. 2022 NY Slip Op 33248(U)."
+      },
+      "add_source_urls": [
+        "https://iapps.courts.state.ny.us/nyscef/CaseSearch"
+      ],
+      "note": "Filing date, status and the school's address read on the court's e-filing site (NYSCEF docs. 1, 14, 56, 75 to 131) on 2026-12-31."
     }
   ],
   "merge_duplicates": [],
