@@ -18360,5 +18360,84 @@
         "knownReferrers": []
       }
     }
+  },
+  {
+    "id": 13827,
+    "unique_name": "Campbell Lodge Boys Home",
+    "version": 1,
+    "note": "Owner 2026-12-31: city Cold Spring, not Highland Heights (KY Secretary of State principal office; WLKY 2012 dateline); closed 2012 (NKyTribune 2021); start year 1958; operator Diocese of Covington (NKyTribune 2021); the 2012 incident and Barry Jones cited to WLKY 2012-06-18 and The Enquirer 2012-06-15 (Jim Hannah) in place of HEAL.",
+    "source": "Kentucky Secretary of State, Campbell Lodge Boys' Home, Inc., organization 0007252",
+    "source_url": "https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=49839",
+    "facility": {
+      "address": "5161 Skyline Dr, Cold Spring, KY 41076",
+      "addressParts": {
+        "street": "5161 Skyline Dr",
+        "city": "Cold Spring",
+        "state": "KY",
+        "zip": "41076"
+      },
+      "location": "Cold Spring, KY",
+      "locationDetails": {
+        "city": "Cold Spring",
+        "state": "KY",
+        "country": "United States",
+        "zip": "41076",
+        "additionalLocations": [],
+        "formerLocations": []
+      },
+      "fieldNotes": {
+        "location.city": [
+          "Cold Spring: the principal office is \"5161 SKYLINE DRIVE, COLD SPRING, KY, 41076\" (Kentucky Secretary of State, Campbell Lodge Boys' Home, Inc., organization 0007252 (read 2026-12-31): https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=49839)"
+        ]
+      },
+      "operatingPeriod": {
+        "startYear": 1958,
+        "endYear": 2012,
+        "status": "Closed",
+        "yearsOfOperation": "",
+        "notes": [
+          "Start year 1958: Campbell Lodge Boys' Home, Inc. was organized 10/20/1958 (Kentucky Secretary of State, Campbell Lodge Boys' Home, Inc., organization 0007252 (read 2026-12-31): https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=49839). The Diocese of Covington opened the home in 1959 (NKyTribune, \"Heil brothers to develop Altura Estates custom-homes on site of former Campbell boys home\", 2021-01-06: https://nkytribune.com/2021/01/heil-brothers-to-develop-altura-estates-custom-homes-on-site-of-former-campbell-boys-home/).",
+          "Closed 2012: \"Campbell Lodge closed its doors in 2012.\" (NKyTribune, \"Heil brothers to develop Altura Estates custom-homes on site of former Campbell boys home\", 2021-01-06: https://nkytribune.com/2021/01/heil-brothers-to-develop-altura-estates-custom-homes-on-site-of-former-campbell-boys-home/)",
+          "The corporation is listed as Inactive; its last annual report was filed 6/28/2013 (Kentucky Secretary of State, Campbell Lodge Boys' Home, Inc., organization 0007252 (read 2026-12-31): https://sosbes.sos.ky.gov/BusSearchNProfile/Profile.aspx/?ctr=49839)"
+        ]
+      },
+      "identification": {
+        "name": "Campbell Lodge Boys Home",
+        "nameKey": "campbell lodge boys home",
+        "dbaNames": [],
+        "investors": [],
+        "legalName": "",
+        "pastNames": [],
+        "otherNames": [],
+        "pastOwners": [],
+        "currentName": "",
+        "registrants": [],
+        "currentOwners": [],
+        "pastOperators": [],
+        "knownReferrers": [],
+        "otherOperators": [],
+        "currentOperator": "Diocese of Covington"
+      },
+      "staff": {
+        "pastTTIJobs": [],
+        "notableStaff": [],
+        "administrator": [
+          {
+            "name": "Barry Jones",
+            "role": "Former Executive director",
+            "source": "The Enquirer, Jim Hannah, \"Report: Nonprofit's kids got wrong pills\", 2012-06-15 (archived 2012-06-25)",
+            "pastJobs": "later Phase Leader - King George School (2017); Staff - Outward Bound (before 2017)",
+            "personId": 6832,
+            "sourceUrl": "https://web.archive.org/web/20120625102457/http://news.cincinnati.com:80/article/20120614/NEWS0103/306140136"
+          }
+        ]
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2012-06: Investigation: Four employees sought protection under the Kentucky Whistleblowers Statute after reporting neglect to authorities, which led to a state investigation. Their attorney, Margo Grubbs, said the investigation confirmed their complaints of improper dispensing of psychotropic medications; the complaints also covered excessive force and neglect of the children's basic needs. The Kentucky Cabinet for Health and Family Services removed all of the children who received state assistance, and the facility sat empty. (WLKY, \"Workers told state of problems at Ky. boys' home\", 2012-06-18: https://www.wlky.com/article/workers-told-state-of-problems-at-ky-boys-home/3777262)",
+          "2012-06: Investigation: A statement of deficiencies the Office of Inspector General of the Kentucky Cabinet for Health and Family Services gave the home on June 5, 2012 found that it failed to consistently provide three meals a day, a bed and clean clothes and improperly dispensed psychotropic medications. What investigators found resulted in the removal of about 25 children, the layoff of about 50 employees and the firing of Executive Director Barry Jones. (The Enquirer, Jim Hannah, \"Report: Nonprofit's kids got wrong pills\", 2012-06-15 (archived 2012-06-25): https://web.archive.org/web/20120625102457/http://news.cincinnati.com:80/article/20120614/NEWS0103/306140136)"
+        ]
+      }
+    }
   }
 ]
