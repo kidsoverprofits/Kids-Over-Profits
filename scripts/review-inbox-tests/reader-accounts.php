@@ -233,7 +233,9 @@ function kop_rinbox_test_reader_accounts(array $src, array $item, callable $chec
     kop_ra_cron();
     $check('reader-accounts: the next hour reads it with the answer the local AI saved', kop_ra_answer($w)['read_status'] === 'read' && count(kop_pp_rows(array('answer_id' => $w))) === 1);
     // One marked failed before this change, its prompt saved: read again.
-    $wpdb_q->update(kop_q_table(), array('read_status' => 'failed', 'read_json' => wp_json_encode(array('error' => 'Groq ... | Local AI offline | saved for the local AI'))), array('id' => $w));
+    // Answer 2478's error as stored, cut at 300 characters in the middle of "saved for the local AI".
+    $cut = mb_substr("Groq API error (HTTP 400): Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details. | Gemini API error (HTTP 503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. | Local AI offline | saved for the local AI", 0, 300);
+    $wpdb_q->update(kop_q_table(), array('read_status' => 'failed', 'read_json' => wp_json_encode(array('error' => $cut))), array('id' => $w));
     $wpdb_q->update(kop_q_table(), array('read_status' => 'failed'), array('id' => $f));
     $unread = array_map('intval', array_column(kop_ra_unread(50), 'id'));
     $check('reader-accounts: a failed reading whose prompt was saved for the local AI is read again; another failure is not',

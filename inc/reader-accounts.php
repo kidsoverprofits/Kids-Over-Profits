@@ -72,10 +72,11 @@ function kop_ra_where() {
 function kop_ra_unread($limit = KOP_RA_BATCH) {
     kop_q_ensure_tables();
     global $wpdb;
-    // A reading marked failed while its prompt waited for the owner's Qwen is read again too (answer 2478, 2026-12-31).
+    // A reading marked failed after the owner's Qwen was tried ("Local AI offline | saved for the local AI", cut at 300
+    // characters, so only "Local AI" is sure to be there) is read again too (answer 2478, 2026-12-31).
     return (array) $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . kop_q_table() . ' WHERE ' . kop_ra_where()
         . " AND (read_status = '' OR (read_status = 'failed' AND read_json LIKE %s)) ORDER BY id LIMIT %d",
-        '%saved for the local AI%', (int) $limit), ARRAY_A);
+        '%Local AI%', (int) $limit), ARRAY_A);
 }
 
 /**
