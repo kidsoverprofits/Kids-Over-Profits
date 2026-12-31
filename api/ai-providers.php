@@ -201,18 +201,31 @@ if (!function_exists('kop_ai_api_keys')) {
             throw new Exception('No AI key configured. Add GROQ_API_KEY or GEMINI_API_KEY to the .env file.');
         }
         $errors = [];
-        foreach ($order as $p) {
+        $live_tried = false;
+        foreach ($order as $i => $p) {
             try {
-                $text = $p === 'gemini' ? kop_ai_gemini($prompt, $opts) : kop_ai_groq($prompt, $opts);
+                $text = isset($GLOBALS['kop_ai_provider_stub']) // tests
+                    ? (string) call_user_func($GLOBALS['kop_ai_provider_stub'], $p, $prompt, $opts)
+                    : ($p === 'gemini' ? kop_ai_gemini($prompt, $opts) : kop_ai_groq($prompt, $opts));
                 $GLOBALS['kop_ai_last_provider'] = $p;
                 // A job saved for the local AI on an earlier run is not needed now (api/local-ai.php).
                 if (empty($opts['noLocal']) && function_exists('kop_lai_forget')) kop_lai_forget(kop_lai_key($prompt, $localKey));
                 return $text;
             } catch (Throwable $e) {
                 $errors[] = $e->getMessage();
+                // Out of calls (a rate limit, or the day's budget): the owner's Qwen goes before the other cloud
+                // provider, which is kept for when the PC is off (owner 2026-12-30).
+                if (!$live_tried && $i < count($order) - 1 && kop_ai_is_rate_limit($e->getMessage()) && function_exists('kop_lai_try_live')) {
+                    $live_tried = true;
+                    $text = kop_lai_try_live($prompt, $opts, $errors);
+                    if ($text !== null) {
+                        kop_lai_forget(kop_lai_key($prompt, $localKey));
+                        return $text;
+                    }
+                }
             }
         }
-        return kop_lai_fallback($prompt, $opts, $errors, $localKey); // the owner's local Qwen, or a saved job; throws
+        return kop_lai_fallback($prompt, $opts, $errors, $localKey, $live_tried); // the owner's local Qwen, or a saved job; throws
     }
 
     function kop_ai_curl(string $url, array $payload, array $headers, int $timeout = 90): array {

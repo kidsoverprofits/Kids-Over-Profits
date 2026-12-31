@@ -347,6 +347,11 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   so each such docket is asked about once more on the first night after deploy, then reads "same". Check that lawsuit
   247 is asked once (its page says terminated July 30, 2010) and not again the night after; if it is, the page text
   moves (the December donation banner is the likely part) and needs stripping like the feed stamp.
+  **Qwen before the second cloud provider (2026-12-30, owner):** a rate limit on the first now asks the live Qwen before
+  the second (`kop_lai_try_live()`). On Dec 30 Groq hit 94 limits and Gemini answered them all, so the log had no
+  'local' rows all week. Check a day after deploy: the day's usage log has 'local ok' rows (about as many as Groq
+  'limit' rows while the PC is on), few 'local' errors (a run of timeouts means Qwen is too slow for the bursts:
+  shorten its wait or keep it for the budget hold only), and the hourly runs still finish before the next one starts.
 
 51. **Search word by word** (2026-12-05): logged out, the Search popup and
    [?s=ohio wilderness camp](https://kidsoverprofits.org/?s=ohio+wilderness+camp) list Ohio Wilderness Boys Camp;

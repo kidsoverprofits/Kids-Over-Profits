@@ -93,7 +93,73 @@ kop_lai_set_endpoint('https://abc-def.trycloudflare.com/', str_repeat('t', 40), 
 $check('fresh after a heartbeat', kop_lai_endpoint() !== null && kop_lai_endpoint()['url'] === 'https://abc-def.trycloudflare.com');
 $check('stale after three minutes', kop_lai_endpoint(time() + 181) === null);
 $check('status: on', kop_lai_status()['live']);
+
+// Out of calls on the first cloud provider: Qwen goes before the second, which is kept for when the PC is off (owner 2026-12-30).
+putenv('GROQ_API_KEY=test-groq');
+putenv('GEMINI_API_KEY=test-gemini');
+$asked = array();
+$cloud = array();
+$GLOBALS['kop_ai_provider_stub'] = function ($p, $prompt) use (&$asked, &$cloud) {
+    $asked[] = $p;
+    if (isset($cloud[$p])) return $cloud[$p];
+    throw new Exception(ucfirst($p) . ' rate limit exceeded. Wait a moment and retry.');
+};
+$local = '{"local":1}';
+$GLOBALS['kop_lai_live_stub'] = function () use (&$asked, &$local) {
+    $asked[] = 'local';
+    if ($local === null) throw new Exception('Local AI error (HTTP 503): busy');
+    return $local;
+};
+$cloud = array('groq' => '{"groq":1}', 'gemini' => '{"gemini":1}');
+$asked = array();
+$check('the first provider answering is used, Qwen untouched', in_array(kop_ai_generate_alternating('{"r":1}'), array('{"groq":1}', '{"gemini":1}'), true) && count($asked) === 1);
+$cloud = array('groq' => '{"groq":1}', 'gemini' => '{"gemini":1}');
+$asked = array();
+$GLOBALS['kop_ai_provider_stub'] = function ($p) use (&$asked) {
+    $asked[] = $p;
+    if (count($asked) === 1) throw new Exception(ucfirst($p) . ' rate limit exceeded. Wait a moment and retry.');
+    return '{"' . $p . '":1}';
+};
+$out = kop_ai_generate_alternating('{"r":2}');
+$check('a rate limit on the first: Qwen answers, the second is not asked', $out === '{"local":1}' && count($asked) === 2 && $asked[1] === 'local'
+    && ($GLOBALS['kop_ai_last_provider'] ?? '') === 'local');
+$asked = array();
+$GLOBALS['kop_ai_provider_stub'] = function ($p) use (&$asked) {
+    $asked[] = $p;
+    if (count($asked) === 1) throw new Exception(ucfirst($p) . ' API error (HTTP 500): oops');
+    return '{"' . $p . '":1}';
+};
+$out = kop_ai_generate_alternating('{"r":3}');
+$check('another error on the first: the second cloud provider, not Qwen', count($asked) === 2 && $asked[1] !== 'local' && $out === '{"' . $asked[1] . '":1}');
+$asked = array();
+$local = null;
+$GLOBALS['kop_ai_provider_stub'] = function ($p) use (&$asked) {
+    $asked[] = $p;
+    if (count($asked) === 1) throw new Exception(ucfirst($p) . ' rate limit (AI budget): background jobs have used 350');
+    return '{"' . $p . '":1}';
+};
+$out = kop_ai_generate_alternating('{"r":4}');
+$check('Qwen fails: the second cloud provider answers', count($asked) === 3 && $asked[1] === 'local' && $out === '{"' . $asked[2] . '":1}');
+$asked = array();
+$GLOBALS['kop_ai_provider_stub'] = function ($p) use (&$asked) { $asked[] = $p; throw new Exception(ucfirst($p) . ' rate limit exceeded.'); };
+$caught = '';
+try { kop_ai_generate_alternating('{"r":5}'); } catch (Exception $e) { $caught = $e->getMessage(); }
+$check('all three fail: Qwen is asked once, the prompt is saved, the error still says rate limit',
+    count(array_keys($asked, 'local')) === 1 && count($asked) === 3 && strpos($caught, 'saved for the local AI') !== false && stripos($caught, 'rate limit') !== false);
+kop_lai_forget(kop_lai_key('{"r":5}'));
 kop_lai_clear_endpoint();
+$asked = array();
+$local = '{"local":1}';
+$GLOBALS['kop_ai_provider_stub'] = function ($p) use (&$asked) {
+    $asked[] = $p;
+    if (count($asked) === 1) throw new Exception(ucfirst($p) . ' rate limit exceeded.');
+    return '{"' . $p . '":1}';
+};
+$out = kop_ai_generate_alternating('{"r":6}');
+$check('the PC off: the second cloud provider answers as before', count($asked) === 2 && !in_array('local', $asked, true) && $out === '{"' . $asked[1] . '":1}');
+unset($GLOBALS['kop_ai_provider_stub'], $GLOBALS['kop_lai_live_stub']);
+putenv('GROQ_API_KEY');
+putenv('GEMINI_API_KEY');
 $check('off after stop', kop_lai_endpoint() === null);
 
 // Pruning

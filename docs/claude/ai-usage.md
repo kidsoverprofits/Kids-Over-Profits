@@ -29,6 +29,10 @@ php -d extension=pdo_sqlite -d extension=mbstring scripts/test-fornits.php   # e
 # Cloudflare quick tunnel while it checks in (every 60 s, fresh 180 s); else the prompt is saved in uploads/kop-local-ai/jobs/
 # (300 max, 7 days), the call still fails with the old errors (so "rate limit" deferrals work), and once the worker answers,
 # the next identical prompt (news: same link) gets the saved answer without calling anyone. Usage rows say provider 'local'.
+# Between the two (owner 2026-12-30): in kop_ai_generate_alternating(), when the first provider is out of calls (a rate limit
+# or the day's budget, kop_ai_is_rate_limit()), the live Qwen is asked before the second (kop_lai_try_live()), which is kept
+# for when the PC is off or Qwen fails or times out (75 s; it answers one prompt at a time, 11-76 s each). Another error goes
+# straight to the second. process-news-ai.php 'auto' and the text titles have their own loops and still ask Qwen last.
 # The AI Usage status line says whether it is on and how many wait, and lists each job's answers not used yet with how
 # long ago each was answered (kop_lai_status() 'unused'): one days old is never asked for again, the prompt changed. Opt out per call with 'noLocal', site-wide KOP_LOCAL_AI=off.
 (kop-pipeline) python scripts/local-ai-worker.py              # runs at login (Task Scheduler "KOP local AI worker", log

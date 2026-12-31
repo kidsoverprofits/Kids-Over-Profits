@@ -1,6 +1,7 @@
 <?php
 /**
- * Local AI: the owner's own Qwen (Ollama on the owner's PC), the last resort after Groq and Gemini.
+ * Local AI: the owner's own Qwen (Ollama on the owner's PC). When the first cloud provider is out of calls
+ * it goes before the second (kop_lai_try_live()); otherwise it is the last resort after Groq and Gemini.
  *
  * The site runs on shared hosting and cannot reach the PC by itself, so the PC's worker
  * ((kop-pipeline) scripts/local-ai-worker.py) does two things:
@@ -106,6 +107,7 @@ if (!function_exists('kop_lai_dir')) {
 
     /** One prompt through the tunnel; throws on any failure. */
     function kop_lai_call_live(array $endpoint, string $prompt, array $opts = []): string {
+        if (isset($GLOBALS['kop_lai_live_stub'])) return (string) call_user_func($GLOBALS['kop_lai_live_stub'], $prompt, $opts); // tests
         $timeout = (int) ($opts['localTimeout'] ?? 75);
         $ch = curl_init();
         curl_setopt_array($ch, array(
@@ -135,6 +137,31 @@ if (!function_exists('kop_lai_dir')) {
         $text = trim((string) $d['text']);
         if ($text === '') throw new Exception('Local AI gave an empty answer.');
         return $text;
+    }
+
+    /**
+     * The prompt to the live tunnel, if the worker is on: the answer, or null with the reason added to
+     * $errors ('Local AI offline' when the worker is off). Also called between Groq and Gemini when the
+     * first is out of calls (owner 2026-12-30), so the second cloud provider is kept for when Qwen is off.
+     */
+    function kop_lai_try_live(string $prompt, array $opts, array &$errors): ?string {
+        if (!empty($opts['noLocal']) || getenv('KOP_LOCAL_AI') === 'off') return null;
+        $endpoint = kop_lai_endpoint();
+        if (!$endpoint) {
+            $errors[] = 'Local AI offline';
+            return null;
+        }
+        $model = 'local:' . ($endpoint['model'] ?: 'ollama');
+        try {
+            $text = kop_lai_call_live($endpoint, $prompt, $opts);
+            if (function_exists('kop_ai_usage_record')) kop_ai_usage_record('local', $model);
+            $GLOBALS['kop_ai_last_provider'] = 'local';
+            return $text;
+        } catch (Throwable $e) {
+            if (function_exists('kop_ai_usage_record')) kop_ai_usage_record('local', $model, $e->getMessage());
+            $errors[] = $e->getMessage();
+            return null;
+        }
     }
 
     // ---- the queue ----------------------------------------------------------------------------
@@ -255,27 +282,16 @@ if (!function_exists('kop_lai_dir')) {
      * too) a saved job. Returns the answer, or throws the earlier errors with the local one after
      * them, so a message that said "rate limit" still does (discovery defers on that).
      */
-    function kop_lai_fallback(string $prompt, array $opts, array $errors, ?string $own_key = null): string {
+    function kop_lai_fallback(string $prompt, array $opts, array $errors, ?string $own_key = null, bool $live_tried = false): string {
         if (!empty($opts['noLocal']) || getenv('KOP_LOCAL_AI') === 'off') throw new Exception(implode(' | ', $errors));
         $key = kop_lai_key($prompt, $own_key);
         if (($saved = kop_lai_take_answer($key)) !== null) {
             $GLOBALS['kop_ai_last_provider'] = 'local';
             return $saved;
         }
-        $endpoint = kop_lai_endpoint();
-        if ($endpoint) {
-            $model = 'local:' . ($endpoint['model'] ?: 'ollama');
-            try {
-                $text = kop_lai_call_live($endpoint, $prompt, $opts);
-                if (function_exists('kop_ai_usage_record')) kop_ai_usage_record('local', $model);
-                $GLOBALS['kop_ai_last_provider'] = 'local';
-                return $text;
-            } catch (Throwable $e) {
-                if (function_exists('kop_ai_usage_record')) kop_ai_usage_record('local', $model, $e->getMessage());
-                $errors[] = $e->getMessage();
-            }
-        } else {
-            $errors[] = 'Local AI offline';
+        if (!$live_tried) {
+            $text = kop_lai_try_live($prompt, $opts, $errors);
+            if ($text !== null) return $text;
         }
         $job = function_exists('kop_ai_usage_job') ? kop_ai_usage_job() : '';
         if (kop_lai_enqueue($key, $prompt, $opts, $job)) $errors[] = 'saved for the local AI';
