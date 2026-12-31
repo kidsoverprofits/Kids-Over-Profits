@@ -1,7 +1,9 @@
 <?php
 /**
- * KOP's own PDF of each Utah investigation (owner, 2026-12-26). Utah attaches
- * a file only to checklist visits; an investigation is published as data in the
+ * KOP's own PDF of each Utah investigation (owner, 2026-12-26), and since
+ * 2026-12-31 (Claude note #48) of every other Utah inspection whose record names
+ * no checklist (a focus inspection, a non-on-site follow-up). Utah attaches a
+ * file only to checklist visits; the rest are published as data in the
  * Office of Licensing's facility search and nowhere as a document. So the site
  * lays KOP's saved copy of the record out as a PDF: facility, date, kind of
  * inspection, every finding in the state's full words with its severity, fine
@@ -36,30 +38,40 @@ function kop_utinv_base() {
     return 'utah-investigation';
 }
 
-function kop_utinv_is($summary) {
+/** An investigation by its type. */
+function kop_utinv_is_investigation($summary) {
     return (bool) preg_match('/investigation/i', (string) $summary);
 }
 
 /**
- * The PDF's address, or '' for a row that is no investigation or lacks the state's ID or a date. A report_id is
+ * Whether a row gets KOP's PDF: every investigation, and, when its raw_content is given, any inspection that names
+ * no checklist (a "Checklist <id>:" line, as the scraper writes it), since the state then has no document for it.
+ */
+function kop_utinv_is($summary, $raw_content = null) {
+    if (kop_utinv_is_investigation($summary)) return true;
+    return $raw_content !== null && !preg_match('/^\s*Checklist\s+\d+:/m', (string) $raw_content);
+}
+
+/**
+ * The PDF's address, or '' for a row kop_utinv_is() leaves out or that lacks the state's ID or a date. A report_id is
  * the inspection's date, with -2, -3 ... for more than one on a day (docs/plan/4.2, item 3).
  */
-function kop_utinv_url($state_id, $report_id, $summary) {
+function kop_utinv_url($state_id, $report_id, $summary, $raw_content = null) {
     $state_id = trim((string) $state_id);
-    if (!kop_utinv_is($summary) || !ctype_digit($state_id) || !preg_match('/^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/', (string) $report_id)) return '';
+    if (!kop_utinv_is($summary, $raw_content) || !ctype_digit($state_id) || !preg_match('/^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/', (string) $report_id)) return '';
     return home_url('/' . kop_utinv_base() . '/' . $state_id . '-' . $report_id . '/');
 }
 
-/** SQL for the investigations of Utah's licensed rows with what the PDF prints. */
+/** SQL for the Utah rows that may get a PDF, with what the PDF prints (a few more than kop_utinv_is() keeps). */
 function kop_utinv_select() {
     return "SELECT r.id, r.report_id, r.report_date, r.summary, r.raw_content, r.categories_json, r.created_at, r.updated_at,
                    f.facility_name, f.full_address, f.program_category, f.program_name
               FROM inspection_reports r JOIN inspection_facilities f ON f.id = r.facility_id
-             WHERE f.state = 'UT' AND r.summary LIKE '%nvestigation%'";
+             WHERE f.state = 'UT' AND (r.summary LIKE '%nvestigation%' OR COALESCE(r.raw_content, '') NOT LIKE '%Checklist %')";
 }
 
 /**
- * One investigation. Utah gives a program one ID, but a program that changed
+ * One inspection. Utah gives a program one ID, but a program that changed
  * its name can be here twice under it: the copy with more findings text wins,
  * then the one changed last.
  */
@@ -69,6 +81,7 @@ function kop_utinv_row($state_id, $date) {
         str_replace('%', '%%', kop_utinv_select()) . ' AND f.program_name = %s AND r.report_id = %s',   // the LIKE's own percent signs
         (string) $state_id, (string) $date
     ), ARRAY_A);
+    $rows = array_values(array_filter($rows, function ($r) { return kop_utinv_is($r['summary'], (string) $r['raw_content']); }));
     usort($rows, 'kop_utinv_better');
     return $rows ? $rows[0] : null;
 }
@@ -95,14 +108,15 @@ function kop_utinv_pdf(array $row) {
     $date = kop_utinv_long_date($row['report_id']);
     $state_id = trim((string) $row['program_name']);
     $made = 'Made by Kids Over Profits from Utah Office of Licensing data. Not a State of Utah document.';
+    $kind = kop_utinv_is_investigation($row['summary']) ? 'investigation' : 'inspection';
 
     $pdf = new KOP_Text_PDF(
         $made,
         'Kids Over Profits, kidsoverprofits.org. ' . $name . ', ' . $date . '. Source: Utah Office of Licensing public facility search, facility ID ' . $state_id . '.',
-        array('Title' => 'KOP copy: Utah investigation of ' . $name . ', ' . $date, 'Author' => 'Kids Over Profits', 'Subject' => $made)
+        array('Title' => 'KOP copy: Utah ' . $kind . ' of ' . $name . ', ' . $date, 'Author' => 'Kids Over Profits', 'Subject' => $made)
     );
     $pdf->text('Kids Over Profits record copy', array('size' => 11, 'gray' => 0.35));
-    $pdf->text('Utah licensing investigation: ' . $name, array('size' => 17, 'bold' => true));
+    $pdf->text('Utah licensing ' . $kind . ': ' . $name, array('size' => 17, 'bold' => true));
     $pdf->gap(8);
     $pdf->row('Inspection date', $date);
     $pdf->row('Inspection type', $type);
@@ -115,7 +129,10 @@ function kop_utinv_pdf(array $row) {
     $pdf->rule();
     $pdf->gap(4);
     $pdf->text('About this copy', array('bold' => true));
-    $pdf->text('Utah publishes investigations as data in its public facility search, not as a document. Kids Over Profits saved that data and laid it out here. '
+    $pdf->text(($kind === 'investigation'
+            ? 'Utah publishes investigations as data in its public facility search, not as a document. '
+            : 'Utah attached no document to this inspection. It is published as data in the state\'s public facility search. ')
+        . 'Kids Over Profits saved that data and laid it out here. '
         . 'The findings and corrections are the state\'s words, unedited. The layout and headings are ours.', array('size' => 9.5));
     $pdf->gap(3);
     $pdf->text('Saved by KOP ' . kop_utinv_long_date($row['created_at']) . '. Last changed in KOP\'s records ' . kop_utinv_long_date($row['updated_at']) . '. '
@@ -125,8 +142,8 @@ function kop_utinv_pdf(array $row) {
     if (!$findings) {
         $pdf->gap(6);
         $pdf->text($counted === '0'
-            ? 'The Office of Licensing recorded no findings for this investigation. The state\'s data gives no further text for it.'
-            : 'The copy KOP holds has no findings text for this investigation.');
+            ? 'The Office of Licensing recorded no findings for this ' . $kind . '. The state\'s data gives no further text for it.'
+            : 'The copy KOP holds has no findings text for this ' . $kind . '.');
     }
     foreach ($findings as $i => $f) {
         $pdf->gap(8);
@@ -175,12 +192,12 @@ add_action('parse_request', function ($wp) {
         $bytes = kop_utinv_pdf($row);
     }
     if ($bytes === '') {
-        wp_die('Kids Over Profits has no copy of that investigation.', 'Not found', array('response' => 404));
+        wp_die('Kids Over Profits has no copy of that inspection.', 'Not found', array('response' => 404));
     }
     while (ob_get_level() > 0) ob_end_clean();
     status_header(200);
     header('Content-Type: application/pdf');
-    header('Content-Disposition: inline; filename="KOP-copy-Utah-investigation-' . $ref . '.pdf"');
+    header('Content-Disposition: inline; filename="KOP-copy-Utah-' . ($row && !kop_utinv_is_investigation($row['summary']) ? 'inspection' : 'investigation') . '-' . $ref . '.pdf"');
     header('Content-Length: ' . strlen($bytes));
     header('Cache-Control: public, max-age=3600');
     header('X-Robots-Tag: noindex');   // the facility page is what a search should find
@@ -196,7 +213,7 @@ function kop_utinv_dir() {
 }
 
 /**
- * Write a copy of every investigation that has none or whose record changed.
+ * Write a copy of every inspection kop_utinv_is() keeps that has none or whose record changed.
  * Provo Canyon's two campuses (93696, 93697) go first. Returns
  * {total, written, changed, failed}.
  */
@@ -211,7 +228,7 @@ function kop_utinv_save_all() {
         $rows = (array) $wpdb->get_results(kop_utinv_select() . ' AND r.id > ' . (int) $last . ' ORDER BY r.id LIMIT 200', ARRAY_A);
         foreach ($rows as $row) {
             $last = (int) $row['id'];
-            if (kop_utinv_url($row['program_name'], $row['report_id'], $row['summary']) === '') continue;
+            if (kop_utinv_url($row['program_name'], $row['report_id'], $row['summary'], (string) $row['raw_content']) === '') continue;
             $key = trim((string) $row['program_name']) . '-' . $row['report_id'];
             if (!isset($best[$key]) || kop_utinv_better($row, $best[$key]) < 0) $best[$key] = $row;
         }

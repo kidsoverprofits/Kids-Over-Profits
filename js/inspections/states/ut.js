@@ -136,12 +136,14 @@
     }
 
     /**
-     * KOP's own PDF of an investigation, which the state publishes only as
-     * data (inc/ut-investigation-pdfs.php makes it from the database, so only
-     * the database's investigations have one).
+     * KOP's own PDF of an investigation, or of any inspection that names no
+     * checklist, which the state publishes only as data (inc/ut-investigation-pdfs.php
+     * makes it from the database, so only the database's rows have one;
+     * kop_utinv_is() is the same rule).
      */
     function kopCopyUrl(id, reportId, insp) {
-        return /^\d+$/.test(id) && /^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/.test(reportId) && /investigation/i.test(insp.types) ? '/utah-investigation/' + id + '-' + reportId + '/' : '';
+        var noDocument = /investigation/i.test(insp.types) || !insp.checklists.length;
+        return /^\d+$/.test(id) && /^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/.test(reportId) && noDocument ? '/utah-investigation/' + id + '-' + reportId + '/' : '';
     }
 
     /** Share of the smaller finding list's rules that the other list also cites. */

@@ -111,7 +111,7 @@ $check('two checklists: both, numbered, each once', $by[14]['links'] === array(
     array('label' => 'Checklist 2 (PDF)', 'url' => $state_copy(976851)),
 ), json_encode(array_column($by[14]['links'], 'url'), JSON_UNESCAPED_SLASHES));
 $check('a report with its own address keeps it', $by[15]['url'] === 'https://example.org/report' && !isset($by[15]['links']));
-$check('a checklist named mid-sentence is not a link', $by[16]['url'] === '');
+$check('a checklist named mid-sentence is not a link: the row has no checklist, so KOP\'s own PDF', array_column($by[16]['links'], 'label') === array('KOP-made copy (PDF)'));
 $oh = kop_facility_pages_inspections($key, 'OH', 'Ohio');
 $check('another state\'s report gets no Utah link', $oh['reports'][0]['url'] === '' && !isset($oh['reports'][0]['links']));
 
@@ -138,7 +138,7 @@ include dirname(__DIR__) . '/templates/facility-page.php';
 $html = ob_get_clean();
 if (!empty($args['out'])) file_put_contents($args['out'], $html);
 $list = preg_match('#<ol class="kop-fp-reports">.*?</ol>#s', $html, $m) ? $m[0] : '';
-$check('the page prints four checklist links', substr_count($list, '>Checklist') === 4 && substr_count($list, '>KOP-made copy (PDF)') === 2);
+$check('the page prints four checklist links', substr_count($list, '>Checklist') === 4 && substr_count($list, '>KOP-made copy (PDF)') === 3);   // two investigations, one row with no checklist
 $check('...and "Open report" for the row with its own address', substr_count($list, '>Open report<') === 1);
 $check('...to the Drive copy and to the state', strpos($list, 'href="https://drive.google.com/file/d/DRIVE-A/view"') !== false && strpos($list, 'href="' . $state_copy(976851) . '"') !== false);
 

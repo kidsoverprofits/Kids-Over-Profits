@@ -5106,8 +5106,9 @@ if (!function_exists('kop_facility_pages_ut_report')) {
     function kop_facility_pages_ut_report(array $report, array $row, $state_id = '') {
         if ($report['url'] === '' && function_exists('kop_ih_ut_checklist_links')) {
             $links = kop_ih_ut_checklist_links($row['raw_content']);
-            // The state has no document for an investigation: KOP's own PDF of its data (inc/ut-investigation-pdfs.php).
-            $made = function_exists('kop_utinv_url') ? kop_utinv_url($state_id, $report['report_id'], $report['summary']) : '';
+            // The state has no document for an investigation or a visit with no checklist: KOP's own PDF of its data
+            // (inc/ut-investigation-pdfs.php).
+            $made = function_exists('kop_utinv_url') ? kop_utinv_url($state_id, $report['report_id'], $report['summary'], (string) $row['raw_content']) : '';
             if ($made !== '') $links[] = array('label' => 'KOP-made copy (PDF)', 'url' => $made);
             if ($links) {
                 $report['links'] = $links;
@@ -5178,9 +5179,10 @@ if (!function_exists('kop_facility_pages_purge_deployed')) {
      * site is not redrawn all at once as litespeed_purge_all would. The option
      * holds "<round>:<last facility id done>", then "<round>:done". Raise the
      * round to run it again. Rounds 2-3 (2026-12-26): every report listed,
-     * Utah's findings whole, KOP-made PDFs of its investigations.
+     * Utah's findings whole, KOP-made PDFs of its investigations. Round 4
+     * (2026-12-31): KOP-made PDFs of Utah visits with no checklist.
      */
-    function kop_facility_pages_purge_deployed($round = 3) {
+    function kop_facility_pages_purge_deployed($round = 4) {
         global $wpdb;
         $at = (string) get_option('kop_fp_deploy_purge', '');
         if ($at === $round . ':done') return array();

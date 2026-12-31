@@ -43,7 +43,9 @@ $cats = json_encode(array('Inspection Type' => 'Complaint, Investigation Inspect
 $rep->execute(array(10, 1, '2026-06-19', $raw, 'Complaint, Investigation Inspection (2 findings)', $cats));
 $rep->execute(array(11, 2, '2026-06-19', '', 'Complaint, Investigation Inspection', '{"Findings Count":"0"}'));
 $rep->execute(array(12, 1, '2025-01-02', '', 'Investigation Inspection', '{"Inspection Type":"Investigation Inspection","Findings Count":"0"}'));
-$rep->execute(array(13, 1, '2025-02-02', '', '2nd Unannounced', '{}'));
+$rep->execute(array(13, 1, '2025-02-02', 'Checklist 555001: Census: 5; Capacity: 8', '2nd Unannounced', '{}'));
+// A visit Utah attached no checklist to (Claude note #48): a PDF too, called an inspection.
+$rep->execute(array(15, 1, '2026-12-01', "R380-600-7(16)(a)-(e): Critical incidents \u{2014} Reported late. <br/><br/>", 'Focus Inspection (1 finding)', '{"Inspection Type":"Focus Inspection","Findings Count":"1"}'));
 $rep->execute(array(14, 3, '2025-03-03', '', 'Investigation Inspection', '{}'));
 $db = null;
 
@@ -68,6 +70,8 @@ $read = function ($pdf) {
 
 $check('address of an investigation', kop_utinv_url('90001', '2026-06-19', 'Complaint, Investigation Inspection') === 'https://example.test/utah-investigation/90001-2026-06-19/');
 $check('a second investigation on one day', kop_utinv_url('90001', '2026-06-19-2', 'Investigation Inspection') === 'https://example.test/utah-investigation/90001-2026-06-19-2/' && kop_utinv_long_date('2026-06-19-2') === 'June 19, 2026');
+$check('a visit with no checklist has one, a visit with a checklist none', kop_utinv_url('90001', '2026-12-01', 'Focus Inspection', '') === 'https://example.test/utah-investigation/90001-2026-12-01/'
+    && kop_utinv_url('90001', '2025-02-02', '2nd Unannounced', "Checklist 555001: Census: 5") === '' && kop_utinv_url('90001', '2025-02-02', '2nd Unannounced', 'The licensor saw Checklist 5: fine.') !== '');
 $check('no address for a routine visit, no ID or no date', kop_utinv_url('90001', '2026-06-19', '2nd Unannounced') === '' && kop_utinv_url('', '2026-06-19', 'Investigation') === '' && kop_utinv_url('90001', 'x', 'Investigation') === '');
 $row = kop_utinv_row('90001', '2026-06-19');
 $check('a program here under two names: the copy with the findings', (int) $row['id'] === 10);
@@ -86,10 +90,13 @@ $check('the facts of the visit', strpos($text, 'June 19, 2026') !== false && str
 $check('the same record gives the same file', kop_utinv_pdf($row) === $bytes);
 $none = implode(' ', $read(kop_utinv_pdf(kop_utinv_row('90001', '2025-01-02'))));
 $check('no findings is said', strpos($none, 'recorded no findings for this investigation') !== false);
+$focus = implode(' ', $read(kop_utinv_pdf(kop_utinv_row('90001', '2026-12-01'))));
+$check('a visit with no checklist: an inspection, the state attached no document, no markup', strpos($focus, 'Utah licensing inspection: Example Ridge Academy') !== false
+    && strpos($focus, 'Utah attached no document to this inspection.') !== false && strpos($focus, 'Reported late.') !== false && strpos($focus, '<br') === false && strpos($focus, 'investigation') === false, $focus);
 
 $first = kop_utinv_save_all();
 $files = array_map('basename', glob(kop_utinv_dir() . '/*'));
-$check('saved copies: one per investigation', $first['total'] === 2 && $first['written'] === 2 && $files === array('90001-2025-01-02.pdf', '90001-2026-06-19.pdf'), implode(', ', $files));
+$check('saved copies: one per investigation and visit with no checklist', $first['total'] === 3 && $first['written'] === 3 && $files === array('90001-2025-01-02.pdf', '90001-2026-06-19.pdf', '90001-2026-12-01.pdf'), implode(', ', $files));
 $check('a second run writes nothing', kop_utinv_save_all()['written'] === 0);
 $pdo->exec("UPDATE inspection_reports SET raw_content = 'R380-1-1: Rule \u{2014} Changed.' WHERE id = 12");
 $again = kop_utinv_save_all();
