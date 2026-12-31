@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 17:20 UTC",
- "source": "9fca7d3b133db5ec50cd26bc7d5c74f54a6c7a4a",
+ "built": "2026-12-31 17:25 UTC",
+ "source": "e329bd9d7f9ef8112f7214e78211ec4baf08ef57",
  "sections": [
   {
    "key": "2",
@@ -6491,11 +6491,11 @@
        "hash": "37edd3cce3ef"
       },
       {
-       "id": "4.6:henry-ittleson-records-owner-decision-2026-12-26",
-       "lead": "Henry Ittleson records, owner decision (2026-12-26)",
-       "text": "**Henry Ittleson records, owner decision (2026-12-26)**: 12061 and 12131 are not the residential treatment facility that closed in 2021. New York OMH's program list (data.ny.gov 6nvr-tbv8, updated 2026-11-02) still has \"JBFCS Henry Ittleson Community Residence I\", a children's community residence in the Bronx, and the state education directory puts Henry Ittleson Community Residence at 2215 Holland Avenue, Bronx 10467. Both records look like that one program. 12061 carries 5050 Iselin Avenue, which is the closed facility's address (OMH, CPAR #83, 2021-09-22). Waiting on the owner: merge 12131 into 12061 with the Holland Avenue address, and add the closed Henry Ittleson Center (32 beds, ages 5 to 12, 1984 to 2021) as its own record.",
+       "id": "4.6:henry-ittleson-records-owner-said-yes-2026-12-31",
+       "lead": "Henry Ittleson records, owner said yes (2026-12-31)",
+       "text": "**Henry Ittleson records, owner said yes (2026-12-31)**: 12131 merged into 12061, which now has its own address (2215 Holland Avenue, Bronx 10467) in place of the closed center's; the closed Henry Ittleson Center (5050 Iselin Avenue, 1984 to 2021) is a new record (template assignments 234; Undo for the merge on the Merged tab). Four articles about the center wait in `docs/research-sources/2026-12-31-henry-ittleson-center.not-sent.json` for `(kop-pipeline) python scripts/send-sources.py`. How the 2017 criminal case against a former counselor ended is in Research Tasks.",
        "ask": "",
-       "date": "2026-12-26",
+       "date": "2026-12-31",
        "why": "",
        "go": [],
        "choices": [],
@@ -6506,7 +6506,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "f7de16fdd9a7"
+       "hash": "7b4dc58e90f6"
       }
      ]
     },
