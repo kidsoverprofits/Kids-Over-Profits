@@ -4,9 +4,11 @@
  * inc/questions.php). One card per question that has answers: what was
  * asked, each answer with how many people gave it, how they know, their
  * links and notes. A clear majority settles a question on its own (through
- * 'settle' here, as reviewer "questions page"); the rest wait here: staff
- * years always, anything people disagree on, and an answer whose note says
- * they are not sure (kop_q_hedged()). A Yes to a practice or a staff member
+ * 'settle' here, as reviewer "questions page"); the rest wait here: anything
+ * people disagree on, and an answer whose note says they are not sure
+ * (kop_q_hedged()). A staff answer is accepted at once and writes nothing,
+ * except a Yes with a year the record has no years for, which waits here
+ * flagged (kop_q_staff_new_years(), Claude note #50). A Yes to a practice
  * goes through after one person (kop_q_needed()); a No to one goes through
  * once KOP_Q_AGREE people say no with nobody saying otherwise, and until then
  * is under Collecting no answers, out of Waiting (kop_q_is_no()). Nos that
@@ -35,9 +37,10 @@ kop_rinbox_register('questions', function () {
         'group'       => 'Sent in by readers',
         'help'        => 'What readers answered on the questions page (/questions/): when a program opened or closed, its town, ages, practices, staff, rules, '
             . 'company facts, and which source is right where sources disagree. When ' . KOP_Q_AGREE . ' different people give the same answer and nobody says otherwise, '
-            . 'it goes through on its own and is listed under Settled with Undo. A Yes to a practice or a staff member goes through after one person, '
+            . 'it goes through on its own and is listed under Settled with Undo. A Yes to a practice goes through after one person, '
             . 'and a No to one after ' . KOP_Q_AGREE . ' people say no (practices change over time): until then it is collected under Collecting no answers. '
-            . 'Staff years always wait here, and so does an answer whose note says they are not sure. '
+            . 'Answers about staff ("was X there when you were?") are accepted at once and change nothing on the record, except when a reader remembers '
+            . 'someone there in a year the record has no years for them: that waits here, flagged. So does an answer whose note says they are not sure. '
             . 'Remembered rules and the notes are read into lines under What readers remember. '
             . 'Use this answer writes it to the record (a program\'s facts wait for its next write-up); Dismiss stops asking.',
         'views'       => array('waiting' => 'Waiting', 'collecting' => 'Collecting no answers', 'settled' => 'Settled', 'dismissed' => 'Dismissed'),
@@ -121,13 +124,22 @@ function kop_rinbox_q_item($key) {
     $tied = count($tally) > 1 && $tally[0]['count'] === $tally[1]['count'];
     $lead = !$tally ? '' : ($tied ? ' · answers split' : ' · most say ' . mb_substr($tally[0]['label'], 0, 60));
     $nos = count($tally) === 1 && kop_q_is_no($key, $tally[0]['key']) ? (int) $tally[0]['count'] : 0;
+    $new_years = array();
     if ($status === 'waiting') {
         if ($nos) {
             $details[] = array('label' => $nos >= KOP_Q_AGREE ? 'Flagged: ' . $nos . ' people say no' : 'Collecting: ' . $nos . ' of ' . KOP_Q_AGREE . ' say no',
                 'value' => 'A No goes through on its own only once ' . KOP_Q_AGREE . ' people say no and nobody says otherwise: a practice can start or stop over time, '
                     . 'and someone not seeing it does not mean it never happened. Using No writes nothing and stops the question; Dismiss also stops it.');
         }
-        $hedged = kop_q_hedged_rows($rows);
+        $new_years = $question && kop_q_is_staff($key) ? kop_q_staff_new_years($question, $rows) : array();
+        if ($new_years) {
+            $on_file = kop_q_staff_years_on_file($question);
+            $details[] = array('label' => 'Flagged: a year not on file',
+                'value' => 'A reader remembers ' . $question['person']['name'] . ' at ' . $question['record']['name'] . ' in ' . implode(', ', $new_years) . '. '
+                    . ($on_file ? 'The record has them there ' . $on_file[0] . ($on_file[1] !== $on_file[0] ? '-' . $on_file[1] : '') . '.' : 'The record has no years for them there.')
+                    . ' Use this answer adds the years to their role; Dismiss leaves the record as it is.');
+        }
+        $hedged = kop_q_is_staff($key) ? array() : kop_q_hedged_rows($rows);
         if ($hedged) {
             $details[] = array('label' => 'Not settled on its own', 'value' => 'A note qualifies the answer: "'
                 . implode('" / "', array_map(function ($r) { return mb_substr((string) $r['note'], 0, 200); }, $hedged)) . '"');
@@ -158,7 +170,7 @@ function kop_rinbox_q_item($key) {
         'key'          => $key,
         'title'        => $ask !== '' ? $ask : $key,
         'subtitle'     => $total . ' ' . ($total === 1 ? 'answer' : 'answers') . $lead
-            . ($nos >= KOP_Q_AGREE ? ' · ' . $nos . ' say no, check it' : ($question && empty($question['auto']) ? ' · always waits for you' : '')),
+            . ($nos >= KOP_Q_AGREE ? ' · ' . $nos . ' say no, check it' : ($new_years ? ' · flagged: a year not on file' : ($question && empty($question['auto']) ? ' · always waits for you' : ''))),
         'url'          => kop_q_url($key, $question ?: ($fac ? array('kind' => 'facility', 'id' => (int) $fac['id']) : null)),
         'text'         => (string) ($question['sub'] ?? ''),
         'details'      => $details,

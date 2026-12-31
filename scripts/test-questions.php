@@ -40,7 +40,7 @@ check('seven practices are asked', count(preg_grep('/\.practice\./', $k)) === co
 check('an earlier name without years is asked', count(preg_grep('/\.renamed\./', $k)) === 1);
 $staff = array_values(array_filter($qs, function ($q) { return strpos($q['key'], '.staff.') !== false; }));
 check('one staff question: a role with years is not asked', count($staff) === 1 && $staff[0]['person']['name'] === 'Jane Doe');
-check('staff questions never settle on their own', $staff && $staff[0]['auto'] === false && $staff[0]['followup'] === 'year');
+check('staff questions ask for a year and are a staff question', $staff && $staff[0]['followup'] === 'year' && kop_q_is_staff($staff[0]['key']));
 check('the city question names the state', strpos($qs[array_search('f7.city', $k, true)]['ask'], '(UT)') !== false);
 
 // ---- A filled record gets only what it lacks ----
@@ -98,7 +98,25 @@ check('one other answer stops it', kop_q_agreed(kop_q_tally(array($row(1, 'a', '
 check('one person answering three times counts once', kop_q_agreed(kop_q_tally(array($row(1, 'a', '1998'), $row(2, 'a', '1998'), $row(3, 'a', '1998')))) === null);
 $t = kop_q_tally(array($row(1, 'a', '1996'), $row(2, 'a', '1998'), $row(3, 'b', '1998'), $row(4, 'c', '1998')));
 check('a person\'s latest answer replaces their earlier one', count($t) === 1 && $t[0]['count'] === 3 && kop_q_agreed($t) !== null);
-check('a No to a practice is a practice No', kop_q_is_no('f7.practice.hasLevelSystem', 'no') && kop_q_is_no('f7.staff.ab12cd34', 'no'));
+check('a No to a practice is a practice No', kop_q_is_no('f7.practice.hasLevelSystem', 'no'));
+check('a No to a staff member is not collected (accepted at once)', !kop_q_is_no('f7.staff.ab12cd34', 'no'));
+
+// ---- Staff answers: accepted at once unless a year is not on file (Claude note #50) ----
+$srow = function ($id, $who, $yes, $year = null) {
+    $v = $yes ? array('yes' => true, 'year' => $year) : 'no';
+    return array('id' => $id, 'who' => $who, 'answer_key' => $yes ? 'yes' : 'no', 'answer' => $yes ? 'Yes' : 'No', 'value' => json_encode($v), 'how' => 'was_there', 'source_url' => '', 'note' => '');
+};
+$sq = $staff[0];
+check('staff: a Yes with no year flags nothing', kop_q_staff_new_years($sq, array($srow(1, 'a', true))) === array());
+check('staff: a No flags nothing', kop_q_staff_new_years($sq, array($srow(1, 'a', false))) === array());
+check('staff: a Yes with a year the record lacks is flagged', kop_q_staff_new_years($sq, array($srow(1, 'a', true, 2003), $srow(2, 'b', true, 1999))) === array(1999, 2003));
+$dated = $sq;
+$dated['person']['role'] = 'Director (2000-2005)';
+check('staff: years on file come from the role', kop_q_staff_years_on_file($dated) === array(2000, 2005) && kop_q_staff_years_on_file($sq) === null);
+check('staff: a year inside the years on file is not flagged, one outside is',
+    kop_q_staff_new_years($dated, array($srow(1, 'a', true, 2003))) === array() && kop_q_staff_new_years($dated, array($srow(1, 'a', true, 1996))) === array(1996));
+$dated['person']['role'] = 'Therapist (2019-present)';
+check('staff: "present" runs to this year', kop_q_staff_years_on_file($dated) === array(2019, (int) gmdate('Y')));
 $pt = function (array $answers) {
     $rows = array();
     foreach ($answers as $i => $a) $rows[] = array('id' => $i + 1, 'who' => 'p' . $i, 'answer_key' => $a, 'answer' => ucfirst($a), 'value' => '""', 'how' => '', 'source_url' => '', 'note' => '');

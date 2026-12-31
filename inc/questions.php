@@ -26,13 +26,16 @@
  * KOP_Q_AGREE (3) different people give the same answer and nobody gives
  * another, the question settles on its own through the Review inbox's own
  * action path (Review inbox > Answers to our questions, 'settle'), so it is
- * in Recently done with Undo. Staff years and rules never settle on their
- * own: they wait for the owner. Practices and staff members (owner,
- * 2026-11-22, kop_q_needed()): one Yes with nobody saying otherwise goes
- * through; a No needs KOP_Q_AGREE people saying no and nobody saying
- * otherwise (a practice can start or stop over time, and one person not
- * seeing it is not proof), and is collected out of the owner's way until
- * then (kop_q_is_no()). What settling writes:
+ * in Recently done with Undo. Rules never settle on their own: they wait
+ * for the owner. Practices (owner, 2026-11-22, kop_q_needed()): one Yes
+ * with nobody saying otherwise goes through; a No needs KOP_Q_AGREE people
+ * saying no and nobody saying otherwise (a practice can start or stop over
+ * time, and one person not seeing it is not proof), and is collected out of
+ * the owner's way until then (kop_q_is_no()). Staff members ("was X there
+ * when you were?", owner 2026-12-31, Claude note #50): every answer is
+ * accepted at once and writes nothing to the record, except a Yes with a
+ * year the record has no years for (kop_q_staff_new_years()): that waits in
+ * the Review inbox, flagged, and Use this answer writes the years. What settling writes:
  *   facility fields  a row in the Woodbury Facts table (extra.via
  *                    'questions', its source "Answers on the questions
  *                    page"), approved through kop_wbf_apply() straight onto
@@ -324,11 +327,58 @@ function kop_q_is_yes_no($qkey) {
 }
 
 /**
- * Is this answer a "No" to a practice or a staff member? It goes through only once KOP_Q_AGREE people
- * say no and nobody says otherwise; until then the Review inbox collects it out of Waiting.
+ * Is this answer a "No" to a practice? It goes through only once KOP_Q_AGREE people say no and nobody
+ * says otherwise; until then the Review inbox collects it out of Waiting. A No to a staff member is
+ * accepted at once (kop_q_staff_new_years()).
  */
 function kop_q_is_no($qkey, $answer_key) {
-    return (string) $answer_key === 'no' && kop_q_is_yes_no($qkey);
+    return (string) $answer_key === 'no' && (bool) preg_match('/^f\d+\.practice\./', (string) $qkey);
+}
+
+/** Is this a "was X there when you were?" question? */
+function kop_q_is_staff($qkey) {
+    return (bool) preg_match('/^f\d+\.staff\.[0-9a-f]{8}$/', (string) $qkey);
+}
+
+/** The years the record gives for this staff member at this program (their role: "Director (2003-2008)"), as [first, last], or null. */
+function kop_q_staff_years_on_file(array $q) {
+    preg_match_all('/\b(1[89]\d\d|20\d\d)\b/', (string) ($q['person']['role'] ?? ''), $m);
+    if (!$m[1]) return null;
+    $years = array_map('intval', $m[1]);
+    $last = preg_match('/(1[89]\d\d|20\d\d)\s*[-\x{2013}\x{2014}]\s*(?:present|current|now)\b/iu', (string) $q['person']['role']) ? (int) gmdate('Y') : max($years);
+    return array(min($years), $last);
+}
+
+/**
+ * The years readers remember a staff member there that the record does not have them working
+ * (outside kop_q_staff_years_on_file(), or every year when it has none), sorted. Empty: every answer
+ * is accepted at once and writes nothing (owner, 2026-12-31, Claude note #50); otherwise the question
+ * waits in the Review inbox, flagged.
+ */
+function kop_q_staff_new_years(array $q, array $rows) {
+    $on_file = kop_q_staff_years_on_file($q);
+    return array_values(array_filter(kop_q_staff_years_said($rows), function ($y) use ($on_file) {
+        return !$on_file || $y < $on_file[0] || $y > $on_file[1];
+    }));
+}
+
+/** Every year readers gave with a Yes to a staff question, sorted, from each person's latest answer. */
+function kop_q_staff_years_said(array $rows) {
+    // Read row by row: kop_q_tally() keeps only the first year of its "yes" group.
+    $latest = array();
+    foreach ($rows as $r) {
+        $who = (string) $r['who'];
+        if (!isset($latest[$who]) || (int) $r['id'] > (int) $latest[$who]['id']) $latest[$who] = $r;
+    }
+    $out = array();
+    foreach ($latest as $r) {
+        $v = json_decode((string) $r['value'], true);
+        $y = is_array($v) ? (int) ($v['year'] ?? 0) : 0;
+        if (!is_array($v) || empty($v['yes']) || !$y) continue;
+        $out[$y] = $y;
+    }
+    sort($out);
+    return array_values($out);
 }
 
 /* ---- Questions ---------------------------------------------------------- */
@@ -421,7 +471,7 @@ function kop_q_facility_questions($fid, array $doc, array $eras = array(), array
         $who = $s['name'] . ($s['role'] !== '' ? ' (' . $s['role'] . ')' : '');
         $out[] = kop_q_make("$f.staff." . substr(md5(kop_q_text_key($s['name'])), 0, 8), 'swipe', "Was $who at $n when you were?", $ref,
             array('choices' => array(array('value' => 'yes', 'label' => 'Yes'), array('value' => 'no', 'label' => 'No')),
-                  'followup' => 'year', 'auto' => false, 'field' => 'Staff: ' . $s['name'], 'person' => $s));
+                  'followup' => 'year', 'field' => 'Staff: ' . $s['name'], 'person' => $s));
     }
     $out[] = kop_q_make("$f.rules", 'text', "What rules do you remember at $n?", $ref,
         array('auto' => false, 'long' => true, 'field' => 'Rules', 'placeholder' => 'Levels, punishments, what you could and could not do...',
@@ -802,7 +852,13 @@ function kop_q_answer(array $p) {
     if (function_exists('kop_rinbox_flush_counts')) kop_rinbox_flush_counts();
 
     $rows = kop_q_rows($key);
-    $agreed = $q['auto'] && !kop_q_hedged_rows($rows) ? kop_q_agreed(kop_q_tally($rows), $key) : null;
+    if (kop_q_is_staff($key)) {
+        // Accepted at once, writing nothing, unless a reader remembers them there in a year the record lacks.
+        $tally = kop_q_tally($rows);
+        $agreed = $tally && !kop_q_staff_new_years($q, $rows) ? $tally[0] : null;
+    } else {
+        $agreed = $q['auto'] && !kop_q_hedged_rows($rows) ? kop_q_agreed(kop_q_tally($rows), $key) : null;
+    }
     if ($agreed && function_exists('kop_rinbox_apply_action')) {
         $GLOBALS['kop_rinbox_reviewer_as'] = KOP_Q_BY;
         try {
@@ -1004,10 +1060,10 @@ function kop_q_settle($qkey, $answer_key, $by, $typed = '') {
                 $done = array('nothing' => 1);
             }
         } elseif (strpos($what, 'staff.') === 0) {
-            $years = array();
-            foreach ($tally as $t) if (($t['value']['yes'] ?? false) && !empty($t['value']['year'])) $years[] = (int) $t['value']['year'];
+            $years = kop_q_staff_years_said(kop_q_rows($qkey));
             $yes = array_sum(array_map(function ($t) { return !empty($t['value']['yes']) ? $t['count'] : 0; }, $tally));
-            if ($value === 'no' || empty($value['yes']) || !$years) {
+            if ($by === KOP_Q_BY || $value === 'no' || empty($value['yes']) || !$years) {
+                // Accepted on its own (Claude note #50): nothing is written; only the owner's Use this answer adds years.
                 // Already on the staff list; a "yes" with no year has nothing to add to the entry.
                 $done = array('nothing' => 1);
             } else {
@@ -1203,6 +1259,38 @@ function kop_q_redo_staff() {
     return $out;
 }
 
+/**
+ * Staff answers that waited for the owner before 2026-12-31 (Claude note #50): accept each one now,
+ * writing nothing, unless it remembers the person there in a year the record lacks
+ * (kop_q_staff_new_years()), which stays in Waiting, flagged. Once, on admin_init (option
+ * kop_q_staff_accepted keeps the counts). Returns the counts.
+ */
+function kop_q_accept_staff() {
+    kop_q_ensure_tables();
+    global $wpdb;
+    $out = array('questions' => 0, 'accepted' => 0, 'flagged' => 0, 'gone' => 0, 'failed' => array());
+    $closed = kop_q_closed_keys();
+    foreach ((array) $wpdb->get_col('SELECT DISTINCT qkey FROM ' . kop_q_table() . " WHERE qkey LIKE '%.staff.%'") as $key) {
+        if (!kop_q_is_staff($key) || isset($closed[$key])) continue;
+        $out['questions']++;
+        $q = kop_q_get($key);
+        if (!$q) { $out['gone']++; continue; }
+        $rows = kop_q_rows($key);
+        $tally = kop_q_tally($rows);
+        if (!$tally) continue;
+        if (kop_q_staff_new_years($q, $rows)) { $out['flagged']++; continue; }
+        try {
+            kop_q_settle($key, $tally[0]['key'], KOP_Q_BY);
+            $out['accepted']++;
+        } catch (Throwable $e) {
+            $out['failed'][] = $key . ': ' . $e->getMessage();
+        }
+    }
+    kop_q_state_changed();
+    if (function_exists('kop_rinbox_flush_counts')) kop_rinbox_flush_counts();
+    return $out;
+}
+
 /* ---- Route -------------------------------------------------------------- */
 
 if (function_exists('add_action')) {
@@ -1215,6 +1303,11 @@ if (function_exists('add_action')) {
         if (get_option('kop_q_staff_redone')) return;
         update_option('kop_q_staff_redone', array('at' => gmdate('c'), 'running' => 1), false);
         update_option('kop_q_staff_redone', array('at' => gmdate('c')) + kop_q_redo_staff(), false);
+    });
+    add_action('admin_init', function () {
+        if (get_option('kop_q_staff_accepted')) return;
+        update_option('kop_q_staff_accepted', array('at' => gmdate('c'), 'running' => 1), false);
+        update_option('kop_q_staff_accepted', array('at' => gmdate('c')) + kop_q_accept_staff(), false);
     });
     add_action('init', function () {
         add_rewrite_rule('^questions/?$', 'index.php?kop_questions=1', 'top');
