@@ -18336,5 +18336,29 @@
         "notes": []
       }
     }
+  },
+  {
+    "id": 12994,
+    "unique_name": "Ain Dah Yung Cener",
+    "version": 2,
+    "note": "Owner 2026-12-31: \"our home\" taken off as operator and owner; it was a piece of the legal name, Ain Dah Yung (Our Home) Center (GuideStar, EIN 41-1697692), which goes in legalName. No company is linked.",
+    "source": "GuideStar (Candid): Ain Dah Yung (Our Home) Center, EIN 41-1697692",
+    "source_url": "https://www.guidestar.org/profile/41-1697692",
+    "facility": {
+      "identification": {
+        "name": "Ain Dah Yung Center",
+        "currentName": "",
+        "otherNames": [],
+        "pastNames": [],
+        "legalName": "Ain Dah Yung (Our Home) Center",
+        "dbaNames": [],
+        "registrants": [],
+        "currentOperator": "",
+        "currentOwner": "",
+        "currentOwners": [],
+        "pastOwners": [],
+        "knownReferrers": []
+      }
+    }
   }
 ]
