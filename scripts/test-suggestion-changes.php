@@ -440,6 +440,20 @@ $check('preview: a whole-record edit is the record as sent', $pv && $pv['facilit
 $check('preview: a name with no record has no page to preview',
     kop_suggestion_preview_doc($pdo, array('facilities' => array(array('identification' => array('name' => 'Zzq No Such Program Anywhere')))), 0, '', 'wpdl_') === null);
 
+// "Years open" as written ("Closed 2017") split into Opened and Closed on the card (Claude note #49).
+$yrs = $mini(array('operatingPeriod' => array('status' => 'Closed', 'yearsOfOperation' => 'Closed 2017')));
+$c = $card($yrs);
+$check('years: free text shows as Years open', ($row_for($c, 'Years open')['after'] ?? '') === 'Closed 2017', json_encode($row_for($c, 'Years open')));
+$e = kop_suggestion_edit($yrs, array('entry' => 0, 'op' => 'years', 'path' => 'operatingPeriod.yearsOfOperation', 'start' => '', 'end' => '2017'));
+$c = $card($e);
+$check('years: the split leaves Closed 2017 and no Years open',
+    ($e['facilities'][0]['operatingPeriod']['endYear'] ?? null) === 2017 && array_key_exists('startYear', $e['facilities'][0]['operatingPeriod']) && $e['facilities'][0]['operatingPeriod']['startYear'] === null
+    && $row_for($c, 'Years open') === null && ($row_for($c, 'Closed')['after'] ?? '') === '2017', json_encode($e['facilities'][0]['operatingPeriod']));
+$refused = function ($req) use ($yrs) { try { kop_suggestion_edit($yrs, $req + array('entry' => 0, 'op' => 'years', 'path' => 'operatingPeriod.yearsOfOperation')); return false; } catch (RuntimeException $x) { return true; } };
+$check('years: words, a backwards range and two empty boxes are refused',
+    $refused(array('start' => 'about 1990', 'end' => '')) && $refused(array('start' => '2010', 'end' => '2001')) && $refused(array('start' => '', 'end' => ''))
+    && $refused(array('path' => 'notes', 'start' => '1990')));
+
 // The form sends maps it never shows as {} (an empty array once decoded): the record's map keeps its keys.
 $flags = array('hasRestraint' => true, 'hasSeclusion' => true);
 $rec = $live['doc'];

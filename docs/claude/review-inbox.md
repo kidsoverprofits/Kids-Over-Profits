@@ -154,7 +154,10 @@ python scripts/test-review-inbox-ui.py           # the page in a browser against
 # value and each new list item on the card has Edit / Move / Remove (js/admin-submissions.js renderChanges(), suggSave()). Edit opens
 # the text (a person: name, role, past jobs; an 'other' list: one per line; a new facility's name from its heading); Move puts it
 # in another field (kop_suggestion_move_targets(): Notes, Incidents, Survivor testimony, Staff, names, operator...; a text field that
-# already holds something refuses); number fields take digits only. POST manage-submissions.php action 'edit_suggestion' {id, edit}
+# already holds something refuses); number fields take digits only. Edit on "Years open" (the free text, e.g. "Closed 2017")
+# opens an Opened and a Closed year box, guessed from the text; Save sends op 'years' {start, end}, which fills
+# operatingPeriod.startYear / endYear and empties the text (Claude note #49). The "Submit info" mini form (js/submit-info.js)
+# asks for Year opened and Year closed as two boxes, not one "Years of operation" text; words typed there go to Notes. POST manage-submissions.php action 'edit_suggestion' {id, edit}
 # -> kop_suggestion_edit() in api/lib-suggestion-changes.php rewrites edited_json_data (the entry stored normalized, as new ones are)
 # and answers the redrawn changes; the version before each fix is kept in option kop_sugg_edits_<id> (50 at most) for
 # 'undo_suggestion_edit' ("Undo last edit" on the card). Only pending rows; Approve writes the fixed version. A survivor's account

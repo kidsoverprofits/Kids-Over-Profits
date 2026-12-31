@@ -424,15 +424,17 @@ if (!function_exists('kop_suggestion_edit')) {
      *   remove the field emptied, or the list item taken out
      *   move   to: a path from kop_suggestion_move_targets(); the text leaves its field and is
      *          added to that list, or fills that field (refused when it already holds something)
+     *   years  start, end: the Opened and Closed years for a "Years open" row (a facility only); the
+     *          free text is emptied, so the two year fields carry it (Claude note #49)
      * The facility entry is stored normalized (kop_suggestion_normalize_facilities()), as
      * api/save-suggestion.php stores new ones; Approve normalizes either shape the same way.
      */
     function kop_suggestion_edit($payload, array $req, $record_doc = null) {
         if (!is_array($payload)) throw new RuntimeException('This suggestion has no data to edit.');
         $op = (string) ($req['op'] ?? '');
-        if (!in_array($op, array('set', 'item', 'remove', 'move', 'keep'), true)) throw new RuntimeException('Unknown edit.');
+        if (!in_array($op, array('set', 'item', 'remove', 'move', 'keep', 'years'), true)) throw new RuntimeException('Unknown edit.');
         $entry = $req['entry'] ?? null;
-        if ($op === 'keep' && $entry === 'other') throw new RuntimeException('Unknown edit.');
+        if (($op === 'keep' || $op === 'years') && $entry === 'other') throw new RuntimeException('Unknown edit.');
         $fn = $entry === 'other'
             ? function (array $data) use ($req, $op) { return kop_suggestion_edit_other($data, $req, $op); }
             : function (array $data) use ($req, $op, $entry, $record_doc) {
@@ -473,6 +475,25 @@ if (!function_exists('kop_suggestion_edit_facility')) {
         $label = kop_suggestion_label($path);
         $has_index = isset($req['index']) && $req['index'] !== '' && $req['index'] !== null;
         $index = (int) ($req['index'] ?? -1);
+
+        if ($op === 'years') {
+            // "Years open" as written ("Closed 2017") becomes the two year fields.
+            if ($path !== 'operatingPeriod.yearsOfOperation') throw new RuntimeException('Only Years open is split into Opened and Closed.');
+            $years = array();
+            foreach (array('start' => 'Opened', 'end' => 'Closed') as $key => $word) {
+                $v = trim((string) ($req[$key] ?? ''));
+                if ($v !== '' && !preg_match('/^\d{4}$/', $v)) throw new RuntimeException($word . ' takes a year only, such as 1994.');
+                $years[$key] = $v === '' ? null : (int) $v;
+            }
+            if ($years['start'] !== null && $years['end'] !== null && $years['end'] < $years['start']) {
+                throw new RuntimeException('Closed is earlier than Opened.');
+            }
+            if ($years['start'] === null && $years['end'] === null) throw new RuntimeException('Fill in Opened, Closed or both, or use Remove.');
+            $doc = kop_suggestion_put($doc, $at, '');
+            $doc = kop_suggestion_put($doc, array('operatingPeriod', 'startYear'), $years['start']);
+            $doc = kop_suggestion_put($doc, array('operatingPeriod', 'endYear'), $years['end']);
+            return $norm($doc);
+        }
 
         if ($op === 'keep') {
             // A whole-record edit dropped this from the record: put the record's own value or item back.

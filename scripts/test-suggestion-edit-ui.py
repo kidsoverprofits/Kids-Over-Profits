@@ -82,6 +82,10 @@ def changes_for(doc):
                      "dropped_items": [{"index": 2, "text": t, "parts": []} for t in doc["dropped"]]})
     if doc["gender_removed"]:
         rows.append({"label": "Gender", "path": "facilityDetails.gender", "kind": "removed", "before": "Female", "after": "", "editable": True, "keepable": True})
+    if doc["years"]:
+        rows.append({"label": "Years open", "path": "operatingPeriod.yearsOfOperation", "kind": "added", "before": "", "after": doc["years"], "editable": True})
+    if doc["closed"]:
+        rows.append({"label": "Closed", "path": "operatingPeriod.endYear", "kind": "added", "before": "", "after": doc["closed"], "editable": True})
     rows.append({"label": "Has deaths", "path": "criticalIncidents.hasDeaths", "kind": "added", "before": "", "after": "Yes", "editable": False})
     return {"entries": [{"index": 0, "name": "Linden Oaks", "facility_id": 12, "url": "https://kidsoverprofits.org/facility/linden-oaks-il/",
                          "is_new": False, "changes": rows}],
@@ -118,7 +122,8 @@ def main():
         doc = {"operator": "This is not a Charter Behavioral Health program.",
                "staff": [{"name": "Brittney-house manager", "role": ""}],
                "notes": ["Teh staff yelled at us."], "dropped": ["An old note the sender deleted."], "gender_removed": True,
-               "transporters": [{"firstName": "Bobby", "lastName": "Tredinnik", "role": "CEO"}]}
+               "transporters": [{"firstName": "Bobby", "lastName": "Tredinnik", "role": "CEO"}],
+               "years": "Closed 2017", "closed": ""}
         history = []
         calls = []
         refuse = {"next": False}
@@ -167,6 +172,9 @@ def main():
                         doc["gender_removed"] = False
                     elif e["op"] == "item" and e["path"] == ["transporters"]:
                         doc["transporters"][e["index"]].update(e["parts"])
+                    elif e["op"] == "years":
+                        doc["years"] = ""
+                        doc["closed"] = e["end"]
                     elif e["op"] == "remove" and e["path"] == "notes":
                         doc["notes"].pop(e["index"])
                     return route.fulfill(status=200, json={"success": True, "message": "Saved.", "json_data": {},
@@ -286,6 +294,17 @@ def main():
             check(calls[-1]["edit"] == {"entry": "other", "op": "item", "path": ["transporters"], "index": 0,
                                         "parts": {"firstName": "Bobby", "lastName": "Tredinnick", "role": "CEO"}}, f"@{width} the person's fix is sent", json.dumps(calls[-1]))
             check("Tredinnick" in rowof("Transporters").inner_text(), f"@{width} the card shows the person's fix")
+
+            # "Years open" as written opens as an Opened and a Closed year (Claude note #49).
+            rowof("Years open").locator('button.sugg-act[data-op="edit"]').click()
+            labels = card.locator(".sugg-form label").all_inner_texts()
+            vals = [card.locator(".sugg-form input").nth(i).input_value() for i in range(card.locator(".sugg-form input").count())]
+            check(labels == ["Opened (year)", "Closed (year)"] and vals == ["", "2017"], f"@{width} Years open opens as two years, Closed 2017 filled in", f"{labels} {vals}")
+            card.locator(".sugg-form button", has_text="Save").click()
+            page.wait_for_function("/6 times/.test(document.querySelector('.sugg-edited').textContent)")
+            check(calls[-1]["edit"] == {"entry": 0, "op": "years", "path": "operatingPeriod.yearsOfOperation", "start": "", "end": "2017"},
+                  f"@{width} the years are sent as Opened and Closed", json.dumps(calls[-1]))
+            check(rowof("Years open").count() == 0 and "2017" in rowof("Closed").inner_text(), f"@{width} the card shows Closed 2017")
             if width == 390:
                 over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(over <= 0, f"@{width} nothing wider than the screen with every row", str(over))

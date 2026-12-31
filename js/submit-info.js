@@ -41,7 +41,8 @@
                 { id: 'operator', label: 'Operator / parent company' },
                 { id: 'owners', label: 'Owner(s)', hint: 'Separate with commas' },
                 { id: 'status', label: 'Status', hint: 'e.g. Open, Closed' },
-                { id: 'years', label: 'Years of operation', hint: 'e.g. 1994–2010' },
+                { id: 'opened', label: 'Year opened', hint: 'e.g. 1994', year: true },
+                { id: 'closed', label: 'Year closed', hint: 'e.g. 2010; leave empty if still open', year: true },
                 { id: 'type', label: 'Program type', hint: 'e.g. RTC, wilderness program' },
                 { id: 'ages', label: 'Age range', hint: 'e.g. 12–17' },
                 { id: 'gender', label: 'Gender served' },
@@ -61,6 +62,16 @@
                 if (from) ageRange.min = parseInt(from[1], 10);
                 var notes = v.notes ? [v.notes] : [];
                 if (!m && !from && ages.trim()) notes.push('Ages: ' + ages.trim());
+                // A year in each box (Claude note #49); words typed there are kept as a note, never lost.
+                var year = function (text, word) {
+                    var t = String(text || '').trim();
+                    var y = t.match(/^(?:18|19|20)\d\d$/);
+                    if (y) return parseInt(y[0], 10);
+                    if (t) notes.push(word + ': ' + t);
+                    return null;
+                };
+                var startYear = year(v.opened, 'Opened');
+                var endYear = year(v.closed, 'Closed');
                 return {
                     facilities: [{
                         identification: {
@@ -71,7 +82,7 @@
                             otherNames: splitList(v.otherNames),
                             knownReferrers: splitList(v.referrers)
                         },
-                        operatingPeriod: { status: v.status || '', yearsOfOperation: v.years || '' },
+                        operatingPeriod: { status: v.status || '', startYear: startYear, endYear: endYear, yearsOfOperation: '' },
                         facilityDetails: {
                             type: v.type || '',
                             capacity: v.capacity || null,
@@ -390,7 +401,7 @@
         var fieldsHtml = set.fields.map(function (f) {
             var input = f.textarea
                 ? '<textarea data-kop-si-field="' + esc(f.id) + '"></textarea>'
-                : '<input type="text" data-kop-si-field="' + esc(f.id) + '">';
+                : '<input type="text" data-kop-si-field="' + esc(f.id) + '"' + (f.year ? ' inputmode="numeric" maxlength="4"' : '') + '>';
             return '<div class="kop-si-field"><label>' + esc(f.label) +
                 (f.hint ? ' <span class="kop-si-hint">— ' + esc(f.hint) + '</span>' : '') +
                 '</label>' + input + '</div>';

@@ -1367,7 +1367,54 @@ document.addEventListener('DOMContentLoaded', () => {
             return b;
         };
         const fieldId = 'sugg-' + card.dataset.id + '-' + Math.random().toString(36).slice(2, 8);
-        if (op === 'edit') {
+        if (op === 'edit' && spec.path === 'operatingPeriod.yearsOfOperation' && spec.entry !== 'other') {
+            // "Years open" as the reader wrote it ("Closed 2017", "1994-2010"): an Opened and a Closed
+            // year, saved into the record's two year fields (Claude note #49).
+            const text = String(spec.value == null ? '' : spec.value);
+            const years = text.match(/\b(?:18|19|20)\d\d\b/g) || [];
+            let start = '', end = '';
+            if (years.length >= 2) { start = years[0]; end = years[years.length - 1]; }
+            else if (years.length === 1) {
+                if (/(closed|close|shut|until|ended|^\s*[-–—])/i.test(text.slice(0, text.indexOf(years[0])))) end = years[0];
+                else start = years[0];
+            }
+            const asWritten = document.createElement('p');
+            asWritten.className = 'sugg-hint';
+            asWritten.textContent = 'As written: ' + text;
+            form.appendChild(asWritten);
+            const yearInputs = {};
+            [['start', 'Opened (year)', start], ['end', 'Closed (year)', end]].forEach(([key, label, value]) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'sugg-field';
+                const id = fieldId + '-' + key;
+                const lab = document.createElement('label');
+                lab.setAttribute('for', id);
+                lab.textContent = label;
+                const input = document.createElement('input');
+                input.id = id;
+                input.type = 'text';
+                input.inputMode = 'numeric';
+                input.maxLength = 4;
+                input.className = 'sugg-input';
+                input.value = value;
+                wrap.appendChild(lab);
+                wrap.appendChild(input);
+                form.appendChild(wrap);
+                yearInputs[key] = input;
+            });
+            const hint = document.createElement('p');
+            hint.className = 'sugg-hint';
+            hint.textContent = 'Leave a box empty when the year is not known. Anything else the reader wrote can go to Notes with Move.';
+            form.appendChild(hint);
+            const actions = document.createElement('div');
+            actions.className = 'sugg-form-actions';
+            actions.appendChild(button('Save', 'sugg-save', () => {
+                suggSave(card, submission, { entry: spec.entry, op: 'years', path: spec.path,
+                    start: yearInputs.start.value.trim(), end: yearInputs.end.value.trim() });
+            }));
+            actions.appendChild(button('Cancel', 'sugg-cancel', close));
+            form.appendChild(actions);
+        } else if (op === 'edit') {
             const inputs = [];
             const addField = (key, label, value, multi) => {
                 const wrap = document.createElement('div');
