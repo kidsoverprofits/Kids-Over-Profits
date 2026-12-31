@@ -18559,5 +18559,35 @@
         ]
       }
     }
+  },
+  {
+    "id": 13827,
+    "unique_name": "Campbell Lodge Boys Home",
+    "version": 3,
+    "note": "Owner 2026-12-31: version 2's wording fixed. The page drops a citation that says \"KOP\" (kop_facility_pages_is_own_source()), so Barry Jones's source showed blank; it now reads \"copy in the media library\" and still links attachment 18158. The incident citation has no \". \" inside it, so the timeline's shortening no longer cuts it in half.",
+    "source": "The Enquirer, Jim Hannah, \"Report: Nonprofit's kids got wrong pills\", 2012-06-15 (KOP copy, attachment 18158)",
+    "source_url": "https://kidsoverprofits.org/wp-content/uploads/Report-Nonprofits-kids-got-wrong-pills-The-Enquirer-2012-06-15-Wayback-2012-06-25.pdf",
+    "facility": {
+      "staff": {
+        "pastTTIJobs": [],
+        "notableStaff": [],
+        "administrator": [
+          {
+            "name": "Barry Jones",
+            "role": "Former Executive director",
+            "source": "The Enquirer, Jim Hannah, \"Report: Nonprofit's kids got wrong pills\", 2012-06-15 (Wayback capture 2012-06-25, copy in the media library)",
+            "pastJobs": "later Phase Leader - King George School (2017); Staff - Outward Bound (before 2017)",
+            "personId": 6832,
+            "sourceUrl": "https://kidsoverprofits.org/wp-content/uploads/Report-Nonprofits-kids-got-wrong-pills-The-Enquirer-2012-06-15-Wayback-2012-06-25.pdf"
+          }
+        ]
+      },
+      "criticalIncidents": {
+        "customIncidents": [
+          "2012-06: Investigation: Four employees sought protection under the Kentucky Whistleblowers Statute after reporting neglect to authorities, which led to a state investigation. Their attorney, Margo Grubbs, said the investigation confirmed their complaints of improper dispensing of psychotropic medications; the complaints also covered excessive force and neglect of the children's basic needs. The Kentucky Cabinet for Health and Family Services removed all of the children who received state assistance, and the facility sat empty. (WLKY, \"Workers told state of problems at Ky. boys' home\", 2012-06-18: https://www.wlky.com/article/workers-told-state-of-problems-at-ky-boys-home/3777262)",
+          "2012-06: Investigation: A statement of deficiencies the Office of Inspector General of the Kentucky Cabinet for Health and Family Services gave the home on June 5, 2012 found that it failed to consistently provide three meals a day, a bed and clean clothes and improperly dispensed psychotropic medications. What investigators found resulted in the removal of about 25 children, the layoff of about 50 employees and the firing of Executive Director Barry Jones. (The Enquirer, Jim Hannah, \"Report: Nonprofit's kids got wrong pills\", 2012-06-15, copy in the media library: https://kidsoverprofits.org/wp-content/uploads/Report-Nonprofits-kids-got-wrong-pills-The-Enquirer-2012-06-15-Wayback-2012-06-25.pdf; Wayback capture 2012-06-25: https://web.archive.org/web/20120625102457/http://news.cincinnati.com:80/article/20120614/NEWS0103/306140136)"
+        ]
+      }
+    }
   }
 ]
