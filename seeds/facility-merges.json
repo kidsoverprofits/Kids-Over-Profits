@@ -167,5 +167,15 @@
     "drop_name": "Three Springs New Direction",
     "as_duplicate": "alias",
     "note": "One program: Three Springs' boys' transitional living home in Huntsville (1007 Douglas Road; admissions director Margaret George on both the Feb 1999 campus listing and record 9641). Record 100906 was created on 2026-11-27 by a session that had not seen 9641, which had no location on file; merged the same day so 9641 gains its address, notes and links, and Three Springs New Direction is another name. Undo on the Merged tab."
+  },
+  {
+    "keep": 11643,
+    "keep_name": "The Clock Tower Schools",
+    "drop": 100775,
+    "drop_name": "Glen Mills Schools",
+    "rename": {
+      "year": 0
+    },
+    "note": "Second copy of Glen Mills Schools, made by the news scan on 2026-11-19 from CBS Philadelphia (2026-11-17), with no address. The program is already on file as The Clock Tower Schools, whose past name is Glen Mills Schools (the first copy, 100420, was merged in as a rename on 2026-10-16). Merged as a rename with no year, so the Closed status and 2019 end year stay with the Glen Mills name and do not close The Clock Tower Schools. Owner request 2026-12-31. Undo on the Merged tab."
   }
 ]
