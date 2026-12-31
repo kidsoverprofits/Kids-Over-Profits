@@ -39531,7 +39531,23 @@
      "kind": "note"
     }
    ]
+  },
+  {
+   "key": "utah-licences-the-state-stopped:did-these-15-utah-programs-close-or-lose-their-l",
+   "section": "Utah licences the state stopped publishing",
+   "title": "Did these 15 Utah programs close or lose their licences, now that Utah's licensing site refuses their records?",
+   "text": "Since at least 2026-12-30, Utah's licensing API (cclapi.dlbc.utah.gov/api/public/facilities/<id>) answers these 15 state ids with HTTP 500 and \"You do not have access to the requested facility.\", while other facilities answer normally. KOP's copies of their inspections stay on the site. State ids: 93697 UHS of Provo Canyon, Springville Campus (latest report KOP holds 2026-08-06); 93696 UHS of Provo Canyon, Provo Campus (2026-08-13); 93823 Odyssey House, Adolescent Residential Program (2026-03-11); 93711 Oakgrove School / Waterfall Canyon Academy dba Residential Treatment One (2026-06-18); 94923 Heritage Schools, Yosemite (2026-06-22); 93661 SRS Education dba Storm Ridge Boys (2026-01-07); 93662 SRS Education dba Storm Ridge Ranch, Girls (2026-01-07); 93242 Alpine Academy dba Gene Smith Home (2026-04-21); 98250 Uinta Academy RTC LLC - Adult (2026-07-14); and 99846, 95545, 98019, 93686, 93694, 94206, for which KOP holds no reports (names not in KOP's copy). For each: is the licence closed, expired, surrendered or revoked, and when; does the program still operate under another licence or name? The scraper's list is FACILITY_IDS in kop-pipeline scrapers/utah_citation_scraper.py.",
+   "context": "",
+   "records": [],
+   "found": "found 2026-12-31, Scraper run session, 2026-12-31",
+   "directions": [
+    {
+     "label": "Utah Office of Licensing site",
+     "url": "https://ccl.utah.gov/ccl/",
+     "kind": "note"
+    }
+   ]
   }
  ],
- "built": "2026-12-31 17:24"
+ "built": "2026-12-31 17:29"
 }
