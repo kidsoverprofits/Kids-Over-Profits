@@ -72,8 +72,22 @@ function kop_ra_where() {
 function kop_ra_unread($limit = KOP_RA_BATCH) {
     kop_q_ensure_tables();
     global $wpdb;
+    // A reading marked failed while its prompt waited for the owner's Qwen is read again too (answer 2478, 2026-12-31).
     return (array) $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . kop_q_table() . ' WHERE ' . kop_ra_where()
-        . " AND read_status = '' ORDER BY id LIMIT %d", (int) $limit), ARRAY_A);
+        . " AND (read_status = '' OR (read_status = 'failed' AND read_json LIKE %s)) ORDER BY id LIMIT %d",
+        '%saved for the local AI%', (int) $limit), ARRAY_A);
+}
+
+/**
+ * True when one of these prompts is saved for the owner's local Qwen (api/local-ai.php): the reading is tried again the
+ * next hour, when the saved answer is used, instead of being marked failed and never asked for again.
+ */
+function kop_ra_waits_for_local(array $prompts) {
+    if (!function_exists('kop_lai_key') || !function_exists('kop_lai_job_path')) return false;
+    foreach ($prompts as $p) {
+        if ($p !== null && is_file(kop_lai_job_path(kop_lai_key((string) $p)))) return true;
+    }
+    return false;
 }
 
 function kop_ra_answer($id) {
@@ -379,15 +393,21 @@ function kop_ra_read(array $row) {
     $ctx = kop_ra_context($row);
     $prompt = kop_ra_prompt($ctx, $text);
     $old = kop_ra_json($row);
+    $retry = null;
     try {
         try {
             $got = kop_ra_parse(kop_ra_ai($prompt), $text);
         } catch (RuntimeException $e) {
-            $got = kop_ra_parse(kop_ra_ai($prompt . "\n\nYour last answer was refused: " . $e->getMessage() . ' Answer with the JSON only.'), $text);
+            $retry = $prompt . "\n\nYour last answer was refused: " . $e->getMessage() . ' Answer with the JSON only.';
+            $got = kop_ra_parse(kop_ra_ai($retry), $text);
         }
     } catch (Throwable $e) {
         if (stripos($e->getMessage(), 'rate limit') !== false) throw $e;
-        kop_ra_save_json($id, 'failed', array('error' => mb_substr($e->getMessage(), 0, 300), 'read_at' => gmdate('Y-m-d H:i:s'))
+        // Groq and Gemini both failed another way (bad JSON, "high demand") and the prompt waits for the owner's Qwen:
+        // left unread, so the next hour takes Qwen's answer (answer 2478: failed 2026-12-28, Qwen answered it on
+        // 2026-12-30, never asked for).
+        $status = kop_ra_waits_for_local(array($prompt, $retry)) ? '' : 'failed';
+        kop_ra_save_json($id, $status, array('error' => mb_substr($e->getMessage(), 0, 300), 'read_at' => gmdate('Y-m-d H:i:s'))
             + array_intersect_key($old, array('lead_done' => 1)));
         return array('lines' => 0, 'error' => $e->getMessage());
     }

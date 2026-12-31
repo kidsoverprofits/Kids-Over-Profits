@@ -347,6 +347,12 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
   so each such docket is asked about once more on the first night after deploy, then reads "same". Check that lawsuit
   247 is asked once (its page says terminated July 30, 2010) and not again the night after; if it is, the page text
   moves (the December donation banner is the likely part) and needs stripping like the feed stamp.
+  **Readers' answers (2026-12-31):** answer 2478 (f100351, Dec 28) failed on Groq's bad JSON and Gemini's "high
+  demand" 503, neither a rate limit, so `kop_ra_read()` marked it failed and never read it again; Qwen answered the
+  saved prompt Dec 30. A failure whose prompt waits for Qwen now stays unread, and a failed one whose error says
+  "saved for the local AI" is read again (`kop_ra_unread()`). Check after the next hourly run (:40): answer 2478 reads
+  'read' with provider 'local' and the status line no longer lists Readers' answers. Answer 1018 (f12274, Nov 15)
+  failed the same way before the local AI kept prompts; it needs Read again on its card.
   **Qwen before the second cloud provider (2026-12-30, owner):** a rate limit on the first now asks the live Qwen before
   the second (`kop_lai_try_live()`). On Dec 30 Groq hit 94 limits and Gemini answered them all, so the log had no
   'local' rows all week. Check a day after deploy: the day's usage log has 'local ok' rows (about as many as Groq

@@ -29,6 +29,12 @@ function kop_ra_test_ai($prompt) {
     $GLOBALS['kop_ra_test_prompts'][] = $prompt;
     if (strpos($prompt, 'FAIL ME') !== false) throw new Exception('Groq: HTTP 500 | Gemini: HTTP 500');
     if (strpos($prompt, 'OUT OF CALLS') !== false) throw new Exception('Gemini: rate limit reached for the day');
+    if (strpos($prompt, 'WAITS FOR QWEN') !== false) {
+        // Both failed another way and the prompt was saved for the local AI (answer 2478, 2026-12-28); Qwen answers it later.
+        if (($saved = kop_lai_take_answer(kop_lai_key($prompt))) !== null) return $saved;
+        kop_lai_enqueue(kop_lai_key($prompt), $prompt, array(), "Readers' answers read into lines");
+        throw new Exception('Groq API error (HTTP 400): Failed to validate JSON | Gemini API error (HTTP 503): high demand | Local AI offline | saved for the local AI');
+    }
     if (strpos($prompt, "<<<\nEARTH FIRE WATER AIR") !== false) {
         // The first reply is not JSON: the second try is.
         if (empty($GLOBALS['kop_ra_test_retried'])) { $GLOBALS['kop_ra_test_retried'] = 1; return 'Sure! Here are the words you asked for.'; }
@@ -212,6 +218,29 @@ function kop_rinbox_test_reader_accounts(array $src, array $item, callable $chec
     $check('reader-accounts: a failed reading is marked and offers Read again', kop_ra_answer($f)['read_status'] === 'failed'
         && in_array('Read again', array_column(kop_rinbox_ra_item($f)['actions'], 'label'), true));
     $check('reader-accounts: an AI out of calls leaves the answer for the next hour', kop_ra_answer($o)['read_status'] === '');
+    $wpdb_q = $GLOBALS['wpdb'];
+    $wpdb_q->update(kop_q_table(), array('read_status' => 'read'), array('id' => $o));
+
+    // Saved for the owner's Qwen: not marked failed, and the next hour takes Qwen's answer (answer 2478, 2026-12-31).
+    require_once dirname(__DIR__, 2) . '/api/local-ai.php';
+    $lai_was = $GLOBALS['kop_lai_dir'] ?? null;
+    $GLOBALS['kop_lai_dir'] = sys_get_temp_dir() . '/kop-ra-lai-' . getmypid();
+    $w = $ins(array('qkey' => "f$fid.practice.hasIsolation", 'record_id' => $fid, 'answer' => 'Yes', 'note' => 'WAITS FOR QWEN'));
+    kop_ra_cron();
+    $wjobs = kop_lai_jobs('waiting', 0, true);
+    $check('reader-accounts: a reading saved for the local AI is left unread, not failed', kop_ra_answer($w)['read_status'] === '' && count($wjobs) === 1, kop_ra_answer($w)['read_status']);
+    kop_lai_answer($wjobs[0]['key'], json_encode(array('words' => 'WAITS FOR QWEN', 'role' => 'unknown', 'attended' => '', 'leads' => array(), 'names' => array(), 'checklist' => array())));
+    kop_ra_cron();
+    $check('reader-accounts: the next hour reads it with the answer the local AI saved', kop_ra_answer($w)['read_status'] === 'read' && count(kop_pp_rows(array('answer_id' => $w))) === 1);
+    // One marked failed before this change, its prompt saved: read again.
+    $wpdb_q->update(kop_q_table(), array('read_status' => 'failed', 'read_json' => wp_json_encode(array('error' => 'Groq ... | Local AI offline | saved for the local AI'))), array('id' => $w));
+    $wpdb_q->update(kop_q_table(), array('read_status' => 'failed'), array('id' => $f));
+    $unread = array_map('intval', array_column(kop_ra_unread(50), 'id'));
+    $check('reader-accounts: a failed reading whose prompt was saved for the local AI is read again; another failure is not',
+        in_array($w, $unread, true) && !in_array($f, $unread, true), json_encode($unread));
+    $wpdb_q->update(kop_q_table(), array('read_status' => 'read'), array('id' => $w));
+    foreach (glob($GLOBALS['kop_lai_dir'] . '/jobs/*') ?: array() as $jf) @unlink($jf);
+    if ($lai_was === null) unset($GLOBALS['kop_lai_dir']); else $GLOBALS['kop_lai_dir'] = $lai_was;
 
     // The old paraphrased lines go once, from cards and pages, and their answers are read again.
     global $wpdb;
