@@ -59,7 +59,7 @@ if (!function_exists('kop_ih_scanner_version')) {
      * only that state's reports. With no state, the base alone.
      */
     function kop_ih_scanner_version($state = '') {
-        $base = 10;
+        $base = 11;
         $states = kop_ih_state_rule_versions();
         return $base * 100 + (int) ($states[strtoupper((string) $state)] ?? 0);
     }
@@ -214,11 +214,25 @@ if (!function_exists('kop_ih_scanner_version')) {
             'self_harm' => array(
                 'label'    => 'Self-harm',
                 'weight'   => 65,
-                'exclude'  => '\bopen\w* (?:his|her|their|his\/her|the) mouth\b|\bmouth checks?\b|\bcheek\w*\b',
+                'exclude'  => '\bopen\w* (?:his|her|their|his\/her|the) mouth\b|\bmouth checks?\b|\bcheek\w*\b|\bdrinking (?:water|fountains?)\b',
                 'patterns' => array(
                     '\b(?:self[- ]harm\w*|self[- ]injur\w+|self[- ]inflict\w*)\b',
                     '\b(?:cut|cutting|burn(?:ed|ing|t)?) (?:him|her|them)sel(?:f|ves)\b',
                     '\b(?:ingest\w+|swallow\w+|overdos\w+)\b',
+                    // "a client drank a hazardous chemical" (Youth Care of Utah, 2026-04-17).
+                    '\b(?:drank|drinks?|drinking|drunk)\b[^.]{0,40}\b(?:chemicals?|bleach|cleaners?|cleaning (?:solutions?|products?|supplies|fluids?)|detergents?|(?:hand )?sanitizers?|antifreeze|poison\w*|toxic|hazardous|lighter fluid|rubbing alcohol|mouthwash)\b',
+                ),
+            ),
+            // A child given drugs or alcohol by staff, or reaching them through staff (owner, 2026-12-31):
+            // "staff member brought a vape on campus that contained medical marijuana" (Youth Care of Utah, 2026-01-28).
+            'staff_drugs' => array(
+                'label'    => 'Drugs or alcohol from staff',
+                'weight'   => 60,
+                // Drug testing and screening, and a child's own medications, are not this.
+                'exclude'  => '\b(?:drug|alcohol|substance|UA) (?:tests?|testing|screens?|screenings?|panels?)\b|\burine (?:drug )?(?:tests?|screens?)\b',
+                'patterns' => array(
+                    '\b' . kop_ih_staff_word() . kop_ih_actor_gap(60) . '\b(?:brought|bring(?:s|ing)?|gave|give[ns]?|giving|provid(?:e|ed|es|ing)|suppl(?:y|ied|ies|ying)|sold|sell(?:s|ing)?|shar(?:e|ed|es|ing)(?! that\b)|offer(?:ed|ing|s)?|bought|buy(?:s|ing)?|purchas(?:e|ed|es|ing)|smuggl(?:e|ed|es|ing)|snuck|sneak(?:s|ed|ing)?|furnish(?:ed|es|ing)?|deliver(?:ed|s|ing)?|left|leav(?:e|es|ing)|allow(?:s|ed|ing)?|let)\b[^.]{0,80}\b(?:marijuana|cannabis|THC|weed|edibles?|alcohol(?!\W*(?:based|wipes?|pads?|swabs?|prep))|alcoholic|beers?|liquor|vodka|wine|whiske?y|tequila|rum|illegal drugs?|illicit drugs?|street drugs?|narcotics?|cocaine|meth(?:amphetamine)?s?|heroin|fentanyl|opioids?|pills? that (?:was|were) not prescribed)\b',
+                    '\b(?:marijuana|cannabis|THC|edibles?|alcohol|illegal drugs?|narcotics?)\b[^.]{0,60}\b(?:belong\w* to|brought (?:in |onto (?:the )?campus )?by|provided by|given by|supplied by|from) (?:a |the |an )?(?:former |overnight |night )?' . kop_ih_staff_word() . '\b',
                 ),
             ),
             'medical_neglect' => array(
@@ -255,10 +269,13 @@ if (!function_exists('kop_ih_scanner_version')) {
                 'label'    => 'Hospitalisation',
                 'weight'   => 55,
                 // A staff member taken to hospital (after a child assaulted them) is not a child's hospital visit.
-                'exclude'  => '\b' . kop_ih_staff_word() . '\s+(?:(?:was|were|had been|has been|got|being|needed to be|had to be)\s+)?(?:taken|transported|sent|admitted|rushed|brought|went|treated) (?:to|at) (?:the |a |an )?(?:local |nearest )?(?:hospital|ER|emergency|urgent care)',
+                'exclude'  => '\b' . kop_ih_staff_word() . '(?:\s*#?\s?\d{1,2})?\s+(?:(?:was|were|had been|has been|had|has|got|being|needed to be|had to be)\s+)?(?:taken|transported|sent|admitted|rushed|brought|went|gone|going|treated) (?:to|at) (?:the |a |an )?(?:local |nearest )?(?:hospital|ER|emergency|urgent care)',
                 'patterns' => array(
                     '\b(?:hospitali[sz]\w+|emergency (?:room|department)|urgent care|ambulance|paramedics?|EMS|life[- ]?flight\w*|stitches|sutures)\b',
                     '\b(?:taken|transported|sent|admitted|rushed|brought) to (?:the |a |an )?(?:local |nearest |psychiatric |children\'s )?(?:hospital|ER)\b',
+                    // "This resulted in the client going to the hospital" (Youth Care of Utah, 2026-04-17).
+                    // Not "asked to go to the hospital" or "did she need to go to hospital": a request is no visit.
+                    '\b(?:went|going|gone|had to go) to (?:the |a |an )?(?:local |nearest |psychiatric |children\'s )?(?:hospital|ER)\b',
                     '\bcalled 9-?1-?1\b',
                 ),
             ),

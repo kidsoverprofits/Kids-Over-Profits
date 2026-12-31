@@ -473,6 +473,7 @@ function kop_vsoc_finding_words($cat) {
         'restraint_injury' => array('restraint injury', 'restraint injuries'),
         'suicide_attempt'  => array('suicide attempt', 'suicide attempts'),
         'self_harm'        => array('self-harm finding', 'self-harm findings'),
+        'staff_drugs'      => array('finding of drugs or alcohol from staff', 'findings of drugs or alcohol from staff'),
         'medical_neglect'  => array('medical neglect finding', 'medical neglect findings'),
         'hospitalization'  => array('hospitalization', 'hospitalizations'),
         'missing'          => array('missing child', 'missing children'),

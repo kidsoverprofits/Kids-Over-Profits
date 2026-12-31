@@ -383,3 +383,10 @@ Shipped and never looked at on the live site. Signed in unless noted; take each 
    Adventures, with the episode 19 link (`seeds/person-job-fixes.json`, added by the same sync; not added if two people have the name).
    `scripts/test-tradeorgs.php`, `test-people.php` and `test-person-jobs.php` were
    run on a stand-in built from the public API, not on `tmp/prod.sqlite`: run them once where the mirror is.
+55. **Serious violations: drugs or alcohol from staff, chemicals drunk, "went to the hospital"** (scanner base 11,
+   2026-12-31): the next nightly scan (04:15) rereads every state. A read-only comparison on the live reports beforehand
+   found 63 new findings (52 drugs or alcohol from staff, 7 self-harm, 4 hospitalisation) and 16 with another category
+   added; none dropped. Look for them in
+   [Review inbox > Serious violations](https://kidsoverprofits.org/wp-admin/admin.php?page=kop-review-inbox), among
+   them Youth Care of Utah's 2026-01-28 marijuana vape and 2026-04-17 chemical-and-hospital findings, and the new
+   "Drugs or alcohol from staff" tile on [/severe-reports/](https://kidsoverprofits.org/severe-reports/) once any is approved.

@@ -82,6 +82,7 @@ $kop_sr_kind_notes = array(
     'restraint_injury' => array('lock', 'Holds, restraints and seclusion that left a child hurt.'),
     'suicide_attempt'  => array('life-buoy', 'A child tried to end their life.'),
     'self_harm'        => array('life-buoy', 'Self-harm: cutting, swallowing objects, overdoses.'),
+    'staff_drugs'      => array('flask', 'Staff giving a child drugs or alcohol, or bringing them where a child got them.'),
     'medical_neglect'  => array('clipboard', 'Care withheld or delayed, and repeated medication errors.'),
     'hospitalization'  => array('hospital', 'A child taken to the hospital or emergency room.'),
     'missing'          => array('user-x', 'A child who ran away or went missing and died or was badly hurt.'),

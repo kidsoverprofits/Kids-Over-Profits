@@ -263,6 +263,22 @@ $sentence_cases = array_merge($sentence_cases, array(
     array('C1 being the victim of inappropriate sexual contact by C2.', array('sexual_abuse')),
     array('Requests/submitted consults from nursing staff were declined leading to the child having to be sent to the ER.', array('medical_neglect', 'hospitalization')),
     array('Youths repeatedly requested a room search; these requests were denied.', array()),
+    // Youth Care of Utah, 2026 (owner, 2026-12-31): a child drinking a chemical, going to hospital, and drugs from staff.
+    array('During an inspection, the investigator discovered that a client drank a hazardous chemical while requiring one on one supervision.', array('self_harm')),
+    array('This resulted in the client going to the hospital.', array('hospitalization')),
+    array('During the investigation, it was disclosed that staff member brought a vape on campus that contained medical marijuana.', array('staff_drugs')),
+    array('A staff member gave a resident alcohol during an outing.', array('staff_drugs')),
+    array('The marijuana found in the bedroom belonged to a staff member.', array('staff_drugs')),
+    array('Staff did not complete the drug screen for the client after the home visit.', array()),
+    array('Staff gave the client an alcohol wipe for the cut.', array()),
+    array('A staff member went to the hospital for a sprained ankle.', array()),
+    array('The client drank water and juice at lunch.', array()),
+    array('The administrator shared that the internal investigation did not find any evidence of alcohol consumption in the home.', array()),
+    array('Client informed the AMR staff that she was feeling pain in her shoulder and asked to go to the hospital.', array()),
+    array('During the investigation it was found that drinking water had been contaminated with bleach.', array()),
+    array('Employee #1 and Employee #2 failed to follow the provider\'s approved CPI methods when escorting Individual #1.', array()),
+    array('It was confirmed that C1 had to go to the hospital and the staff did not follow the ambulance.', array('hospitalization')),
+    array('From within interviews, Staff 4 had gone to the hospital due to physical assaults from previous youth at the facility.', array('physical_abuse')),
 ));
 foreach ($sentence_cases as $case) {
     $got = array();

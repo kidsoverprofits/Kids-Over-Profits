@@ -150,6 +150,7 @@ if (!function_exists('kop_irl_version')) {
             'restraint_injury' => array('label' => 'Restraint injuries', 'help' => 'Restraint or seclusion that injured a child.'),
             'suicide_attempt'  => array('label' => 'Suicide attempts', 'help' => 'Findings that record a suicide attempt.'),
             'self_harm'        => array('label' => 'Self-harm', 'help' => 'Findings that record self-harm.'),
+            'staff_drugs'      => array('label' => 'Drugs from staff', 'help' => 'Staff giving a child drugs or alcohol, or bringing them where a child got them.'),
             'medical_neglect'  => array('label' => 'Medical neglect', 'help' => 'Care or medication withheld, or a pattern of medication errors.'),
             'hospitalization'  => array('label' => 'Hospitalisations', 'help' => 'Findings that record a child taken to hospital.'),
             'missing'          => array('label' => 'Missing children', 'help' => 'A child missing or run away, with serious harm recorded.'),
