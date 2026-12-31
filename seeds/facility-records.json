@@ -18509,5 +18509,25 @@
         "A state map lists it as co-ed, for ages 10 to 14. (New York OMH, Children's Community Residence Map: https://omh.ny.gov/omhweb/childservice/docs/childrens-community-residences-map.pdf)"
       ]
     }
+  },
+  {
+    "id": 10681,
+    "unique_name": "Center for Success and Independence",
+    "version": 1,
+    "note": "Owner 2026-12-31: closed, not open. The program's own website says it is closed (read 2026-12-31); Texas HHSC's license search returns nothing for operation 844802 (read 2026-12-31). No closing date found; end year left blank.",
+    "source": "The Center for Success and Independence, tcsi.org (read 2026-12-31)",
+    "source_url": "https://www.tcsi.org/",
+    "facility": {
+      "operatingPeriod": {
+        "startYear": null,
+        "endYear": null,
+        "status": "Closed",
+        "yearsOfOperation": "",
+        "notes": [
+          "Closed: the program's website reads \"The Center for Success and Independence is closed.\" It gives no date (read December 31, 2026): https://www.tcsi.org/",
+          "Texas Health and Human Services' child care search returned no provider for this program's operation number, 844802, on December 31, 2026: https://childcare.hhs.texas.gov/Public/ChildCareSearch"
+        ]
+      }
+    }
   }
 ]
