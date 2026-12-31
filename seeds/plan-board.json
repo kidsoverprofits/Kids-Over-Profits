@@ -1,6 +1,6 @@
 {
- "built": "2026-12-31 17:29 UTC",
- "source": "4aad58a4840bae372b6447eca3ae547c3dccfede",
+ "built": "2026-12-31 17:36 UTC",
+ "source": "c7ed7a119fc814d526eeeb7aae530d95179ac0d5",
  "sections": [
   {
    "key": "2",
@@ -6468,7 +6468,7 @@
       {
        "id": "4.6:hawthorne-ny-sources-to-send-2026-12-26",
        "lead": "Hawthorne, NY sources to send (2026-12-26)",
-       "text": "**Hawthorne, NY sources to send (2026-12-26)**: six articles on Hawthorne Cedar Knolls, Linden Hill and the Goldsmith Center in `docs/research-sources/2026-12-26-hawthorne-jewish-board.not-sent.json`, and one more suit (S.A., Westchester 56668/2020) in `docs/research-sources/2026-12-27-hawthorne-lawsuit.not-sent.json`. No session here has had the research key. Send both with `(kop-pipeline) python scripts/send-sources.py <files>`. The News 12 headline was checked 2026-12-26 and is right. Expect \"held\" for the Daily Voice article: its link is already a source on the seven-suits case. No `summary` is set on the articles, so they wait in news review. Court records read 2026-12-31 in the owner's Chrome on the New York courts' e-filing site (`iapps.courts.state.ny.us/nyscef/CaseSearch`; it refuses automated browsers): the seven suits, P.O., D.S.P., S.T. and S.A. are up to date (lawsuit-updates 2026-12-31c). The party search lists more suits KOP does not hold; the index numbers are in Research Tasks.",
+       "text": "**Hawthorne, NY sources to send (2026-12-26)**: six articles on Hawthorne Cedar Knolls, Linden Hill and the Goldsmith Center in `docs/research-sources/2026-12-26-hawthorne-jewish-board.not-sent.json`, and one more suit (S.A., Westchester 56668/2020) in `docs/research-sources/2026-12-27-hawthorne-lawsuit.not-sent.json`. The News 12 headline was checked 2026-12-26 and is right. Sent 2026-12-31: five articles to news review and the S.A. suit to lawsuit review; the Daily Voice article was held (already a source on the seven-suits case). Court records read 2026-12-31 in the owner's Chrome on the New York courts' e-filing site (`iapps.courts.state.ny.us/nyscef/CaseSearch`; it refuses automated browsers): the seven suits, P.O., D.S.P., S.T. and S.A. are up to date (lawsuit-updates 2026-12-31c). The party search lists more suits KOP does not hold; the index numbers are in Research Tasks.",
        "ask": "",
        "date": "2026-12-31",
        "why": "",
@@ -6481,12 +6481,12 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "37edd3cce3ef"
+       "hash": "e796e0a2ad70"
       },
       {
        "id": "4.6:henry-ittleson-records-owner-said-yes-2026-12-31",
        "lead": "Henry Ittleson records, owner said yes (2026-12-31)",
-       "text": "**Henry Ittleson records, owner said yes (2026-12-31)**: 12131 merged into 12061, which now has its own address (2215 Holland Avenue, Bronx 10467) in place of the closed center's; the closed Henry Ittleson Center (5050 Iselin Avenue, 1984 to 2021) is a new record (template assignments 234; Undo for the merge on the Merged tab). Four articles about the center wait in `docs/research-sources/2026-12-31-henry-ittleson-center.not-sent.json` for `(kop-pipeline) python scripts/send-sources.py`. How the 2017 criminal case against a former counselor ended is in Research Tasks.",
+       "text": "**Henry Ittleson records, owner said yes (2026-12-31)**: 12131 merged into 12061, which now has its own address (2215 Holland Avenue, Bronx 10467) in place of the closed center's; the closed Henry Ittleson Center (5050 Iselin Avenue, 1984 to 2021) is a new record (template assignments 234; Undo for the merge on the Merged tab). Sent 2026-12-31: four articles about the center to news review (`docs/research-sources/2026-12-31-henry-ittleson-center.not-sent.json`). How the 2017 criminal case against a former counselor ended is in Research Tasks.",
        "ask": "",
        "date": "2026-12-31",
        "why": "",
@@ -6499,7 +6499,7 @@
        "left": "",
        "status": "",
        "touched": "",
-       "hash": "7b4dc58e90f6"
+       "hash": "c675ed0f0af5"
       }
      ]
     },
