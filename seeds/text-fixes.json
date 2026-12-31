@@ -576,5 +576,20 @@
         "Jackson County Chief Juvenile Probation Officer, NATSAP Vice President (2005-2006) and President (2007-2008)"
       ]
     ]
+  },
+  {
+    "post": "natsap-reputation-plans",
+    "fix": "2026-12-30-organizing-meeting-date",
+    "note": "Owner 2026-12-30: NATSAP's organizing meeting was January 29, 1999 (Woodbury Reports, April 1999; JTSP 2019). June 1999 is the issue that printed the cited article.",
+    "replace": [
+      [
+        "At its organizing meeting in June 1999, before",
+        "At its organizing meeting in January 1999, before"
+      ],
+      [
+        "\"NATSAP Organization Meeting,\"</a> News &amp; Views, June 1999.</li>",
+        "\"NATSAP Organization Meeting,\"</a> News &amp; Views, June 1999. The meeting was held January 29, 1999: <a href=\"https://www.strugglingteens.com/archives/1999/4/news01.html\">\"NATSAP Launched,\"</a> News &amp; Views, April 1999.</li>"
+      ]
+    ]
   }
 ]
